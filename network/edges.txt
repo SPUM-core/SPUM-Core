@@ -133,6 +133,26 @@ GEO-006 | GEO-036 | refines | 化学→几何桥：图论 GT-027~032 球体几�
 N022 | GEO-037 | derives_from | 图论→几何桥：δ/σ/Δμ 在 Finsler 下的几何意义
 COSM-003 | GEO-035 | derives_from | σ红移是 GEO-030 红移累积读数（z ∝ Σ(σ−σ₀)/σ₀）的观测侧；把 L0.5 诱导度量从 Riemannian 升级为 Randers
 
+# ── 编程学模块 (PROG) — 程序子图桥接边 ─────────────────────
+# 唯一定义源：编程学/ 目录。注册：network/module_nodes.txt PROG-001~025
+N005 | PROG-001 | explains | G_prog是⟨P,ε⟩在"程序子图"语义下的实例化：代码=人工概念子图，运行=硬件子图σ同构重建
+N009 | PROG-002 | refines | 编程V⁺/V⁻：赋值=状态边权更新；对象创建=V⁺；GC回收=V⁻；函数调用=子图同构映射
+N020 | PROG-003 | refines | σ_prog=程序密度=指令数/控制流边数
+N013 | PROG-004 | refines | 编程不完美定理：Bug不可避免——编译损失+运行时拓扑不可对齐+并发竞争
+N004 | PROG-005 | refines | 变量=σ锚点——赋值事件后稳定下来的边权重节点（关系定义存在）
+N012 | PROG-008 | refines | 顺序执行=帧序列——N012离散帧的程序投影
+N012 | PROG-010 | refines | 循环=自指V⁺——深度受dv/dt≤const约束
+N012 | PROG-023 | derives_from | 区块链=哈希链——区块=帧快照子图，链=逐帧累积不可逆链式边
+N006 | PROG-024 | derives_from | 共识=多节点σ同构对齐——N006闭合网络的多实例同构扩展
+N005 | PROG-025 | derives_from | 智能合约=链上σ契约子图模板——N005边/连接在链上持久化
+LING-013 | PROG-019 | refines | 递归=自指V⁺：语言学递归与编程递归同源
+MATH-010 | PROG-017 | refines | 复杂度-稳定性悖论dS/dC<0是时间复杂度阶数降级优先的数学依据
+MATH-003 | PROG-002 | explains | V⁺/V⁻本原操作是编程赋值/创建/回收的数学基底
+GT-003 | PROG-001 | refines | 帧快照是程序运行态的图论表达
+GT-005 | PROG-022 | refines | 悬挂端密度δ是Bug的图论量化
+ECON-006 | PROG-025 | refines | 代币=标准化σ锚点权重——货币的链上形态
+SOC-008 | PROG-024 | refines | 去中心化=无中心σ锚点——权力的分布式拓扑
+
 # ── R1-R9 根节点注册 ────────────────────────────────────
 # R1-R9 的唯一定义见 .trae/rules/spum-root-nodes.md
 # 所有模块的R1-R9映射表以此文件为基准

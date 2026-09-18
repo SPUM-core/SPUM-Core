@@ -308,6 +308,21 @@ N013 → N022 (不完美 → 公理2 悬挂端不可消除)
 | 拓扑认知 N015 | `experiments/n015_anchor_drift/` | 锚点漂移率 Δμ 监控（δ 对锚点漂移完全无感，N013 证伪） |
 | 拓扑认知 N016 | `experiments/n016_topological_closure/` | DeepCNN 28.8万参数完整闭合验证——标准 SGD 不可达 |
 
+## 五-17、SPUM 编程学——程序子图 σ 同构协议的拓扑形式化（`编程学/`）
+
+> 1 个层级 Skill（技能 ID `spum-programming`），25 节点（PROG-001~025），8 文件。核心：**程序 = 人工认知子图在物理硬件子图上重建的 σ 同构实例**——不是"用网络比喻编程"，编程就是 G_prog 在 G_hardware 上重建 σ 同构的协议。冯·诺依曼"存储程序" = σ 同构重建；图灵完备 = 可重建任意有限子图的 σ 同构能力；Bug = σ 同构失败的拓扑必然（R5 不完美定理的工程化）。**双重目的**：归约只是手段，通过 SPUM 统一编程与宇宙底层规律、增强 AI 对代码的理解、提高 AI 编程能力才是目的——每条归约均附"AI 编程启示"。子图嵌套 `G_prog ⊂ G_cognition ⊂ ⟨P, ε⟩`。节点注册见 `network/module_nodes.txt` PROG-001~025，桥接边见 `network/edges.txt`。详见 [总索引](../../编程学/README.md) 与 [Skill](../../编程学/skill.md)。
+
+| 文件 | 核心命题 |
+|------|---------|
+| `spum-程序网络.md` | G_prog 形式化、编程 V⁺/V⁻（赋值=边权更新/对象创建=V⁺/GC=V⁻）、σ_prog=指令数/控制流边数、编程不完美定理——Bug 不可避免（4节点） |
+| `spum-数据结构.md` | 变量=σ锚点、数据结构=子图拓扑模式（栈=链/树=无环层/图=任意）、引用=指针边（3节点） |
+| `spum-控制流.md` | 顺序=帧序列、分支=子图选择、循环=自指 V⁺（受 dv/dt≤const 约束）（3节点） |
+| `spum-函数与类型.md` | 函数=子图模板、抽象=σ压缩、类型=σ同构约束集（3节点） |
+| `spum-并发与状态.md` | 并发=多帧并行、同步=帧对齐、死锁=σ环锁定（金形亢进）（3节点） |
+| `spum-算法复杂度.md` | 时间=帧计数、空间=σ占用、递归=自指 V⁺ 嵌套（MATH-010 dS/dC<0）（3节点） |
+| `spum-软件演化.md` | 架构=子图分层、模块化=闭合子图（12晶子原则工程化）、Bug=σ漂移（3节点） |
+| `spum-区块链.md` | 哈希链=确定性单向 σ 压缩链、共识=多节点 σ 同构对齐、智能合约=链上 σ 契约子图模板（3节点） |
+
 ---
 
 ## 六、加载策略
@@ -338,3 +353,4 @@ N013 → N022 (不完美 → 公理2 悬挂端不可消除)
 | 完整分析 | `AGENT.md` + 其他全部 skill + `network/nodes.txt` + `network/edges.txt` + `network/prompt.txt` |
 | 日常推理（默认） | `AGENT.md` + `spum-core` + `spum-wuxing` + `spum-reasoning` + `spum-review` + `spum-anti-pattern` + `图论/skill.md` + `network/prompt.txt` |
 | 温差力矩实验 | `AGENT.md` + `spum-core` + `spum-evolution` + `温差力矩实验/README.md` + `温差力矩实验/invert_competition.py` |
+| 编程学 | `AGENT.md` + `spum-core` + `编程学/skill.md` + `编程学/README.md` + 对应 spum-*.md 文件 |
