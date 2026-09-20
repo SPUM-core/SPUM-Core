@@ -40,7 +40,7 @@
 |------|-----|
 | 知乎主页 | `https://www.zhihu.com/people/22-47-92-11` |
 | app_key | `22-47-92-11` |
-| app_secret | `4hTGOUyGWp7ecFWEnu3HQQX2Z9SFBdRh` |
+| app_secret | `<从 .env 读 ZHIHU_APP_SECRET>` |
 
 ---
 
@@ -49,7 +49,7 @@
 ### 签名函数
 
 ```python
-import time, hashlib, hmac, base64, uuid
+import os, time, hashlib, hmac, base64, uuid
 
 def sign(ak, sk):
     ts = str(int(time.time()))
@@ -59,7 +59,7 @@ def sign(ak, sk):
     return base64.b64encode(h.digest()).decode(), ts, lid
 
 def hd():
-    sig, ts, lid = sign("22-47-92-11", "4hTGOUyGWp7ecFWEnu3HQQX2Z9SFBdRh")
+    sig, ts, lid = sign("22-47-92-11", os.getenv("ZHIHU_APP_SECRET"))
     return {"X-App-Key":"22-47-92-11","X-Timestamp":ts,"X-Log-Id":lid,
             "X-Sign":sig,"X-Extra-Info":"","Content-Type":"application/json"}
 ```
@@ -176,3 +176,56 @@ GET https://www.zhihu.com/ai_ingress/ai_chat/get_guide_card
 - **SPUM 全称**：首次出现必须完整标注「空间粒子宇宙模型，Space-Particle Universe Model」
 - **推理框架版本**：注明所依据的核心理论文档及章节（如 SPUM2611 §九–§十）
 - 评论/简短回复可省略 header，但首次引用 SPUM 时仍需展开全称
+
+---
+
+## 十一、知乎登录态 Cookie 访问方式（读问题/回答正文）
+
+> 补充于 2026-09-18。此前项目只有 OpenAPI 发布能力（发想法/评论/点赞）与公开端点读取，缺少「读某个具体问题/回答正文」的通道。本节注册该能力。
+
+### 凭证存放
+
+| 变量 | 文件 | 说明 |
+|------|------|------|
+| `ZHIHU_Z_CO` | `qingmeng - 副本/.env` | `z_c0` 登录凭证（httpOnly，须从浏览器 Application 面板手动取） |
+| `ZHIHU_D_CO` | `qingmeng - 副本/.env` | `d_c0` 设备标识 |
+
+> `.env` 已 gitignore（`qingmeng - 副本/.gitignore` 第 4 行），推送云端时不会上传。
+
+### 能力边界（实测）
+
+| 端点 | 带 `z_c0` 结果 | 说明 |
+|------|---------------|------|
+| `api/v4/questions/{id}/answers` | ✅ 200 | 回答正文可读；公式在 `<img ... equation?tex=...>` 里 |
+| `api/v4/members/{token}` | ✅ 200 | 公开端点，无需 cookie |
+| `api/v4/questions/{id}` | ❌ 403 `code=10003` | 需 `x-zse-96` 前端签名，`z_c0` 不够 |
+| `www.zhihu.com/question/{id}`（网页） | ❌ 403 | `zse-ck` JS 反爬 |
+
+### 抓取回答模板
+
+```python
+import os, requests
+from dotenv import load_dotenv
+
+load_dotenv()  # 读取 qingmeng - 副本/.env
+z_c0, d_c0 = os.getenv("ZHIHU_Z_CO"), os.getenv("ZHIHU_D_CO")
+cookie = f"z_c0={z_c0}; d_c0={d_c0}"
+
+h = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Referer": f"https://www.zhihu.com/question/{qid}",
+    "Cookie": cookie,
+}
+
+r = requests.get(
+    f"https://www.zhihu.com/api/v4/questions/{qid}/answers",
+    params={"limit": 5, "offset": 0, "include": "data[*].content,data[*].author.name,data[*].voteup_count"},
+    headers=h, timeout=15,
+)
+# r.json()["data"][i]["content"] 为 HTML 正文
+```
+
+### 结论
+
+- **读回答正文**：answers API + `z_c0` 足够。
+- **读问题标题/详情**：仍需 `x-zse-96` 签名（知乎前端 JS 生成）；临时方案是从回答首句复述还原标题。

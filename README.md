@@ -4,7 +4,11 @@
 
 SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第一公理（反转图论）彻底逆转传统范式：纯粹的关系活动是唯一本原——当关系从潜态转为显态，它会"撑出"一个独立的球形空间单元，此即空间粒子（节点）。没有关系，就没有空间；没有空间粒子，就没有空间本身。通过拓扑约束演化，涌现全部物理现象。
 
-**这不是隐喻。这是形式化。这是可执行的。**
+**这不是隐喻，不是"另一种理论"，也不是一条待解的统一公式——SPUM 是一套可执行的认知范式。**
+
+它在方法论代际上属于**第三代物理**：第一代"解方程"，第二代"找公式"，SPUM 走的是**定规则 → 跑演化 → 看涌现**。宇宙不是一道待解出解析解的数学题，而是一个逐帧运行的程序；规律不是写在开头的公式，而是长在过程里的结构。
+
+**代码不是理论的演示，代码就是理论本身。** 一个不可执行的拉氏量只能被人类解读；一串帧规则可以直接运行、预测下一帧状态。SPUM-core 不为人类的眼睛而优化，它为可执行性而优化。
 
 ---
 
@@ -16,17 +20,15 @@ SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第�
 | 旋转曲线 | 子图协动替代暗物质 | **SPARC 175** ✅ |
 | 形式化 | ⟨P, ε⟩ → ℝ³ 内生嵌入 | **L0.5_induced_metric.md** 🔶 |
 | 代码 | 帧演化 + 验证管道 + 测试 | **tests/ 207 测试通过** ✅ |
-| 跨域 | 社会/经济/语言/数学/几何/五行/哲学 | **8 领域规约完成** ✅ |
+| 跨域 | 社会/经济/语言/数学/几何/五行/哲学/编程/元素化学 | **10 领域规约完成** ✅ |
 
 10 个星系团、2090 个星系、175 条旋转曲线、207 个单元测试、200 行形式化定义。
-
-**你们继续嘲笑，SPUM 继续演化。**
 
 ---
 
 ## Skills 架构（AI 入口）
 
-`.trae/rules/` 包含 15 个分层 Rule 文件，`.trae/skills/` 包含 11 个独立知识库 Skill 目录。每个技能分配唯一 ID（`SPUM-{层级}-{名称}`），AI 按需加载：
+`.trae/rules/` 包含 15 个分层 Rule 文件，`.trae/skills/` 包含 12 个独立知识库 Skill 目录。每个技能分配唯一 ID（`SPUM-{层级}-{名称}`），AI 按需加载：
 
 | ID | Skill | 位置 | 内容 | 加载时机 |
 |----|-------|------|------|----------|
@@ -42,6 +44,9 @@ SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第�
 | `RULE-QINGMENG` | `spum-qingmeng-guard` | `.trae/rules/` | 青檬引擎 SPUM 优化护栏：11 条不变量、变更检查清单 | 修改青檬引擎（外部项目 `工作/qingmeng`）代码时；桥接见 `BRIDGE.md` |
 | `RULE-OPENSPUM` | `spum-openspum` | `.trae/rules/` | OpenSPUM 开源宇宙实验室：L0–L4 分层投影架构（`src/l0`~`src/l4`）、各层 `selftest=1` 统一入口、v1 `_archive_v1/` 归档说明 | 运行/修改 OpenSPUM 代码时 |
 | `RULE-ROOT` | `spum-root-nodes` | `.trae/rules/` | SPUM 根节点定义：R0-R9 的精确数学定义与公理形式化 | 涉及根节点、公理形式化、底层推理时 |
+| `RULE-WUXING` | `spum-wuxing` | `.trae/rules/` | 五形（五行）唯一定义基准：五形的图论定义、S 向量、H 健康凸多面体 | 涉及五形/五行定义时 |
+| `RULE-QINGNANG` | `spum-qingnang-agent` | `.trae/rules/` | 青囊生活管家智能体：五诊合参、八字 S₀、AI 辨证、食疗/穿搭/作息 | 涉及中医/体质/生活健康话题时 |
+| `RULE-TEMPLATE` | `spum-output-template` | `.trae/rules/` | AI 输出模板：知识条目格式、RULE-COUNT 四元组、四维评审联动 | AI 创建/修订知识条目时 |
 | `SKILL-WUXING` | `wuxing-subnet` | `.trae/skills/` | 阴阳五行子网【L1.5】：中医/风水/易学/时空 4 子网，11 部经典 | 涉及五形/五行时 |
 | `SKILL-PHYSICS` | `physics-subnet` | `.trae/skills/` | 物理学概念 SPUM 释义：9 子域，所有物理现象还原为 ⟨P, ε⟩ 拓扑响应 | 涉及物理话题时 |
 | `SKILL-RUSHIDAO` | `rushidao-subnet` | `.trae/skills/` | 儒释道哲学：14 部经典归约，57 节点，22 交叉边 | 涉及儒释道经典时 |
@@ -51,6 +56,9 @@ SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第�
 | `SKILL-LINGUISTICS` | `spum-linguistics` | `.trae/skills/` | 认知信号协议拓扑重构：7 子模块，22 节点 | 涉及语言学时 |
 | `SKILL-GRAPH` | `spum-graph-theory` | `.trae/skills/` | SPUM-图论 v2.0：5 公理，20 节点 | 涉及图论基础时 |
 | `SKILL-GEOMETRY` | `spum-geometry` | `.trae/skills/` | 投影层几何：38 节点（GEO-001~038），Finsler/Randers 为 L2 嵌入度量语言 | 涉及几何/度量/维度/π 时 |
+| `SKILL-METHODOLOGY` | `spum-methodology` | `.trae/skills/` | 第三代物理方法论：定规则、跑演化、看涌现；拓扑定理充当规则选择器 | 涉及方法论/范式代差/演化模拟时 |
+| `SKILL-PROGRAMMING` | `spum-programming` | `.trae/skills/` | 编程学：程序=人工认知子图在硬件子图上的 σ 同构重建，25 节点（PROG-001~025） | 涉及编程/代码/算法/并发/区块链时 |
+| `SKILL-ZHIHU` | `zhihu-knowledge` | `.trae/skills/` | 知乎问答外部知识库：SPUM 视角的科普、问答与批判性写作 | 涉及知乎/科普/写回答时 |
 
 **权威基准**：`knowledge.md` — 所有 Skill 的最终一致性依据。`SPUM_系统总纲.md` — SPUM 唯一权威总纲。
 
@@ -63,25 +71,40 @@ spum-core/
 ├── AGENT.md              # 🔥 AI 加载指南
 ├── MODULES.md            # 🔥 模块地图（AI 导航索引，先读此文件）
 ├── SPUM_系统总纲.md       # 🔥 SPUM 唯一权威总纲
-├── .trae/                # 规则层（15 Rule）+ Skill 层（11 独立库）
+├── SPUM2610.md           # 核心公理完整形式化推导（§1-§9）
+├── SPUM2611.md           # 演化/永恒粒子形式化
+├── SPUM_认知投影论.md      # 认知论与元认识论专章（范式五元组、双重投影定理）
+├── SPUM_语言规范.md       # 反转几何化图论的语言规范
+├── knowledge.md          # 权威基准（所有 Skill 一致性依据）
+├── knowledge-core.md     # 核心知识
+├── CHEATSHEET.md         # 速查表
+├── BRIDGE.md             # 青檬引擎桥接契约
+├── NEVBD_引力作为边界效应_论文底稿.md  # 引力边界效应论文底稿
+├── .trae/                # 规则层（15 Rule）+ Skill 层（12 独立库）
 ├── 宇宙学/                # ⏸️ 局部已验证，投影算子待定义
 │   ├── L0.5_induced_metric.md  # ⟨P, ε⟩ → ℝ³ 内生嵌入
 │   └── redshift_verification/  # 10 簇 2090 星系验证管道
 ├── 物理学/                # 9 子域，28 文件
+├── 元素化学/              # 晶子几何→元素 VSPT 构型→周期表几何推导
 ├── 社会学/                # 7 子模块，22 节点
 ├── 经济学/                # 7 子模块，22 节点
 ├── 语言学/                # 7 子模块，22 节点
 ├── 数学/                  # 4 子模块，14 节点
 ├── 图论/                  # 5 公理，20 节点
 ├── 几何学/                # L1~L2 投影层，38 节点（GEO-001~038）
+├── 编程学/                # 程序=σ同构协议，25 节点（PROG-001~025）
 ├── 五行/                  # 11 部经典，4 子网
 ├── 儒释道哲学/            # 14 部经典，57 节点
+├── 知乎问答/              # SPUM 视角的科普问答与批判性写作
 ├── network/              # 知识图谱（22 核心节点 + 33 核心边 + 模块节点注册表 module_nodes.txt）
 ├── docs/                 # 深度专题
+├── draft/                # 论文底稿（paper_2026_prd）
 ├── faq/                  # 常见问题（7 篇）
 ├── src/                  # 帧协议 + SPUM-图论模块
 ├── spum/                 # Python 包（axioms/frame/domain/reason/api）
-├── openSPUM/             # 开源宇宙实验室（物理模拟 + 自带测试）
+├── openSPUM/             # 开源宇宙实验室（L0~L4 分层投影，src/l0~l4 + 自带测试）
+├── bridge/               # 青檬引擎桥接（exchange in/outbox + manifest）
+├── finetune/             # SPUM 本地微调（QLoRA 重训 + LLM 裁判）
 ├── experiments/          # 实验验证（P0/P1/P2/N015/N016/五形耦合）
 ├── patent/               # 脉诊算法代码（PTBXL 拟合、五形辨证）
 ├── 温差力矩实验/          # 桌面实验分析（invert_competition.py + 结果）
@@ -132,8 +155,6 @@ python tools/repro_core_invariants.py
 cd openSPUM
 python -m unittest discover -s tests -v
 ```
-
-**不需要 GPU。不需要博士。只需要 numpy。**
 
 ---
 

@@ -153,6 +153,29 @@ GT-005 | PROG-022 | refines | 悬挂端密度δ是Bug的图论量化
 ECON-006 | PROG-025 | refines | 代币=标准化σ锚点权重——货币的链上形态
 SOC-008 | PROG-024 | refines | 去中心化=无中心σ锚点——权力的分布式拓扑
 
+# ── OpenSPUM 代码层模块 (OSP) — 代码即理论的实现桥接边 ──────
+# 唯一定义源：openSPUM/ 目录（src/l0~l4 + docs/迭代协议.md）。注册：OSP-001~012
+# 定位：把"公理→不变量→代码"链的代码端纳入图谱，使 L0-L4 可被知识图谱追溯
+N012 | OSP-001 | derives_from | L0 纯组合内核·五步帧序列的现行实现（propose→resolve→commit→prune）
+N005 | OSP-002 | refines | 旋转系统：环序邻居表承载全部组合信息，节点身份=边集而非属性
+N009 | OSP-003 | refines | GPU 内核把 V⁺/V⁻ 事件向量化；逐位一致=环序dict+nid+事件计数
+N005 | OSP-004 | refines | 局部性断言约束边访问的拓扑半径（≤二阶邻居），阻断跨分量长程耦合
+N016 | OSP-005 | refines | L1 局部投影逐帧检验 Σ(6−deg)=12——拓扑常数12的代码读数
+N019 | OSP-006 | refines | L2 嵌入投影=几何发生学的代码落实（坐标是工件，永不回写 L0）
+N021 | OSP-007 | derives_from | L3 帧间投影产出 δ/Δμ/d_topo——拓扑认知框架的代码读数
+N013 | OSP-008 | refines | L4 观察不完美定理：净湮灭率ρ + 边缘/中心双臂判据
+N007 | OSP-009 | requires | 联合不变量以最小度数≥2为校验基线（χ≡2 / Σ(6−deg)=12+2·holes）
+N012 | OSP-010 | refines | 进度锚点：用帧序列冻结增量，不用时间表
+N012 | OSP-011 | derives_from | 协同推演工作模式把帧协议编码为代码生成五步流程
+N013 | OSP-012 | refines | 12禁忌是反模式八模式在代码工程层的展开（力导向/插值/时间表/实体指标）
+N021 | OSP-013 | refines | 自同构轨道/1-WL 类数是拓扑认知「锚点稳定性」的代码读数：对称性未破则锚点不可区分、角色数≤V/|Aut|
+N012 | OSP-013 | derives_from | 离散帧确定性 → 对称破缺判决：均匀操作与自同构可交换故不破缺，破缺只能由选择性操作注入（源=nid）
+PROG-001 | OSP-001 | refines | OpenSPUM 是编程学"程序=σ同构重建"命题的第一个真实实例：SPUM 公理在 Python 硬件子图上重建 σ 同构
+OSP-007 | GT-005 | explains | L3 的 δ 读数实现 GT-005 悬挂端密度的代码计算
+OSP-007 | GT-006 | explains | L3 的 Δμ 读数实现 GT-006 锚点漂移率的代码计算
+OSP-005 | GT-019 | refines | L1 角亏逐帧检验与 HandshakingVerifier 同源（Σ(6−deg)=12）
+OSP-011 | AGT-001 | refines | 协同推演工作模式是 AGT-001 帧协议在代码生成场景的工程化延伸
+
 # ── R1-R9 根节点注册 ────────────────────────────────────
 # R1-R9 的唯一定义见 .trae/rules/spum-root-nodes.md
 # 所有模块的R1-R9映射表以此文件为基准
