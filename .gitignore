@@ -106,3 +106,10 @@ patent/datasets/
 # 脉诊串口驱动与安装包（可重新下载）
 五行/人元/脉诊/硬件/serialplot/**/*.zip
 五行/人元/脉诊/硬件/serialplot/**/*.exe
+
+# 青檬引擎旧版源码快照（qingmeng - 副本）
+# 该目录是 finetune/build_ood_dataset.py 中 OOD_SRC 的数据源（code_skeleton OOD 测试集），
+# 新 qingmeng 仓库（E:\工作\qingmeng）为重构后的另一套代码，不含此旧 engine 源码。
+# 删除将导致 OOD 评测不可复现；内含未跟踪的 .env / key.txt，且其 gitee 远程需认证、
+# 无法确认已备份 → 仅本地保留，不纳入 spum-core 版本库，避免双份维护。
+qingmeng - 副本/

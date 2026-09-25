@@ -1,22 +1,35 @@
-{
-  "schema": "spum-bridge/1.0",
+﻿{
+  "schema": "spum-bridge/2.0",
   "self": {
     "project": "spum-core",
-    "root": "C:/Users/macotai/Desktop/工作/spum-core",
+    "root": "e:/工作/spum-core",
     "version": "source-of-truth",
     "role": "source-of-truth",
     "entrypoint": "spum:SPUM"
   },
-  "peer": {
-    "project": "qingmeng",
-    "root": "C:/Users/macotai/Desktop/工作/qingmeng",
-    "role": "executor",
-    "entrypoint": "qingmeng:QingmengEngine"
-  },
+  "peers": [
+    {
+      "project": "qingmeng-engine",
+      "root": "e:/工作/qingmeng-engine",
+      "role": "model-release",
+      "entrypoint": "qingmeng_engine:QingmengModel"
+    },
+    {
+      "project": "qingmeng",
+      "root": "e:/工作/qingmeng",
+      "role": "frontend",
+      "entrypoint": "qingmeng:weapp"
+    },
+    {
+      "project": "qingnang",
+      "root": "e:/工作/qingnang",
+      "role": "product",
+      "entrypoint": "qingnang:QingnangApp"
+    }
+  ],
   "contract": {
     "self_doc": "BRIDGE.md",
-    "peer_doc": "../qingmeng/BRIDGE.md",
-    "interface_rule": ".trae/rules/spum-qingmeng-guard.md"
+    "peer_doc": "../qingmeng-engine/BRIDGE.md"
   },
   "exchange": {
     "base": "bridge/exchange",
@@ -30,94 +43,139 @@
       "producer",
       "generated_at",
       "sha256",
-      "source_frames"
+      "notes"
     ]
   },
   "exports": [
     {
+      "id": "spum-coder-modelfile",
+      "path": "spum-coder-32k.modelfile",
+      "kind": "config",
+      "purpose": "32K ctx 能力参考",
+      "consumed_by": [
+        "qingmeng-engine"
+      ]
+    },
+    {
       "id": "spum-core-rules",
       "path": ".trae/rules/spum-core.md",
       "kind": "doc",
-      "purpose": "公理与本体论基准"
-    },
-    {
-      "id": "spum-evolution-rules",
-      "path": ".trae/rules/spum-evolution.md",
-      "kind": "doc",
-      "purpose": "五步帧 / 创生湮灭 / 不完美定理"
-    },
-    {
-      "id": "spum-wuxing-rules",
-      "path": ".trae/rules/spum-wuxing.md",
-      "kind": "doc",
-      "purpose": "五形到 S 向量的定义"
-    },
-    {
-      "id": "spum-knowledge-core",
-      "path": "knowledge-core.md",
-      "kind": "doc",
-      "purpose": "精简权威基准"
+      "purpose": "公理与本体论基准",
+      "consumed_by": [
+        "qingnang"
+      ]
     },
     {
       "id": "graph-nodes",
       "path": "network/nodes.txt",
       "kind": "data",
-      "purpose": "22 个核心节点定义"
+      "purpose": "22 个核心节点定义",
+      "consumed_by": [
+        "qingnang"
+      ]
     },
     {
-      "id": "graph-edges",
-      "path": "network/edges.txt",
-      "kind": "data",
-      "purpose": "推导边集"
+      "id": "spum-compression-theory-wuxing",
+      "path": "五行/spum-五形完备性.md",
+      "kind": "doc",
+      "purpose": "SPUM_COMPRESSION.md v0.2 定理源1：五形完备性（覆盖性+语义独立性=恰好五个）",
+      "consumed_by": [
+        "qingmeng-engine"
+      ]
     },
     {
-      "id": "qingmeng-guard",
-      "path": ".trae/rules/spum-qingmeng-guard.md",
-      "kind": "contract",
-      "purpose": "接口契约与 11 条不变量"
+      "id": "spum-compression-theory-duality",
+      "path": "SPUM_系统总纲.md",
+      "kind": "doc",
+      "purpose": "SPUM_COMPRESSION.md v0.2 定理源2：§3.2 V⁺/V⁻ 对偶（全局边数守恒为理论外推）",
+      "consumed_by": [
+        "qingmeng-engine"
+      ]
+    },
+    {
+      "id": "spum-compression-theory-topology12",
+      "path": "knowledge.md",
+      "kind": "doc",
+      "purpose": "SPUM_COMPRESSION.md v0.2 定理源3：Σ(6−deg)=12 图论常数（2026-09-14 计数读数裁定，非 L0 本体常数；含全局守恒外推口径）",
+      "consumed_by": [
+        "qingmeng-engine"
+      ]
+    },
+    {
+      "id": "qingnang-theory-renyuan",
+      "path": "五行/人元/",
+      "kind": "doc",
+      "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：中医经典 SPUM 归约 22 篇 + 面相映射 4 + 脉诊算法理论 2",
+      "consumed_by": [
+        "qingnang"
+      ]
+    },
+    {
+      "id": "qingnang-theory-diyuan",
+      "path": "五行/地元/",
+      "kind": "doc",
+      "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：风水子网理论 9 篇 + README + 青囊经典 3",
+      "consumed_by": [
+        "qingnang"
+      ]
+    },
+    {
+      "id": "qingnang-theory-tianyuan",
+      "path": "五行/天元/",
+      "kind": "doc",
+      "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：易学/天元/围棋/梅花易数 64 卦",
+      "consumed_by": [
+        "qingnang"
+      ]
+    },
+    {
+      "id": "qingnang-theory-medical",
+      "path": "五行/医学/",
+      "kind": "doc",
+      "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：医学知识库去重后 5 篇",
+      "consumed_by": [
+        "qingnang"
+      ]
     }
   ],
   "imports": [
     {
-      "id": "frame-snapshot",
-      "producer": "QingmengEngine.summarize()",
+      "id": "finetune-quality-report",
+      "producer": "qingmeng-engine runtime",
       "ext": "json",
-      "purpose": "帧结构摘要"
+      "trigger": "模型回答偏离 SPUM 底线",
+      "purpose": "回传 spum-core 裁定"
     },
     {
-      "id": "s-vector",
-      "producer": "QingmengEngine.emergence()",
+      "id": "conflict-report",
+      "producer": "qingmeng-engine runtime",
       "ext": "json",
-      "purpose": "五形相位向量 S"
+      "trigger": "不可解释的拟合异常",
+      "purpose": "回传 spum-core 裁定"
     },
     {
-      "id": "consensus-report",
-      "producer": "QingmengEngine.check()",
-      "ext": "json",
-      "purpose": "11 条不变量校验结果"
-    },
-    {
-      "id": "reasoning-trace",
-      "producer": "QingmengEngine.reason()",
-      "ext": "json",
-      "purpose": "L2 帧推理循环推导链"
-    },
-    {
-      "id": "domain-interpretation",
-      "producer": "QingmengEngine.interpret()",
-      "ext": "json",
-      "purpose": "拓扑信号到领域语义"
+      "id": "insight-report",
+      "producer": "qingmeng-engine developers",
+      "ext": "markdown",
+      "trigger": "理论感悟",
+      "purpose": "回传 spum-core 裁定"
     }
   ],
-  "invariants": {
-    "source": ".trae/rules/spum-qingmeng-guard.md",
-    "count": 11,
-    "ids": ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"],
-    "peer_enforced_by": "qingmeng/core/consensus.py"
+  "feedback": {
+    "channel": "bridge/exchange",
+    "artifact_types": [
+      "finetune-quality-report",
+      "conflict-report",
+      "insight-report"
+    ],
+    "ack_required": true,
+    "sla_hours": 168,
+    "adjudication_protocol": "上报→受理→裁定→下发"
   },
   "constraints": [
-    "禁止 import 对侧代码包（spum / qingmeng），跨仓只经交换目录",
-    "公理层改动只能发生在本仓，对侧只回传共识报告",
+    "禁止 import 对侧代码包（qingmeng_engine / qingmeng / qingnang），跨仓只经交换目录",
+    "SYSTEM Prompt 必须与 qingmeng-engine/models/Modelfile 语义一致",
+    "权重（.safetensors / .gguf）外迁到 E:/spum/",
     "投递产物必须携带同名 .manifest.json 边车与 sha256",
     "产物不得内嵌凭证"
   ]

@@ -569,6 +569,37 @@ def count_separating_triangles(net):
     return n
 
 
+def structural_defects(net):
+    """旋转系统**自身的结构合法性**缺陷（只读、确定性）。
+
+    与 audit() 的拓扑判据（χ / 边面入射 / 领结 / link / 洞）判据独立、互补：
+    这里只看 rot 表本身是否合法，不看面。三项均与「面」无关，故对闭合态与开口态
+    （穿刺/断边后）同样适用：
+      self_loops : rot[v] 含 v 自身（自环）
+      dup_darts  : rot[v] 里同一邻居出现多次（重边 ⇒ dart 重复）
+      asym_darts : v 的邻居表含 w，但 w 的邻居表不含 v（环序表不对称）
+
+    非空即为**状态损坏**：E() = Σdeg/2、deg() 会把重复 dart 计成不同的边，
+    非对称 dart 会使面追踪走在半条边上 —— 此时 χ / Σ(6−deg) / link 读数全部失真，
+    而且往往仍然「看起来像合法读数」（如仍得 χ=2），不报错。故这是读数可信的前提，
+    必须显式查。合法环序邻居表 ⇒ 三项恒空。
+    """
+    self_loops, dup_darts, asym_darts = [], [], []
+    for v in net.ids():
+        c = Counter(net.rot[v])
+        if c.get(v, 0):
+            self_loops.append(v)
+        for w in sorted(c):
+            if w == v:
+                continue
+            if c[w] > 1:
+                dup_darts.append((v, w, c[w]))
+            if v not in net.rot.get(w, ()):
+                asym_darts.append((v, w))
+    return {"self_loops": self_loops, "dup_darts": dup_darts,
+            "asym_darts": asym_darts}
+
+
 def audit(net):
     ids = net.ids()
     V, E = net.V(), net.E()
@@ -580,6 +611,7 @@ def audit(net):
     chi = V - E + F
     lt = Counter(link_type(net, v) for v in ids)
     t3 = len(all_triangles(net))
+    sd = structural_defects(net)
     return {
         "V": V, "E": E, "F": F, "chi": chi, "genus": (2 - chi) / 2,
         "d3v6": 3 * V - 6 - E, "S": sum(6 - d for d in degs),
@@ -589,6 +621,11 @@ def audit(net):
         "T3": t3, "sep": count_separating_triangles(net),
         "cyc": lt["cycle"], "path": lt["path"],
         "chord": lt["chord"], "disc": lt["disc"],
+        "self_loop": len(sd["self_loops"]),
+        "dup_dart": len(sd["dup_darts"]),
+        "asym_dart": len(sd["asym_darts"]),
+        "struct_ok": not (sd["self_loops"] or sd["dup_darts"]
+                          or sd["asym_darts"]),
         "cryst": find_crystallites(net),
     }
 

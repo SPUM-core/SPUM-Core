@@ -1,4 +1,4 @@
-# SPUM 文件依赖映射表
+﻿# SPUM 文件依赖映射表
 #
 # 用途：AI 选择加载某文件时，必须一并加载其前置依赖。
 # 格式：目标文件 | 前置依赖（逗号分隔） | 说明
@@ -172,4 +172,4 @@ experiments/ | knowledge.md | 实验验证
 # 层级 8：外部知识库
 # ══════════════════════════════════════════════════════════
 .trae/skills/zhihu-knowledge/skill.md | AGENT.md | 知乎问答入口
-F:\知乎问答\ 目录 | .trae/skills/zhihu-knowledge/skill.md | 外部问答文章（路径在 config.json 注册）
+SPUM-PROJECT/06_资产与归档/知乎问答/ 目录 | .trae/skills/zhihu-knowledge/skill.md | 外部问答文章（路径在 config.json 注册）

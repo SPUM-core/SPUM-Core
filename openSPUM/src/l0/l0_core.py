@@ -151,7 +151,7 @@ import math
 import sys
 from collections import Counter
 
-from combinatorial_proto import RotNet, SEEDS, seed_bipyramid
+from combinatorial_proto import RotNet, SEEDS, seed_bipyramid, structural_defects
 
 CREATION = "V+"
 ANNIHILATION = "V-"
@@ -598,6 +598,9 @@ class L0Core:
         bowtie = sum(1 for (a, b) in inc
                      if (a, b) in cyc_id and (b, a) in cyc_id
                      and cyc_id[(a, b)] == cyc_id[(b, a)])
+        # rot 表自身的结构合法性（自环 / 重边 / 非对称 dart）——与面无关的判据，
+        # 对闭合态与开口态同样适用；非空则上面全部读数已失真（见 structural_defects）
+        sd = structural_defects(net)
         return {
             "V": V, "E": E, "F": F, "chi": V - E + F,
             "tri": tris, "n_holes": len(holes),
@@ -611,6 +614,11 @@ class L0Core:
             "handshake": sum(net.deg(v) for v in ids) == 2 * E,
             "cap_ok": all(net.deg(v) <= self.cap for v in ids),
             "planar_ok": E <= max(3 * V - 6, 0),
+            "self_loop": len(sd["self_loops"]),
+            "dup_dart": len(sd["dup_darts"]),
+            "asym_dart": len(sd["asym_darts"]),
+            "struct_ok": not (sd["self_loops"] or sd["dup_darts"]
+                              or sd["asym_darts"]),
             "link": dict(Counter(self.link_type(v) for v in ids)),
         }
 
@@ -703,10 +711,13 @@ def _fmt(s, extra=""):
 
 def _invariants_ok(s):
     """§4.4 + §6.1 四判据（闭合三角剖分）：χ=2 / 边面入射=2 / 无领结 / 无 disc /
-    无孤立点 / 握手 / 容量 / 平面界。"""
+    无孤立点 / 握手 / 容量 / 平面界 —— 外加 **旋转系统结构合法性**（无自环/重边/
+    非对称 dart）。末项是读数可信的前置条件：rot 表损坏时上面各判据仍可能通过
+    （例如 χ 仍算得 2），却不对应任何曲面（L0-A13）。"""
     return (s["chi"] == 2 and s["edge_face_bad"] == 0 and s["bowtie"] == 0
             and s["link"].get("disc", 0) == 0 and s["iso"] == 0
-            and s["handshake"] and s["cap_ok"] and s["planar_ok"])
+            and s["handshake"] and s["cap_ok"] and s["planar_ok"]
+            and s["struct_ok"])
 
 
 # ============================================================
@@ -1636,6 +1647,41 @@ def selftest():
           f"（偶数帧全 deg=4 且 V=6；结构周期={p4}）")
     print(f"  [{'OK' if w3_ok else 'FAIL'}] 墙守恒 k=3：V={[r['V'] for r in r3]}"
           f"（墙=三角面恒存在 ⇒ 不自限，逐帧 +1）")
+
+    # 13. 旋转系统结构合法性（L0-A13）：① 合法轨迹上 struct_ok 恒真（种子 + 演化帧）；
+    #     ② 判据**可证伪**——注入重边 / 自环 / 非对称 dart 后必被 structural_defects
+    #     逐类命中；③ `_invariants_ok` 真的把 struct_ok 当判据（翻转该字段即被拒）。
+    #     ②③ 只查 rot 表、**不做面追踪**：损坏状态的面追踪可能不收敛（1<<20 步后抛错），
+    #     这正是「χ 仍算得 2、读数看起来正常」的原因——故必须用面无关的判据抓它。
+    legit_ok = True
+    for nm in ("tetra", "icosa"):
+        c = L0Core(RotNet(SEEDS[nm]()))
+        for _ in range(3):
+            c.frame()
+            legit_ok &= c.stats()["struct_ok"]
+    bad = {}
+    for tag in ("dup", "self", "asym"):
+        n = RotNet(SEEDS["icosa"]())
+        a, b = n.ids()[0], n.rot[n.ids()[0]][0]
+        if tag == "dup":
+            n.rot[a] = n.rot[a] + [b]                # 重边（dart 重复）
+        elif tag == "self":
+            n.rot[a] = n.rot[a] + [a]                # 自环
+        else:
+            n.rot[b] = [x for x in n.rot[b] if x != a]   # 环序表不对称
+        bad[tag] = structural_defects(n)
+    s_gate = L0Core(RotNet(SEEDS["icosa"]())).stats()
+    a13_ok = (legit_ok
+              and bool(bad["dup"]["dup_darts"])
+              and bool(bad["self"]["self_loops"])
+              and bool(bad["asym"]["asym_darts"])
+              and _invariants_ok(s_gate)
+              and not _invariants_ok(dict(s_gate, struct_ok=False)))
+    ok &= a13_ok
+    print(f"  [{'OK' if a13_ok else 'FAIL'}] 结构合法性 L0-A13：合法轨迹 struct_ok={legit_ok}"
+          f"；注入重边/自环/非对称 dart 分别命中 "
+          f"{bool(bad['dup']['dup_darts'])}/{bool(bad['self']['self_loops'])}/"
+          f"{bool(bad['asym']['asym_darts'])}；闸门拒收={not _invariants_ok(dict(s_gate, struct_ok=False))}")
 
     print("-" * 78)
     print(f"自检总体: {'全部通过' if ok else '存在失败项'}")
