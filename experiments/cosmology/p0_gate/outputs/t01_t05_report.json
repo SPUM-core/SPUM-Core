@@ -1,0 +1,182 @@
+{
+  "T01": {
+    "equation": "dot R_F = alpha*rho_M - beta*psi_f",
+    "declaration": "GEN 主导：闭锁存量泵（alpha*rho_M）> 一次性闭锁汇（beta*psi_f）",
+    "H0_yr-1": 7.466e-11,
+    "3H0_yr-1": 2.24e-10,
+    "rho_b_Msun/Mpc3": 6216000000.0,
+    "psi0_Msun/yr/Mpc3": 0.015,
+    "psi_fractional_yr-1": 2.413e-12,
+    "GEN_dominance_threshold_alpha/beta_yr-1": 2.413e-12,
+    "note": "alpha/beta 为 [yr^-1] 量纲耦合常数；低于该比值 LOCK 主导，膨胀无承载项"
+  },
+  "T03": {
+    "SFR_peak_z": 1.86,
+    "SFR_psi_peak/psi_0": 8.87,
+    "model_A_acceleration_window_q<0_z": [
+      1.5010000000000001,
+      8.0
+    ],
+    "observed_acceleration_z_leq": 0.7,
+    "q0_sign_match": {
+      "A(H~psi)": false,
+      "B(H~psi(1+z)^3)": false,
+      "C(const)": true,
+      "LCDM": true
+    },
+    "table": [
+      {
+        "z": 0.0,
+        "H/H0: A(H~psi)": 0.997,
+        "H/H0: B(H~psi(1+z)^3)": 0.997,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 1.0,
+        "q_A": 1.688,
+        "q_B": 4.699,
+        "q_C": -1.0,
+        "q_LCDM": -0.528
+      },
+      {
+        "z": 0.35,
+        "H/H0: A(H~psi)": 2.218,
+        "H/H0: B(H~psi(1+z)^3)": 5.457,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 1.208,
+        "q_A": 1.624,
+        "q_B": 4.624,
+        "q_C": -1.0,
+        "q_LCDM": -0.204
+      },
+      {
+        "z": 0.7,
+        "H/H0: A(H~psi)": 3.99,
+        "H/H0: B(H~psi(1+z)^3)": 19.601,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 1.494,
+        "q_A": 1.432,
+        "q_B": 4.432,
+        "q_C": -1.0,
+        "q_LCDM": 0.04
+      },
+      {
+        "z": 1.0,
+        "H/H0: A(H~psi)": 5.777,
+        "H/H0: B(H~psi(1+z)^3)": 46.215,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 1.79,
+        "q_A": 1.079,
+        "q_B": 4.079,
+        "q_C": -1.0,
+        "q_LCDM": 0.179
+      },
+      {
+        "z": 1.9,
+        "H/H0: A(H~psi)": 8.86,
+        "H/H0: B(H~psi(1+z)^3)": 216.092,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 2.893,
+        "q_A": -1.1,
+        "q_B": 1.9,
+        "q_C": -1.0,
+        "q_LCDM": 0.377
+      },
+      {
+        "z": 3.0,
+        "H/H0: A(H~psi)": 5.985,
+        "H/H0: B(H~psi(1+z)^3)": 383.046,
+        "H/H0: C(const)": 1.0,
+        "H/H0: LCDM": 4.566,
+        "q_A": -3.106,
+        "q_B": -0.106,
+        "q_C": -1.0,
+        "q_LCDM": 0.451
+      }
+    ],
+    "verdict": "H~ψ：q(0)>0 今天强减速，加速窗口被推到 z≈1–3（与观测 z≲0.7 符号相反）；H~ψ(1+z)^3：q 恒正；H=const：q=-1 但 H(z) 恒 1，与 z=1 处 H/H0≈1.8 冲突"
+  },
+  "T04": {
+    "units": "fractional rates in yr^-1; volume rates in Msun/yr/Mpc^3",
+    "rows": {
+      "H0_required_linerate": {
+        "yr-1": 7.466e-11,
+        "Msun/yr/Mpc3": null
+      },
+      "3H0_required_volrate": {
+        "yr-1": 2.24e-10,
+        "Msun/yr/Mpc3": 1.392
+      },
+      "star_formation_psi0": {
+        "yr-1": 2.413e-12,
+        "Msun/yr/Mpc3": 0.015
+      },
+      "metal_production(psi*0.03)": {
+        "yr-1": 7.239e-14,
+        "Msun/yr/Mpc3": 0.00045
+      }
+    },
+    "ratios": {
+      "H0/psi_fractional": 30.9,
+      "3H0/psi_fractional": 92.8,
+      "creation_required/SFR": 92.8,
+      "creation_required/metal": 3093.8,
+      "SFR_at_peak_still_below_3H0_by": 10.5
+    }
+  },
+  "T05": {
+    "Etherington_residuals_under_3_arbitrary_H(z)": {
+      "LCDM-like": {
+        "0.5": {
+          "DL/DA": 2.25,
+          "(1+z)^2": 2.25,
+          "residual": 0.0
+        },
+        "1.0": {
+          "DL/DA": 4.0,
+          "(1+z)^2": 4.0,
+          "residual": 0.0
+        },
+        "2.0": {
+          "DL/DA": 9.0,
+          "(1+z)^2": 9.0,
+          "residual": 0.0
+        }
+      },
+      "arbitrary_power": {
+        "0.5": {
+          "DL/DA": 2.25,
+          "(1+z)^2": 2.25,
+          "residual": 4.44e-16
+        },
+        "1.0": {
+          "DL/DA": 4.0,
+          "(1+z)^2": 4.0,
+          "residual": 0.0
+        },
+        "2.0": {
+          "DL/DA": 9.0,
+          "(1+z)^2": 9.0,
+          "residual": 0.0
+        }
+      },
+      "constant(steady)": {
+        "0.5": {
+          "DL/DA": 2.25,
+          "(1+z)^2": 2.25,
+          "residual": 0.0
+        },
+        "1.0": {
+          "DL/DA": 4.0,
+          "(1+z)^2": 4.0,
+          "residual": 0.0
+        },
+        "2.0": {
+          "DL/DA": 9.0,
+          "(1+z)^2": 9.0,
+          "residual": 0.0
+        }
+      }
+    },
+    "time_dilation": "dt_obs/dt_emit = 1+z（纯运动学，三条膨胀史一致）",
+    "conclusion": "均匀链长增长在 D_L、D_A、(1+z) 三个量上与 FLRW 逐点相同；任何 H(z) 都能被等效暗能量 w(z) 吸收 → 通用版=叙事替换。唯一可存活差异：局域创生率随环境（丰度/金属）变化 → 非各向同性红移，检验唯一落在 T21/T22/T23 这类环境分箱观测量上"
+  }
+}
