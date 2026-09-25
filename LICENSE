@@ -1,4 +1,4 @@
-# SPUM 双授权协议
+﻿# SPUM 双授权协议
 
 本项目采用双授权模式，根据文件性质适用不同协议：
 
@@ -84,19 +84,23 @@ SOFTWARE.
 
 **权利声明**：实验数据为内部研究资产，用于 SPUM 理论验证而非生产环境。桥接产物的使用需遵循 spum-bridge/2.0 契约（manifest.json + exchange/ + sha256 边车）。
 
-### 3.3 项目实现代码（不在 spum-core 发布）
+### 3.3 项目实现代码（**已迁出完成**）
 
-spum-core 是**纯理论仓库**。以下实现代码不属于本仓库的开源范围——它们属于对应的产品引擎仓库：
+spum-core 是**纯理论仓库**。以下实现代码已于 2026-09-25 全部分离到对应引擎仓库：
 
-| 实现类型 | 当前暂存位置 | 正式归属 | 协议 |
-|---------|-------------|---------|------|
-| TopoEngine + InstinctBridge | — | `qingmeng-engine/qingmeng_engine/spum/` | Apache 2.0 + 商用授权条款 |
-| openSPUM 运行时代码 | `openSPUM/src/`、`openSPUM/_archive_v1/` | `spum-engine/openSPUM/` | Apache 2.0 |
-| SPUM 核心框架（api/axioms/frame） | `spum/`、`src/core/`、`src/spum_graph/` | `spum-engine/core/spum_kernel/` | Apache 2.0 |
-| 协议实现 | `network/protocol/*.py` | `spum-engine/core/protocol/` | Apache 2.0 |
-| 学科验证脚本 | 各学科目录下 `*.py` | `spum-engine/experiments/` | 随迁入仓库协议 |
-| 青囊脉诊/硬件规格 | （未在此仓） | `qingnang/` | 闭源专有协议 |
+| 实现类型 | 原暂存位置 | 新归属 | 协议 |
+|---------|-----------|-------|------|
+| openSPUM 运行时代码 | `openSPUM/` (115 .py) | `spum-engine/openSPUM/` | Apache 2.0 |
+| SPUM 核心框架 | `spum/` + `src/` (15 .py) | `spum-engine/core/` | Apache 2.0 |
+| 协议实现 | `network/` (5 .py) | `spum-engine/core/network/` | Apache 2.0 |
+| 测试套件 | `tests/` (12 .py) | `spum-engine/tests/` | Apache 2.0 |
+| 学科验证 | `宇宙学/` `元素化学/` `温差力矩实验/` (26 .py) | `spum-engine/experiments/` | Apache 2.0 |
+| 维护工具 | `tools/` + root `_*.py` (10 .py) | `spum-engine/tools/` | Apache 2.0 |
+| 经济学量化 | `经济学/` (52 .py) | `qingmeng-engine/experiments/economics/` | Apache 2.0 + CC BY-NC-ND |
+| TopoEngine + Bridge | （不在此仓，原在 qingmeng-engine） | `qingmeng-engine/qingmeng_engine/spum/` | Apache 2.0 + CC BY-NC-ND |
+| 青囊产品代码 + 病历 | （不在此仓） | `spum_qingnang/` | 闭源专有协议 |
 
+✅ spum-core 现在仅含理论文档（.md / .txt / .csv）和 2 个五行验证脚本（CC BY-SA 4.0）。
 ### 3.4 兜底规则
 
 **未明确列入第一节（CC BY-SA）、第二节（MIT）或第三节（闭源排除）的文件**，按以下优先级确定协议：
