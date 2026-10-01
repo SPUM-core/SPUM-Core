@@ -56,7 +56,7 @@ GT-009  经典节点→SPUM       GT-019  HandshakingVerifier   GT-029  不可�
 GT-010  经典同构→SPUM       GT-020  SPUM演化循环           GT-030  相切即确认（G3）
                                                           GT-031  缺口方向（G4）
                                                           GT-032  角度自由度（G5）
-```
+GT-033  约束流形（ITER-008）                             残差=信号质量门（SQI）```
 
 ---
 

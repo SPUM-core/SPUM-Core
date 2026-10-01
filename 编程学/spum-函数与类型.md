@@ -144,7 +144,31 @@ Type System = σ Isomorphism Constraint Set
 | 联合类型 | σ同构或——A \| B = A 或 B 的σ约束 |
 | 函数类型 | σ同构映射——A→B = 入边A出边B |
 
-### 3.4 类型错误 = σ同构违反
+### 3.4 类型约束的三层嵌套（ITER-001+004 细化）
+
+> **迭代来源**：ITER-001（Web Serial user-gesture 约束）+ ITER-004（Vue Teleport v-if/v-else 拓扑约束）
+> **细化 PROG-013**：类型系统不仅含数据类型，还含**运行环境约束**和**源码拓扑约束**
+
+```
+Type System Layers (ITER-001+004)
+
+L2 数据类型约束    — 传统类型系统的核心（int/string/struct/泛型）
+L2 源码拓扑约束    — [ITER-004] 框架编译器对源码子图的拓扑合法性检查
+                   Vue v-if/v-else 要求相邻兄弟；JSX 要求闭合标签；SQL JOIN 要求关联列类型匹配
+L3 运行环境约束    — [ITER-001] 浏览器/OS/硬件环境叠加的σ约束层
+                   Web Serial requestPort() 必须在 user-gesture stack frame 内
+                   FS API 必须在 secure context；NFC API 必须在前台标签页
+```
+
+**关键洞察**（ITER-001）：运行环境约束不是"额外的 Bug"——是运行时在做**编译期类型检查**，只是这层类型系统不在语言 spec 里，而在浏览器/OS 的安全模型里。任何有运行环境约束的 API，都要假定存在"隐藏的 σ 约束层"。
+
+**关键洞察**（ITER-004）：框架编译器对源码子图的拓扑约束 = **源码层类型系统**。v-if/v-else 形成有向边对（∇σ 驱动路径对），要求两端节点在源码拓扑中是**相邻兄弟**。Teleport 插入中间 → 破坏相邻性 → 编译期类型检查失败。
+
+**AI 编程启示**：
+- **[PROG-013]** 写浏览器敏感 API（serial/bluetooth/file access）调用时，主动检查是否在 user gesture handler 内——Console、setTimeout、async 回调都不满足
+- **[PROG-013]** 框架模板中 v-if/v-else 的拓扑完整性不受其他节点插入干扰——任何脱离 DOM 流的组件（Teleport/Portal）必须放在条件渲染链之外
+
+### 3.5 类型错误 = σ同构违反
 
 ```
 Type Error = σ Isomorphism Violation

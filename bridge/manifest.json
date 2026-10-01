@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "spum-bridge/2.0",
   "self": {
     "project": "spum-core",
@@ -136,6 +136,42 @@
       "consumed_by": [
         "qingnang"
       ]
+    },
+    {
+      "id": "spum-programming-quickref",
+      "path": "编程学/编程速查.md",
+      "kind": "doc",
+      "purpose": "SPUM 编程学速查卡（Single-Shot ~100 行）——任何编程/代码/算法/并发/Bug 任务必须加载",
+      "consumed_by": [
+        "qingnang",
+        "spum-engine",
+        "qingmeng-engine",
+        "qingnang-APP"
+      ]
+    },
+    {
+      "id": "spum-programming-skill",
+      "path": "编程学/skill.md",
+      "kind": "doc",
+      "purpose": "SPUM 编程学完整研究范式（深度推导时升级加载）",
+      "consumed_by": [
+        "qingnang",
+        "spum-engine",
+        "qingmeng-engine",
+        "qingnang-APP"
+      ]
+    },
+    {
+      "id": "spum-programming-iteration-protocol",
+      "path": "编程学/迭代协议.md",
+      "kind": "doc",
+      "purpose": "编程经验回写接口——消费端按五步管线（采集→归约→节点化→注册→索引）回写 spum-core",
+      "consumed_by": [
+        "qingnang",
+        "spum-engine",
+        "qingmeng-engine",
+        "qingnang-APP"
+      ]
     }
   ],
   "imports": [
@@ -166,11 +202,13 @@
     "artifact_types": [
       "finetune-quality-report",
       "conflict-report",
-      "insight-report"
+      "insight-report",
+      "programming-iteration"
     ],
     "ack_required": true,
     "sla_hours": 168,
-    "adjudication_protocol": "上报→受理→裁定→下发"
+    "adjudication_protocol": "上报→受理→裁定→下发",
+    "programming_iteration_protocol": "按 编程学/迭代协议.md 五步管线（采集→归约→节点化→注册→索引），消费端每产生一条 ITER-XXX 即回写"
   },
   "constraints": [
     "禁止 import 对侧代码包（qingmeng_engine / qingmeng / qingnang），跨仓只经交换目录",

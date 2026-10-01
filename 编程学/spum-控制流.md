@@ -62,7 +62,33 @@ Conditional Branch = Subgraph Selection (driven by ∇σ)
 | 三元运算符 | σ梯度表达式选择 | 内联子图选择 |
 | 短路求值 | σ梯度提前终止 | AND/OR 的子图选择短路 |
 
-### 2.3 异常处理 = 异常路径子图
+### 2.3 框架模板的分支拓扑约束（ITER-004 细化）
+
+> **迭代来源**：ITER-004（Vue Teleport 插 v-if/v-else 链中 → 编译报错）
+> **细化 PROG-009**：条件分支子图选择（v-if/v-else）的拓扑完整性不受其他节点插入干扰
+
+```
+Branch Topology Integrity (ITER-004)
+
+Vue 编译器对源码子图做拓扑合法性检查：
+
+v-if ──── v-else ──── 闭合
+ │         │           │
+路径 A     路径 B      后续流
+(相邻)    (必须相邻)   (不受 v-if/v-else 影响)
+
+错误：Teleport 插在 v-if 和 v-else 之间
+  v-if ──[Teleport]── v-else
+                        ↑ 编译器找不到相邻的 v-if → 报错
+```
+
+**关键洞察**（ITER-004）：框架编译器的模板语法约束 = **源码层类型系统**（与 ITER-001+004 在 PROG-013 的发现一致）。v-if/v-else 形成有向边对（∇σ 驱动路径对），该边对要求两端节点在源码拓扑中是**相邻兄弟**。Teleport/Portal/任何脱离 DOM 流的组件都不参与条件渲染链的拓扑检查——它们必须放在条件链之外。
+
+**AI 编程启示**：
+- **[PROG-009]** 分支子图选择的拓扑完整性不受其他节点插入干扰——任何脱离 DOM 流的组件必须放在条件渲染链闭合之后
+- **[PROG-013]** 框架编译器都有源码拓扑的隐含约束——编写模板时主动检查兄弟节点相邻性
+
+### 2.4 异常处理 = 异常路径子图
 
 ```
 Exception Handling = Exception Path Subgraph
