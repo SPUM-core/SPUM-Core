@@ -1,10 +1,13 @@
+> **路径解析协议**：本文件及所有 .trae/rules/*.md 中出现的 ${peer-name}/ 变量（如 ${spum-core}/knowledge.md），解析来源：**本仓库根目录的 ridge/manifest.json → peers[] 表 → 同名 peer 的 oot 字段**。
+> AI 加载规则时**必须先读 bridge/manifest.json** 建立变量→实际路径的映射表，再展开所有变量。跨机/CI 部署时只需修改 manifest.json 的 peers[].root 值，所有引用自动生效。
+> 特例：${self} = manifest.json 所在仓库的 self.root。
 [L0 | 必须加载 | SPUM 核心公理与本体论]
 
 # SPUM 核心公理与本体论
 
-> 权威基准：`e:/工作/spum-core/knowledge.md` 第一章。本文件是其精简编译版，如有不一致以 knowledge.md 为准。
-> 完整推导：各公理的完整形式化推导见 `e:/工作/spum-core/SPUM2610.md` §1-§4 及附录。
-> **最新形式化版**：`e:/工作/spum-core/SPUM2611.md`（2026-08）——公理体系（A0 唯一公理根 + A1-A5 结构公理；M0 全局同步已还原为定理 T0）+ 定理链 T0-T11 + L0/L1/L2 三层结构 + VSPT/VCAP 虚面规则。本文件结构公理与定理的名词以 SPUM2611 为准。
+> 权威基准：`${spum-core}knowledge.md` 第一章。本文件是其精简编译版，如有不一致以 knowledge.md 为准。
+> 完整推导：各公理的完整形式化推导见 `${spum-core}SPUM2610.md` §1-§4 及附录。
+> **最新形式化版**：`${spum-core}SPUM2611.md`（2026-08）——公理体系（A0 唯一公理根 + A1-A5 结构公理；M0 全局同步已还原为定理 T0）+ 定理链 T0-T11 + L0/L1/L2 三层结构 + VSPT/VCAP 虚面规则。本文件结构公理与定理的名词以 SPUM2611 为准。
 
 ---
 

@@ -1,6 +1,6 @@
 # SPUM 推理原则
 
-> 权威基准：`e:/工作/spum-core/knowledge.md` 与 `network/edges.txt`。
+> 权威基准：`${spum-core}knowledge.md` 与 `network/edges.txt`。
 > 本文档描述 SPUM 框架下的推理原则和概念处理规范。
 
 ---

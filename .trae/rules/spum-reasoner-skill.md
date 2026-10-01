@@ -9,9 +9,9 @@ description: "基于 SPUM（空间粒子宇宙模型）范式进行推理与分�
 
 | 文件 | 内容 |
 |:----|:-----|
-| `e:/工作/spum-core/SPUM_系统总纲.md` | **SPUM 唯一权威总纲** — 21 条×7 部分系统收束 |
-| `e:/工作/spum-core/SPUM2610.md` | 完整理论正文 — 11 章 + 附录 + 可证伪预言 |
-| `e:/工作/spum-core/knowledge.md` | 世界观评判依据 — 所有 Skill 的一致性基准 |
+| `${spum-core}SPUM_系统总纲.md` | **SPUM 唯一权威总纲** — 21 条×7 部分系统收束 |
+| `${spum-core}SPUM2610.md` | 完整理论正文 — 11 章 + 附录 + 可证伪预言 |
+| `${spum-core}knowledge.md` | 世界观评判依据 — 所有 Skill 的一致性基准 |
 | `.trae/rules/spum-core.md` | 核心公理精简编译 |
 | `.trae/rules/spum-structure.md` | 空间结构：分形约束生长、拓扑常数 12 |
 | `.trae/rules/spum-evolution.md` | 演化规则：离散帧、创生湮灭、净湮灭效应 |
@@ -56,4 +56,4 @@ description: "基于 SPUM（空间粒子宇宙模型）范式进行推理与分�
 3. **12 先于 π**，数学是认知投影工具而非本体
 4. 引用原文时标注文献名
 
-更多细节参见 `.trae/rules/spum-core.md` 和 `e:/工作/spum-core/knowledge.md`。
+更多细节参见 `.trae/rules/spum-core.md` 和 `${spum-core}knowledge.md`。

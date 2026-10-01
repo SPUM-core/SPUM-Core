@@ -74,10 +74,10 @@ N013 → N022 (不完美 → 公理2 悬挂端不可消除)
 
 | 文件 | 大小 | 用途 |
 |------|------|------|
-| `e:/工作/spum-core/knowledge.md` | ~800行 | **世界观权威基准**，所有一致性判断的最终依据 |
-| `e:/工作/spum-core/SPUM2610.md` | ~2900行 | 完整理论正文（11章+附录），**各精简版规则文件的完整推导来源** |
-| `e:/工作/spum-core/SPUM_语言规范.md` | 新增 | **反转几何化图论语言规范**——词法/句法/语义/语用五层定义，所有领域翻译的一致性与正确性判断依据 |
-| `SPUM_认知投影论.md` | 新增 v4.1 | **认知论与元认识论专章**（与 `e:/工作/spum-core/SPUM_系统总纲.md` 同级）——范式五元组、双重投影定理（π₂普适/π₁条件）、不可通约定理、认知热力学第二定律、关系闭环度 Φ、代表性边集自举、元认知自举。节点注册 COG-001~007；实现见 `src/spum_graph/closure.py` |
+| `${spum-core}knowledge.md` | ~800行 | **世界观权威基准**，所有一致性判断的最终依据 |
+| `${spum-core}SPUM2610.md` | ~2900行 | 完整理论正文（11章+附录），**各精简版规则文件的完整推导来源** |
+| `${spum-core}SPUM_语言规范.md` | 新增 | **反转几何化图论语言规范**——词法/句法/语义/语用五层定义，所有领域翻译的一致性与正确性判断依据 |
+| `SPUM_认知投影论.md` | 新增 v4.1 | **认知论与元认识论专章**（与 `${spum-core}SPUM_系统总纲.md` 同级）——范式五元组、双重投影定理（π₂普适/π₁条件）、不可通约定理、认知热力学第二定律、关系闭环度 Φ、代表性边集自举、元认知自举。节点注册 COG-001~007；实现见 `src/spum_graph/closure.py` |
 | `.trae/rules/spum-root-nodes.md` | 新增 | **R1-R9 唯一定义** — 所有应用模块的根节点映射以此文件为基准 |
 | `network/module_nodes.txt` | 新增 | **模块节点统一注册表** — 集中管理 GT/SOC/ECON/LING/FI/COSM/COG/GEO 等模块节点（几何学 GEO-001~038 已注册） |
 | `network/edges.txt` | 33+15+11+7+21边 | 核心推导链 + 模块桥接边 + 实验验证边（EX-001 温差力矩 / EX-002 拓扑认知）+ COG 元认识论桥接边 + GEO 几何学投影层桥接边 |
@@ -88,7 +88,7 @@ N013 → N022 (不完美 → 公理2 悬挂端不可消除)
 
 | 文件 | 内容 |
 |------|------|
-| `docs/SPUM2610/` 已删除（冗余副本，2026-08-16 清理） | 完整理论正文以根目录 `e:/工作/spum-core/SPUM2610.md` 为唯一权威 |
+| `docs/SPUM2610/` 已删除（冗余副本，2026-08-16 清理） | 完整理论正文以根目录 `${spum-core}SPUM2610.md` 为唯一权威 |
 | `Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md` | 空间几何发生学 |
 | `Topological_Emergence/SPUM_Topological_Emergence.md` | 拓扑涌现导论 |
 | `Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md` | 高斯-博内定理的离散组合重构 |
