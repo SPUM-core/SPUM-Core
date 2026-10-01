@@ -1,21 +1,22 @@
-﻿# SPUM 文件依赖映射表
+# SPUM 文件依赖映射表
 #
 # 用途：AI 选择加载某文件时，必须一并加载其前置依赖。
 # 格式：目标文件 | 前置依赖（逗号分隔） | 说明
 # 规则：依赖传递不展开——只列直接前置，AI 自行递归解析。
 #
-# 版本：2026-06-24
+# 版本：2026-09-25（重整）
+#
+# 重整说明：
+# - AGENT.md / MODULES.md 从未存在于本仓，属 spum-core 历史文件
+#   本仓入口改为 .trae/config.json v4.0
+# - 青囊/经济学/社会学/语言学/儒释道/知乎相关文件已迁出
+# - 仅保留 L0-L4 推演引擎相关依赖
 
 # ══════════════════════════════════════════════════════════
 # 层级 0：入口文件（无前置依赖）
 # ══════════════════════════════════════════════════════════
-AGENT.md | — | AI 入口，必须第一个加载
-SPUM_系统总纲.md | — | 理论唯一权威总纲
-
-# ══════════════════════════════════════════════════════════
-# 层级 1：核心规则（前置依赖：AGENT.md）
-# ══════════════════════════════════════════════════════════
-.trae/rules/spum-core.md | AGENT.md | 核心公理——任何 SPUM 任务的基础
+.trae/config.json | — | Agent 入口配置（v4.0，已移除跨领域 domain）
+.trae/rules/spum-core.md | — | 核心公理——AI 第一个必须加载
 .trae/rules/spum-structure.md | .trae/rules/spum-core.md | 空间结构——依赖本体公理
 .trae/rules/spum-evolution.md | .trae/rules/spum-core.md | 演化规则——依赖本体公理
 .trae/rules/spum-vocabulary.md | .trae/rules/spum-core.md | 词汇规范——独立，但需要公理语境
@@ -28,12 +29,12 @@ SPUM_系统总纲.md | — | 理论唯一权威总纲
 # 层级 1.5：审查与回滚（独立但必须与核心配合）
 # ══════════════════════════════════════════════════════════
 .trae/rules/spum-review.md | .trae/rules/spum-core.md | 评审规则——每轮推理后自动执行
-.trae/rules/spum-qingmeng-guard.md | .trae/rules/spum-core.md | 青檬引擎护栏——修改代码前加载
+# （2026-09-25：spum-qingmeng-guard.md 已归档至 _archive/，移除）
 
 # ══════════════════════════════════════════════════════════
-# 层级 1.5：索引与定位（依赖 knowledge.md 生态）
+# 层级 1.5：索引与定位
 # ══════════════════════════════════════════════════════════
-.trae/rules/spum-knowledge.md | AGENT.md | 知识图谱索引——定位文档时使用
+.trae/rules/spum-knowledge.md | .trae/config.json | 知识图谱索引——定位文档时使用（已移除 AGENT.md 依赖）
 .trae/rules/spum-openspum.md | .trae/rules/spum-core.md | OpenSPUM 实验室——运行代码时加载
 
 # ══════════════════════════════════════════════════════════
@@ -171,5 +172,5 @@ experiments/ | knowledge.md | 实验验证
 # ══════════════════════════════════════════════════════════
 # 层级 8：外部知识库
 # ══════════════════════════════════════════════════════════
-.trae/skills/zhihu-knowledge/skill.md | AGENT.md | 知乎问答入口
-SPUM-PROJECT/06_资产与归档/知乎问答/ 目录 | .trae/skills/zhihu-knowledge/skill.md | 外部问答文章（路径在 config.json 注册）
+# （2026-09-25 整理说明）zhihu-knowledge skill 已迁移至 SPUM-PROJECT/06_资产与归档/跨领域skills/
+# 知乎问答文章库位于 SPUM-PROJECT/06_资产与归档/知乎问答/

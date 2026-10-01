@@ -117,5 +117,5 @@ v1 是 **L1 模拟器**（存在全局度数硬顶、O(N³) 全局扫描、力�
 | **跑出新经验后回写** | `docs/迭代协议.md`（五步管线 + 验收六项 + 反模式双向引用表） |
 | **代码合规自检** | `docs/OpenSPUM_开发计划书.md` §五（12 禁忌）+ `.trae/rules/spum-anti-pattern.md` |
 | **代码节点追溯** | `network/module_nodes.txt`（OSP-001~012）+ `network/edges.txt`（OSP 桥接边） |
-| 理解公理↔代码映射 | `.trae/rules/spum-core.md` + `SPUM_系统总纲.md` |
+| 理解公理↔代码映射 | `.trae/rules/spum-core.md` + `e:/工作/spum-core/SPUM_系统总纲.md` |
 | 追溯 v1 历史实现 | `_archive_v1/`（冻结，不维护） |

@@ -1,84 +1,99 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: e481ad6ee04e2abcc5574a477e9532da_ca475578b89f11f1b172525400248c00
-    ReservedCode1: i3cTbLI2HYkc/EDnNvHke5CyOd3eTbYgCqpbbeD73k27coHGdczwRUbGAfiJpRDTm1eJaBG25w173/mpQLmEKcTs5/AaAepzMhncBLR+Ndv2AYlU+HBbY6FUrgTV+eJ337e9XEPFAPwkZyjUkiuhbfO8E5myUjZN/VD0isKfcre3PtDe2RHeOg8B8xc=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: e481ad6ee04e2abcc5574a477e9532da_ca475578b89f11f1b172525400248c00
-    ReservedCode2: i3cTbLI2HYkc/EDnNvHke5CyOd3eTbYgCqpbbeD73k27coHGdczwRUbGAfiJpRDTm1eJaBG25w173/mpQLmEKcTs5/AaAepzMhncBLR+Ndv2AYlU+HBbY6FUrgTV+eJ337e9XEPFAPwkZyjUkiuhbfO8E5myUjZN/VD0isKfcre3PtDe2RHeOg8B8xc=
+# SPUM 引擎（spum-engine）｜L0-L4 数字模拟推演引擎
+
+> **最后更新：2026-09-25 | 版本：v0.1（活跃开发中）**
+> **角色定位**：SPUM 理论的数字物理模拟器——将 SPUM 的拓扑公理（⟨P, ε⟩ 关系网络 + 五步帧演化规则）逐层实现为可执行代码，在 L0→L1→L2→L3→L4 五层上还原物理世界的涌现。
+> **战略地位**：SPUM 理论的"实证层"——理论在 spum-core 里写，预言在本引擎里跑通。引力 r⁻³ 差异、不完美定理验证、五形拓扑涌现、核物理锁壳，全部在这里数值推演。
+
 ---
 
-# SPUM 引擎（spum-engine）｜青囊后端引擎服务器
+## 层级架构
 
-> **最后更新：2026-09-25 | 版本：v0.1（设计阶段） | 严格消费级，非医疗器械**
-> **角色定位**：青囊生活管家的后端引擎服务器——承载先天向量生成、后天漂移拟合、药膳反馈校正等 SPUM 核心向量计算；对外提供 FastAPI 服务；跨仓消费 spum-core 权威基准。
-> **生态关系**：qingnang = 资料库（本仓只参考其工具层清单，不复制内容）；spum-core = 理论权威（映射规则唯一修订方）；qingmeng-engine = 推理服务参照（FastAPI 模式）。
+| 层级 | 定位 | 本仓实现 | 对应物理/化学 |
+|------|------|---------|--------------|
+| **L0** | 拓扑计数层 | `openSPUM/src/l0/`（l0_core.py, l0_topology.py, vspt_layer.py） | 空间粒子的拓扑约束、晶子密堆、悬挂边演化 |
+| **L1** | 动力学层 | `openSPUM/src/l1/`（l1_frame_player.py, l1_projection.py） | 帧演化、创生湮灭、净湮灭效应（引力） |
+| **L2** | 五形识别层 | `openSPUM/src/l2/`（l2_projection.py） | 水形链式传输、木形闭合环路、火形密度梯度等五种拓扑相位 |
+| **L3** | 工程可视化层 | `openSPUM/src/l3/`（l3_projection.py） | 光谱指纹、宇宙学预言量化验证 |
+| **L4** | 演化层 | `openSPUM/src/l4/`（l4_evolution.py） | 长时间尺度演化模拟 |
 
-## 命名区分声明
-
-| 项目名 | 拼音 | 一句话 |
-|--------|------|--------|
-| **SPUM 引擎** | spum-engine | 本仓。青囊后端引擎服务器，向量计算与推演服务 |
-| 青檬引擎 | qingmeng-engine | SPUM 自研大模型发布仓库（Ollama + 推理服务） |
-| 青囊生活管家 | qingnang | 可穿戴硬件产品（本仓的资料库参考） |
-
-⚠️ 三者拼音近似（spum · qīng méng · qīng náng），文档、命名、对外介绍一律用中文全名。
+---
 
 ## 目录结构
 
 ```
 spum-engine/
 ├─ README.md                          ← 本文件
-├─ docs/                              ← 核心设计文档
-│   ├─ 01_核心向量计算伪代码.md         ← 三大模块伪代码（先天/漂移/药膳反馈）
-│   ├─ 02_数据库表结构设计.md           ← PostgreSQL 表结构（Phase 2 目标，SQLite 兼容）
-│   └─ 03_前端拓扑可视化页面设计.md      ← Vue3 + ECharts 可视化
-├─ bridge/                            ← 预留 spum-bridge/2.0 契约（manifest.json + exchange/）
-├─ app/                               ← 预留 FastAPI 服务代码（参照 qingmeng-engine 模式）
-├─ core/                              ← 预留向量计算实现（复用 qingnang 工具层清单，不复制）
-└─ web/                               ← 预留 Web 可视化端（Vue3）
+├─ core/                              ← 核心引擎代码
+│   ├─ spum/                          ← SPUM 核心包（api, axioms, domain, frame, reason）
+│   ├─ src/                           ← 核心源码（frame engine, review loop, spum_graph）
+│   └─ network/                       ← 网络协议、图谱存储
+├─ openSPUM/                          ← L0-L4 模拟器（主要开发区）
+│   ├─ src/
+│   │   ├─ l0/                        ← L0 拓扑计数层（12 文件）
+│   │   ├─ l1/                        ← L1 动力学层（6 文件）
+│   │   ├─ l2/                        ← L2 五形识别层（1 文件）
+│   │   ├─ l3/                        ← L3 工程可视化层（1 文件）
+│   │   └─ l4/                        ← L4 演化层（1 文件）
+│   ├─ tests/                         ← openSPUM 测试
+│   └─ _archive_v1/                   ← Phase 0-4 历史存档
+├─ experiments/                       ← 实证实验场
+│   ├─ chemistry/                     ← 核物理锁壳、碳12结合能、水三相态
+│   ├─ cosmology/                     ← 宇宙学：诱导度量、引力 r⁻³、红移验证
+│   └─ thermodynamics/                ← 热力学竞争实验
+├─ tests/                             ← 引擎单元测试（axioms, closure, frame, graph...）
+├─ tools/                             ← 工具脚本（一致性审计、不变量验证、版本号规范）
+├─ docs/                              ← 理论专题文档（数学/物理支撑）
+│   ├─ Combinatorial_Gauss_Bonnet/    ← 离散高斯-博内定理推导
+│   ├─ Spatial_Geometry_Genesis/      ← 几何发生学（点→线→面→体→维度）
+│   ├─ Subgraph_CoMotion/             ← 子图协动替代暗物质（SPARC 175 星系验证）
+│   ├─ Topological_Emergence/         ← 拓扑涌现数学底层（16 定义 + 7 公理）
+│   ├─ SPUM_理论引用与可复现实验.md     ← 理论主张的三类分类 + 可复现脚本索引
+│   └─ README.md                      ← 核心专题文档索引
+└─ .trae/                             ← Trae IDE 规则与技能
+    ├─ rules/                         ← 15 条 SPUM 理论规则（core/evolution/wuxing/reasoning 等）
+    └─ skills/                        ← 8 个引擎相关 skill（physics/geometry/graph-theory 等）
 ```
 
-**拓扑本体层（Phase 0 原型，2026-09-25 实证完成）**
+---
 
-> TopoEngine + InstinctBridge + WuXingMetrics 三组件当前位于 `qingmeng-engine/qingmeng_engine/spum/`，随青檬引擎仓发布。Phase 0 验证阶段跨仓调用（经 bridge 契约），Phase 1+ 迁入本仓 `core/spum/` 子包。
+## 生态关系
 
-| 组件 | 当前位置 | 职责 | 实证 |
-|------|---------|------|------|
-| TopoEngine | `qingmeng_engine/spum/topo_engine.py` | 正二十面体骨架 + 帧演化（悬挂→创生→修复 自然循环） | ✅ 种子边→frame 30 hanging=2→frame 60 hanging=0 |
-| InstinctBridge | `qingmeng_engine/spum/instinct_bridge.py` | 触觉投影（用户输入 → 触碰拓扑身体 → 触感信号） | ✅ "放新概念青囊"触发最强触碰 0.54 vs 基线 0.37 |
-| WuXingMetrics | `qingmeng_engine/spum/wuxing.py` | 五形健康诊断（拓扑图 → 五维向量 + 病理） | ✅ 原生 networkx/numpy，零外部依赖 |
-
-**Phase 0 实证里程碑（完整数据归档于 `qingmeng-engine/neutral_vs_lora.json`、`mbpp_results.json`、`bridge_closed_loop_result.json`）**
-
-| 实验 | 结果 |
+| 项目 | 关系 |
 |------|------|
-| neutral vs lora PPL 裁决 | MERGED 10.41 vs BASE 15.89（-34.5%） |
-| MBPP-100 回归测试 | MERGED 56% vs BASE 36%（+20 pp） |
-| Bridge→LLM 信号响应 | spum_basic Jaccard 0.170（完全不同视角） |
-| 拓扑悬挂自然循环 | 种子边→frame 30 hanging=2→frame 60 hanging=0 |
+| **spum-core** | 理论权威（公理来源：knowledge.md + SPUM2610.md） |
+| **qingnang-APP** | 本仓的消费方——青囊生活管家后端从本仓消费向量计算 API |
+| **qingmeng-engine** | 推理服务参照（FastAPI 模式），不直接依赖 |
+| **SPUM-PROJECT** | 总控协调层，存放跨项目文档 |
 
-## 设计基准
+**跨仓契约**：禁止跨仓 import；spum-core 更新的理论公理通过 bridge 契约同步到本仓。
 
-| 维度 | 基准 |
-|------|------|
-| 全生态架构 | 《SPUM-PROJECT/01_研发中心/青囊产品开发文档/青囊生活管家全生态架构.md》 |
-| 硬件参数 | ESP32 + MAX30102，PPG 采样 50Hz（对齐《青囊固件架构设计》） |
-| 合规 | 非医疗；全部「趋势观察提示」措辞；禁用诊断/治疗/疗效/处方等词汇；文案强制前置标注 |
-| 跨仓契约 | spum-bridge/2.0：manifest.json + exchange/，产物带 sha256 边车，禁止跨仓 import |
-| 权威映射 | 八字干支→五形 S 向量、PPG 波形→脉象观测向量 均在 spum-core 修订，本仓经 bridge 消费 |
-| 存储 | Phase 0：SQLite + 本地文件；PostgreSQL/InfluxDB/MinIO/Celery 按阶段引入 |
+---
 
-## 设计文档索引
+## 实验验证状态
 
-1. [01_核心向量计算伪代码.md](<E:\工作\spum-engine\docs\01_核心向量计算伪代码.md>) —— 先天基底向量生成、后天漂移拟合、药膳反馈校正
-2. [02_数据库表结构设计.md](<E:\工作\spum-engine\docs\02_数据库表结构设计.md>) —— 用户/向量/PPG 时序/干预记录/知识库表
-3. [03_前端拓扑可视化页面设计.md](<E:\工作\spum-engine\docs\03_前端拓扑可视化页面设计.md>) —— 五形向量空间 + 漂移矢量图
+| 实验 | 层级 | 状态 |
+|------|------|------|
+| σ 梯度引力场（r⁻³ 预言） | L1 | 运行中 |
+| 12 晶子闭环 | L0 | 已实现 |
+| 不完美定理（双层） | L0 | 已验证 |
+| 水三相态几何推演 | L3 | 进行中 |
+| 碳12结合能 | L0 | 已实现 |
+| 红移验证（SDSS 数据） | L3 | 结果归档 |
 
-## 生态协同说明
-
-- **输入**：生辰（用户录入）、观测样本（PPG/问诊/舌象/声纹，经网关中转层）、spum-core 权威映射产物（exchange 投递）
-- **输出**：V_base / ΔV 漂移 / 干预校正报告 / 生活方案建议（趋势观察提示）
-- **不越权**：不定义权威映射、不跨仓 import、不存储原始敏感数据出仓（PPG 原始数据仅本仓私有）
 *（内容由AI生成，仅供参考）*
+
+---
+
+## 编程方法论桥接
+
+> 本仓（Python 代码实现）和 qingmeng-engine（LLM 训练推理）都是 SPUM 编程学的高频消费端。任何 AI 在本仓做编程/代码/算法/并发/Bug 任务时，**必须**加载 SPUM 编程学速查卡。
+
+| 方向 | 路径 |
+|------|------|
+| **向前（消费）** | 任何编程任务 → 加载 `e:/工作/spum-core/编程学/编程速查.md`（Single-Shot，~100 行）→ 深度推导时升级加载 `skill.md` + 对应 `spum-*.md` |
+| **向后（回写）** | 编程中获得新经验（新概念/现有定义冲突/新SPUM直觉→编程动作启示）→ 按 `e:/工作/spum-core/编程学/迭代协议.md` 五步管线回写 spum-core |
+
+- **锚点不变**：程序=人工认知子图在硬件子图上重建σ同构的协议（PROG-001）
+- **核心速查**：29 PROG 节点极简索引、R1-R9 编程学映射、13 条 AI 编程高频判断——全部在 `编程速查.md`
+
+> **回写触发阈值**：只要不是"按既有定义执行"（需要判断/权衡/选择），就值得记录一条 ITER。真实实践是编程学唯一的生长源。
