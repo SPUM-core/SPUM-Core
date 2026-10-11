@@ -1,6 +1,6 @@
 # SPUM-OpenSPUM — 开源宇宙实验室 Skill
 
-> ⚠️ **2026-09-23 代码迁出**：openSPUM/ 目录（src/l0~l4 分层投影 + selftest 入口）随 spum-engine 整体迁出。本规则文件保留作为**接口规格文档**——描述 L0-L4 分层架构、联合不变量、自检协议等设计意图，实际代码在 spum-engine/openSPUM/。
+> ✅ **2026-10-11 代码并入**：openSPUM/ 目录（src/l0~l4 分层投影 + selftest 入口）已随 spum-engine 通过 git subtree 并入本仓库 `engine/openSPUM/`。本规则文件描述 L0-L4 分层架构、联合不变量、自检协议等设计意图，实际代码在 `engine/openSPUM/`。
 > OpenSPUM 是 SPUM 公理体系的 Python 确定性实现：把 ⟨P, ε⟩ 关系网络的拓扑演化实例化为可运行代码——不是"模拟宇宙"，而是**运行宇宙的一段局部规则集**。
 > 现行实现是 **L0–L4 分层投影架构**（`src/l0` ~ `src/l4`）；早期 v1 `Phase_0~4` 模拟器整体归档至 `_archive_v1/`（冻结，不再维护）。
 

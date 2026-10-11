@@ -264,8 +264,8 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 - `SPUM2610.md` — 完整理论正文 + 附录（~2900行）
 - ✅ `engine/experiments/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md` — DeepCNN 拓扑锚点漂移实验，N016 证伪（已并入本仓库）
 - ✅ `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）
-- ⚠️ ~~`network/nodes.txt`~~ — **2026-10-11 审计：network/ 目录不存在**。原内容：22 核心节点 N001-N022 + 推导边。理论定义见 `SPUM_认知投影论.md` 节点注册表
-- ⚠️ ~~`network/edges.txt`~~ — **同上，目录不存在**。原内容：核心推导边 + 模块桥接边
+- `network/nodes.txt` — 22 核心节点 N001-N022 + 推导边（2026-10-11 自 qingnang/_archive/已上收核心理论/network/ 恢复）
+- `network/edges.txt` — 33 条核心推导边 + 模块桥接边 + 实验验证边
 - `几何学/skill.md` — 投影层几何：38 节点（GEO-001~038），Finsler/Randers 为 L2 嵌入度量语言
 - `faq/` — 常见问题与概念澄清
 - `.trae/skills/spum-methodology/skill.md` — 第三代物理方法论：为什么代码=理论

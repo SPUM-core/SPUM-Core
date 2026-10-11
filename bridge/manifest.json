@@ -96,9 +96,9 @@
     },
     {
       "id": "graph-nodes",
-      "path": "engine/core/network/protocol/",
+      "path": "network/nodes.txt",
       "kind": "data",
-      "purpose": "⚠️ 2026-10-11 修正：原 network/nodes.txt 不存在，轨迹/节点协议实现见 engine/core/network/protocol/",
+      "purpose": "22 个核心节点定义（2026-10-11 自 qingnang/_archive/已上收核心理论/network/ 恢复）",
       "consumed_by": [
         "qingnang"
       ]
