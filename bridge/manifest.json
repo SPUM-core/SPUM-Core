@@ -48,6 +48,35 @@
   },
   "exports": [
     {
+      "id": "engine-core-code",
+      "path": "engine/core/spum/",
+      "kind": "code",
+      "purpose": "SPUM 核心运行时代码（axioms/frame/domain/reason/api），2026-10-11 git subtree 自 spum-engine 并入",
+      "consumed_by": [
+        "qingmeng-engine",
+        "qingnang"
+      ]
+    },
+    {
+      "id": "engine-spum-graph",
+      "path": "engine/core/src/spum_graph/",
+      "kind": "code",
+      "purpose": "SPUM 图论实现（closure/handshaking/dangling），2026-10-11 并入",
+      "consumed_by": [
+        "qingmeng-engine",
+        "qingnang"
+      ]
+    },
+    {
+      "id": "engine-network-protocol",
+      "path": "engine/core/network/protocol/",
+      "kind": "code",
+      "purpose": "跨 AI 推理轨迹持久化/合并/快照协议实现，2026-10-11 并入",
+      "consumed_by": [
+        "qingmeng-engine"
+      ]
+    },
+    {
       "id": "spum-coder-modelfile",
       "path": "spum-coder-32k.modelfile",
       "kind": "config",
@@ -67,9 +96,9 @@
     },
     {
       "id": "graph-nodes",
-      "path": "network/nodes.txt",
+      "path": "engine/core/network/protocol/",
       "kind": "data",
-      "purpose": "22 个核心节点定义",
+      "purpose": "⚠️ 2026-10-11 修正：原 network/nodes.txt 不存在，轨迹/节点协议实现见 engine/core/network/protocol/",
       "consumed_by": [
         "qingnang"
       ]

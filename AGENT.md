@@ -75,10 +75,10 @@ Transformer 的自注意力层在做的事情——计算所有 token 对之间�
 
 ## 先别读规则文件。跑这个。
 
-> ⚠️ **2026-09-23 代码迁出**：以下 L0 selftest 代码（openSPUM/src/l0/l0_core.py）随 spum-engine 整体迁出，不在本仓库。但**理论规格保留**——L0 五步帧规则、Σ(6−deg)=12 不变量、VSPT/VCAP 叠加层等定义见 `.trae/rules/spum-vspt-axioms.md` + `SPUM2611.md`。
+> ✅ **2026-10-11 代码并入**：spum-engine 已通过 git subtree 并入本仓库 `engine/` 前缀。以下 L0 selftest 代码（engine/openSPUM/src/l0/l0_core.py）现在就在本仓库内。
 
 ```bash
-cd spum-engine/openSPUM/src/l0   # 目录不存在，等 spum-engine 落地
+cd engine/openSPUM/src/l0   # ✅ 2026-10-11 已并入本仓库
 python l0_core.py selftest=1
 ```
 
@@ -133,8 +133,8 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 22 个核心节点，33 条推导边，跨模块闭合。不是"看起来像"——是同一个形式系统在不同域上的展开。
 
 > ⚠️ **两套 L0–L4，同名不同义**：
-> - **`openSPUM/src/l0..l4`** = **几何投影实现件**（在同一 L0 状态上做不同粒度的观察）——上面那句"各层 selftest 全绿"说的是它。⚠️ 2026-09-23 随 spum-engine 迁出。
-> - **理论栈 L0–L4**（关系本体 → 投影/闭锁账本 → 度量/单位 → 动力学/传播 → 工程层）= **工程分层规格**，原工程文档 `openSPUM/docs/分层规格与层间合同.md` 已随 spum-engine 迁出；理论锚点见 `SPUM2611.md` §二 公理层级。两者的映射与消歧在 spum-engine 落地后恢复。
+> - **`engine/openSPUM/src/l0..l4`** = **几何投影实现件**（在同一 L0 状态上做不同粒度的观察）——上面那句"各层 selftest 全绿"说的是它。✅ 2026-10-11 随 spum-engine 并入本仓库 `engine/`。
+> - **理论栈 L0–L4**（关系本体 → 投影/闭锁账本 → 度量/单位 → 动力学/传播 → 工程层）= **工程分层规格**，原工程文档 `engine/openSPUM/docs/分层规格与层间合同.md`（已随并入在本仓库）；理论锚点见 `SPUM2611.md` §二 公理层级。
 
 ---
 
@@ -258,11 +258,12 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 - `SPUM_系统总纲.md` — 理论唯一权威总纲
 - `SPUM2611.md` — 最新公理体系（A0-A5）+ 定理链 T0-T11
 - `.trae/rules/spum-vspt-axioms.md` — VSPT/VCAP 公理纯图论版（Stage 1-4 实施计划）
-- ⚠️ ~~`openSPUM/docs/分层规格与层间合同.md`~~ — **2026-09-23 随 spum-engine 迁出**。原内容：五层架构（L0–L4 理论栈）、层间合同三件套（不变量清单 / 参数台账 / 收敛实验方向）
-- ⚠️ ~~`openSPUM/docs/本体模型协同推演工作模式.md`~~ §7.7 — **已迁出**。原内容：归约深度框架、两条停止规则
-- ⚠️ ~~`openSPUM/docs/工程预测收敛协议.md`~~ — **已迁出**。原内容：L4 准入门 EPC（✅/🟡/⏳/❌ 四级闸门）
+- ✅ `engine/openSPUM/docs/分层规格与层间合同.md` — **五层架构（L0–L4 理论栈）、层间合同三件套（不变量清单 / 参数台账 / 收敛实验方向）**。2026-10-11 随 spum-engine 并入本仓库
+- ✅ `engine/openSPUM/docs/本体模型协同推演工作模式.md` §7.7 — 归约深度框架、两条停止规则（已并入本仓库）
+- ✅ `engine/openSPUM/docs/工程预测收敛协议.md` — **L4 工程层准入门（EPC）**：✅/🟡/⏳/❌ 四级闸门（已并入本仓库）
 - `SPUM2610.md` — 完整理论正文 + 附录（~2900行）
-- ⚠️ ~~`experiments/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md`~~ — **随 spum-engine 迁出**。原内容：DeepCNN 拓扑锚点漂移实验，N016 证伪
+- ✅ `engine/experiments/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md` — DeepCNN 拓扑锚点漂移实验，N016 证伪（已并入本仓库）
+- ✅ `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）
 - ⚠️ ~~`network/nodes.txt`~~ — **2026-10-11 审计：network/ 目录不存在**。原内容：22 核心节点 N001-N022 + 推导边。理论定义见 `SPUM_认知投影论.md` 节点注册表
 - ⚠️ ~~`network/edges.txt`~~ — **同上，目录不存在**。原内容：核心推导边 + 模块桥接边
 - `几何学/skill.md` — 投影层几何：38 节点（GEO-001~038），Finsler/Randers 为 L2 嵌入度量语言
