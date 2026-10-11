@@ -32,6 +32,36 @@ jobs:
         run: |
           python tools/repro_core_invariants.py --frames 200 --steps 5000
 
+  # ── skill 资产闸门：只校验本仓真源完整性 ──────────────────
+  skill-assets:
+    name: skill 资产完整性
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # ⚠️ 范围说明（重要，勿误读为跨仓校验已生效）：
+      # CI 只检出本仓，registry 中声明的 spum-engine / qingnang /
+      # GitHub_spum-core / qingnang-APP / SPUM-PROJECT 等部署点**不在此环境**。
+      # `--ci` 模式据此把「其他仓不存在」视为正常，不判为失败。
+      # 因此本作业只保证「registry 可解析 + 本仓真源文件存在」。
+      # **跨仓内容漂移检测必须在本地工作区跑**：
+      #     python tools/sync_skills.py --check
+      # 该命令在有跨仓漂移时退出码为 1。
+      - name: 校验 skill registry 与本仓真源
+        run: |
+          python tools/sync_skills.py --check --ci --workspace "$(pwd)"
+
+      - name: 列出 skill 资产矩阵（信息性）
+        if: always()
+        run: |
+          python tools/sync_skills.py --status --ci --workspace "$(pwd)" || true
+
   # ── 评分作业：四维评审 + 版本号（信息性，不阻塞合并） ────
   score:
     name: 四维评分与版本号

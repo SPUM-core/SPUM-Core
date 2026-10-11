@@ -1,4 +1,4 @@
-﻿# SPUM — 空间粒子宇宙模型
+# SPUM — 空间粒子宇宙模型
 
 > **关系是唯一的本原，空间粒子是关系的化身，宇宙是其持续集中的史诗。没有实体，只有结构；没有定律，只有几何。**
 
@@ -135,23 +135,22 @@ spum-core/
 ├── 图论/                  # 5 公理，20 节点
 ├── 几何学/                # L1~L2 投影层，38 节点（GEO-001~038）
 ├── 编程学/                # 程序=σ同构协议，25 节点（PROG-001~025）
-├── 五行/                  # ⚠️ 仅剩公理源头（spum-五形完备性.md + 验证脚本）；应用层（人元/地元/天元）已迁出至 qingnang/五行/（2026-09-23 减负帧 2）
+├── 五行/                  # ⚠️ 原注记"应用层迁出至 qingnang/"为陈旧读法——qingnang 目录不存在，人元/地元/天元 全部仍在本目录下
 ├── 儒释道哲学/            # 14 部经典，57 节点
-├── 🗑️ 知乎问答/            # 已归档至 SPUM-PROJECT/06_资产与归档/知乎问答/（2026-09-23 减负帧 3）
+├── 🗑️ 知乎问答/            # 已归档，内容不在仓库
+├── bridge/               # 青檬引擎桥接（exchange in/outbox + manifest）
+├── ⚠️ src/                # 2026-09-23 随 spum-engine 迁出
+├── ⚠️ openSPUM/           # 2026-09-23 随 spum-engine 迁出（L0~L4 分层投影代码）
+├── ⚠️ finetune/           # 2026-09-23 随 qingmeng-engine 迁出
+├── ⚠️ experiments/        # 2026-09-23 随 spum-engine 迁出
+├── ⚠️ patent/             # 2026-09-23 随 qingnang 迁出
+├── ⚠️ tests/              # 2026-09-23 随 spum-engine 迁出
 ├── network/              # 知识图谱（22 核心节点 + 33 核心边 + 模块节点注册表 module_nodes.txt）
-├── docs/                 # 深度专题
+├── docs/                 # 深度专题（2026-10-01 项目架构优化报告）
 ├── draft/                # 论文底稿（paper_2026_prd）
 ├── faq/                  # 常见问题（7 篇）
-├── src/                  # 帧协议 + SPUM-图论模块
-├── spum/                 # Python 包（axioms/frame/domain/reason/api）
-├── openSPUM/             # 开源宇宙实验室（L0~L4 分层投影，src/l0~l4 + 自带测试）
-├── bridge/               # 青檬引擎桥接（exchange in/outbox + manifest）
-├── 🗑️ finetune/             # 已迁出至 qingmeng-engine/finetune/（2026-09-23 减负帧 4）
-├── experiments/          # 实验验证（P0/P1/P2/N015/N016/五形耦合）
-├── 🗑️ patent/            # 已迁出至 qingnang/patent/（2026-09-23 减负帧 1）
-├── 温差力矩实验/          # 桌面实验分析（invert_competition.py + 结果）
-├── tests/                # 单元测试
-└── tools/                # 版本号/评分/一致性审计工具
+├── tools/                # sync_skills.py
+└── bridge/
 ```
 
 ---

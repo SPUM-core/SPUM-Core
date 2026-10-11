@@ -7,26 +7,7 @@
     "role": "source-of-truth",
     "entrypoint": "spum:SPUM"
   },
-  "peers": [
-    {
-      "project": "qingmeng-engine",
-      "root": "e:/工作/qingmeng-engine",
-      "role": "model-release",
-      "entrypoint": "qingmeng_engine:QingmengModel"
-    },
-    {
-      "project": "qingmeng",
-      "root": "e:/工作/qingmeng",
-      "role": "frontend",
-      "entrypoint": "qingmeng:weapp"
-    },
-    {
-      "project": "qingnang",
-      "root": "e:/工作/qingnang",
-      "role": "product",
-      "entrypoint": "qingnang:QingnangApp"
-    }
-  ],
+  "peers": [],
   "contract": {
     "self_doc": "BRIDGE.md",
     "peer_doc": "../qingmeng-engine/BRIDGE.md"

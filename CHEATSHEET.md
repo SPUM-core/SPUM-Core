@@ -29,7 +29,7 @@
 | **22** | nodes.txt | L0 核心节点数（N001–N022） |
 | **33** | edges.txt | 核心推导边数 |
 | **15+** | edges.txt | 模块桥接边数 |
-| **207** | tests/ | 单元测试数（根 `tests/`，`python -m unittest discover -s tests`；OpenSPUM v1 的 224 项已随实现归档至 `_archive_v1/`） |
+| **224** | tests/ | OpenSPUM 总测试数（51+98+12+25+38） |
 | **1/3** | 开口占比 | 带边界高斯-博内导出的开口占比上限 |
 | **D_max = 4κ** | 演化约束 | 单帧单节点最大关系变化容量 |
 
@@ -41,7 +41,7 @@ L0.5   SPUM-图论（5公理, GT-001~020）
 L1     应用模块（数学/社会学/经济学/语言学/物理学）
 L1.5   五形诊断语义层（水木土金火）
 L2     儒释道哲学 SPUM 重构（14经典, 57节点）
-L3     代码（src/ + OpenSPUM + experiments/）
+L3     ⚠️ 代码层（src/ + openSPUM + experiments/ 2026-09-23 随 spum-engine 迁出）
 ```
 
 ## 最短推理路径
