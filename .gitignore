@@ -107,6 +107,17 @@ patent/datasets/
 五行/人元/脉诊/硬件/serialplot/**/*.zip
 五行/人元/脉诊/硬件/serialplot/**/*.exe
 
+# 归约对账验证脚本与临时试验模型（仅本地，不入库；2026-10-20）
+# 注意：verify_*.py 不做全局忽略——engine/ 与 五行/ 下有已跟踪的同名模式文件
+五行/verify_sanmingtonghui.py
+五行/verify_shiergong.py
+五行/verify_wangxiang_xiuqiusi.py
+.trae/skills/wuxing-subnet/verify_shiergong.py
+五行/edgeflow_model.py
+
+# OpenSPUM 仿真帧产物（101 帧正二十面体演化 SVG，可再生成，不入库）
+engine/openSPUM/docs/
+
 # 青檬引擎旧版源码快照（qingmeng - 副本）
 # 该目录是 finetune/build_ood_dataset.py 中 OOD_SRC 的数据源（code_skeleton OOD 测试集），
 # 新 qingmeng 仓库（E:\工作\qingmeng）为重构后的另一套代码，不含此旧 engine 源码。
