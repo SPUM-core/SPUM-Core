@@ -50,7 +50,6 @@ L0-A10 原文：「所有 kernel 访问跳度 ≤ 二阶邻居」，此前判据
 
 import os
 import sys
-import warnings
 from collections import deque, namedtuple
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,13 +59,13 @@ for _sub in ("l0",):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import numpy as np  # noqa: E402
-
-warnings.filterwarnings("ignore")            # 屏蔽 cupy 的 CUDA 探测告警（本模块只用 numpy 后端）
 from combinatorial_proto import RotNet, SEEDS  # noqa: E402
 import l0_gpu as G  # noqa: E402
 
-G.cp = np  # ⚠️ 复用 GPU 索引原语：本模块只跑**纯索引**部分（排序/查找/CSR），无需 CUDA
+# 复用GPU 索引原语，但强制 CPU 后端：本模块只跑**纯索引**部分（排序/查找/CSR），
+# 无需 CUDA——即便机器有 GPU，隐式 H2D/D2H 传输也会掩盖它真正要测的东西
+# （索引工件相对基准实体的图跳度）。
+G.use_cpu_backend()
 
 _Item = namedtuple("_Item", "name base entities declared note")
 

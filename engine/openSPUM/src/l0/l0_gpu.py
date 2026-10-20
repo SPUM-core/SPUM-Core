@@ -69,12 +69,97 @@
   python l0_gpu.py verify=1 seed=icosa nframes=4 cap=12 vminus=dense vplus=any
                               （第四增量：采纳动力学，另可加 kappa=…）
   python l0_gpu.py bench=1 seed=icosa nframes=4            （CPU/GPU 决策段耗时对比）
+
+后端
+----
+`cupy` 为**可选依赖**。有 CUDA 时走 GPU；没有则自动降级 numpy —— 本模块算子全是
+纯索引原语（无 kernel DSL），两者语义等价，所以 **CPU 环境下同样可直接运行**，
+无需安装 cupy。`bench=1` 是唯一真正需要 CUDA 的入口（它测GPU 传输耗时）。
+纯索引调用方（如 `l0_locality.py`）可显式 `l0_gpu.use_cpu_backend()` 强制 CPU 后端。
 """
 
 import sys
 
-import cupy as cp
 import numpy as np
+
+
+# ============================================================
+# §后端选择：cupy（有 CUDA 时）优先，缺失时降级 numpy
+# ============================================================
+# 为什么允许降级：本模块的算子全部是**纯索引原语**（arange / argsort /
+# searchsorted / bincount / unique / lexsort / cumsum / 堆栈拼接），
+# 不含任何 cupy 专有的 kernel DSL（已审计：无 RawKernel / ElementwiseKernel /
+# ReductionKernel / cupyx）。这类算子在 numpy 上语义等价，因此 CPU 环境下
+# 整模块仍可运行—— `l0_locality.py`（L0-A10 局部性审计）正是纯索引负载，
+# 它只借用本模块的原语，不需要 CUDA。
+#
+# 差异只有两处，用最小适配层补齐：
+#   · asnumpy —— numpy 无此名，语义等价于 asarray（cupy 的 asarray 不拷贝）
+#   · cuda    —— 仅 bench() 用它做计时同步；CPU 后端下是空操作
+# 注意：适配层是**独立对象**而非给 numpy 打猴补丁，避免污染进程内其他模块
+# 对 numpy 属性的探测。
+
+
+class _NumpyBackend:
+    """把 numpy 适配成 cupy 的最小 façade——只补numpy 缺失的两个属性。"""
+
+    __slots__ = ("_np",)
+
+    def __init__(self, np_mod):
+        object.__setattr__(self, "_np", np_mod)
+
+    def __getattr__(self, name):
+        # 只在正常属性查找失败时触发；__slots__ 与 _np 由 __getattribute__ 处理
+        return getattr(object.__getattribute__(self, "_np"), name)
+
+    def __setattr__(self, name, value):
+        # 允许外部改写（如 l0_locality 设 G.cp = ...），转发到 numpy 模块
+        setattr(self._np, name, value)
+
+    @property
+    def asnumpy(self):
+        return self._np.asarray
+
+    @property
+    def cuda(self):
+        np_mod = self._np
+
+        class _NullStream:
+            @staticmethod
+            def synchronize():
+                return None
+
+        class _Stream:
+            null = _NullStream()
+
+        class _Cuda:
+            Stream = _Stream
+
+        return _Cuda()
+
+
+_numpy_backend = _NumpyBackend(np)
+
+try:  # pragma: no cover —— 取决于运行环境是否有 CUDA
+    import cupy as cp
+
+    CP_BACKEND = "cupy"
+except ImportError:  # 无 cupy：降级到 numpy（语义等价，见上方说明）
+    cp = _numpy_backend
+    CP_BACKEND = "numpy"
+
+
+def use_cpu_backend():
+    """强制切到 numpy 后端，返回后端模块。
+
+    供"只跑纯索引、避免 H2D/D2H 传输"的调用方使用（如 l0_locality.py）：
+    它即便在有 CUDA 的机器上也要CPU 后端，否则每次访问都会产生隐式传输，
+    反而掩盖了它真正要测的东西——索引工件的图跳度。
+    """
+    global cp, CP_BACKEND
+    cp = _numpy_backend
+    CP_BACKEND = "numpy"
+    return cp
 
 CREATION = "V+"
 ANNIHILATION = "V-"

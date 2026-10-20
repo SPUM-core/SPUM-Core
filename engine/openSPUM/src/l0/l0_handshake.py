@@ -34,11 +34,23 @@ try:
     from spum_graph.graph import FrameGraph
     from spum_graph.handshaking import HandshakingVerifier
 except ImportError:
-    # spum_graph 与 openSPUM 为同级目录（E:\\工作\\spum-core\\src\\spum_graph）
-    _SPUM_SRC = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "..", "..", "src"))
-    if _SPUM_SRC not in sys.path:
-        sys.path.insert(0, _SPUM_SRC)
+    # spum_graph 与 openSPUM 同在 engine/ 下的不同分支（2026-10-11 并入后布局）：
+    #   engine/core/src/spum_graph   ← 实际位置
+    #   engine/openSPUM/src/l0/      ← 本文件
+    # 旧代码写死了「上溯三层 + src」，那在并入前成立（spum-core/src/spum_graph），
+    # 并入后多了一层 engine/ 前缀 ⇒ 落到 engine/src（不存在）⇒ ImportError。
+    # 改为按实际布局逐级探测，不写死层数—— 布局再变也不会失效。
+    _HERE = os.path.dirname(os.path.abspath(__file__))
+    for _up in range(1, 6):
+        for _rel in (("core", "src"), ("src",), ("..", "core", "src")):
+            _cand = os.path.abspath(os.path.join(_HERE, *([f".."] * _up + list(_rel))))
+            if os.path.isdir(os.path.join(_cand, "spum_graph")):
+                if _cand not in sys.path:
+                    sys.path.insert(0, _cand)
+                break
+        else:
+            continue
+        break
     from spum_graph.graph import FrameGraph
     from spum_graph.handshaking import HandshakingVerifier
 

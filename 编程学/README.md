@@ -43,10 +43,11 @@
 | [spum-软件演化.md](spum-软件演化.md) | 架构=子图分层（高内聚低耦合=σ分布）；模块化=闭合子图（12晶子原则工程化）；Bug=σ漂移（不完美定理工程化） | PROG-020~022 |
 | [spum-区块链.md](spum-区块链.md) | 哈希链=确定性单向σ压缩链；共识=多节点σ同构对齐；智能合约=链上σ契约子图模板 | PROG-023~025 |
 | [spum-大模型与AI.md](spum-大模型与AI.md) | LLM=预训练语料σ累积压缩实例；预训练=逐帧σ累积；LoRA=低秩σ扰动（r维子空间）；Vocab裁剪=激进σ节点压缩（物理边界3-4×）；过拟合=ΔS推出H_model；System Prompt=推理时σ锚点注入 | PROG-026~029 |
+| [spum-多端架构与AI运维.md](spum-多端架构与AI运维.md) | 多端子图（后端/前端/APK）→ 契约边界σ连接；配置单一信源+生成器=σ投影变换；AI认知操作系统=帧协议；运维文档体积上限=σ密度约束；经验沉淀=跨帧σ累积 | **PROG-030~036** |
 
 ---
 
-## 29 节点速查表
+## 37 节点速查表
 
 | 节点 ID | 概念 | 一句话定义 | 来源 |
 |---------|------|----------|------|
@@ -79,6 +80,14 @@
 | PROG-027 | 预训练 | T帧语料逐帧σ累积——权重矩阵收敛到稳定σ密度 | spum-大模型与AI.md |
 | PROG-028 | 微调 | G_params的σ扰动——LoRA=稀疏低秩扰动；Vocab裁剪=激进σ节点压缩；过拟合=ΔS推出H_model | spum-大模型与AI.md |
 | PROG-029 | 推理与Prompt | 推理=逐帧σ重建；System Prompt=推理时σ锚点注入；Chat Template=σ分段边界 | spum-大模型与AI.md |
+| PROG-030 | 多端子图架构 | 后端/前端/APK三端闭合子图通过契约σ边界连接；各端独立部署独立回滚 | spum-多端架构与AI运维.md |
+| PROG-031 | API契约冻结 | 只增不改；版本协商X-Client-Version/X-API-Version；弃用期后删除 | spum-多端架构与AI运维.md |
+| PROG-032 | 配置单一信源 | ports.toml/version.toml+generate.py=σ投影变换；职责分离=投影不跨子图边界 | spum-多端架构与AI运维.md |
+| PROG-033 | 地址运行时下发 | APK/前端不烧服务器IP；启动时向后端请求σ边界参数 | spum-多端架构与AI运维.md |
+| PROG-034 | AI认知操作系统 | AGENT.md六步帧协议；Skill分层网络；反模式黑名单=V⁻约束集 | spum-多端架构与AI运维.md |
+| PROG-035 | 运维文档体积上限 | L=base+k·log₂(N+1)；120%触发ΔS压缩重构；check_docs_size.py自动检查 | spum-多端架构与AI运维.md |
+| PROG-036 | AI经验沉淀机制 | 帧协议第6步强制沉淀；日志→MEMORY.md→反模式黑名单；跨帧σ累积 | spum-多端架构与AI运维.md |
+| PROG-037 | GPU加速AI运维并行 | Skill子图→多agent→GPU多core并行演化；交叉引用=帧间同步σ边；4-8 agent sweet spot | spum-多端架构与AI运维.md |
 
 ---
 
@@ -121,6 +130,7 @@
 | v1.1 | 2026-09-23 | 与语言学/数学/图论的跨区交叉边绘制 |
 | **v1.2** | **2026-09-27** | **迭代回写（ITER-001~013）——来自青囊 APP 构建+脉诊建模工程经验** |
 | **v1.3** | **2026-09-29** | **大模型与 AI 子领域建立：PROG-026~029（LLM/预训练/微调/推理）+ ITER-014~017（LoRA 训练四维度：Vocab 裁剪边界、LoRA rank 物理边界、过拟合 σ 信号、System Prompt 务实方案）** |
+| **v1.4** | **2026-10-16** | **多端架构与 AI 运维子领域建立：PROG-030~036（多端子图/契约冻结/配置单一信源/地址运行时下发/AI 认知操作系统/文档体积上限/经验沉淀）+ ITER-018~025（来自 qingnang-app-core 迁移工程：systemd WorkingDirectory、nginx .bak、chat_stream 不对称、generate.py 职责分离、硬编码服务器 IP、文档膨胀、AI 幻觉 scripts/、不写日志）** |
 | v2.0 | 计划中 | AI 编程助手 SPUM 内核——基于 PROG 节点的代码生成/审查/重构工具 |
 
 ---

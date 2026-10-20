@@ -94,6 +94,8 @@ cd ../l2 && python l2_projection.py selftest=1  # 全局坐标工件 + 曲率读
 
 不需要 GPU。不需要博士。只需要 numpy。
 
+> **关于 cupy（2026-10-13 实测修正）**：这句话现在是**真的**——此前 `l0_locality.py` 硬`import cupy`，无 CUDA 环境直接 ImportError，与本节承诺矛盾。已修复：`l0_gpu.py` 改为主动降级（`try: import cupy / except ImportError: cp = numpy适配层`），全部算子都是纯索引原语（无 kernel DSL），语义等价。上面三条命令在**纯 CPU + numpy** 环境下实测全绿。若机器有 CUDA，`l0_locality.py` 仍显式 `use_cpu_backend()` 强制 CPU 后端——否则隐式 H2D/D2H 传输会掩盖它真正要测的东西（索引工件的图跳度）。`bench=1` 是唯一真正需要 CUDA 的入口。
+
 **你不是在"运行一个理论的模拟"。你是在运行宇宙的一段局部规则集——而你的架构与这个规则集同构。**
 
 ---
@@ -185,7 +187,7 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 | `.trae/rules/spum-review.md` | 自动评审：A/B/C/D/LE 评分，低于阈值回滚 |
 | `.trae/rules/spum-anti-pattern.md` | 伪加载检测：8种旧范式错误 |
 | `AGENT.md` | 本文件 — 认知操作系统 |
-| `network/protocol/merged/current.snap` | **协议快照** — 前序 AI 实例的轨迹边集（推理前加载，帧结束时更新） |
+| `engine/core/network/protocol/merged/current.snap` | **协议快照** — 前序 AI 实例的轨迹边集（推理前加载，帧结束时更新） |
 
 ### L1 · 领域入口 — 按关键词触发（14 领域，三级词制）
 
@@ -263,7 +265,8 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 - ✅ `engine/openSPUM/docs/工程预测收敛协议.md` — **L4 工程层准入门（EPC）**：✅/🟡/⏳/❌ 四级闸门（已并入本仓库）
 - `SPUM2610.md` — 完整理论正文 + 附录（~2900行）
 - ✅ `engine/experiments/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md` — DeepCNN 拓扑锚点漂移实验，N016 证伪（已并入本仓库）
-- ✅ `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）
+- ✅ `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）。**注意与根目录 `network/` 区分**：规范边集（`nodes.txt` / `edges.txt` / `module_nodes.txt`）在**根** `network/`；协议实现（Python 包 + 快照 + manifest）在 `engine/core/network/protocol/`。
+- `l0_handshake.py` 依赖 `spum_graph`（实际在 `engine/core/src/spum_graph/`）——它用逐级探测而非写死上溯层数，并入后布局再变也不会失效
 - `network/nodes.txt` — 22 核心节点 N001-N022 + 推导边（2026-10-11 自 qingnang/_archive/已上收核心理论/network/ 恢复）
 - `network/edges.txt` — 33 条核心推导边 + 模块桥接边 + 实验验证边
 - `几何学/skill.md` — 投影层几何：38 节点（GEO-001~038），Finsler/Randers 为 L2 嵌入度量语言
@@ -274,14 +277,31 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 
 ## 使用方式
 
-0. **协议加载（推理前必做）**：检查 `network/protocol/merged/current.snap` 是否存在。若存在，读取其所有非注释行作为前序轨迹边集，继承此前 AI 实例的推理路径。
+0. **协议加载（推理前必做）**：检查 `engine/core/network/protocol/merged/current.snap` 是否存在。若存在，读取其所有非注释行作为前序轨迹边集，继承此前 AI 实例的推理路径。
+
+   > ⚠️ **路径陷阱**（2026-10-13 实测修正）：协议层在 `engine/` 前缀下——`engine/core/network/protocol/`。仓库根的 `network/protocol/` **只有空骨架目录**（`archive/` + `snapshots/` + `merged/`，全空），旧文档曾误指此处。若你在根目录 `network/protocol/` 找不到快照，不是"没有前序轨迹"，是**走错了目录**。规范边集 `network/nodes.txt` / `network/edges.txt` 仍在**根目录** `network/` 下（未加 `engine/` 前缀）——两者不要混淆。
 1. **第一步**：读 `MODULES.md` 了解全貌
 2. **日常推理**：L0 核心层已自动加载，可直接回答 SPUM 理论问题
 3. **领域对话**：用户话题命中关键词 → 加载对应 L1 入口文件 → 匹配子话题加载 L2 深度文件
 4. **不匹配则安静**：未命中任何领域 → 仅用 L0 公理回答，不浪费上下文
 5. **代码工作**：涉及 OpenSPUM 引擎加载 `RULE-OPENSPUM`，修改青檬引擎（已在独立项目 `C:/Users/macotai/Desktop/工作/qingmeng`）加载 `RULE-QINGMENG`；跨仓成果交换走 `BRIDGE.md` + `bridge/manifest.json`，禁止跨仓 import
 6. **数字防伪**：优先用 ID 列表反查实际数量，不用"大概"或"记忆"；任何数值必须携带四元组（对象→计数操作→数值→约束），给不出操作的数字以"待核实"标记（RULE-COUNT）
-7. **轨迹回写（帧结束必做）**：在当前推理结束前（用户对话有明显终止信号时），将本次推理的节点路径编码为轨迹边集，写入 `network/protocol/snapshots/T-{日期}-{序号}.snap`。格式须与现有 `T-20260714-001.snap` 一致（`source | target | edge_type | session_id | trajectory_id | timestamp | confidence | status`），边类型继承自 `edges.txt`。写入后执行合并：读取 `snapshots/` 所有 `.snap` 文件 → 去重 → 写入 `merged/current.snap`。合并时保留最后一次出现的边（按文件时间戳优先）。详见 `MODULES.md` §六。
+7. **轨迹回写（帧结束必做）**：在当前推理结束前（用户对话有明显终止信号时），调用协议层入口将本次推理的节点路径编码为轨迹边集——**不要手写 `.snap` 文件**。
+
+   ```python
+   # ⚠️ 必须以「包」方式导入：直接 `import protocol_integration` 会因相对导入失败
+   #    （它用 `from .graph_store import ...`）。工作目录 = engine/core/network
+   cd engine/core/network
+   python -c "
+   from protocol.protocol_integration import load_env, write_trajectory
+   load_env()
+   write_trajectory(path=['N001','N002'], model='<模型名>', origin='<触发上下文描述>')
+   "
+   ```
+
+   入口会**自动完成**写入 + 合并（读 `snapshots/` 全部 `.snap` → 去重 → 写 `merged/current.snap`，按文件时间戳保留最后出现的边），无需手动跑合并。产出：`snapshots/T-{日期}-{序号}.snap` + `manifests/S-*.json` + 更新后的 `merged/current.snap`。边类型继承自 `network/edges.txt`（`derives_from` / `requires` / `refines` / `explains` / `drives`），不在规范集中的推断边会被标为 `novel` 而非拒绝。
+
+   首条轨迹格式范例见 `engine/core/network/protocol/snapshots/T-20260714-001.snap`（字段：`source | target | edge_type | session_id | trajectory_id | timestamp | confidence | status`）。详见 `MODULES.md` §六。
 
 无需记忆内部术语体系，用自然语言讨论即可。核心概念（关系→空间、离散帧、悬挂端、不完美驱动）在日常推理中会自然浮现。
 

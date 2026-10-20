@@ -134,6 +134,34 @@ WX-001 | WX-018 | requires | 判定对象=G_body 的 S_effective——人体子�
 WX-015 | WX-018 | requires | CTN 图指标（L/μ/F/B/⟨∇deg⟩）为触碰面提供分子-器官尺度输入
 WX-018 | WX-002 | refines | 触碰面集=五形失衡病机链（主病机=最深面，先主后从治疗）
 
+# ── 五行旺衰/命理/文献奠基子网桥接边 (WS/SMTH/WDY) ────────
+# 版本：2026-10-19 v1.0 — 首次注册
+WS-001 | WX-002 | requires | 五态=五形相位基的边开闭状态（生环月距五分类）——可达性维度与 R6 模长正交
+WS-002 | R3 | derives_from | 截面算子 σ(T) 的时辰/节气帧索引=离散帧 τ 编码
+WS-004 | WS-003 | derives_from | 死行之母恒为相态——克环引理一步导出
+WS-005 | WS-004 | derives_from | 还魂借气=增益相态母行——恢复死行替代入边
+WS-006 | WS-001 | requires | 状态机 resolve 的输入=五态判定（生环月距）
+WS-008 | WS-007 | derives_from | 中庸换向器=对边操作公理的结构推论
+SMTH-001 | WS-001 | defines | 三命通会卷二=五态的文献定义源
+SMTH-002 | WS-005 | requires | 长生宫=还魂借气的周期粒度入口（十二相位边状态机）
+SMTH-003 | WS-001 | derives_from | 十神=status() 的日主投影——与五态同构
+SMTH-004 | R2 | refines | 合冲刑害=四类 V⁺/V⁻ 对边事件（害≡冲∘合二阶复合）
+SMTH-005 | WS-006 | refines | 用神四门=状态机四分支（R8 目标选择器）
+SMTH-006 | R3 | derives_from | 大运流年=σ 粒度嵌套（非交换）
+SMTH-007 | SMTH-002 | refines | 三合局=一行生命周期建-盛-藏三帧的支环压缩（阳干 +4/+8 定理）
+SMTH-007 | SMTH-004 | refines | 三合=支环等距三帧的 V⁺ 链路重构编码
+SMTH-008 | R1 | refines | 墓库冲开=对偶汇池对径对撞（结构性出锁仅由帧拓扑事件解锁）
+SMTH-008 | SMTH-004 | refines | 六冲语义细化：普通边=V⁻ 断链、汇池出锁=解锁
+SMTH-009 | WS-001 | derives_from | 周期相位×截面五态正交——跨体系换算必须先换参照源
+SMTH-009 | R1 | proves | 墓位投影遍历五态——墓≠死的完备性证明（第三种锁）
+SMTH-010 | R5 | refines | 待时=支环拓扑切换帧距 (12-p)，窗口支=自身长生支
+SMTH-010 | WS-006 | refines | resolve 待时分支的周期粒度对应物（大运模块宿主）
+WDY-001 | R1 | derives_from | 行=动词流转——节点无独立存量只有边通行能力
+WDY-003 | R3 | derives_from | 洛书数=卦组合化解断语的离散编码索引
+WDY-004 | R2 | refines | 生边=组装流（V⁺ 沿边创生）、克边=拆解操作
+WDY-005 | WS-001 | defines | 四时休王=五态定义历史源（行止非有无）
+WDY-006 | R3 | derives_from | 干支=帧索引编码层
+
 # ── R1-R9 根节点注册 ────────────────────────────────────
 # R1-R9 的唯一定义见 .trae/rules/spum-root-nodes.md
 # 所有模块的R1-R9映射表以此文件为基准

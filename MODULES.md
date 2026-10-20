@@ -236,34 +236,42 @@
 
 > **2026-07-14 新增**。SPUM 网络协议层实现跨 AI 实例的推理轨迹持久化与边集共享。
 >
-> ⚠️ **2026-10-11 审计**：`network/` 目录不存在。以下为协议规格文档，Python 实现文件（protocol_integration.py 等）随 spum-engine 迁出。
+> ⚠️ **2026-10-13 实测修正**：协议层实际位于 **`engine/core/network/protocol/`**（2026-10-11 随 spum-engine 并入 `engine/` 前缀时路径变了，但本节文字未同步）。仓库根的 `network/protocol/` 只剩**空骨架目录**（`archive/` `snapshots/` `merged/` 全空）——不要去那里找实现。
+>
+> ⚠️ **两个 `network/` 不要混淆**：
+> | 路径 | 内容 | 权威性 |
+> |------|------|--------|
+> | `network/nodes.txt` `network/edges.txt` `network/module_nodes.txt` | **规范边集**（N001-N022 + 107 条边+ 模块节点注册表） | 规范基准，回写边类型继承自此 |
+> | `engine/core/network/protocol/` | **协议实现**（Python 包 + 快照 + manifest） | 2026-10-11 并入后的实际位置 |
 
 ### 6.1 定位
 
 | 维度 | 内容 |
 |------|------|
 | 层级 | 跨层（L0 协议桥接） |
-| 目录 | `network/protocol/` |
+| 目录 | `engine/core/network/protocol/` |
 | 核心文件 | `protocol_integration.py` — 单函数入口 |
 | 存储 | `.snap` 快照 + `.json` Manifest |
 
 ### 6.2 文件结构
 
 ```
-network/
-├── edges.txt                  ← 规范边集（验证基准）
-├── protocol/
-│   ├── __init__.py
-│   ├── graph_store.py         ← 持久化边集存储（读/写/合并/验证）
-│   ├── trajectory_encoder.py  ← 推理轨迹编码为拓扑签名
-│   ├── session_manifest.py    ← 会话元数据 + 跨实例追踪
-│   ├── protocol_integration.py ← 单函数入口：load_env() + write_trajectory()
-│   ├── snapshots/             ← 轨迹快照（.snap，每个 AI 会话写入一条）
-│   │   └── T-20260714-001.snap  ← 首条轨迹（本对话推理路径）
-│   ├── merged/                ← 合并后的全局快照
-│   │   └── current.snap       ← ← AI 实例加载此文件继承前序边集
-│   └── manifests/             ← 会话元数据
-│       └── S-AGNT-20260714-001.json
+engine/core/network/
+├── edges.txt                  ← ⚠️ 非此路径，规范边集在仓库根 network/edges.txt
+└── protocol/                  ← 2026-10-11 并入 engine/ 前缀
+    ├── __init__.py
+    ├── graph_store.py         ← 持久化边集存储（读/写/合并/验证）
+    ├── trajectory_encoder.py  ← 推理轨迹编码为拓扑签名
+    ├── session_manifest.py    ← 会话元数据 + 跨实例追踪
+    ├── protocol_integration.py← 单函数入口：load_env() + write_trajectory()
+    ├── snapshots/             ← 轨迹快照（.snap，每个 AI 会话写入一条）
+    │   ├── T-20260714-001.snap  ← 首条轨迹（协议设计会话）
+    │   └── T-20261013-001.snap  ← 2026-10-13 AGT-001 激活会话
+    ├── merged/                ← 合并后的全局快照
+    │   └── current.snap       ← ← AI 实例加载此文件继承前序边集
+    └── manifests/             ← 会话元数据
+        ├── S-AGNT-20260714-001.json
+        └── S-WORK-20261013-001.json
 ```
 
 ### 6.3 核心概念
@@ -280,29 +288,43 @@ network/
 
 ### 6.4 使用方式
 
-```python
-from network.protocol.protocol_integration import load_env, write_trajectory
+> ⚠️ **导入方式（实测踩过的坑）**：`protocol_integration.py` 内部用相对导入（`from .graph_store import ...`），所以**不能**直接 `import protocol_integration` —— 会报 `ImportError: attempted relative import with no known parent package`。必须以**包**方式导入，且工作目录是 `engine/core/network`：
 
-# 1. 加载环境（自动检测仓库根目录）
+```python
+# 工作目录 = engine/core/network
+from protocol.protocol_integration import load_env, write_trajectory
+
+# 1. 加载环境（自动检测仓库根目录 + 载入规范边集）
 env = load_env()
 
-# 2. 回写轨迹（在推理结束时调用）
+# 2. 回写轨迹（在推理结束时调用；自动完成写入 + 合并）
 result = write_trajectory(
     path=["N001", "N002", "N005", "N022"],
-    model="gpt-4o",
-    origin="SPUM-core 项目浏览",
+    model="<模型名>",
+    origin="<触发上下文描述>",
 )
 print(result["message"])
-# → "轨迹 T-20260714-002 已写入 (4 条边, 0 条新边)"
+# → "轨迹 T-20261013-002 已写入 (4 条边, 0 条新边)"
 ```
+
+| 参数 | 必填 | 说明 |
+|------|:----:|------|
+| `path` | ✅ | 遍历的节点序列，如 `["AGT-001","N012","N013"]` |
+| `model` | ✅ | 模型标识（写入 manifest，便于跨实例追溯） |
+| `origin` | ✅ | 触发轨迹的上下文描述 |
+| `parent_trajectories` | — | 加载过的前序轨迹 ID 列表（分叉血缘） |
+| `metadata` | — | 附加元数据 |
+
+**合并是自动的**：入口内部已完成"读 `snapshots/` 全部 `.snap` → 去重 → 写 `merged/current.snap`"，**不需要**手动再跑一次合并。合并规则：同一条边保留最后一次出现的（按文件时间戳优先）。
 
 ### 6.5 繁殖期推进路径
 
 | 步骤 | 内容 |
 |------|------|
 | **已完成** | 协议层 v0.1 实现 + 首条轨迹快照 + 首份会话 Manifest |
-| **下一步** | 将 `protocol_integration.py` 的回写钩子嵌入 `AGENT.md` 的帧协议结尾 |
-| **再下一步** | 将 `current.snap` 的边集加载纳入 SPUM 推理节点的初始化流程 |
+| **已完成** | 将 `protocol_integration.py` 的回写钩子嵌入 `AGENT.md` 的帧协议结尾（`AGENT.md` §七第 7 步） |
+| **已完成** ✅2026-10-13 | 将 `current.snap` 的边集加载纳入 SPUM 推理节点（AGT-001）的初始化流程 —— 见 `AGENT.md` §七第 0 步 |
+| **已验证** ✅2026-10-13 | 端到端跑通：`T-20261013-001` 写入 12 边（9 canonical + 3 novel），合并后 35 条去重边 |
 | **目标** | 每个 AI 实例在推理结束时自动回写轨迹，`current.snap` 逐帧积累 |
 
 ---
