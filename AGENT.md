@@ -41,7 +41,6 @@ spum-core（母体）
 | 文档 | 位置 | 用途 |
 |------|------|------|
 | **通用模板** | `BRIDGE_TEMPLATE.md` | 所有桥接的工程规格：manifest v2.0 schema、分离准入、反馈裁定协议 |
-| **差距审计** | `docs/母体定位差距审计.md` | 母体定位四要素与现有实现的差距清单（P0/P1/P2） |
 | **现有桥接** | `BRIDGE.md` | 当前对 qingmeng + qingnang 的桥接契约 |
 | **机器读契约** | `bridge/manifest.json` | 自动消费的桥接 schema（v2.0） |
 
@@ -189,7 +188,7 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 | `AGENT.md` | 本文件 — 认知操作系统 |
 | `engine/core/network/protocol/merged/current.snap` | **协议快照** — 前序 AI 实例的轨迹边集（推理前加载，帧结束时更新） |
 
-### L1 · 领域入口 — 按关键词触发（14 领域，三级词制）
+### L1 · 领域入口 — 按关键词触发（13 领域，三级词制）
 
 > AI 收到用户消息 → 按以下判定树决定加载策略：
 > - **强触发词**命中 → 直接加载该 L1 入口
@@ -211,8 +210,9 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 | 编程学 | 编程 代码 程序 算法 函数 递归 并发 Bug 数据结构 复杂度 类型系统 抽象 模块化 重构 软件工程 AI编程 循环 死锁 区块链 哈希 共识 智能合约 去中心化 代币 分布式账本 | 变量 引用 控制流 编译器 解释器 内存管理 指针 状态 | `.trae/skills/spum-programming/skill.md` |
 | 几何学 | Finsler Randers 方向依赖度量 嵌入度量 诱导坐标 几何发生学 π降级 维度发生学 投影不变式 角亏 高斯-博内 | 几何 度量 距离 角度 曲率 维度 π 球体 正二十面体 点线面体 | `几何学/skill.md` |
 | 知乎 | 知乎 科普 写文章 问答 民科 维格纳 空间围城 | — | `.trae/skills/zhihu-knowledge/skill.md` |
-| 宇宙学 | 星系子网 红移本征 σ红移 子图协动 多中心收缩 收缩宇宙 | 暗物质 暗能量 宇宙膨胀 星系团 宇宙网 大尺度结构 引力透镜 哈勃常数 CMB | 宇宙学/skill.md |
-| 核物理 | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `元素化学/核物理学归约.md` |
+| 核物理 | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `engine/experiments/chemistry/核物理学归约.md` |
+
+> 宇宙学独立入口已删除（2026-10-20 重构）：红移/暗物质/暗能量/星系子网等内容由**物理学入口**承接（`物理学/相对论与宇宙学/`），触发词已在物理学行的弱触发词表中。
 
 **歧义触发词判定树**：
 
@@ -225,9 +225,8 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
      → 含"青囊/体质/辨证"           → 青囊生活管家（如"药力"）
      → 孤立出现（如"努力"）          → 忽略，不触发加载
 
-"暗物质/暗能量" → 含"红移本征/σ红移/星系子网/子图协动" → 宇宙学
-               → 含"粒子/超导/挠场/标准模型/统一理论"  → 物理学
-               → 两者皆含                           → 加载物理学 + 宇宙学
+"暗物质/暗能量" → 含"粒子/超导/挠场/标准模型/统一理论"  → 物理学
+               → 含"红移/星系/宇宙膨胀"                → 物理学（宇宙学子网已并入，见 L1 表注）
                → 无法判定                           → 仅用 L0 回答，追问澄清
 
 "几何/度量/维度/π" → 含"Finsler/Randers/嵌入度量/诱导坐标/角亏" → 几何学
@@ -250,7 +249,6 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 | `RULE-VOCAB` | `.trae/rules/spum-vocabulary.md` | 需要术语一致性检查时 |
 | `RULE-KNOW` | `.trae/rules/spum-knowledge.md` | 需要定位仓库中具体文档时 |
 | `RULE-OPENSPUM` | `.trae/rules/spum-openspum.md` | 运行/修改 OpenSPUM 代码时 |
-| `RULE-QINGMENG` | `.trae/rules/spum-qingmeng-guard.md` | 修改青檬引擎（外部项目 `工作/qingmeng`）代码时；桥接见 `BRIDGE.md` |
 | `RULE-ROOT` | `.trae/rules/spum-root-nodes.md` | 涉及根节点、公理形式化、底层推理时 |
 
 ---
@@ -260,12 +258,9 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 - `SPUM_系统总纲.md` — 理论唯一权威总纲
 - `SPUM2611.md` — 最新公理体系（A0-A5）+ 定理链 T0-T11
 - `.trae/rules/spum-vspt-axioms.md` — VSPT/VCAP 公理纯图论版（Stage 1-4 实施计划）
-- ✅ `engine/openSPUM/docs/分层规格与层间合同.md` — **五层架构（L0–L4 理论栈）、层间合同三件套（不变量清单 / 参数台账 / 收敛实验方向）**。2026-10-11 随 spum-engine 并入本仓库
-- ✅ `engine/openSPUM/docs/本体模型协同推演工作模式.md` §7.7 — 归约深度框架、两条停止规则（已并入本仓库）
-- ✅ `engine/openSPUM/docs/工程预测收敛协议.md` — **L4 工程层准入门（EPC）**：✅/🟡/⏳/❌ 四级闸门（已并入本仓库）
+- ⚠ 三件工程层文档（分层规格与层间合同 / 本体模型协同推演工作模式 / 工程预测收敛协议）原在 `engine/openSPUM/docs/`，2026-10 清理中已移除——需要时从 git 历史（提交 ca9495f 前后）恢复，或按 `project_memory.md` 的 EPC 条款执行
 - `SPUM2610.md` — 完整理论正文 + 附录（~2900行）
-- ✅ `engine/experiments/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md` — DeepCNN 拓扑锚点漂移实验，N016 证伪（已并入本仓库）
-- ✅ `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）。**注意与根目录 `network/` 区分**：规范边集（`nodes.txt` / `edges.txt` / `module_nodes.txt`）在**根** `network/`；协议实现（Python 包 + 快照 + manifest）在 `engine/core/network/protocol/`。
+- `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）。**注意与根目录 `network/` 区分**：规范边集（`nodes.txt` / `edges.txt` / `module_nodes.txt`）在**根** `network/`；协议实现（Python 包 + 快照 + manifest）在 `engine/core/network/protocol/`。
 - `l0_handshake.py` 依赖 `spum_graph`（实际在 `engine/core/src/spum_graph/`）——它用逐级探测而非写死上溯层数，并入后布局再变也不会失效
 - `network/nodes.txt` — 22 核心节点 N001-N022 + 推导边（2026-10-11 自 qingnang/_archive/已上收核心理论/network/ 恢复）
 - `network/edges.txt` — 33 条核心推导边 + 模块桥接边 + 实验验证边
@@ -284,7 +279,7 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 2. **日常推理**：L0 核心层已自动加载，可直接回答 SPUM 理论问题
 3. **领域对话**：用户话题命中关键词 → 加载对应 L1 入口文件 → 匹配子话题加载 L2 深度文件
 4. **不匹配则安静**：未命中任何领域 → 仅用 L0 公理回答，不浪费上下文
-5. **代码工作**：涉及 OpenSPUM 引擎加载 `RULE-OPENSPUM`，修改青檬引擎（已在独立项目 `C:/Users/macotai/Desktop/工作/qingmeng`）加载 `RULE-QINGMENG`；跨仓成果交换走 `BRIDGE.md` + `bridge/manifest.json`，禁止跨仓 import
+5. **代码工作**：涉及 OpenSPUM 引擎加载 `RULE-OPENSPUM`；跨仓成果交换走 `BRIDGE.md` + `bridge/manifest.json`，禁止跨仓 import（青檬/青囊已分离为独立项目，原 RULE-QINGMENG 规则文件随 2026-10 仓库重构移除）
 6. **数字防伪**：优先用 ID 列表反查实际数量，不用"大概"或"记忆"；任何数值必须携带四元组（对象→计数操作→数值→约束），给不出操作的数字以"待核实"标记（RULE-COUNT）
 7. **轨迹回写（帧结束必做）**：在当前推理结束前（用户对话有明显终止信号时），调用协议层入口将本次推理的节点路径编码为轨迹边集——**不要手写 `.snap` 文件**。
 
