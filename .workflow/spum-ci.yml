@@ -24,6 +24,7 @@ stages:
     - python engine/openSPUM/src/l0/l0_nt1_prime.py selftest=1
     - python engine/openSPUM/src/l0/l0_nt2_diophantine.py selftest=1
     - python engine/openSPUM/src/l0/l0_t12_lock.py selftest=1
+    - python engine/openSPUM/src/mcp_server.py selftest=1
     - python scripts/check_registry.py
     artifacts: []
     notify: []

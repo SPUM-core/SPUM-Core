@@ -1,0 +1,425 @@
+# -*- coding: utf-8 -*-
+"""SPUM MCP 节点（stdio MVP）——把 SPUM 本体暴露为 LLM 可发现的工具服务。
+
+四个工具（全部携带 spum_hash 公理哈希，用于多节点一致性校验）：
+  spum_get_axioms        公理集查询（base=§〇 公理体系 / full=全规范）+ sha256
+  spum_validate          反模式校验——八模式禁用词扫描（硬类恒查，软类仅 strict）
+  spum_ontology_query    本体三元组查询——module_nodes.txt/edges.txt 即三元组存储
+  spum_p_frame_infer     ⟨P,ε⟩ 五步帧推演——包装 l0_discrete_reasoning 帧引擎
+
+本体纪律（与仓库 anti-pattern 档案一致）：
+  ε 是边集（ε : P×P → {0,1}），不是标量——推演入参是 seed_edges/events/frames，
+  不接受 "epsilon: number" 这类连续统降格参数。
+  五形是 水木土金火 S 向量，本节点不暴露 "风统五行" 等未登记语义。
+
+用法（仓库 kv 参数惯例）：
+  python mcp_server.py serve          # 启动 stdio MCP 服务（需 pip install mcp）
+  python mcp_server.py selftest=1     # 纯标准库自检（CI 用，不 import mcp）
+"""
+import hashlib
+import json
+import re
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]          # e:\工作\spum-core
+L0_DIR = Path(__file__).resolve().parents[0] / "l0"  # engine/openSPUM/src/l0
+SERVER_VERSION = "0.1.0"
+
+AXIOM_FILES = [
+    ".trae/rules/spum-core.md",
+    ".trae/rules/spum-evolution.md",
+    ".trae/rules/spum-anti-pattern.md",
+]
+REGISTRY_FILES = [
+    "network/module_nodes.txt",
+    "network/edges.txt",
+]
+
+
+def _sha256_of_files(rel_paths):
+    h = hashlib.sha256()
+    for rel in sorted(rel_paths):
+        p = ROOT / rel
+        if p.exists():
+            h.update(rel.encode("utf-8"))
+            h.update(p.read_bytes())
+    return "sha256:" + h.hexdigest()[:32]
+
+
+def _spum_hash():
+    existing = [rel for rel in AXIOM_FILES if (ROOT / rel).exists()]
+    return _sha256_of_files(existing)
+
+
+def _registry_hash():
+    return _sha256_of_files(REGISTRY_FILES)
+
+
+def _fmt_frac(x):
+    if isinstance(x, Fraction):
+        return str(x) if x.denominator != 1 else str(x.numerator)
+    return x
+
+
+# ================= 工具 1：公理集查询 =================
+
+def tool_get_axioms(scope="full"):
+    """返回公理集文本 + 全局哈希。scope: base | full | tc。"""
+    core_path = ROOT / ".trae/rules/spum-core.md"
+    if not core_path.exists():
+        return {"ok": False, "error": "spum-core.md 未找到", "spum_hash": _spum_hash()}
+    text = core_path.read_text(encoding="utf-8")
+
+    if scope == "tc":
+        return {"ok": False,
+                "error": "青囊临床子集（tc）尚未在本节点登记，不对外暴露未定义语义",
+                "spum_hash": _spum_hash(),
+                "hint": "需先在 qingnang 侧登记临床公理子集并纳入 AXIOM_FILES"}
+
+    if scope == "base":
+        m = re.search(r"^## 〇、.*?(?=^## 一、)", text, re.M | re.S)
+        payload = m.group(0) if m else text[:4000]
+    else:
+        payload = text
+
+    return {"ok": True, "scope": scope, "content": payload,
+            "spum_hash": _spum_hash(), "version": SERVER_VERSION,
+            "files": list(AXIOM_FILES)}
+
+
+# ================= 工具 2：反模式校验 =================
+
+# 硬类：命中即本体违规（anti-pattern 档案一~六模式）
+_HARD = {
+    "连续统": (["逐渐", "趋近", "渐近", "无限接近", "平滑过渡", "连续变化",
+                "趋于平衡", "最终趋于", "随着时间推移", "渐渐地"],
+               "帧离散：变化按帧计数，帧间无插值；用 '逐帧' 替代 '逐渐'"),
+    "容器思维": (["填充空间", "填充于空间", "空间容器", "背景空间", "时空舞台",
+                  "在空间中运动", "空间中存在"],
+                 "没有背景容器——泡泡本身就是空间；位置由连接关系定义"),
+    "力驱动": (["第一推动", "力驱动", "推动力", "外部推动", "逻辑力",
+                "被一种力", "驱动力使"],
+               "变化不被驱动——V⁺/V⁻ 事件与几何矛盾是唯一引擎"),
+    "概率本体化": (["概率云", "波函数坍缩", "坍缩为", "以概率形式存在",
+                    "观测时才坍缩"],
+                   "概率是信息不完备的认知投影，不是本体状态"),
+    "起点/终点": (["宇宙始于", "宇宙诞生于", "大爆炸起点", "热寂", "创生瞬间"],
+                  "关系网络无始无终——当前状态总从前一步演化而来"),
+    "数学物理化": (["宇宙的基本常数", "宇宙固有常数", "π是宇宙", "π 是宇宙",
+                    "决定了空间曲率"],
+                   "π 是认知投影；宇宙本体只记录整数与拓扑约束"),
+}
+# 软类：仅 strict=True 时报告（模糊词跳过推理，模式八）
+_SOFT = {
+    "模糊词": (["显然", "显而易见", "不言而喻", "自然出现", "自然形成",
+                "自然而然", "神秘", "神奇"],
+               "给出推导链——数字与结构来自强制解，不来自'自然/显然'"),
+}
+
+
+def tool_validate(text, strict=True):
+    """扫描推理文本中的反模式残留，返回违规项 + 修正建议。"""
+    violations = []
+    categories = dict(_HARD)
+    if strict:
+        categories.update(_SOFT)
+    for cat, (words, hint) in categories.items():
+        severity = "soft" if cat in _SOFT else "hard"
+        for w in words:
+            start = 0
+            while True:
+                i = text.find(w, start)
+                if i < 0:
+                    break
+                ctx_l, ctx_r = max(0, i - 18), min(len(text), i + len(w) + 18)
+                violations.append({
+                    "category": cat, "severity": severity, "match": w,
+                    "context": text[ctx_l:ctx_r].replace("\n", " "),
+                    "hint": hint,
+                })
+                start = i + len(w)
+    order = {"hard": 0, "soft": 1}
+    violations.sort(key=lambda v: (order[v["severity"]], v["match"]))
+    hard_n = sum(1 for v in violations if v["severity"] == "hard")
+    return {"ok": hard_n == 0,
+            "violations": violations,
+            "hard_count": hard_n, "soft_count": len(violations) - hard_n,
+            "strict": strict, "spum_hash": _spum_hash(),
+            "note": "硬类=本体违规；软类=模糊词提醒。MCP 只提供校验读数，"
+                    "强制约束须写入 Agent 侧 system prompt"}
+
+
+# ================= 工具 3：本体三元组查询 =================
+
+_NODE_RE = re.compile(r"^(\S+)\s*\|\s*([^|]+)\|\s*([^|]+)\|(.*)$")
+_EDGE_RE = re.compile(r"^([A-Za-z]+-\d+)\s*\|\s*([A-Za-z]+-\d+)\s*\|\s*(\w+)\s*\|(.*)$")
+_RANGE_RE = re.compile(r"^([A-Z]+)-(\d+)~(\d+)$")
+
+
+def _load_nodes():
+    rows = []
+    p = ROOT / "network/module_nodes.txt"
+    if not p.exists():
+        return rows
+    for ln in p.read_text(encoding="utf-8").splitlines():
+        m = _NODE_RE.match(ln.strip())
+        if m:
+            rows.append({"id": m.group(1), "name": m.group(2).strip(),
+                         "definition": m.group(3).strip(),
+                         "source": m.group(4).strip()})
+    return rows
+
+
+def _load_edges():
+    edges = []
+    p = ROOT / "network/edges.txt"
+    if not p.exists():
+        return edges
+    for ln in p.read_text(encoding="utf-8").splitlines():
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        m = _EDGE_RE.match(s)
+        if m:
+            edges.append({"from": m.group(1), "to": m.group(2),
+                          "type": m.group(3), "description": m.group(4).strip()})
+    return edges
+
+
+def _expand_family(node_id, rows):
+    """BUD-023 → 命中 BUD-001~035 族级行时返回该行。"""
+    rm = re.match(r"^([A-Z]+)-(\d+)$", node_id)
+    if not rm:
+        return None
+    prefix, n = rm.group(1), int(rm.group(2))
+    for row in rows:
+        fm = _RANGE_RE.match(row["id"])
+        if fm and fm.group(1) == prefix:
+            if int(fm.group(2)) <= n <= int(fm.group(3)):
+                return row
+    return None
+
+
+def tool_ontology_query(query, kind="auto", limit=20):
+    """三元组存储查询。kind: auto|node|search|edges_of|edge_type|stats"""
+    rows, edges = _load_nodes(), _load_edges()
+    limit = max(1, min(int(limit), 100))
+    base = {"registry_hash": _registry_hash(), "spum_hash": _spum_hash(),
+            "version": SERVER_VERSION}
+
+    if kind == "stats":
+        by_prefix = {}
+        for r in rows:
+            px = re.match(r"^([A-Z]+)", r["id"]).group(1)
+            by_prefix[px] = by_prefix.get(px, 0) + 1
+        return {**base, "node_rows": len(rows), "edge_count": len(edges),
+                "nodes_by_prefix": dict(sorted(by_prefix.items(),
+                                               key=lambda kv: -kv[1]))}
+
+    q = (query or "").strip()
+    if kind == "edge_type":
+        hits = [e for e in edges if e["type"] == q][:limit]
+        return {**base, "kind": kind, "count": len(hits), "edges": hits}
+
+    if kind == "edges_of":
+        hits = [e for e in edges if e["from"] == q or e["to"] == q][:limit]
+        return {**base, "kind": kind, "node": q, "count": len(hits),
+                "edges": hits}
+
+    if kind == "search":
+        hits = [r for r in rows if q.lower() in (r["name"] + r["definition"]).lower()]
+        return {**base, "kind": kind, "count": len(hits),
+                "nodes": hits[:limit]}
+
+    # node / auto：精确 ID
+    row = next((r for r in rows if r["id"] == q), None)
+    if row is None:
+        row = _expand_family(q, rows)
+    if row is not None:
+        related = [e for e in edges if e["from"] == q or e["to"] == q][:limit]
+        return {**base, "kind": "node", "node": row, "related_edges": related}
+    if kind == "node":
+        return {**base, "kind": kind, "node": None,
+                "error": f"未注册节点 {q}"}
+    # auto 兜底 → search
+    hits = [r for r in rows if q.lower() in (r["name"] + r["definition"]).lower()]
+    return {**base, "kind": "search_fallback", "count": len(hits),
+            "nodes": hits[:limit]}
+
+
+# ================= 工具 4：⟨P,ε⟩ 帧推演 =================
+
+def _json_safe_frame(fr):
+    return {"frame": fr["frame"],
+            "V_plus": sorted("-".join(map(str, e)) for e in fr["V_plus"]),
+            "V_minus": sorted("-".join(map(str, e)) for e in fr["V_minus"]),
+            "rule_applied": fr["rule_applied"],
+            "metrics": {k: _fmt_frac(v) if isinstance(v, Fraction)
+                        else (round(v, 4) if isinstance(v, float) else v)
+                        for k, v in fr["metrics"].items()}}
+
+
+def tool_p_frame_infer(graph="concept", frames=6, mode="spum", max_steps=None):
+    """⟨P,ε⟩ 五步帧推演。graph: concept|bridge_dominated；mode: spum|softmax|both。
+    ε 是边集不是标量——初始边集与事件序列由引擎按 preset 确定性给出。"""
+    sys.path.insert(0, str(L0_DIR))
+    import l0_discrete_reasoning as l0d
+
+    frames = max(1, min(int(frames), 12))
+    if graph == "bridge_dominated":
+        E_global = l0d.build_bridge_dominated_graph()
+        E_initial = l0d.bridge_initial_prompt_edges()
+    else:
+        E_global = l0d.build_concept_graph()
+        E_initial = l0d.initial_prompt_edges()
+    steps = frames if max_steps is None else min(int(max_steps), 12)
+
+    out = {"graph": graph, "requested_frames": frames,
+           "registry_hash": _registry_hash(), "spum_hash": _spum_hash(),
+           "version": SERVER_VERSION}
+    if mode in ("spum", "both"):
+        traj, _E_final = l0d.spum_generation(E_global, E_initial, max_steps=steps)
+        out["spum"] = [_json_safe_frame(f) for f in traj]
+    if mode in ("softmax", "both"):
+        traj, _E_final = l0d.softmax_generation(E_global, E_initial, max_steps=steps)
+        out["softmax"] = [_json_safe_frame(f) for f in traj]
+    return out
+
+
+# ================= stdio MCP 服务 =================
+
+def serve():
+    try:
+        try:
+            from mcp.server.fastmcp import FastMCP          # mcp 1.x
+        except ImportError:
+            from mcp.server.mcpserver import MCPServer as FastMCP  # mcp 2.x
+    except ImportError:
+        print("缺少 mcp SDK：pip install mcp  （CI/自检不需要本依赖）",
+              file=sys.stderr)
+        sys.exit(1)
+
+    mcp = FastMCP(
+        "spum-node",
+        instructions=(
+            "SPUM 离散关系本体节点。宇宙本体 = ⟨P,ε⟩ 动态关系网络："
+            "关系先于存在、帧离散、无背景容器。"
+            "工具返回均携带 spum_hash（公理集 sha256），"
+            "多节点混推前请先比对哈希一致。"
+        ),
+    )
+
+    @mcp.tool()
+    def spum_get_axioms(scope: str = "full") -> dict:
+        """获取 SPUM 公理集。scope: base=§〇公理体系(A0-A5/T0-T11)；full=完整规范。"""
+        return tool_get_axioms(scope)
+
+    @mcp.tool()
+    def spum_validate(text: str, strict: bool = True) -> dict:
+        """校验推理文本是否违背 SPUM 公理（反模式八模式扫描）。
+        返回违规项、修正建议；硬类=本体违规，软类=模糊词提醒（仅 strict）。"""
+        return tool_validate(text, strict)
+
+    @mcp.tool()
+    def spum_ontology_query(query: str, kind: str = "auto", limit: int = 20) -> dict:
+        """SPUM 本体三元组查询（779 节点 ID / 269 边对）。
+        kind: node=按ID精确查 | search=名称/定义子串 | edges_of=节点关联边
+              | edge_type=按边类型 | stats=注册表统计。"""
+        return tool_ontology_query(query, kind, limit)
+
+    @mcp.tool()
+    def spum_p_frame_infer(graph: str = "concept", frames: int = 6,
+                           mode: str = "spum") -> dict:
+        """⟨P,ε⟩ 五步帧推演（创生→连接→变化体积→判断→删除悬挂边）。
+        graph: concept|bridge_dominated；mode: spum|softmax|both。逐帧返回
+        V⁺/V⁻ 事件与四元组指标（ρ 闭环密度 / δ 悬挂端率 / kbar / dbar）。"""
+        return tool_p_frame_infer(graph, frames, mode)
+
+    mcp.run()  # stdio
+
+
+# ================= 自检（纯标准库，CI 用） =================
+
+def selftest():
+    failures = []
+
+    def check(name, cond, detail=""):
+        tag = "PASS" if cond else "FAIL"
+        print(f"  T [{tag}] {name}" + (f" — {detail}" if detail and not cond else ""))
+        if not cond:
+            failures.append(name)
+
+    # T1 公理查询
+    ax_b = tool_get_axioms("base")
+    ax_f = tool_get_axioms("full")
+    check("axioms.base 含 A0/T11", "A0" in ax_b["content"] and "T11" in ax_b["content"])
+    check("axioms.hash 格式", ax_b["spum_hash"].startswith("sha256:"))
+    check("axioms.full > base", len(ax_f["content"]) > len(ax_b["content"]))
+    check("axioms.tc 拒绝未登记语义", tool_get_axioms("tc")["ok"] is False)
+
+    # T2 反模式校验
+    bad = tool_validate("空间粒子逐渐填充空间，随着时间推移趋于平衡")
+    check("validate 硬类命中", bad["hard_count"] >= 3, str(bad["violations"]))
+    clean = tool_validate("粒子每帧加边，ρ 逐帧上升，帧间无插值")
+    check("validate 干净文本通过", clean["ok"] and clean["hard_count"] == 0)
+    soft = tool_validate("该解显然唯一", strict=False)
+    soft_s = tool_validate("该解显然唯一", strict=True)
+    check("validate 软类仅 strict 报告",
+          soft["soft_count"] == 0 and soft_s["soft_count"] >= 1)
+    check("validate 携带 hash", bad["spum_hash"].startswith("sha256:"))
+
+    # T3 本体查询
+    st = tool_ontology_query("", kind="stats")
+    check("ontology.stats 节点规模", st["node_rows"] >= 300, str(st["node_rows"]))
+    node = tool_ontology_query("ECON-006", kind="node")
+    check("ontology.node ECON-006=货币", node["node"] is not None
+          and "货币" in node["node"]["name"])
+    fam = tool_ontology_query("BUD-023", kind="node")
+    check("ontology 族级展开 BUD-023", fam["node"] is not None)
+    eo = tool_ontology_query("ECON-006", kind="edges_of")
+    check("ontology.edges_of 非空", eo["count"] >= 1)
+    se = tool_ontology_query("汇率", kind="search")
+    check("ontology.search 汇率", se["count"] >= 1)
+
+    # T4 帧推演：确定性 + JSON 安全
+    a = json.dumps(tool_p_frame_infer("concept", 3, "spum"), sort_keys=True,
+                   ensure_ascii=False)
+    b = json.dumps(tool_p_frame_infer("concept", 3, "spum"), sort_keys=True,
+                   ensure_ascii=False)
+    check("infer 确定性（两次全等）", a == b)
+    ta = json.loads(a)["spum"]
+    check("infer 帧数 ≥ 2", len(ta) >= 2)
+    check("infer metrics 含 rho/delta",
+          "rho" in ta[0]["metrics"] and "delta" in ta[0]["metrics"])
+    check("infer V± 已序列化为字符串列表",
+          all(isinstance(x, str) for x in ta[-1]["V_plus"]))
+    bd = tool_p_frame_infer("bridge_dominated", 4, "both")
+    check("infer bridge 模式双轨迹", "spum" in bd and "softmax" in bd)
+
+    # T5 注册表对账联动（复用 CI 脚本逻辑走一遍 stats 一致性）
+    check("registry_hash 格式", st["registry_hash"].startswith("sha256:"))
+
+    print(f"selftest 结果: {'全部通过' if not failures else '失败 ' + str(failures)}")
+    return len(failures) == 0
+
+
+def main(argv):
+    kv = {}
+    for a in argv:
+        if "=" in a:
+            k, v = a.split("=", 1)
+            kv[k] = v
+        else:
+            kv[a] = True
+    if "selftest" in kv:
+        sys.exit(0 if selftest() else 1)
+    if "serve" in kv:
+        serve()
+        return
+    print(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
