@@ -302,15 +302,27 @@ def _build_mcp():
               file=sys.stderr)
         sys.exit(1)
 
-    mcp = FastMCP(
-        "spum-node",
-        instructions=(
-            "SPUM 离散关系本体节点。宇宙本体 = ⟨P,ε⟩ 动态关系网络："
-            "关系先于存在、帧离散、无背景容器。"
-            "工具返回均携带 spum_hash（公理集 sha256），"
-            "多节点混推前请先比对哈希一致。"
-        ),
-    )
+    try:
+        mcp = FastMCP(
+            "spum-node",
+            instructions=(
+                "SPUM 离散关系本体节点。宇宙本体 = ⟨P,ε⟩ 动态关系网络："
+                "关系先于存在、帧离散、无背景容器。"
+                "工具返回均携带 spum_hash（公理集 sha256），"
+                "多节点混推前请先比对哈希一致。"
+            ),
+            version=SERVER_VERSION,
+        )
+    except TypeError:   # 1.x 旧版不接受 version kwarg
+        mcp = FastMCP(
+            "spum-node",
+            instructions=(
+                "SPUM 离散关系本体节点。宇宙本体 = ⟨P,ε⟩ 动态关系网络："
+                "关系先于存在、帧离散、无背景容器。"
+                "工具返回均携带 spum_hash（公理集 sha256），"
+                "多节点混推前请先比对哈希一致。"
+            ),
+        )
 
     @mcp.tool()
     def spum_get_axioms(scope: str = "full") -> dict:

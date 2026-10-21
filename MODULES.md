@@ -396,6 +396,19 @@ print(result["message"])
 | **已验证** ✅2026-10-13 | 端到端跑通：`T-20261013-001` 写入 12 边（9 canonical + 3 novel），合并后 35 条去重边 |
 | **目标** | 每个 AI 实例在推理结束时自动回写轨迹，`current.snap` 逐帧积累 |
 
+### 6.6 SPUM MCP 节点（LLM 工具服务层 · 2026-10-21 上线）
+
+> **本体是 ⟨P,ε⟩ 网络的对外工具出口**：LLM 通过 MCP 协议发现并调用 SPUM 推理能力。
+> 实现与自检：`engine/openSPUM/src/mcp_server.py`（selftest 18 条 + stdio/HTTP 双烟雾测试，`scripts/smoke_mcp_stdio.py` / `smoke_mcp_http.py`）。
+
+| 项 | 值 |
+|----|----|
+| 工具集 | `spum_get_axioms`（公理+sha256）/ `spum_validate`（反模式八模式扫描）/ `spum_ontology_query`（注册表三元组）/ `spum_p_frame_infer`（帧推演） |
+| 一致性门禁 | 全工具携带 `spum_hash`（公理文件 sha256）+ `registry_hash`——多节点混推前先比对 |
+| 本地 stdio | `python engine/openSPUM/src/mcp_server.py serve`（MCP Inspector / 桌面客户端配置 command 模式） |
+| **已部署节点** | `http://110.40.143.164:8800/mcp`（streamable-http，VPS systemd `spum-mcp.service`，2026-10-21 模式 A 试验上线；HTTPS 域名反代为模式 B 待域名） |
+| CI | selftest 已挂 `.workflow/spum-ci.yml`（12 模块之一），push 自动回归 |
+
 ---
 
 ## 七、加载规则
