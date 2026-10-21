@@ -353,7 +353,7 @@ def _build_mcp():
     return mcp
 
 
-def serve(transport="stdio", host="127.0.0.1", port=8800):
+def serve(transport="stdio", host="127.0.0.1", port=8800, allow_hosts=None):
     mcp = _build_mcp()
     if transport in ("streamable-http", "http"):
         # Streamable HTTP（MCP 2025-03-26+ 规范传输，取代 HTTP+SSE）
@@ -363,9 +363,24 @@ def serve(transport="stdio", host="127.0.0.1", port=8800):
         except ImportError:
             print("HTTP 传输需要 uvicorn：pip install uvicorn", file=sys.stderr)
             sys.exit(1)
-        app = mcp.streamable_http_app()
-        print(f"SPUM MCP 节点 (streamable-http) 监听 http://{host}:{port}/mcp",
-              file=sys.stderr)
+        # DNS rebinding 防护（SDK 默认白名单只含 localhost，公网 Host 会被 421）
+        # allow_hosts: 逗号分隔的额外主机名/IP，每个自动扩展 <h> 与 <h>:* 两条
+        hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*",
+                 str(host), f"{host}:{port}"]
+        for h in (allow_hosts or "").split(","):
+            h = h.strip()
+            if h:
+                hosts += [h, f"{h}:*"]
+        app = None
+        try:
+            from mcp.server.transport_security import TransportSecuritySettings
+            app = mcp.streamable_http_app(transport_security=TransportSecuritySettings(
+                allowed_hosts=hosts))
+        except (ImportError, TypeError):
+            # 旧版 SDK 无传输安全层或无此参数——退回默认调用
+            app = mcp.streamable_http_app()
+        print(f"SPUM MCP 节点 (streamable-http) 监听 http://{host}:{port}/mcp "
+              f"| Host 白名单: {hosts}", file=sys.stderr)
         uvicorn.run(app, host=host, port=port, log_level="warning")
     else:
         mcp.run()  # stdio
@@ -449,7 +464,8 @@ def main(argv):
     if "serve" in kv:
         serve(transport=str(kv.get("transport", "stdio")),
               host=str(kv.get("host", "127.0.0.1")),
-              port=int(kv.get("port", 8800)))
+              port=int(kv.get("port", 8800)),
+              allow_hosts=kv.get("allow_hosts"))
         return
     print(__doc__)
 
