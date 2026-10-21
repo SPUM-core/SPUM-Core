@@ -1,0 +1,33 @@
+version: "1.0"
+name: SPUM CI
+displayName: SPUM 自检（L0 离散推理内核 selftest）
+stages:
+- name: selftest
+  displayName: 自检
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: build@python
+    name: ""
+    displayName: L0 内核 selftest × 2
+    pythonVersion: "3.9"
+    commands:
+    - pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+    - python engine/openSPUM/src/l0/l0_discrete_reasoning.py selftest=1
+    - python engine/openSPUM/src/l0/l0_math_t12.py selftest=1
+    artifacts: []
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  push:
+    branches:
+      include:
+      - master
+  manual: true
+notify: []
+strategy:
+  blocking: true
