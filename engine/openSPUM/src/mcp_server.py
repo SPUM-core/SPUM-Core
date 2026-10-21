@@ -13,8 +13,9 @@
   五形是 水木土金火 S 向量，本节点不暴露 "风统五行" 等未登记语义。
 
 用法（仓库 kv 参数惯例）：
-  python mcp_server.py serve          # 启动 stdio MCP 服务（需 pip install mcp）
-  python mcp_server.py selftest=1     # 纯标准库自检（CI 用，不 import mcp）
+  python mcp_server.py serve                                  # stdio（需 pip install mcp）
+  python mcp_server.py serve transport=streamable-http port=8800   # HTTP 端点 /mcp（需 mcp+uvicorn）
+  python mcp_server.py selftest=1                             # 纯标准库自检（CI 用，不 import mcp）
 """
 import hashlib
 import json
@@ -288,9 +289,9 @@ def tool_p_frame_infer(graph="concept", frames=6, mode="spum", max_steps=None):
     return out
 
 
-# ================= stdio MCP 服务 =================
+# ================= MCP 服务（stdio / streamable-http 双传输） =================
 
-def serve():
+def _build_mcp():
     try:
         try:
             from mcp.server.fastmcp import FastMCP          # mcp 1.x
@@ -337,7 +338,25 @@ def serve():
         V⁺/V⁻ 事件与四元组指标（ρ 闭环密度 / δ 悬挂端率 / kbar / dbar）。"""
         return tool_p_frame_infer(graph, frames, mode)
 
-    mcp.run()  # stdio
+    return mcp
+
+
+def serve(transport="stdio", host="127.0.0.1", port=8800):
+    mcp = _build_mcp()
+    if transport in ("streamable-http", "http"):
+        # Streamable HTTP（MCP 2025-03-26+ 规范传输，取代 HTTP+SSE）
+        # 生产建议：nginx TLS 反代 → 127.0.0.1:port/mcp
+        try:
+            import uvicorn
+        except ImportError:
+            print("HTTP 传输需要 uvicorn：pip install uvicorn", file=sys.stderr)
+            sys.exit(1)
+        app = mcp.streamable_http_app()
+        print(f"SPUM MCP 节点 (streamable-http) 监听 http://{host}:{port}/mcp",
+              file=sys.stderr)
+        uvicorn.run(app, host=host, port=port, log_level="warning")
+    else:
+        mcp.run()  # stdio
 
 
 # ================= 自检（纯标准库，CI 用） =================
@@ -416,7 +435,9 @@ def main(argv):
     if "selftest" in kv:
         sys.exit(0 if selftest() else 1)
     if "serve" in kv:
-        serve()
+        serve(transport=str(kv.get("transport", "stdio")),
+              host=str(kv.get("host", "127.0.0.1")),
+              port=int(kv.get("port", 8800)))
         return
     print(__doc__)
 
