@@ -1,6 +1,6 @@
 version: "1.0"
 name: SPUM CI
-displayName: SPUM 自检（L0 离散推理内核 selftest）
+displayName: SPUM 自检（L0 全模块 selftest + 注册表对账）
 stages:
 - name: selftest
   displayName: 自检
@@ -9,12 +9,22 @@ stages:
   steps:
   - step: build@python
     name: ""
-    displayName: L0 内核 selftest × 2
+    displayName: L0 selftest × 11 + 注册表对账
     pythonVersion: "3.9"
     commands:
     - pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
     - python engine/openSPUM/src/l0/l0_discrete_reasoning.py selftest=1
     - python engine/openSPUM/src/l0/l0_math_t12.py selftest=1
+    - python engine/openSPUM/src/l0/l0_core.py selftest=1
+    - python engine/openSPUM/src/l0/l0_count.py selftest=1
+    - python engine/openSPUM/src/l0/combinatorial_proto.py selftest=1
+    - python engine/openSPUM/src/l0/l0_gpu.py selftest=1
+    - python engine/openSPUM/src/l0/l0_handshake.py selftest=1
+    - python engine/openSPUM/src/l0/l0_locality.py selftest=1
+    - python engine/openSPUM/src/l0/l0_nt1_prime.py selftest=1
+    - python engine/openSPUM/src/l0/l0_nt2_diophantine.py selftest=1
+    - python engine/openSPUM/src/l0/l0_t12_lock.py selftest=1
+    - python scripts/check_registry.py
     artifacts: []
     notify: []
     strategy:

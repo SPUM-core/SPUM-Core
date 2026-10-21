@@ -1,5 +1,9 @@
 # SPUM — 空间粒子宇宙模型
 
+[![star](https://gitee.com/space-particle-universe-model/spum-core/badge/star.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/stargazers)
+[![fork](https://gitee.com/space-particle-universe-model/spum-core/badge/fork.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/fork)
+[![CI](https://img.shields.io/badge/CI-Gitee_Go-informational)](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch) · [流水线运行记录](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch)
+
 > **关系是唯一的本原，空间粒子是关系的化身，宇宙是其持续集中的史诗。没有实体，只有结构；没有定律，只有几何。**
 
 ---
