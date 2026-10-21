@@ -1,0 +1,22 @@
+{
+  "session_id": "S-STEP-20261021-001",
+  "model": "Step-5-Preview",
+  "origin": "审计响应：ECON-023~037 十五节点与 22 条边重注册（v1.7 重写冲掉后修复）+ 儒释道族级登记 + engine 侧同步 + 三处同步硬门禁",
+  "created_at": "2026-10-21T03:34:25.776210+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 5,
+  "trajectories_created": [
+    "T-20261021-001"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N012",
+    "N009",
+    "ECON-001",
+    "ECON-023",
+    "ECON-037"
+  ],
+  "path_depth": 6,
+  "hash": "f6c9245b9bffc7fb"
+}

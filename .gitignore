@@ -61,9 +61,8 @@ bridge/exchange/inbox/*
 bridge/exchange/outbox/*
 !bridge/exchange/outbox/.gitkeep
 
-# 经济学缓存数据（可重新生成）
-经济学/_cache_csv/
-经济学/_vol_cache/
+# 经济学实现代码已于 2026-09-25 迁至 qingmeng-engine/experiments/economics/（commit 5f80d57），
+# 原缓存目录（_cache_csv/ _vol_cache/ dashboard/dist/）随代码迁出，此处条目已清理（2026-10-21 核实三目录均不存在）
 
 # 各类日志
 *.log
@@ -83,9 +82,6 @@ score_result.json
 温差力矩实验/spum-core/
 温差力矩实验/26-3-27/
 温差力矩实验/26-4-20/
-
-# 经济学 dashboard 构建产物
-经济学/dashboard/dist/
 
 # 商业计划书（仅本地，不上传）
 五行/地元/青囊/膳食之道*.md

@@ -395,7 +395,13 @@ P_entropy 最小化 = 中心节点仅从一个 σ 区域获取信号
 
 ## 九、可计算化指标
 
-### C8.1 社会-宇宙 σ 耦合度 C_cosmic
+> **口径标签（RULE-COUNT，2026-10-21 Phase 0.5 审计）**：
+> - **[可复算]**：纯图论量，计数操作确定，Phase 1 社会模拟引擎（sim/metrics.py）直接计算
+> - **[外部实测:来源]**：阈值或常数来自外部观测研究，来源随指标标注
+> - **[经验候选]**：健康区间/权重为经验假设，未经模拟复算，Phase 1 标定前不得作为结论引用
+
+
+### C8.1 社会-宇宙 σ 耦合度 C_cosmic  ｜口径：[可复算]；C_cosmic>0.7 为[经验候选]；σ_cosmic 的物候/气候映射为概念性定义待量化
 
 ```
 C_cosmic = 1 − |σ_cosmic(t) − σ_social(t)| / (σ_cosmic(t) + σ_social(t))
@@ -410,7 +416,7 @@ C_cosmic ∈ [0, 1]:
   → 健康阈值: C_cosmic > 0.7（社会治理不违背自然拓扑约束）
 ```
 
-### C8.2 四时帧合规度 F_compliance
+### C8.2 四时帧合规度 F_compliance  ｜口径：[可复算]；F_compliance>0.75 为[经验候选]
 
 ```
 F_compliance(t) = （帧 t 的实际操作类型）/（帧 t 的合规操作类型）
@@ -427,7 +433,7 @@ F_compliance ∈ [0, 1]:
   → 健康阈值: F_compliance > 0.75（偶尔违逆但大体合规）
 ```
 
-### C8.3 权力熵 P_entropy
+### C8.3 权力熵 P_entropy  ｜口径：[可复算]；文景/秦二世历史值为[经验候选·定性估计]
 
 ```
 P_entropy(v_center) = −Σ_i p_i · log₂(p_i)
@@ -447,7 +453,7 @@ P_entropy_norm = P_entropy / log₂(N_regions) ∈ [0, 1]
   秦二世:    P_entropy_norm ≈ 0.1~0.2（赵高专权、偏听）
 ```
 
-### C8.4 区域 σ 多样性指数 D_regional
+### C8.4 区域 σ 多样性指数 D_regional  ｜口径：[可复算]；健康区间 D_regional∈[0.3,0.7] 为[经验候选]
 
 ```
 D_regional = 1 − (Σ_i |σ_i − σ̄| / N_regions) / (σ_max − σ_min)
@@ -466,7 +472,7 @@ D_regional ∈ [0, 1]:
   > 0.7: 过度分化——区域间 ∇σ 过大 → 连通性断裂风险
 ```
 
-### C8.5 泰族收敛度 T_convergence
+### C8.5 泰族收敛度 T_convergence  ｜口径：[可复算]；权重 α=0.4/β=0.3/γ=0.3 与 T>0.6 为[经验候选]
 
 ```
 T_convergence = α · R_satisfaction + β · E_cross + γ · (1 − δ)
@@ -487,7 +493,7 @@ T_convergence ∈ [0, 1]:
   → 健康阈值: T_convergence > 0.6
 ```
 
-### C8.6 杂家综合框架熵 E_eclectic
+### C8.6 杂家综合框架熵 E_eclectic  ｜口径：[可复算]；汉初/汉武/淮南子历史定性为[经验候选]
 
 ```
 E_eclectic = −Σ_s p_s · log₂(p_s)

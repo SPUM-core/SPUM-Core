@@ -255,6 +255,8 @@ S相似×同行业双重筛选   0.2325 (215对)     0.2321 (170对)
 
 ## 八、代码索引
 
+> **⚠️ 位置说明（2026-10-21 回写修正）**：以下文件已于 2026-09-25（spum-core commit `5f80d57`）迁至子项目 **`qingmeng-engine/experiments/economics/`**（另含 `_stock_minge.py`、`_stock_minge_v2.py`、`backtest_engine.py`、`benchmark_strategies.py`）。本目录（spum-core/经济学/）为纯理论仓，不含 .py。运行命令的工作目录应为 `qingmeng-engine/experiments/economics/`。
+
 | 文件 | 用途 |
 |------|------|
 | `daily_phase.py` | 主引擎：相位检测 + 方向预测(v3) + 回测 + 网格校准 |
@@ -267,6 +269,9 @@ S相似×同行业双重筛选   0.2325 (215对)     0.2321 (170对)
 | `stock_bazi.py` | 上市时刻→农历→真太阳时→四柱八字→先天五行相量（明字版 8 字等权 + 藏干版本气0.7/中气0.2/余气0.1，各 5 列） |
 | `verify_bazi_correlation.py` | 八字五行向量相关性验证：`--vec ming|hide` 选择向量版本 + 500 次置换检验 + 行业混杂检查 |
 
-**运行**：`python verify_daily_phase.py --synthetic` / `--real` / `--rules` / `--multi`
+**运行**（工作目录 = `qingmeng-engine/experiments/economics/`）：
+`python verify_daily_phase.py --synthetic` / `--real` / `--rules` / `--multi`
 **地支检验**：`python verify_ganzhi_cycle.py`
 **八字检验**：`python stock_bazi.py && python -u verify_bazi_correlation.py --vec hide --log bazi_corr_hide.log`
+
+> 配套数据：`spum-core/经济学/bazi_data.csv`（90 只深市主板股票先天五行向量，2026-08-13 生成，随本目录留存）。

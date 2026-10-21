@@ -1,0 +1,23 @@
+# trajectory: T-20261021-001
+# created: 2026-10-21T04:03:59.342606+00:00
+# session: S-DOUB-20261021-001
+# model: Doubao-Phase5-Apps
+# origin: 社会学模块 Phase 5 应用层与分离准入：dashboard健康仪表盘/org_diagnose组织诊断(Power三来源+SOC-010并联通道)/policy_sandbox政策沙盘(现场扫描碎裂拐点不套普适delta_critical)；verify_thresholds健康/病态双族标定H_social五维下限(方向断言3/3)；修复metrics.betweenness无向归一化偏大2x；S1/S2/S3评估技术达标但建议留母体；样例经用户确认用合成演示组织
+# path: SOC-001 → SOC-003 → SOC-004 → SOC-011 → SOC-008 → SOC-009 → SOC-010 → SOC-026 → SOC-027 → SOC-004 → SOC-021 → SOC-010 → SOC-016 → SOC-014 → GT-013 → SOC-001
+# signature: 2af52e2a12ec
+# === edge set ===
+SOC-001 | SOC-003 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-003 | SOC-004 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-004 | SOC-011 | refines | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
+SOC-011 | SOC-008 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-008 | SOC-009 | drives | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
+SOC-009 | SOC-010 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-010 | SOC-026 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-026 | SOC-027 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-027 | SOC-004 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-004 | SOC-021 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-021 | SOC-010 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-010 | SOC-016 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+SOC-016 | SOC-014 | derives_from | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
+SOC-014 | GT-013 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
+GT-013 | SOC-001 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical

@@ -13,14 +13,20 @@
 ```
 经济学/
 ├── README.md                    # 本文件 — 总索引
-├── skill.md                     # SPUM 经济学子网研究范式 Skill（22 节点）
+├── 模块推进计划.md               # 执行总纲（Phase E0~E5，2026-10-21 立）
+├── skill.md                     # SPUM 经济学子网研究范式 Skill（37 节点）
 ├── spum-经济网络.md               #   经济作为交换子图的形式化定义（4 节点）
 ├── spum-货币与价值.md              #   货币=V⁺/V⁻标准化令牌，价值=∇σ信号（3 节点）
 ├── spum-市场与价格.md              #   市场=高连通子图，价格=σ交换比瞬时编码（3 节点）
 ├── spum-供需与分配.md              #   供需=σ缺口 vs σ盈余，分配=σ分布快照（3 节点）
 ├── spum-劳动与资本.md              #   劳动=deg消耗（流量），资本=累积V⁺容量（存量）（3 节点）
 ├── spum-增长与周期.md              #   增长=净V⁺累积，周期=σ阻尼振荡（3 节点）
-└── spum-经济危机.md               #   危机=V⁻级联，重构=σ重置（3 节点）
+├── spum-经济危机.md               #   危机=V⁻级联，重构=σ重置（3 节点）
+├── spum-制度与政策.md              #   制度边=元约束，政策=V⁺/V⁻注入，监管=防火墙（3 节点，2026-10-21）
+├── spum-金融中介.md               #   信贷=内生货币V⁺，利率=跨帧折现率分层（3 节点，2026-10-21）
+├── spum-企业与组织.md              #   企业=内部V⁺替代市场V⁺，交易成本，委托-代理（3 节点，2026-10-21）
+├── spum-信息与博弈.md              #   信息=σ采样，博弈=同帧策略互动，声誉=边历史（3 节点，2026-10-21）
+└── spum-贸易与汇率.md              #   贸易=跨子图交易边，汇率=σ_money交换比，货币层级=子图嵌套（3 节点，2026-10-21）
 ```
 
 ---
@@ -36,10 +42,15 @@
 | [spum-劳动与资本.md](spum-劳动与资本.md) | 劳动=deg消耗（流量）；资本=累积V⁺容量（存量）；工资=deg定价；利息=跨帧折现率 | ECON-014~016 |
 | [spum-增长与周期.md](spum-增长与周期.md) | 增长=净V⁺累积；GDP=交易边权重和；周期=σ阻尼振荡；稳态=拓扑饱和 | ECON-017~019 |
 | [spum-经济危机.md](spum-经济危机.md) | 危机=V⁻级联；系统性风险=全连通无防火墙；σ重构=清除坏边后重建 | ECON-020~022 |
+| [spum-制度与政策.md](spum-制度与政策.md) | 制度边=元约束（产权/契约/准入）；政策=V⁺/V⁻注入（ΔS，META-T7）；监管防火墙=子图隔离边 | ECON-023~025 |
+| [spum-金融中介.md](spum-金融中介.md) | 金融中介=货币边创生子图；信贷=内生货币V⁺；利率=跨帧折现率分层（L0→L1→L2） | ECON-026~028 |
+| [spum-企业与组织.md](spum-企业与组织.md) | 企业=内部V⁺替代市场V⁺的闭合子图；交易成本=市场边开销；委托-代理=内部边不对称deg | ECON-029~031 |
+| [spum-信息与博弈.md](spum-信息与博弈.md) | 信息=σ采样；信息不对称=采样邻域包含；博弈=同帧策略互动；声誉=边历史统计 | ECON-032~034 |
+| [spum-贸易与汇率.md](spum-贸易与汇率.md) | 贸易=跨子图交易边；汇率=σ_money跨子图交换比；国际货币层级=子图嵌套 | ECON-035~037 |
 
 ---
 
-## 22 节点速查表
+## 37 节点速查表
 
 | 节点 ID | 概念 | 一句话定义 | 来源 |
 |---------|------|----------|------|
@@ -65,6 +76,21 @@
 | ECON-020 | 经济危机 | V⁻ 级联——关键节点触发连锁删边 | spum-经济危机.md |
 | ECON-021 | 系统性风险 | 子图全连通——无防火墙隔离 | spum-经济危机.md |
 | ECON-022 | σ 重构 | 危机后清除坏边+重建交易边 | spum-经济危机.md |
+| ECON-023 | 制度边 | 约束交易边可行域的元边——产权/契约/准入三型 | spum-制度与政策.md |
+| ECON-024 | 政策V⁺注入 | 政府子图的定向V⁺/V⁻事件序列（ΔS干预） | spum-制度与政策.md |
+| ECON-025 | 监管防火墙 | 低权重/高成本边——阻断V⁻级联，代价是替代路径减少 | spum-制度与政策.md |
+| ECON-026 | 金融中介 | 高deg+高介数货币边节点簇——期限转换+信贷创生 | spum-金融中介.md |
+| ECON-027 | 信贷创造 | 内生货币V⁺——贷款成对创造资产边+存款货币边 | spum-金融中介.md |
+| ECON-028 | 利率结构 | 跨帧折现率分层L0政策→L1基准→L2信贷 | spum-金融中介.md |
+| ECON-029 | 企业子图 | 内部V⁺替代市场V⁺的闭合区域——C_internal<C_market | spum-企业与组织.md |
+| ECON-030 | 交易成本 | 市场边建立/维护开销——搜索∝L_econ+协商+担保+适应 | spum-企业与组织.md |
+| ECON-031 | 委托-代理 | 内部边不对称deg——治理=采样边+替代路径再注入 | spum-企业与组织.md |
+| ECON-032 | 信息不对称 | 采样邻域包含——买家σ采样⊂卖家；柠檬市场=逆向选择 | spum-信息与博弈.md |
+| ECON-033 | 博弈帧态 | 多子图同帧策略互动——纳什均衡=无单方有利V⁺的帧态 | spum-信息与博弈.md |
+| ECON-034 | 声誉边 | 交易边历史跨帧统计——跨帧信息压缩 | spum-信息与博弈.md |
+| ECON-035 | 跨子图贸易边 | 跨国V⁺/V⁻桥+运输/关税/汇兑附加；比较优势=转化比差异 | spum-贸易与汇率.md |
+| ECON-036 | 汇率 | 两种货币子图的σ_money交换比——ECON-007跨子图投影 | spum-贸易与汇率.md |
+| ECON-037 | 国际货币层级 | 储备⊃区域⊃本国货币子图嵌套——路径依赖锁定 | spum-贸易与汇率.md |
 
 ---
 
@@ -98,24 +124,27 @@
 
 ---
 
-## 股票分析工具（可执行模块）
+## 股票分析工具（代码在子项目 qingmeng-engine）
+
+> **⚠️ 2026-09-25 迁移说明（2026-10-21 回写修正）**：本模块的全部实现代码（18 个 .py + `_lib/`）已于 2026-09-25（spum-core commit `5f80d57`「全量迁出 C 类实现代码」）迁至子项目 **`qingmeng-engine/experiments/economics/`**。spum-core 自此为纯理论仓（.md/.txt/.csv），本目录不含任何 .py——按旧版 README 在本目录运行 `from daily_phase import ...` 必然 ImportError。
+>
+> **使用方式**：进入 `qingmeng-engine/experiments/economics/` 后按下方架构与示例运行；理论依据以本目录七个 `spum-*.md` 为唯一权威。验证结论已按母体反馈协议回流为 **[SPUM_股票预测_关键发现与代码总结.md](SPUM_股票预测_关键发现与代码总结.md)**（v1.2，2026-08-13）。
 
 将 SPUM 五形相位理论应用于 A 股市场，从"价格曲线拟合"转向"实体相位识别"。
-**项目完整总结**：[SPUM_股票预测_关键发现与代码总结.md](SPUM_股票预测_关键发现与代码总结.md)
 
-| 层 | 文件 | 职责 | 依赖 |
+| 层 | 文件（位于 `qingmeng-engine/experiments/economics/`） | 职责 | 依赖 |
 |----|------|------|------|
-| **核心** | [daily_phase.py](daily_phase.py) | ★ 五形相位检测引擎(主交付物) — 自适应百分位+方向预测+网格校准 | numpy, pandas |
-| **验证** | [verify_daily_phase.py](verify_daily_phase.py) | 验证脚本 — 合成语义 8 项 + 真实回测 + 跨股票规则诊断 | akshare |
-| **相位** | [spum_cycle.py](spum_cycle.py) | 五形相位识别 + 耦合链过渡预测 + 股价投影 | industry_mapping.py, numpy |
-| **映射** | [industry_mapping.py](industry_mapping.py) | 行业专属指标→相位映射表（科技/消费/制造/地产） | — |
-| **回测** | [spum_backtest.py](spum_backtest.py) | 历史回测 + 结果分析框架 | daily_phase.py |
-| 数据 | [stock_sigma.py](stock_sigma.py) | σ 振荡器 — 作为市场层参考信号 | akshare |
-| 财务 | [stock_wuxing.py](stock_wuxing.py) | 五形财务分析 — 从财报提取五形向量 S | akshare |
-| 扩展 | [stock_sigma_multi.py](stock_sigma_multi.py) | 多股 G_econ 子图联动 | stock_sigma.py |
-| 执行 | [stock_sigma_trader.py](stock_sigma_trader.py) | 交易信号执行 + 仓位管理 + 风控 | stock_sigma.py |
-| 预测 | [stock_sigma_predictor.py](stock_sigma_predictor.py) | 方向概率预测器 | stock_sigma.py |
-| 调优 | [stock_sigma_optimizer.py](stock_sigma_optimizer.py) | 参数网格搜索 + 历史回测 | stock_sigma.py |
+| **核心** | `daily_phase.py` | ★ 五形相位检测引擎(主交付物) — 自适应百分位+方向预测+网格校准 | numpy, pandas |
+| **验证** | `verify_daily_phase.py` | 验证脚本 — 合成语义 8 项 + 真实回测 + 跨股票规则诊断 | akshare |
+| **相位** | `spum_cycle.py` | 五形相位识别 + 耦合链过渡预测 + 股价投影（季度级，待验证） | industry_mapping.py, numpy |
+| **映射** | `industry_mapping.py` | 行业专属指标→相位映射表（科技/消费/制造/地产） | — |
+| **回测** | `spum_backtest.py` | 历史回测 + 结果分析框架 | daily_phase.py |
+| 数据 | `stock_sigma.py` | σ 振荡器 — 作为市场层参考信号 | akshare |
+| 财务 | `stock_wuxing.py` | 五形财务分析 — 从财报提取五形向量 S | akshare |
+| 扩展 | `stock_sigma_multi.py` | 多股 G_econ 子图联动 | stock_sigma.py |
+| 执行 | `stock_sigma_trader.py` | 交易信号执行 + 仓位管理 + 风控 | stock_sigma.py |
+| 预测 | `stock_sigma_predictor.py` | 方向概率预测器 | stock_sigma.py |
+| 调优 | `stock_sigma_optimizer.py` | 参数网格搜索 + 历史回测 | stock_sigma.py |
 
 **快速使用（推荐 — daily_phase 核心引擎）：**
 
@@ -124,6 +153,7 @@
 > 可用但返回列为 amount 而非 volume。
 
 ```python
+# 工作目录 = qingmeng-engine/experiments/economics/
 from daily_phase import DailyPhaseDetector, backtest, calibrate
 import akshare as ak
 import pandas as pd
@@ -151,6 +181,7 @@ print(best['params'])
 **备用 — spum_cycle 财务相位分析：**
 
 ```python
+# 工作目录 = qingmeng-engine/experiments/economics/
 from spum_cycle import analyze_company, print_cycle_report
 
 ind = ak.stock_financial_analysis_indicator(
@@ -168,14 +199,18 @@ financial data → industry_mapping.py → phase detection → coupling chain �
 
 ## 里程碑
 
+> **执行总纲**：[模块推进计划.md](模块推进计划.md)（2026-10-21 立，Phase E0~E5）。下表版本状态随计划执行滚动更新。
+
 | 版本 | 日期 | 内容 |
 |------|------|------|
 | v1.0 | 2026-06-16 | 22 节点，7 大子领域全部建立 |
 | v1.1 | 2026-07-09 | **股票分析工具**：五形相位识别 + 行业适配映射 + 耦合链过渡预测 |
 | v1.2 | 2026-08-13 | **引擎验证与校准**：合成语义 8/8 通过；修复 percentile 并列极值 bug、earth 公式缺陷；预测规则 v3 数据校准（火亢=动量延续↗、金亢=突破↗、火+水=过热反转↘）；跨股票回测 acc 50.5%，↘ 信号 53.0% 为最强方向 |
-| v1.3 | 计划中 | 与儒释道/社会学模块的跨区交叉边绘制 |
-| v1.4 | 计划中 | 经济政策（货币/财政/产业）的 SPUM 形式化 |
-| v2.0 | 计划中 | 全球经济子图——贸易网络、汇率、国际金融体系 |
+| v1.2.x | 2026-10-21 | **债务清理（计划 Phase E0）**：代码迁出回写（README/股票总结文档改指 qingmeng-engine）、悬空跨模块引用修正、skill.md 版本对齐 |
+| v1.2.1 | 2026-10-21 | **E5 验证闭环**：spum_cycle 行情路径 40/40 结构有效；日线→季度领先性检验阴性（26.7% vs 持续性 78.9%，p=0.62，如实记录）；A 股 σ 分布实测 G=0.7438/HHI≈190（5097 只，2026-10-21）——见 [SPUM_经济学模块_E5验证记录_20261021.md](SPUM_经济学模块_E5验证记录_20261021.md) |
+| v1.3 | ✅ 2026-10-21 | 制度与金融（ECON-023~028）+ 企业与信息（ECON-029~034）+ 跨模块交叉边（计划 Phase E1~E3） |
+| v1.4 | ✅ 2026-10-21 | 经济政策（货币/财政/产业）的 SPUM 形式化——已并入 Phase E1 `spum-制度与政策.md` |
+| v2.0 | ✅ 2026-10-21 | 全球经济子图——贸易网络、汇率、国际金融体系（计划 Phase E4 `spum-贸易与汇率.md`，ECON-035~037） |
 
 ---
 
