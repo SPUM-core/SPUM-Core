@@ -128,7 +128,6 @@ spum-core/
 ├── knowledge-core.md     # 核心知识
 ├── CHEATSHEET.md         # 速查表
 ├── BRIDGE.md             # 青檬引擎桥接契约
-├── NEVBD_引力作为边界效应_论文底稿.md  # 引力边界效应论文底稿
 ├── .trae/                # 规则层（15 Rule）+ Skill 层（12 独立库）
 ├── 宇宙学/                # ⏸️ 局部已验证，投影算子待定义
 │   ├── L0.5_induced_metric.md  # ⟨P, ε⟩ → ℝ³ 内生嵌入
