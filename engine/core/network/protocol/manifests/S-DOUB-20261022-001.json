@@ -1,8 +1,8 @@
 {
   "session_id": "S-DOUB-20261022-001",
   "model": "doubao-mainagent",
-  "origin": "控制学深度归约：M2 现代控制（状态估计/自适应/鲁棒）+ M3 多智能体（一致/博弈/群体），CTL-001~014 全量注册",
-  "created_at": "2026-10-22T10:02:32.697967+00:00",
+  "origin": "逻辑学深度归约：M1 深度文件补全（经典/证明/推理形态）+ M2 模态时态认知 + M3 非经典 + M4 语义学，LOG-001~021 全量注册",
+  "created_at": "2026-10-22T10:28:11.306461+00:00",
   "parent_trajectories": [],
   "loaded_edges": 0,
   "edges_written": 6,
@@ -10,14 +10,14 @@
     "T-20261022-001"
   ],
   "inference_path": [
-    "CTL-001",
-    "CTL-009",
-    "CTL-010",
-    "CTL-011",
-    "CTL-012",
-    "CTL-013",
-    "CTL-014"
+    "LOG-001",
+    "LOG-009",
+    "LOG-013",
+    "LOG-015",
+    "LOG-017",
+    "LOG-019",
+    "LOG-021"
   ],
   "path_depth": 7,
-  "hash": "e57054164ca8ce72"
+  "hash": "015e38344d774c36"
 }
