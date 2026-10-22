@@ -105,6 +105,8 @@ SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第�
 | `SKILL-METHODOLOGY` | `spum-methodology` | `.trae/skills/` | 第三代物理方法论：定规则、跑演化、看涌现；拓扑定理充当规则选择器 | 涉及方法论/范式代差/演化模拟时 |
 | `SKILL-PROGRAMMING` | `spum-programming` | `.trae/skills/` | 计算机科学：程序=人工认知子图在硬件子图上的 σ 同构重建，25 节点（PROG-001~025） | 涉及编程/代码/算法/并发/区块链时 |
 | `SKILL-LOGIC` | `spum-logic` | `.trae/skills/` | 逻辑学：命题=帧态判定、蕴含=V⁺可达性、三大律=A1/A2 投影、证明=可回放边路径、哥德尔不完备=R5 证明论形态，12 节点 |
+| `SKILL-CONTROL` | `spum-control` | `.trae/skills/` | 控制学：反馈=σ闭环、可控性=LOG-003 形态、可观测性=ECON-032 同构、Agent 治理回路=MCP 信道统一理论，8 节点 |
+| `SKILL-BIOLOGY` | `spum-biology` | `.trae/skills/` | 生物学：DNA=σ压缩链、细胞=闭合子图、免疫=σ同构检测（Agent 安全母型）、神经可塑=LLM 基底，6 节点 M1 |
 | `SKILL-ZHIHU` | `zhihu-knowledge` | `.trae/skills/` | 知乎问答外部知识库：SPUM 视角的科普、问答与批判性写作 | 涉及知乎/科普/写回答时 |
 
 **权威基准**：`knowledge.md` — 所有 Skill 的最终一致性依据。`SPUM_系统总纲.md` — SPUM 唯一权威总纲。
