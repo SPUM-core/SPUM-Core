@@ -124,39 +124,39 @@ docs/逻辑树.md | network/nodes.txt, network/edges.txt | 仓库概念架构层
 # ══════════════════════════════════════════════════════════
 # 层级 5.5：L1.5 五形诊断语义层
 # ══════════════════════════════════════════════════════════
-五行/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 五形 Skill——图论→语义诊断
-五行/README.md | 五行/skill.md | 五形总索引
-五行/spum-黄帝内经.md | 五行/skill.md | 中医 7 经典
-五行/spum-伤寒论.md | 五行/skill.md
-五行/spum-金匮要略.md | 五行/skill.md
-五行/spum-神农本草经.md | 五行/skill.md
-五行/spum-难经.md | 五行/skill.md
-五行/spum-针灸甲乙经.md | 五行/skill.md
-五行/spum-温病条辨.md | 五行/skill.md
-五行/spum-葬书.md | 五行/skill.md | 风水 2 经典
-五行/spum-阳宅三要.md | 五行/skill.md
-五行/spum-周易.md | 五行/skill.md | 易学
-五行/spum-奇门遁甲.md | 五行/skill.md | 时空
+东方象数/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 五形 Skill——图论→语义诊断
+东方象数/README.md | 东方象数/skill.md | 五形总索引
+东方象数/spum-黄帝内经.md | 东方象数/skill.md | 中医 7 经典
+东方象数/spum-伤寒论.md | 东方象数/skill.md
+东方象数/spum-金匮要略.md | 东方象数/skill.md
+东方象数/spum-神农本草经.md | 东方象数/skill.md
+东方象数/spum-难经.md | 东方象数/skill.md
+东方象数/spum-针灸甲乙经.md | 东方象数/skill.md
+东方象数/spum-温病条辨.md | 东方象数/skill.md
+东方象数/spum-葬书.md | 东方象数/skill.md | 风水 2 经典
+东方象数/spum-阳宅三要.md | 东方象数/skill.md
+东方象数/spum-周易.md | 东方象数/skill.md | 易学
+东方象数/spum-奇门遁甲.md | 东方象数/skill.md | 时空
 
 # ══════════════════════════════════════════════════════════
 # 层级 6：L2 经典知识 SPUM 重构
 # ══════════════════════════════════════════════════════════
-儒释道哲学/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 儒释道哲学入口
-儒释道哲学/README.md | 儒释道哲学/skill.md
-儒释道哲学/spum-道德经.md | 儒释道哲学/skill.md | 道家
-儒释道哲学/spum-庄子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-列子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-楞严经.md | 儒释道哲学/skill.md | 佛家
-儒释道哲学/spum-心经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-金刚经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-华严经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-坛经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-法华经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-论语.md | 儒释道哲学/skill.md | 儒家
-儒释道哲学/spum-中庸.md | 儒释道哲学/skill.md
-儒释道哲学/spum-大学.md | 儒释道哲学/skill.md
-儒释道哲学/spum-孟子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-秘密.md | 儒释道哲学/skill.md | 现代
+哲学/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 儒释道哲学入口
+哲学/README.md | 哲学/skill.md
+哲学/spum-道德经.md | 哲学/skill.md | 道家
+哲学/spum-庄子.md | 哲学/skill.md
+哲学/spum-列子.md | 哲学/skill.md
+哲学/spum-楞严经.md | 哲学/skill.md | 佛家
+哲学/spum-心经.md | 哲学/skill.md
+哲学/spum-金刚经.md | 哲学/skill.md
+哲学/spum-华严经.md | 哲学/skill.md
+哲学/spum-坛经.md | 哲学/skill.md
+哲学/spum-法华经.md | 哲学/skill.md
+哲学/spum-论语.md | 哲学/skill.md | 儒家
+哲学/spum-中庸.md | 哲学/skill.md
+哲学/spum-大学.md | 哲学/skill.md
+哲学/spum-孟子.md | 哲学/skill.md
+哲学/spum-秘密.md | 哲学/skill.md | 现代
 
 # ══════════════════════════════════════════════════════════
 # 层级 7：代码与实证

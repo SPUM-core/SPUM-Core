@@ -2,8 +2,8 @@
 
 > **工作名**：SPUM 专属语言（未定名，设计定型后命名）
 > **版本**：v0.2（草案；新增晶子密度 ρ_κ：词法层 §3.2、语义层 §5.2）
-> **层级定位**：L0 元层——所有领域文档（物理学/社会学/经济学/语言学/数学/五行/儒释道）翻译与一致性判断的统一参考手册
-> **权威基准**：[spum-core.md](.trae/rules/spum-core.md)（第一公理/帧/拓扑守恒）、[spum-图论公理.md](图论/spum-图论公理.md)（GT-001~005）、[spum-图论指标.md](图论/spum-图论指标.md)（δ/Δμ/d_topo/σ）、[spum-五形完备性.md](五行/spum-五形完备性.md)（S 向量语义基）、[spum-数学公理.md](数学/spum-数学公理.md)（加减=V⁺/V⁻）
+> **层级定位**：L0 元层——所有领域文档（物理学/社会学/经济学/语言学/数学/东方象数/儒释道）翻译与一致性判断的统一参考手册
+> **权威基准**：[spum-core.md](.trae/rules/spum-core.md)（第一公理/帧/拓扑守恒）、[spum-图论公理.md](图论/spum-图论公理.md)（GT-001~005）、[spum-图论指标.md](图论/spum-图论指标.md)（δ/Δμ/d_topo/σ）、[spum-五形完备性.md](东方象数/spum-五形完备性.md)（S 向量语义基）、[spum-数学公理.md](数学/spum-数学公理.md)（加减=V⁺/V⁻）
 > **本文件是语言规范，不是理论正文**——理论推导见上述权威文件；此处只定义语言的词法、句法、语义、语用。
 
 ---
@@ -190,7 +190,7 @@ SPUM 专属语言的目标：**每个词都能回溯到 ⟨P, ε⟩，每个句�
 | 操作方向 | V⁺/V⁻ 净差（阴阳）：局域净创生/净湮灭的符号与幅度 | L0 句法方向 |
 | 场方向 | ∇σ（火形）：高 σ（热区）→ 低 σ（冷区）的定向输送 | L1.5 语义方向 |
 
-操作方向是"发生了什么"，场方向是"往哪里流"——前者是句法的，后者是语义的。五形完备性的无火证人证明：四形统计量相同、仅 ∇σ 不同的两图，同规则演化轨迹分岔（[spum-五形完备性.md](五行/spum-五形完备性.md) §5.1）——场方向不可由结构推出。
+操作方向是"发生了什么"，场方向是"往哪里流"——前者是句法的，后者是语义的。五形完备性的无火证人证明：四形统计量相同、仅 ∇σ 不同的两图，同规则演化轨迹分岔（[spum-五形完备性.md](东方象数/spum-五形完备性.md) §5.1）——场方向不可由结构推出。
 
 > **v0.2 补充**：∇ρ_κ（晶子密度梯度，§3.2）是与 ∇σ 同构的离散梯度，同为**场方向**语义的载体，但方向语义不同：∇σ 规定密度流向（高 σ → 低 σ），∇ρ_κ 定位集中源（指向晶子富集区）。二者不可互相归约（源集合不同：σ 的源是整体边分布，ρ_κ 的源是饱和节点子集）。
 
@@ -243,7 +243,7 @@ SPUM 专属语言的目标：**每个词都能回溯到 ⟨P, ε⟩，每个句�
 1. **可还原**——每个引入的术语都能沿归约链回溯到 ⟨P, ε⟩
 2. **无污染**——不含禁用词黑名单中的任何表达
 3. **帧内可判定**——翻译后的命题在单帧内可检验
-4. **跨模块一致**——同一概念在不同领域的翻译使用同一词法（如"火"在物理/五行/中医中都是 ∇σ 方向语义）
+4. **跨模块一致**——同一概念在不同领域的翻译使用同一词法（如"火"在物理/东方象数/中医中都是 ∇σ 方向语义）
 
 ---
 
@@ -268,8 +268,8 @@ SPUM 专属语言的目标：**每个词都能回溯到 ⟨P, ε⟩，每个句�
 | DanglingDetector（悬挂端检测） | ✅ 已实现 | [src/spum_graph/dangling.py](src/spum_graph/dangling.py) |
 | HandshakingVerifier（握手引理验证） | ✅ 已实现 | [src/spum_graph/handshaking.py](src/spum_graph/handshaking.py) |
 | FrameProtocol（帧序列管理） | ✅ 已实现 | [src/core/frame.py](src/core/frame.py) |
-| 五形完备性验证 | ✅ 已实现 | [五行/verify_wuxing_completeness.py](五行/verify_wuxing_completeness.py) |
-| 无火证人轨迹分岔验证 | ✅ 已实现 | [五行/verify_fire_witness.py](五行/verify_fire_witness.py) |
+| 五形完备性验证 | ✅ 已实现 | [东方象数/verify_wuxing_completeness.py](东方象数/verify_wuxing_completeness.py) |
+| 无火证人轨迹分岔验证 | ✅ 已实现 | [东方象数/verify_fire_witness.py](东方象数/verify_fire_witness.py) |
 | OpenSPUM（晶子/永恒粒子/壳层） | ✅ 已实现 | [openSPUM/](openSPUM/) |
 | 形式文法（BNF/EBNF 生成规则） | ⬜ 未实现 | 未来工作 |
 
@@ -282,9 +282,9 @@ SPUM 专属语言的目标：**每个词都能回溯到 ⟨P, ε⟩，每个句�
 | 二、本体层 | [spum-core.md](.trae/rules/spum-core.md) §1、[spum-图论公理.md](图论/spum-图论公理.md) 公理 1 |
 | 三、词法层 | [spum-root-nodes.md](.trae/rules/spum-root-nodes.md)（R1-R9）、[spum-图论指标.md](图论/spum-图论指标.md) |
 | 四、句法层 | [spum-图论公理.md](图论/spum-图论公理.md) 公理 1-5、[spum-evolution.md](.trae/rules/spum-evolution.md) §2 |
-| 五、语义层 | [spum-core.md](.trae/rules/spum-core.md) §3、[spum-五形完备性.md](五行/spum-五形完备性.md) |
-| 六、语用层 | [五行/skill.md](五行/skill.md) §1.3、各领域 skill |
-| 七、能力边界 | [spum-五形完备性.md](五行/spum-五形完备性.md) §1.1、§六 |
+| 五、语义层 | [spum-core.md](.trae/rules/spum-core.md) §3、[spum-五形完备性.md](东方象数/spum-五形完备性.md) |
+| 六、语用层 | [东方象数/skill.md](东方象数/skill.md) §1.3、各领域 skill |
+| 七、能力边界 | [spum-五形完备性.md](东方象数/spum-五形完备性.md) §1.1、§六 |
 
 ---
 

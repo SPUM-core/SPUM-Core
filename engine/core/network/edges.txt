@@ -160,7 +160,7 @@ N022 | GEO-037 | derives_from | 图论→几何桥：δ/σ/Δμ 在 Finsler 下�
 COSM-003 | GEO-035 | derives_from | σ红移是 GEO-030 红移累积读数（z ∝ Σ(σ−σ₀)/σ₀）的观测侧；把 L0.5 诱导度量从 Riemannian 升级为 Randers
 
 # ── 编程学模块 (PROG) — 程序子图桥接边 ─────────────────────
-# 唯一定义源：编程学/ 目录。注册：network/module_nodes.txt PROG-001~045（v1.7：补登 PROG-026~037，新增 PROG-038~045 测试与形式验证子领域）
+# 唯一定义源：计算机科学/ 目录。注册：network/module_nodes.txt PROG-001~045（v1.7：补登 PROG-026~037，新增 PROG-038~045 测试与形式验证子领域）
 N005 | PROG-001 | explains | G_prog是⟨P,ε⟩在"程序子图"语义下的实例化：代码=人工概念子图，运行=硬件子图σ同构重建
 N009 | PROG-002 | refines | 编程V⁺/V⁻：赋值=状态边权更新；对象创建=V⁺；GC回收=V⁻；函数调用=子图同构映射
 N020 | PROG-003 | refines | σ_prog=程序密度=指令数/控制流边数
@@ -536,9 +536,28 @@ N020 | ECON-036 | refines | 汇率=同一资源在两种货币子图中的价格
 N011 | ECON-037 | refines | 国际货币层级=制度边授权的子图嵌套——储备⊃区域⊃本国，顶层地位=路径依赖锁定
 
 # ===== C3 补注册：编程学 skill.md §边界声明的 5 条跨模块边（2026-10-21 审计后补齐）=====
-# 来源：编程学/skill.md 与相邻模块边界表（LING-011 句法 / MATH-016 函子 / GT-001 连接优先 / GT-017 FrameGraph / SOC-022 技术变迁）
+# 来源：计算机科学/skill.md 与相邻模块边界表（LING-011 句法 / MATH-016 函子 / GT-001 连接优先 / GT-017 FrameGraph / SOC-022 技术变迁）
 LING-011 | PROG-001 | explains | 句法=图→序列编码——源码层（L2）是 G_prog 的线性编码，句法规则即编码协议
 MATH-016 | PROG-021 | explains | 范畴论函子=API 映射——模块边界σ契约的数学形态：对象↔对象、态射↔调用
 GT-001 | PROG-005 | explains | 连接优先属性——变量=边集非预设属性：赋值事件凝结σ锚点，非容器先存
 GT-017 | PROG-001 | refines | FrameGraph=程序运行时模型——G_prog 的 L1 运行态层帧快照形式化
 SOC-022 | PROG-002 | explains | 技术变迁=新V⁺操作符——编程V⁺/V⁻原语的更新驱动度数分布重构
+
+# ===== v1.9 硬件归约边（PROG-046~052，2026-10-22）=====
+N005 | PROG-046 | refines | 硬件子图=G_prog 的 L0 层物理实例化——PROG-001 三层栈的底层展开
+N012 | PROG-047 | refines | CPU 时钟=帧钟 τ 的物理实现——指令周期即离散帧
+N020 | PROG-048 | refines | 存储层级=σ 梯度的硬件投影——离核心越远 deg 越低
+N012 | PROG-049 | refines | 中断=帧边界的异步 V⁻ 插入
+N009 | PROG-050 | refines | ISA=V⁺/V⁻ 原子操作符集的固化
+N012 | PROG-051 | refines | 多核=多帧并行硬件实例；MESI=σ 同构对齐
+N013 | PROG-052 | refines | 硬件不完美定理=超频/亚稳态/功耗墙的拓扑必然
+
+# ===== v1.9 西方哲学边（PHIL-001~008，2026-10-22）=====
+N001 | PHIL-001 | explains | 存在之问的关系化反转——巴门尼德之"一"被 A0 拆解为关系确认
+N012 | PHIL-002 | explains | 流变=帧演化的哲学表述
+N001 | PHIL-003 | explains | 实体论被关系本体论反转的对照锚点
+N012 | PHIL-004 | explains | 单子=κ-particle 哲学先声；预定和谐=T0 全局同步
+N020 | PHIL-005 | explains | 先验形式=L1 认知投影（π 降级的哲学框架）
+LING-001 | PHIL-006 | explains | 语言界限=认知子图间信号协议的哲学表述
+N012 | PHIL-007 | explains | 过程哲学=帧事件本体论的西方先声
+N001 | PHIL-008 | explains | 结构实在论=关系第一性的当代对应

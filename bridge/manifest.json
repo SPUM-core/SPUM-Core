@@ -105,7 +105,7 @@
     },
     {
       "id": "spum-compression-theory-wuxing",
-      "path": "五行/spum-五形完备性.md",
+      "path": "东方象数/spum-五形完备性.md",
       "kind": "doc",
       "purpose": "SPUM_COMPRESSION.md v0.2 定理源1：五形完备性（覆盖性+语义独立性=恰好五个）",
       "consumed_by": [
@@ -132,7 +132,7 @@
     },
     {
       "id": "qingnang-theory-renyuan",
-      "path": "五行/人元/",
+      "path": "东方象数/人元/",
       "kind": "doc",
       "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：中医经典 SPUM 归约 22 篇 + 面相映射 4 + 脉诊算法理论 2",
       "consumed_by": [
@@ -141,7 +141,7 @@
     },
     {
       "id": "qingnang-theory-diyuan",
-      "path": "五行/地元/",
+      "path": "东方象数/地元/",
       "kind": "doc",
       "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：风水子网理论 9 篇 + README + 青囊经典 3",
       "consumed_by": [
@@ -150,7 +150,7 @@
     },
     {
       "id": "qingnang-theory-tianyuan",
-      "path": "五行/天元/",
+      "path": "东方象数/天元/",
       "kind": "doc",
       "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：易学/天元/围棋/梅花易数 64 卦",
       "consumed_by": [
@@ -159,7 +159,7 @@
     },
     {
       "id": "qingnang-theory-medical",
-      "path": "五行/医学/",
+      "path": "东方象数/医学/",
       "kind": "doc",
       "purpose": "归约自 qingnang（2026-09-25 上收，源保留）：医学知识库去重后 5 篇",
       "consumed_by": [
@@ -168,7 +168,7 @@
     },
     {
       "id": "spum-programming-quickref",
-      "path": "编程学/编程速查.md",
+      "path": "计算机科学/编程速查.md",
       "kind": "doc",
       "purpose": "SPUM 编程学速查卡（Single-Shot ~100 行）——任何编程/代码/算法/并发/Bug 任务必须加载",
       "consumed_by": [
@@ -180,7 +180,7 @@
     },
     {
       "id": "spum-programming-skill",
-      "path": "编程学/skill.md",
+      "path": "计算机科学/skill.md",
       "kind": "doc",
       "purpose": "SPUM 编程学完整研究范式（深度推导时升级加载）",
       "consumed_by": [
@@ -192,7 +192,7 @@
     },
     {
       "id": "spum-programming-iteration-protocol",
-      "path": "编程学/迭代协议.md",
+      "path": "计算机科学/迭代协议.md",
       "kind": "doc",
       "purpose": "编程经验回写接口——消费端按五步管线（采集→归约→节点化→注册→索引）回写 spum-core",
       "consumed_by": [
@@ -237,7 +237,7 @@
     "ack_required": true,
     "sla_hours": 168,
     "adjudication_protocol": "上报→受理→裁定→下发",
-    "programming_iteration_protocol": "按 编程学/迭代协议.md 五步管线（采集→归约→节点化→注册→索引），消费端每产生一条 ITER-XXX 即回写"
+    "programming_iteration_protocol": "按 计算机科学/迭代协议.md 五步管线（采集→归约→节点化→注册→索引），消费端每产生一条 ITER-XXX 即回写"
   },
   "constraints": [
     "禁止 import 对侧代码包（qingmeng_engine / qingmeng / qingnang），跨仓只经交换目录",

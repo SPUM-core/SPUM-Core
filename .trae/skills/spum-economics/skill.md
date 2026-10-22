@@ -229,5 +229,5 @@ ECON-035 跨子图贸易边（跨国 V⁺/V⁻ 桥 + 运输/关税/汇兑附加�
 | 经济概念速查 | `AGENT.md` + `spum-core` + 本 skill + 对应 spum-经济*.md |
 | 经济理论分析 | `AGENT.md` + `spum-core` + 本 skill + `spum-经济网络.md` + 相关子文件 |
 | 经济政策评估 | `AGENT.md` + 本 skill + `spum-增长与周期.md` + `spum-经济危机.md` |
-| 跨学科研究 | `AGENT.md` + 本 skill + `社会学/skill.md` + `儒释道哲学/skill.md` |
+| 跨学科研究 | `AGENT.md` + 本 skill + `社会学/skill.md` + `哲学/skill.md` |
 | 完整经济分析 | `AGENT.md` + `spum-core` + `spum-reasoning` + 本 skill + 全部 spum-经济*.md |

@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 QUIET = "--quiet" in sys.argv
 
 NODE_RE = re.compile(r"^([A-Z]+-\d+(?:~\d+)?)\s*\|")
-EDGE_RE = re.compile(r"^([A-Za-z]+-\d+)\s*\|\s*([A-Za-z]+-\d+)\s*\|")
+# 端点 ID 两种形态：带连字符（PROG-001/LING-013/PHIL-001）与 N 空间（N001~N022，无连字符）
+EDGE_RE = re.compile(r"^([A-Za-z]+-\d+|N\d+)\s*\|\s*([A-Za-z]+-\d+|N\d+)\s*\|")
 RANGE_RE = re.compile(r"^([A-Z]+)-(\d+)~(\d+)$")
 
 
@@ -75,6 +76,19 @@ def parse_edges(lines):
         if m:
             pairs.append((m.group(1), m.group(2)))
     return pairs
+
+
+def _load_nspace():
+    """N 空间根节点（network/nodes.txt，N001~N022）——悬空检查的合法端点。"""
+    ids = set()
+    p = ROOT / "network/nodes.txt"
+    if not p.exists():
+        return ids
+    for ln in p.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^(N\d+)\s*\|", ln.strip())
+        if m:
+            ids.add(m.group(1))
+    return ids
 
 
 def main():
@@ -126,7 +140,7 @@ def main():
           f"{'一致' if not diff_r and not diff_e else '不一致'}")
 
     # —— 5. 悬空引用（警告） ——
-    registered = root_ids
+    registered = root_ids | _load_nspace()
     dangling = [(f, t) for (f, t) in root_edges if f not in registered or t not in registered]
     if dangling:
         warnings += len(dangling)

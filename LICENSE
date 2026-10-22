@@ -11,7 +11,7 @@
 - 仓库根目录：`knowledge.md`、`knowledge-core.md`、`AGENT.md`、`SPUM2610.md`、`SPUM2611.md`、`SPUM_系统总纲.md`、`README.md`、`MODULES.md`、`repo.json`
 - 规则文件：`.trae/rules/` 目录下全部 `.md` 文件
 - 知识图谱：`network/` 目录下全部文件
-- 领域文档：`物理学/`、`数学/`、`图论/`、`社会学/`、`经济学/`、`语言学/`、`五行/`、`儒释道哲学/`、`宇宙学/`、`青囊管家/` 目录下全部 `.md` 文件
+- 领域文档：`物理学/`、`数学/`、`图论/`、`社会学/`、`经济学/`、`语言学/`、`东方象数/`、`哲学/`、`宇宙学/`、`青囊管家/` 目录下全部 `.md` 文件
 - 专题文档：`docs/` 目录下全部 `.md` 文件
 - 配置：`.trae/config.json`
 
@@ -100,7 +100,7 @@ spum-core 是**纯理论仓库**。以下实现代码已于 2026-09-25 全部分
 | TopoEngine + Bridge | （不在此仓，原在 qingmeng-engine） | `qingmeng-engine/qingmeng_engine/spum/` | Apache 2.0 + CC BY-NC-ND |
 | 青囊产品代码 + 病历 | （不在此仓） | `spum_qingnang/` | 闭源专有协议 |
 
-✅ spum-core 现在仅含理论文档（.md / .txt / .csv）和 2 个五行验证脚本（CC BY-SA 4.0）。
+✅ spum-core 现在仅含理论文档（.md / .txt / .csv）和 2 个象数验证脚本（CC BY-SA 4.0）。
 ### 3.4 兜底规则
 
 **未明确列入第一节（CC BY-SA）、第二节（MIT）或第三节（闭源排除）的文件**，按以下优先级确定协议：

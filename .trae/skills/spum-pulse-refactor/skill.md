@@ -112,7 +112,7 @@ python syndrome_decoder.py    # 必须：见 Step 2 自测矩阵
 
 改完代码必须同步：
 
-1. **迭代协议**：`spum-core/编程学/迭代协议.md`
+1. **迭代协议**：`spum-core/计算机科学/迭代协议.md`
    - 新增 ITER-N 条目（编号自增）
    - 表格 + 完整归约卡片（SPUM 节点链接）
 

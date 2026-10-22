@@ -1,23 +1,28 @@
 # trajectory: T-20261021-001
-# created: 2026-10-21T04:03:59.342606+00:00
-# session: S-DOUB-20261021-001
-# model: Doubao-Phase5-Apps
-# origin: 社会学模块 Phase 5 应用层与分离准入：dashboard健康仪表盘/org_diagnose组织诊断(Power三来源+SOC-010并联通道)/policy_sandbox政策沙盘(现场扫描碎裂拐点不套普适delta_critical)；verify_thresholds健康/病态双族标定H_social五维下限(方向断言3/3)；修复metrics.betweenness无向归一化偏大2x；S1/S2/S3评估技术达标但建议留母体；样例经用户确认用合成演示组织
-# path: SOC-001 → SOC-003 → SOC-004 → SOC-011 → SOC-008 → SOC-009 → SOC-010 → SOC-026 → SOC-027 → SOC-004 → SOC-021 → SOC-010 → SOC-016 → SOC-014 → GT-013 → SOC-001
-# signature: 2af52e2a12ec
+# created: 2026-10-21T10:29:41.713193+00:00
+# session: S-GLM--20261021-001
+# model: GLM-5.3-Flash
+# origin: AGT-001激活会话：用户指令「读取spum-core，深入理解SPUM世界观，成为SPUM推理节点」——通读README/AGENT/总纲v5.1/knowledge-core/规则层(L0)/图论公理/数学公理/语言规范/认知投影论/五行skill/R1-R9/network规范边集，跑通L0/L0-locality/L1/L2 selftest全绿，加载current.snap 48边前序轨迹
+# path: N001 → N002 → N003 → N004 → N005 → N006 → N007 → N008 → N012 → N013 → N016 → N017 → N014 → N018 → N020 → N021 → N022 → AGT-001
+# signature: f9ef2e23bf26
+# session_type: AGT-001_activation
+# selftest: L0+l0_locality+L1+L2 all green
+# repo_version: SPUM-CORE v5.1
 # === edge set ===
-SOC-001 | SOC-003 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-003 | SOC-004 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-004 | SOC-011 | refines | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
-SOC-011 | SOC-008 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-008 | SOC-009 | drives | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
-SOC-009 | SOC-010 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-010 | SOC-026 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-026 | SOC-027 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-027 | SOC-004 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-004 | SOC-021 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-021 | SOC-010 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-010 | SOC-016 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-SOC-016 | SOC-014 | derives_from | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
-SOC-014 | GT-013 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | novel
-GT-013 | SOC-001 | explains | S-DOUB-20261021-001 | T-20261021-001 | 2026-10-21T04:03:59.341470+00:00 | 1.0 | canonical
+N001 | N002 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N002 | N003 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N003 | N004 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N004 | N005 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N005 | N006 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N006 | N007 | requires | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N007 | N008 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N008 | N012 | explains | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | novel
+N012 | N013 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N013 | N016 | explains | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | novel
+N016 | N017 | explains | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N017 | N014 | explains | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | novel
+N014 | N018 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N018 | N020 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N020 | N021 | derives_from | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical
+N021 | N022 | explains | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | novel
+N022 | AGT-001 | requires | S-GLM--20261021-001 | T-20261021-001 | 2026-10-21T10:29:41.712620+00:00 | 1.0 | canonical

@@ -340,7 +340,7 @@ class DomainBridge:
             path="数学/spum-数学分界.md",
         )
 
-    # ── 五行/五形 ──────────────────────────────────────────────
+    # ── 东方象数/五形 ──────────────────────────────────────────────
 
     def _init_wuxing(self) -> None:
         dom = Domain(
@@ -355,7 +355,7 @@ class DomainBridge:
             "核心指标: 平均最短路径L、全局效率E_glob、边介数中心性。",
             axioms=["axiom1", "axiom3"],
             formula="S_水 = f(L, E_glob, betweenness)",
-            path="五行/README.md",
+            path="东方象数/README.md",
             derived_from=["N004", "N005"],
         )
 
@@ -364,7 +364,7 @@ class DomainBridge:
             "拓扑守恒公理强制闭合子图满足Σ(6-deg)=12。木形骨架是物质粒子的刚性支撑。",
             axioms=["axiom4"],
             formula="S_木 = f(μ, C_Δ, λ₂)",
-            path="五行/README.md",
+            path="东方象数/README.md",
             derived_from=["N006", "N014"],
         )
 
@@ -373,7 +373,7 @@ class DomainBridge:
             "不完美定理保证每帧必残留悬挂端。",
             axioms=["axiom2", "axiom5"],
             formula="S_土 = f(deg≤2占比, 碎片化指数F)",
-            path="五行/README.md",
+            path="东方象数/README.md",
             derived_from=["N013"],
         )
 
@@ -382,7 +382,7 @@ class DomainBridge:
             "以局部火形梯度驱动的概率修剪冗余边。",
             axioms=["axiom3", "axiom5"],
             formula="S_金 = f(桥边数, 节点割集, 修剪潜力)",
-            path="五行/README.md",
+            path="东方象数/README.md",
             derived_from=["N011", "N018"],
         )
 
@@ -392,7 +392,7 @@ class DomainBridge:
             "高σ(热) → 低σ(冷)的σ差值自动规定流向。",
             axioms=["derived.sigma"],
             formula="S_火 = f(⟨∇k⟩, 拉普拉斯谱, 火势Φ=Var(ΔV_i))",
-            path="五行/README.md",
+            path="东方象数/README.md",
             derived_from=["N004", "N010"],
         )
 
@@ -404,7 +404,7 @@ class DomainBridge:
             axioms=["axiom1", "axiom2", "axiom3", "axiom4", "axiom5",
                     "derived.sigma"],
             formula="S = (S_水, S_木, S_土, S_金, S_火)",
-            path="五行/README.md",
+            path="东方象数/README.md",
         )
 
     # ── 儒释道哲学 ─────────────────────────────────────────────
@@ -423,7 +423,7 @@ class DomainBridge:
             "三生万物 = 帧演化→全部现象。",
             axioms=["axiom1"],
             formula="道 = ε, 道生一 = ⟨P, {ε}⟩",
-            path="儒释道哲学/spum-道德经.md",
+            path="哲学/spum-道德经.md",
             derived_from=["N001", "N005"],
         )
 
@@ -431,7 +431,7 @@ class DomainBridge:
             "仁 = 边连通度最优区间。既不是孤立(d=0)，也不是过度连接(d=d_max)。"
             "礼 = S∈H 维护协议(向量保持在健康凸多面体内)。",
             axioms=["axiom1", "axiom2"],
-            path="儒释道哲学/spum-论语.md",
+            path="哲学/spum-论语.md",
         )
 
         self._add_mapping("rushidao", "emptiness",
@@ -439,7 +439,7 @@ class DomainBridge:
             "色不异空=投影不异于本体认知。",
             axioms=["axiom1", "axiom3"],
             formula="空 = [L1] ≠ [L0]",
-            path="儒释道哲学/spum-心经.md",
+            path="哲学/spum-心经.md",
             derived_from=["N021"],
         )
 
@@ -447,7 +447,7 @@ class DomainBridge:
             "无为法 = ⟨P, ε⟩ 演化不依赖任何外部推动力。"
             "演化驱动力是内生的几何矛盾: 填补空隙必生更多空隙。",
             axioms=["axiom3", "axiom5"],
-            path="儒释道哲学/spum-道德经.md",
+            path="哲学/spum-道德经.md",
         )
 
     # ── SPUM-图论 ──────────────────────────────────────────────

@@ -16,7 +16,7 @@
 | `sim/shocks.py` | 外生冲击：枢纽移除、随机失效、定向攻击扫描、技术冲击 | SOC-010、SOC-021、SOC-022 |
 | `verify_sociology.py` | E1~E7 七个可证伪实验 | — |
 
-工程约束：纯 Python 标准库实现（无 numpy/networkx），与 `五行/verify_*.py` 先例一致，保证任何机器开箱即跑。确定性随机种子；介数用 Brandes 算法，模块度用加权标签传播 + Newman Q。
+工程约束：纯 Python 标准库实现（无 numpy/networkx），与 `东方象数/verify_*.py` 先例一致，保证任何机器开箱即跑。确定性随机种子；介数用 Brandes 算法，模块度用加权标签传播 + Newman Q。
 
 复现：
 ```

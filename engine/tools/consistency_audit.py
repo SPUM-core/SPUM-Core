@@ -532,7 +532,7 @@ def generate_report(report: AuditReport, show_all_files: bool = False) -> str:
     # 优先级文件：领域核心文档
     PRIORITY_PATTERNS = [
         r'spum-.*\.md$',                      # 领域规则文件
-        r'^五行\\', r'^物理学\\',               # 五行/物理领域
+        r'^五行\\', r'^物理学\\',               # 东方象数/物理领域
         r'^儒释道哲学\\',                       # 哲学领域
         r'^社会学\\', r'^经济学\\', r'^语言学\\', # 社科领域
         r'^数学\\', r'^图论\\',                # 数学/图论

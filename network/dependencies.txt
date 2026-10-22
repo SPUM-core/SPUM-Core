@@ -6,9 +6,9 @@
 #
 # 版本：2026-08-24 v2.0
 #
-# 归档声明：社会学/经济学/语言学/物理学/儒释道哲学/数学/src/experiments/openSPUM/
+# 归档声明：社会学/经济学/语言学/物理学/哲学/数学/src/experiments/openSPUM/
 # 已于 2026-08-21 外部化（见 .trae/rules/spum-knowledge.md §九）。其依赖行保留仅作
-# 历史归档标记，不再作为本仓库的加载目标。本项目当前主线为 五行/（L1.5 语义层）。
+# 历史归档标记，不再作为本仓库的加载目标。本项目当前主线为 东方象数/（L1.5 语义层）。
 
 # ══════════════════════════════════════════════════════════
 # 层级 0：入口文件（无前置依赖）
@@ -118,57 +118,57 @@ CHEATSHEET.md | .trae/rules/spum-core.md | 速查卡片——核心公式/关键
 # ══════════════════════════════════════════════════════════
 # 层级 5.5：L1.5 五形诊断语义层（5 子网 · 13 经典全部纳入✅）
 # ══════════════════════════════════════════════════════════
-五行/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 五形 Skill——图论→语义诊断
-五行/README.md | 五行/skill.md | 五形总索引
-五行/spum-五形完备性.md | .trae/rules/spum-core.md | 五形完备性定理
+东方象数/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 五形 Skill——图论→语义诊断
+东方象数/README.md | 东方象数/skill.md | 五形总索引
+东方象数/spum-五形完备性.md | .trae/rules/spum-core.md | 五形完备性定理
 # ── 人元（中医）
-五行/人元/spum-青囊（中医）总纲.md | 五行/skill.md | 中医总纲 + 研究地基 v1.2 + 八步临床协议
-五行/人元/SPUM中医语言规范.md | 五行/人元/spum-青囊（中医）总纲.md | 中医语言规范
-五行/人元/spum-黄帝内经.md | 五行/skill.md | 中医 9 部经典
-五行/人元/spum-难经.md | 五行/skill.md
-五行/人元/spum-伤寒论.md | 五行/skill.md
-五行/人元/spum-金匮要略.md | 五行/skill.md
-五行/人元/spum-温病条辨.md | 五行/skill.md
-五行/人元/spum-本草纲目.md | 五行/skill.md
-五行/人元/spum-神农本草经.md | 五行/skill.md
-五行/人元/spum-针灸甲乙经.md | 五行/skill.md
-五行/人元/心肾相交梯度回路.md | 五行/人元/spum-青囊（中医）总纲.md | 心肾相交梯度回路模型
-五行/人元/spum-子午流注.md | 五行/人元/spum-青囊（中医）总纲.md | 子午流注 SPUM 模型
-五行/人元/症状-S向量规则矩阵.md | 五行/skill.md | 症状→S 映射
-五行/人元/食材ΔS数据库.md | 五行/人元/spum-神农本草经.md | 食材 ΔS
-五行/人元/颜色材质五形映射.md | 五行/skill.md | 颜色材质→五形
+东方象数/人元/spum-青囊（中医）总纲.md | 东方象数/skill.md | 中医总纲 + 研究地基 v1.2 + 八步临床协议
+东方象数/人元/SPUM中医语言规范.md | 东方象数/人元/spum-青囊（中医）总纲.md | 中医语言规范
+东方象数/人元/spum-黄帝内经.md | 东方象数/skill.md | 中医 9 部经典
+东方象数/人元/spum-难经.md | 东方象数/skill.md
+东方象数/人元/spum-伤寒论.md | 东方象数/skill.md
+东方象数/人元/spum-金匮要略.md | 东方象数/skill.md
+东方象数/人元/spum-温病条辨.md | 东方象数/skill.md
+东方象数/人元/spum-本草纲目.md | 东方象数/skill.md
+东方象数/人元/spum-神农本草经.md | 东方象数/skill.md
+东方象数/人元/spum-针灸甲乙经.md | 东方象数/skill.md
+东方象数/人元/心肾相交梯度回路.md | 东方象数/人元/spum-青囊（中医）总纲.md | 心肾相交梯度回路模型
+东方象数/人元/spum-子午流注.md | 东方象数/人元/spum-青囊（中医）总纲.md | 子午流注 SPUM 模型
+东方象数/人元/症状-S向量规则矩阵.md | 东方象数/skill.md | 症状→S 映射
+东方象数/人元/食材ΔS数据库.md | 东方象数/人元/spum-神农本草经.md | 食材 ΔS
+东方象数/人元/颜色材质五形映射.md | 东方象数/skill.md | 颜色材质→五形
 # ── 地元（风水）
-五行/地元/spum-葬书.md | 五行/skill.md | 风水经典
-五行/地元/spum-阳宅三要.md | 五行/skill.md
-五行/地元/SPUM-三元相宅.md | 五行/skill.md
-五行/地元/青囊/spum-青囊奥语.md | 五行/skill.md
+东方象数/地元/spum-葬书.md | 东方象数/skill.md | 风水经典
+东方象数/地元/spum-阳宅三要.md | 东方象数/skill.md
+东方象数/地元/SPUM-三元相宅.md | 东方象数/skill.md
+东方象数/地元/青囊/spum-青囊奥语.md | 东方象数/skill.md
 # ── 天元（易学/天元/时空配置）
-五行/天元/spum-周易.md | 五行/skill.md | 易学经典
-五行/天元/梅花易数/SPUM-梅花易数.md | 五行/天元/spum-周易.md
-五行/天元/SPUM-玉匣记.md | 五行/skill.md | 天元
-五行/天元/SPUM-透天玄机.md | 五行/skill.md
-五行/天元/spum-天元国运疫病.md | 五行/skill.md
-五行/天元/spum-奇门遁甲.md | 五行/skill.md | 时空配置
+东方象数/天元/spum-周易.md | 东方象数/skill.md | 易学经典
+东方象数/天元/梅花易数/SPUM-梅花易数.md | 东方象数/天元/spum-周易.md
+东方象数/天元/SPUM-玉匣记.md | 东方象数/skill.md | 天元
+东方象数/天元/SPUM-透天玄机.md | 东方象数/skill.md
+东方象数/天元/spum-天元国运疫病.md | 东方象数/skill.md
+东方象数/天元/spum-奇门遁甲.md | 东方象数/skill.md | 时空配置
 
 # ══════════════════════════════════════════════════════════
 # 层级 6：L2 经典知识 SPUM 重构
 # ══════════════════════════════════════════════════════════
-儒释道哲学/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 儒释道哲学入口
-儒释道哲学/README.md | 儒释道哲学/skill.md
-儒释道哲学/spum-道德经.md | 儒释道哲学/skill.md | 道家
-儒释道哲学/spum-庄子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-列子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-楞严经.md | 儒释道哲学/skill.md | 佛家
-儒释道哲学/spum-心经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-金刚经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-华严经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-坛经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-法华经.md | 儒释道哲学/skill.md
-儒释道哲学/spum-论语.md | 儒释道哲学/skill.md | 儒家
-儒释道哲学/spum-中庸.md | 儒释道哲学/skill.md
-儒释道哲学/spum-大学.md | 儒释道哲学/skill.md
-儒释道哲学/spum-孟子.md | 儒释道哲学/skill.md
-儒释道哲学/spum-秘密.md | 儒释道哲学/skill.md | 现代
+哲学/skill.md | .trae/rules/spum-core.md, 图论/skill.md | 儒释道哲学入口
+哲学/README.md | 哲学/skill.md
+哲学/spum-道德经.md | 哲学/skill.md | 道家
+哲学/spum-庄子.md | 哲学/skill.md
+哲学/spum-列子.md | 哲学/skill.md
+哲学/spum-楞严经.md | 哲学/skill.md | 佛家
+哲学/spum-心经.md | 哲学/skill.md
+哲学/spum-金刚经.md | 哲学/skill.md
+哲学/spum-华严经.md | 哲学/skill.md
+哲学/spum-坛经.md | 哲学/skill.md
+哲学/spum-法华经.md | 哲学/skill.md
+哲学/spum-论语.md | 哲学/skill.md | 儒家
+哲学/spum-中庸.md | 哲学/skill.md
+哲学/spum-大学.md | 哲学/skill.md
+哲学/spum-孟子.md | 哲学/skill.md
+哲学/spum-秘密.md | 哲学/skill.md | 现代
 
 # ══════════════════════════════════════════════════════════
 # 层级 7：代码与实证
