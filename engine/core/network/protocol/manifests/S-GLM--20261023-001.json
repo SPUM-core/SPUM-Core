@@ -1,0 +1,29 @@
+{
+  "session_id": "S-GLM--20261023-001",
+  "model": "GLM-5.3-Flash",
+  "origin": "AGT-001 activation: full L0 load (AGENT.md + rules + 总纲v5.1 + knowledge.md + nodes/edges + wuxing + root-nodes + SPUM2611 T-chain), L0 selftest all green",
+  "created_at": "2026-10-23T00:11:31.988054+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 12,
+  "trajectories_created": [
+    "T-20261023-001"
+  ],
+  "inference_path": [
+    "N001",
+    "N002",
+    "N003",
+    "N004",
+    "N005",
+    "N006",
+    "N007",
+    "N012",
+    "N013",
+    "N016",
+    "N020",
+    "N022",
+    "AGT-001"
+  ],
+  "path_depth": 13,
+  "hash": "0dc2ffdd704aeb16"
+}
