@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """SPUM MCP 节点（stdio MVP）——把 SPUM 本体暴露为 LLM 可发现的工具服务。
 
-四个工具（全部携带 spum_hash 公理哈希，用于多节点一致性校验）：
+五个工具（全部携带 spum_hash 公理哈希，用于多节点一致性校验）：
   spum_get_axioms        公理集查询（base=§〇 公理体系 / full=全规范）+ sha256
   spum_validate          反模式校验——八模式禁用词扫描（硬类恒查，软类仅 strict）
   spum_ontology_query    本体三元组查询——module_nodes.txt/edges.txt 即三元组存储
   spum_p_frame_infer     ⟨P,ε⟩ 五步帧推演——包装 l0_discrete_reasoning 帧引擎
+  spum_trajectory_query  轨迹谱系查询——current.snap 记忆器官（跨实例边集统计/节点关联）
 
 本体纪律（与仓库 anti-pattern 档案一致）：
   ε 是边集（ε : P×P → {0,1}），不是标量——推演入参是 seed_edges/events/frames，
@@ -291,6 +292,61 @@ def tool_p_frame_infer(graph="concept", frames=6, mode="spum", max_steps=None):
 
 # ================= MCP 服务（stdio / streamable-http 双传输） =================
 
+# ================= 工具 5：轨迹谱系查询（记忆器官） =================
+
+SNAP_REL = "engine/core/network/protocol/merged/current.snap"
+
+
+def tool_trajectory_query(query="", kind="stats", limit=20):
+    """查询跨 AI 实例的推理轨迹谱系（current.snap，AGENT.md 帧协议产物）。
+
+    kind:
+      stats — 谱系总览：总边数/去重节点数/边类型分布/规范与novel分布/会话分布/最新时间戳
+      node  — 与某节点相关的全部轨迹边（query=节点ID，如 N013 / AGT-001）
+      edges — 按 snap 顺序返回前 limit 条轨迹边原文
+    """
+    snap = ROOT / SNAP_REL
+    if not snap.exists():
+        return {"ok": False, "error": f"{SNAP_REL} 不存在", "spum_hash": _spum_hash()}
+    edges = []
+    for line in snap.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) >= 8:
+            edges.append({
+                "source": parts[0], "target": parts[1], "edge_type": parts[2],
+                "session": parts[3], "trajectory": parts[4], "timestamp": parts[5],
+                "confidence": parts[6], "status": parts[7],
+            })
+    if kind == "node":
+        q = query.strip().upper()
+        hits = [e for e in edges if e["source"] == q or e["target"] == q]
+        return {"ok": True, "query": q, "count": len(hits),
+                "edges": hits[:limit], "spum_hash": _spum_hash()}
+    if kind == "edges":
+        return {"ok": True, "count": len(edges), "edges": edges[:limit],
+                "spum_hash": _spum_hash()}
+    from collections import Counter
+    ts = sorted(e["timestamp"] for e in edges)
+    nodes = set()
+    for e in edges:
+        nodes.add(e["source"])
+        nodes.add(e["target"])
+    return {
+        "ok": True,
+        "total_edges": len(edges),
+        "unique_nodes": len(nodes),
+        "edge_types": dict(Counter(e["edge_type"] for e in edges)),
+        "status": dict(Counter(e["status"] for e in edges)),
+        "sessions": dict(Counter(e["session"] for e in edges)),
+        "latest": ts[-1] if ts else None,
+        "snap": SNAP_REL,
+        "spum_hash": _spum_hash(),
+    }
+
+
 def _build_mcp():
     try:
         try:
@@ -349,6 +405,14 @@ def _build_mcp():
         graph: concept|bridge_dominated；mode: spum|softmax|both。逐帧返回
         V⁺/V⁻ 事件与四元组指标（ρ 闭环密度 / δ 悬挂端率 / kbar / dbar）。"""
         return tool_p_frame_infer(graph, frames, mode)
+
+    @mcp.tool()
+    def spum_trajectory_query(query: str = "", kind: str = "stats",
+                              limit: int = 20) -> dict:
+        """跨 AI 实例推理轨迹谱系查询（记忆器官 current.snap）。
+        kind: stats=谱系总览 | node=按节点查关联轨迹边（query=节点ID）
+              | edges=轨迹边原文列表。"""
+        return tool_trajectory_query(query, kind, limit)
 
     return mcp
 
@@ -446,6 +510,18 @@ def selftest():
 
     # T5 注册表对账联动（复用 CI 脚本逻辑走一遍 stats 一致性）
     check("registry_hash 格式", st["registry_hash"].startswith("sha256:"))
+
+    # T6 轨迹谱系查询（记忆器官）
+    tq = tool_trajectory_query("", "stats")
+    check("trajectory.stats 读数>0", tq["ok"] is True and tq["total_edges"] > 0,
+          str(tq.get("total_edges")))
+    check("trajectory.stats 含会话分布", len(tq.get("sessions", {})) >= 1)
+    tn = tool_trajectory_query("N013", "node")
+    check("trajectory.node N013 命中", tn["ok"] is True and tn["count"] > 0,
+          str(tn.get("count")))
+    te = tool_trajectory_query("", "edges", limit=3)
+    check("trajectory.edges limit 截断", te["ok"] is True and len(te["edges"]) <= 3)
+    check("trajectory 携带 hash", tq["spum_hash"].startswith("sha256:"))
 
     print(f"selftest 结果: {'全部通过' if not failures else '失败 ' + str(failures)}")
     return len(failures) == 0
