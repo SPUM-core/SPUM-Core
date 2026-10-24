@@ -336,12 +336,12 @@ SPUM 的方法论是一对方向相反的操作：
 
 ### 7.2 核心验证成果
 
-- **星系团 z-σ 正相关**：10/10 星系团（2090 星系）验证通过——红移-环境密度正相关 + 形态-红移统一（见 `宇宙学/宇宙学大纲.md`）
-- **SPARC 175 星系旋转曲线拟合**：子图协动 3 参数模型，94.3% 有效，χ² 中位数 0.68，AIC/BIC 优于 NFW（见 `docs/Subgraph_CoMotion/`）
-- **不完美定理实验验证**：DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，完整拓扑闭合在标准演化中不可达（N016，见 `experiments/n016_topological_closure/`）
+- **星系团 z-σ 正相关**：10/10 星系团（2090 星系）验证通过——红移-环境密度正相关 + 形态-红移统一（⚠ 原 `宇宙学/宇宙学大纲.md` 已随 5f80d57 迁出工作树，恢复走 git 历史）
+- **SPARC 175 星系旋转曲线拟合**：子图协动 3 参数模型，94.3% 有效，χ² 中位数 0.68，AIC/BIC 优于 NFW（见 `engine/docs/Subgraph_CoMotion/`，2026-10-23 路径修正）
+- **不完美定理实验验证**：DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，完整拓扑闭合在标准演化中不可达（N016，⚠ 原 `experiments/n016_topological_closure/` 已随 47e53f3 迁出工作树，恢复走 git 历史）
 - **代码合规**：207 个单元测试通过
 
-以上成果的完整实验报告与可复现代码见各子目录；SPUM 全部实验的命令与数据说明统一见 `docs/SPUM_理论引用与可复现实验.md`。
+以上成果的完整实验报告与可复现代码见各子目录；SPUM 全部实验的命令与数据说明统一见 `docs/SPUM_理论引用与可复现实验.md`（⚠ 已随 5f80d57 迁出工作树，恢复走 git 历史）。
 
 ### 7.3 证伪标准
 
@@ -559,8 +559,8 @@ r_f(τ+1) = (1 + β)·r_f(τ) − α·E_in(τ)
 |------|------|
 | `SPUM2610.md` | 完整理论正文（11章 + 附录 + 可证伪预言 + 实验检验） |
 | `SPUM2611.md` | 晶子集中的史诗（程序运行结果层） |
-| `docs/Topological_Emergence/SPUM_Topological_Emergence.md` | 拓扑涌现导论（语法规范层） |
-| `docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md` | 空间几何发生学（编译原理层） |
+| `engine/docs/Topological_Emergence/SPUM_Topological_Emergence.md` | 拓扑涌现导论（语法规范层） |
+| `engine/docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md` | 空间几何发生学（编译原理层） |
 | `knowledge.md` | 世界观权威基准 |
 | `SPUM_认知投影论.md` | 认知论与元认识论专章 |
 | `MODULES.md` | 完整文件导航与 Skill 加载路由（模块地图，含全部子文件索引） |
