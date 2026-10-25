@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """SPUM MCP 节点（stdio MVP）——把 SPUM 本体暴露为 LLM 可发现的工具服务。
 
+> ⚠️ DEPRECATED（2026-10-25 分仓）：本文件已迁移至独立仓库 spum-node
+> （e:/工作/spum-node，Gitee 公开仓）。新仓为 ROOT 耦合改造版
+> （bridge/exchange/inbox 数据目录，代码零耦合，server.py + sync_from_core.py）。
+> 本副本**保留至 VPS（/opt/spum-core 路径）切换到新仓后删除**——期间继续可用，
+> selftest 与 CI 不受影响。新功能只在 spum-node 开发，勿在此处添加。
+
 五个工具（全部携带 spum_hash 公理哈希，用于多节点一致性校验）：
   spum_get_axioms        公理集查询（base=§〇 公理体系 / full=全规范）+ sha256
   spum_validate          反模式校验——八模式禁用词扫描（硬类恒查，软类仅 strict）

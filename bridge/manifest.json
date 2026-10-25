@@ -25,6 +25,12 @@
       "root": "e:/工作/qingnang-APP",
       "role": "frontend",
       "peer_doc": "AGENT.md"
+    },
+    {
+      "project": "spum-node",
+      "root": "e:/工作/spum-node",
+      "role": "service",
+      "peer_doc": "BRIDGE.md"
     }
   ],
   "contract": {
@@ -200,6 +206,51 @@
         "spum-engine",
         "qingmeng-engine",
         "qingnang-APP"
+      ]
+    },
+    {
+      "id": "spum-evolution-rules",
+      "path": ".trae/rules/spum-evolution.md",
+      "kind": "doc",
+      "purpose": "演化规则基准（离散帧/创生湮灭/净湮灭效应）——spum-mcp 公理集快照源",
+      "consumed_by": [
+        "spum-node"
+      ]
+    },
+    {
+      "id": "spum-anti-pattern-rules",
+      "path": ".trae/rules/spum-anti-pattern.md",
+      "kind": "doc",
+      "purpose": "反模式八模式 + 概念反例库——spum-mcp spum_validate 工具规则源",
+      "consumed_by": [
+        "spum-node"
+      ]
+    },
+    {
+      "id": "graph-module-nodes",
+      "path": "network/module_nodes.txt",
+      "kind": "data",
+      "purpose": "模块节点统一注册表（GT/SOC/ECON/LING/FI/COG/GEO/PROG 等）——spum-mcp 三元组存储",
+      "consumed_by": [
+        "spum-node"
+      ]
+    },
+    {
+      "id": "graph-edges",
+      "path": "network/edges.txt",
+      "kind": "data",
+      "purpose": "核心推导边 + 模块桥接边注册表——spum-mcp 三元组存储",
+      "consumed_by": [
+        "spum-node"
+      ]
+    },
+    {
+      "id": "openspum-l0-discrete-reasoning",
+      "path": "engine/openSPUM/src/l0/l0_discrete_reasoning.py",
+      "kind": "code",
+      "purpose": "MATH-013 离散推理内核（⟨P,ε⟩ 五步帧推演，纯标准库自包含）——spum-mcp spum_p_frame_infer 引擎",
+      "consumed_by": [
+        "spum-node"
       ]
     }
   ],
