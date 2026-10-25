@@ -37,7 +37,8 @@ async def main(url):
             names = sorted(t.name for t in tools.tools)
             print("tools:", names)
             assert names == ["spum_get_axioms", "spum_ontology_query",
-                             "spum_p_frame_infer", "spum_validate"], "工具集不齐"
+                             "spum_p_frame_infer", "spum_trajectory_query",
+                             "spum_validate"], "工具集不齐"
 
             # 3a. spum_validate 实调（公理哈希必须回传）
             res = await session.call_tool(

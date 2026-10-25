@@ -16,7 +16,13 @@
 用法（仓库 kv 参数惯例）：
   python mcp_server.py serve                                  # stdio（需 pip install mcp）
   python mcp_server.py serve transport=streamable-http port=8800   # HTTP 端点 /mcp（需 mcp+uvicorn）
+  python mcp_server.py serve transport=streamable-http json=0 log=warning  # 关闭 JSON 响应/静默日志
   python mcp_server.py selftest=1                             # 纯标准库自检（CI 用，不 import mcp）
+
+json（默认 1）：POST 响应回 application/json 而非 SSE 帧。MCP 2025-03-26 规范允许
+  （Accept 含 text/event-stream 时服务端 MAY 任选其一）。IDE 类客户端（Trae/VSCode
+  旧构建）普遍只解析 application/json 响应体——SSE 帧化会导致 initialize 成功但
+  tools/list 静默失败（症状：面板显示已连接、工具数为 0）。json=1 即兼容性修复。
 """
 import hashlib
 import json
@@ -27,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]          # e:\工作\spum-core
 L0_DIR = Path(__file__).resolve().parents[0] / "l0"  # engine/openSPUM/src/l0
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
 
 AXIOM_FILES = [
     ".trae/rules/spum-core.md",
@@ -417,7 +423,8 @@ def _build_mcp():
     return mcp
 
 
-def serve(transport="stdio", host="127.0.0.1", port=8800, allow_hosts=None):
+def serve(transport="stdio", host="127.0.0.1", port=8800, allow_hosts=None,
+          json_mode=True, log_level="info"):
     mcp = _build_mcp()
     if transport in ("streamable-http", "http"):
         # Streamable HTTP（MCP 2025-03-26+ 规范传输，取代 HTTP+SSE）
@@ -438,14 +445,23 @@ def serve(transport="stdio", host="127.0.0.1", port=8800, allow_hosts=None):
         app = None
         try:
             from mcp.server.transport_security import TransportSecuritySettings
-            app = mcp.streamable_http_app(transport_security=TransportSecuritySettings(
-                allowed_hosts=hosts))
+            ts_kw = {"transport_security": TransportSecuritySettings(
+                allowed_hosts=hosts)}
+            try:
+                # json_response=True：POST 响应回 application/json（非 SSE 帧）。
+                # IDE 客户端兼容性修复——initialize 成功但 tools/list 静默失败
+                # 的典型根因是客户端不解析 SSE 帧化响应体。
+                app = mcp.streamable_http_app(json_response=json_mode, **ts_kw)
+            except TypeError:
+                # 旧版 SDK 无 json_response 参数——退回带传输安全层的默认调用
+                app = mcp.streamable_http_app(**ts_kw)
         except (ImportError, TypeError):
             # 旧版 SDK 无传输安全层或无此参数——退回默认调用
             app = mcp.streamable_http_app()
         print(f"SPUM MCP 节点 (streamable-http) 监听 http://{host}:{port}/mcp "
-              f"| Host 白名单: {hosts}", file=sys.stderr)
-        uvicorn.run(app, host=host, port=port, log_level="warning")
+              f"| Host 白名单: {hosts} | json_response={json_mode}",
+              file=sys.stderr)
+        uvicorn.run(app, host=host, port=port, log_level=log_level)
     else:
         mcp.run()  # stdio
 
@@ -541,7 +557,9 @@ def main(argv):
         serve(transport=str(kv.get("transport", "stdio")),
               host=str(kv.get("host", "127.0.0.1")),
               port=int(kv.get("port", 8800)),
-              allow_hosts=kv.get("allow_hosts"))
+              allow_hosts=kv.get("allow_hosts"),
+              json_mode=str(kv.get("json", "1")) == "1",
+              log_level=str(kv.get("log", "info")))
         return
     print(__doc__)
 

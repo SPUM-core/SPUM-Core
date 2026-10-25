@@ -408,10 +408,10 @@ print(result["message"])
 
 | 项 | 值 |
 |----|----|
-| 工具集 | `spum_get_axioms`（公理+sha256）/ `spum_validate`（反模式八模式扫描）/ `spum_ontology_query`（注册表三元组）/ `spum_p_frame_infer`（帧推演） |
+| 工具集（v0.2.0，5 工具） | `spum_get_axioms`（公理+sha256）/ `spum_validate`（反模式八模式扫描）/ `spum_ontology_query`（注册表三元组）/ `spum_p_frame_infer`（帧推演）/ `spum_trajectory_query`（current.snap 记忆器官：谱系总览/节点关联/边原文） |
 | 一致性门禁 | 全工具携带 `spum_hash`（公理文件 sha256）+ `registry_hash`——多节点混推前先比对 |
 | 本地 stdio | `python engine/openSPUM/src/mcp_server.py serve`（MCP Inspector / 桌面客户端配置 command 模式） |
-| **已部署节点** | `http://110.40.143.164:8800/mcp`（streamable-http，VPS systemd `spum-mcp.service`）——**公网验收 ✅ 2026-10-21**：SDK 客户端真机 E2E 全通过（`scripts/mcp_client_e2e.py`：initialize 协议协商 2025-11-25 / 4 工具 / validate+ontology+infer 实调）；Host 白名单 `allow_hosts` 参数化，DNS rebinding 防护保留 |
+| **已部署节点** | `http://110.40.143.164:8800/mcp`（streamable-http，VPS systemd `spum-mcp.service`）——**公网验收 ✅ 2026-10-25（v0.2.0）**：SDK 客户端真机 E2E 全通过（`scripts/mcp_client_e2e.py`：initialize 协议协商 2025-11-25 / 5 工具 / validate+ontology+infer 实调）；`json_response=True`（POST 响应回 application/json 非 SSE 帧——修复 IDE 客户端 initialize 成功但 tools/list 静默失败的兼容性问题）+ uvicorn 访问日志（journalctl 可见每条 POST）；Host 白名单 `allow_hosts` 参数化，DNS rebinding 防护保留 |
 | CI | selftest 已挂 `.workflow/spum-ci.yml`（12 模块之一），push 自动回归 |
 
 ---
