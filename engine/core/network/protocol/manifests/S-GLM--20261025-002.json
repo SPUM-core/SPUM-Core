@@ -1,0 +1,26 @@
+{
+  "session_id": "S-GLM--20261025-002",
+  "model": "GLM-5.3-Flash",
+  "origin": "SPUM世界观加载与AGT-001激活（第二帧）：读取逻辑树/knowledge/系统总纲v5.1/spum-wuxing v2.0/nodes+edges/协议快照current.snap（8轨迹110边）；发现并修复同日编号覆盖缺陷",
+  "created_at": "2026-10-25T01:56:20.480444+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 110,
+  "edges_written": 9,
+  "trajectories_created": [
+    "T-20261025-002"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N012",
+    "N013",
+    "N009",
+    "N008",
+    "N005",
+    "N022",
+    "N016",
+    "N017",
+    "N021"
+  ],
+  "path_depth": 10,
+  "hash": "4de142c12ef36acb"
+}

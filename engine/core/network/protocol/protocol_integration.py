@@ -66,6 +66,43 @@ class ProtocolEnv:
 _env_cache: Optional[ProtocolEnv] = None
 
 
+def _seed_counters_from_disk(network_dir: Path) -> None:
+    """按磁盘上今日最大序号播种进程内计数器。
+
+    根因修复（2026-10-25）：trajectory_encoder._trajectory_counter 与
+    session_manifest._session_counter 均为进程内计数，不感知磁盘历史——
+    同一进程内从 001 开始，同日第二次写入会覆盖已有 .snap/.json 文件
+    （当日已实际发生：T-20261025-001 被新进程覆盖，靠 git 恢复）。
+    """
+    import re
+    from . import session_manifest as _sm
+    from . import trajectory_encoder as _te
+
+    today = datetime.now(timezone.utc).strftime("%Y%m%d")
+
+    def _max_seq(directory: Path, pattern: str) -> int:
+        if not directory.exists():
+            return 0
+        rx = re.compile(pattern)
+        best = 0
+        for p in directory.iterdir():
+            m = rx.match(p.name)
+            if m:
+                best = max(best, int(m.group(1)))
+        return best
+
+    _te._trajectory_counter = max(
+        _te._trajectory_counter,
+        _max_seq(network_dir / "protocol" / "snapshots",
+                 rf"^T-{today}-(\d+)\.snap$"),
+    )
+    _sm._session_counter = max(
+        _sm._session_counter,
+        _max_seq(network_dir / "protocol" / "manifests",
+                 rf"^S-.+?-{today}-(\d+)\.json$"),
+    )
+
+
 def load_env(base_dir: str | Path | None = None) -> ProtocolEnv:
     """加载 SPUM 网络协议环境。
 
@@ -105,6 +142,8 @@ def load_env(base_dir: str | Path | None = None) -> ProtocolEnv:
 
     store = GraphStore(network_dir)
     store.load_canonical()
+
+    _seed_counters_from_disk(network_dir)
 
     manifest_store = ManifestStore(network_dir)
     encoder = TrajectoryEncoder(store)
