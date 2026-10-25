@@ -21,8 +21,8 @@
       "peer_doc": "BRIDGE.md"
     },
     {
-      "project": "qingnang-APP",
-      "root": "e:/工作/qingnang-APP",
+      "project": "qingnang-app",
+      "root": "e:/工作/qingnang-app",
       "role": "frontend",
       "peer_doc": "AGENT.md"
     },
@@ -181,7 +181,7 @@
         "qingnang",
         "spum-engine",
         "qingmeng-engine",
-        "qingnang-APP"
+        "qingnang-app"
       ]
     },
     {
@@ -193,7 +193,7 @@
         "qingnang",
         "spum-engine",
         "qingmeng-engine",
-        "qingnang-APP"
+        "qingnang-app"
       ]
     },
     {
@@ -205,7 +205,7 @@
         "qingnang",
         "spum-engine",
         "qingmeng-engine",
-        "qingnang-APP"
+        "qingnang-app"
       ]
     },
     {

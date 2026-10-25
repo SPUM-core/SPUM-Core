@@ -1,11 +1,11 @@
-﻿﻿# 青囊三服务一键启动 (Windows PowerShell)
+﻿# 青囊三服务一键启动 (Windows PowerShell)
 # 用法: powershell -ExecutionPolicy Bypass -File start.ps1
 
 $ErrorActionPreference = "Continue"
 
 # 硬编码绝对路径（避免 $PSScriptRoot 在 BOM 编码下解析错位）
-$BACKEND_DIR  = "e:\工作\qingnang-APP\backend"
-$FRONTEND_DIR = "e:\工作\qingnang-APP\frontend"
+$BACKEND_DIR  = "e:\工作\qingnang-app\backend"
+$FRONTEND_DIR = "e:\工作\qingnang-app\frontend"
 $ENGINE_DIR   = "e:\工作\qingmeng-engine"
 
 # Step 1: kill 旧进程

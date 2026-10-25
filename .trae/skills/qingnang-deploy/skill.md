@@ -13,7 +13,7 @@ description: Deploy qingnang-app local changes to Git, Android APK, and producti
 ## 1. 本地 → Git
 
 ```powershell
-cd "e:\工作\qingnang-APP"
+cd "e:\工作\qingnang-app"
 git add -A
 git commit -m "feat: <你的改动摘要>"
 # Gitee（国内主用，GitHub 常网络不通）
@@ -29,7 +29,7 @@ git push github master
 ## 2. 前端 Build（App 模式）
 
 ```powershell
-cd "e:\工作\qingnang-APP\frontend"
+cd "e:\工作\qingnang-app\frontend"
 npm run build -- --mode app
 # 产出 dist/，7-8s
 ```
@@ -41,7 +41,7 @@ npm run build -- --mode app
 ## 3. Capacitor Sync（dist → Android 项目）
 
 ```powershell
-cd "e:\工作\qingnang-APP\frontend"
+cd "e:\工作\qingnang-app\frontend"
 .\node_modules\.bin\cap.cmd sync android
 # 自动把 dist/ 复制到 android\app\src\main\assets\public\
 ```
@@ -52,7 +52,7 @@ cd "e:\工作\qingnang-APP\frontend"
 
 ```powershell
 # ⚠️ 路径在 frontend/android/ —— 不是仓库根目录的 android/
-cd "e:\工作\qingnang-APP\frontend\android"
+cd "e:\工作\qingnang-app\frontend\android"
 .\gradlew.bat assembleDebug --no-daemon
 # 成功: "BUILD SUCCESSFUL in 15s"
 # APK 路径:
@@ -71,7 +71,7 @@ adb devices
 # 期望输出: 4HDVB22826006924 device
 
 # 安装（-r = 覆盖安装，不丢数据）
-adb install -r "e:\工作\qingnang-APP\frontend\android\app\build\outputs\apk\debug\app-debug.apk"
+adb install -r "e:\工作\qingnang-app\frontend\android\app\build\outputs\apk\debug\app-debug.apk"
 
 # 启动 App 验证
 adb shell am start -n com.qingnang.app/.MainActivity
@@ -90,7 +90,7 @@ adb pull /sdcard/qingnang-check.png "e:\工作\screenshot-check.png"
 SSH 登录后一行搞定：
 
 ```bash
-cd /home/ubuntu/qingnang-APP && git fetch && git reset --hard origin/master && sudo systemctl restart qingnang-backend
+cd /home/ubuntu/qingnang-app && git fetch && git reset --hard origin/master && sudo systemctl restart qingnang-backend
 ```
 
 **注意**：服务器 pull 的是 Gitee `origin/master`。
@@ -101,7 +101,7 @@ cd /home/ubuntu/qingnang-APP && git fetch && git reset --hard origin/master && s
 
 ### 7.1 前端 dev server
 ```powershell
-cd "e:\工作\qingnang-APP\frontend"
+cd "e:\工作\qingnang-app\frontend"
 npm run dev -- --port 5173 --host 0.0.0.0
 ```
 Vite proxy 配置（vite.config.js）：
@@ -110,7 +110,7 @@ Vite proxy 配置（vite.config.js）：
 
 ### 7.2 后端 FastAPI
 ```powershell
-cd "e:\工作\qingnang-APP\backend"
+cd "e:\工作\qingnang-app\backend"
 python run.py
 # uvicorn.run("app.main:app", host="0.0.0.0", port=8767)
 ```
@@ -134,12 +134,12 @@ Get-NetTCPConnection -LocalPort 8767 | Select State, OwningProcess
 
 # 进程在但不响应 → kill 重来
 Stop-Process -Id <PID> -Force
-cd "e:\工作\qingnang-APP\backend"; python run.py
+cd "e:\工作\qingnang-app\backend"; python run.py
 ```
 
 ### 7.5 Vite 挂了 → ERR_CONNECTION_REFUSED
 ```powershell
-cd "e:\工作\qingnang-APP\frontend"
+cd "e:\工作\qingnang-app\frontend"
 Remove-Item -Recurse -Force "node_modules\.vite" -ErrorAction SilentlyContinue
 npm run dev -- --port 5173 --host 0.0.0.0
 ```
