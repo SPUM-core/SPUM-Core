@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]          # e:\工作\spum-core
 L0_DIR = Path(__file__).resolve().parents[0] / "l0"  # engine/openSPUM/src/l0
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.2.1"  # 0.2.1: spum_hash/registry_hash 行尾归一（跨 OS 门禁确定性）
 
 AXIOM_FILES = [
     ".trae/rules/spum-core.md",
@@ -52,7 +52,9 @@ def _sha256_of_files(rel_paths):
         p = ROOT / rel
         if p.exists():
             h.update(rel.encode("utf-8"))
-            h.update(p.read_bytes())
+            # 行尾归一（CRLF→LF）：Windows autocrlf 检出与 Linux 检出字节不同，
+            # 不归一则同一 blob 跨 OS 产出不同哈希——spum_hash 一致性门禁失真
+            h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return "sha256:" + h.hexdigest()[:32]
 
 
