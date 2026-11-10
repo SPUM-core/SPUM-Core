@@ -230,6 +230,12 @@ class GraphStore:
             self.validate_edge(e.source, e.target, e.edge_type)
 
         filepath = self.snapshot_dir / f"{trajectory_id}.snap"
+        if filepath.exists():
+            raise FileExistsError(
+                f"轨迹文件已存在，拒绝覆盖: {filepath}\n"
+                f"轨迹快照是只增的推理记忆——重号写入会静默污染 merged/current.snap。"
+                f"请改用新的 trajectory_id（_next_trajectory_id 已按磁盘序号分配）。"
+            )
 
         with open(filepath, "w", encoding="utf-8") as f:
             # 元数据头

@@ -22,8 +22,10 @@ TrajectoryEncoder — 推理轨迹编码为可序列化的拓扑签名
 
 from __future__ import annotations
 import hashlib
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 from .graph_store import GraphStore, TrajectoryEdge
@@ -34,14 +36,36 @@ from .graph_store import GraphStore, TrajectoryEdge
 # ============================================================
 
 _trajectory_counter: int = 0
+_trajectory_counter_date: str = ""
 
 
-def _next_trajectory_id() -> str:
-    """生成下一个轨迹 ID（线程安全由调用方保证）。"""
-    global _trajectory_counter
-    _trajectory_counter += 1
+def _next_trajectory_id(snapshot_dir: str | Path | None = None) -> str:
+    """生成下一个轨迹 ID（线程安全由调用方保证）。
+
+    序号以**磁盘为准**：扫描 snapshot_dir 中当日的 T-YYYYMMDD-NNN.snap，取最大 NNN+1。
+    进程内计数器只作兜底——保证同一进程在 persist 之前连续编码多条时不重号
+    （否则两次 encode 都读到同一份磁盘状态，会生成同一个 ID 并互相覆盖）。
+    """
+    global _trajectory_counter, _trajectory_counter_date
     today = datetime.now(timezone.utc).strftime("%Y%m%d")
-    return f"T-{today}-{_trajectory_counter:03d}"
+    prefix = f"T-{today}-"
+
+    if _trajectory_counter_date != today:
+        _trajectory_counter = 0
+        _trajectory_counter_date = today
+
+    max_on_disk = 0
+    if snapshot_dir is not None:
+        d = Path(snapshot_dir)
+        if d.is_dir():
+            pattern = re.compile(rf"^{re.escape(prefix)}(\d+)$")
+            for f in d.glob(f"{prefix}*.snap"):
+                m = pattern.match(f.stem)
+                if m:
+                    max_on_disk = max(max_on_disk, int(m.group(1)))
+
+    _trajectory_counter = max(max_on_disk, _trajectory_counter) + 1
+    return f"{prefix}{_trajectory_counter:03d}"
 
 
 def _compute_trajectory_hash(path: List[str]) -> str:
@@ -108,7 +132,7 @@ class TrajectoryEncoder:
             origin: 轨迹触发上下文
             metadata: 附加元数据
         """
-        trajectory_id = _next_trajectory_id()
+        trajectory_id = _next_trajectory_id(self.store.snapshot_dir)
         now = datetime.now(timezone.utc).isoformat()
         edges: List[TrajectoryEdge] = []
         canonical = self.store._canonical_edges
@@ -153,7 +177,7 @@ class TrajectoryEncoder:
                      session_id: str, model: str, origin: str,
                      metadata: dict | None = None) -> Trajectory:
         """直接编码一组预构建的边（手动构建）。"""
-        trajectory_id = _next_trajectory_id()
+        trajectory_id = _next_trajectory_id(self.store.snapshot_dir)
         path: List[str] = []
         seen: Set[str] = set()
         for e in edges:

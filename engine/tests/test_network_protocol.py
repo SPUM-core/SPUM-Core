@@ -211,6 +211,68 @@ class TestTrajectoryEncoder(unittest.TestCase):
         self.assertEqual(traj.edge_count(), 1)
 
 
+class TestTrajectoryIdAllocation(unittest.TestCase):
+    """轨迹 ID 分配——序号必须来自磁盘，不来自进程内计数器。
+
+    回归：`_trajectory_counter` 曾是纯进程内计数，同一天第二个进程必然生成
+    `T-YYYYMMDD-001` 并原地覆盖当天第一条轨迹（污染 merged/current.snap）。
+    """
+
+    def setUp(self):
+        import network.protocol.trajectory_encoder as te
+        self.te = te
+        self.tmp, self.base = make_env_dir()
+        self.snap_dir = self.base / "network" / "protocol" / "snapshots"
+        self.snap_dir.mkdir(parents=True)
+        self._old_counter = te._trajectory_counter
+        self._old_date = te._trajectory_counter_date
+        te._trajectory_counter = 0
+        te._trajectory_counter_date = self._today()
+
+    def tearDown(self):
+        self.te._trajectory_counter = self._old_counter
+        self.te._trajectory_counter_date = self._old_date
+        self.tmp.cleanup()
+
+    @staticmethod
+    def _today():
+        from datetime import datetime, timezone
+        return datetime.now(timezone.utc).strftime("%Y%m%d")
+
+    def test_continues_after_existing_snapshots(self):
+        """跨进程场景：磁盘已有当日 1/2/7 号 → 新 ID 必须是 008。"""
+        today = self._today()
+        for n in (1, 2, 7):
+            (self.snap_dir / f"T-{today}-{n:03d}.snap").write_text(
+                "# x\n", encoding="utf-8")
+        self.assertEqual(
+            self.te._next_trajectory_id(self.snap_dir), f"T-{today}-008")
+
+    def test_ignores_other_days(self):
+        """别的日期的序号不参与当日分配。"""
+        today = self._today()
+        (self.snap_dir / "T-20200101-042.snap").write_text(
+            "# x\n", encoding="utf-8")
+        self.assertEqual(
+            self.te._next_trajectory_id(self.snap_dir), f"T-{today}-001")
+
+    def test_two_ids_before_persist_do_not_collide(self):
+        """同一进程连续 encode（尚未 persist）也不得重号。"""
+        a = self.te._next_trajectory_id(self.snap_dir)
+        b = self.te._next_trajectory_id(self.snap_dir)
+        self.assertNotEqual(a, b)
+
+    def test_write_trajectory_refuses_overwrite(self):
+        """目标文件已存在 → 拒写，不静默覆盖。"""
+        store = GraphStore(self.base / "network")
+        store.load_canonical()
+        edge = TrajectoryEdge("N001", "N002", "derives_from", "S-1",
+                              "T-TEST-001", "2026-08-31T00:00:00Z")
+        store.write_trajectory("T-TEST-001", [edge])
+        with self.assertRaises(FileExistsError):
+            store.write_trajectory("T-TEST-001", [edge])
+
+
 class TestProtocolIntegration(unittest.TestCase):
     """单函数入口。"""
 
