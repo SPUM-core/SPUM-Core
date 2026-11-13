@@ -1,0 +1,10 @@
+# trajectory: T-20261113-002
+# created: 2026-11-13T08:55:34.578976+00:00
+# session_id: cog-evolve-frame-1
+# node_id: PSY-006
+# title: [auto-evolve] GT-006 → PSY 领域应用
+# origin: cog-evolution auto-register (阶段 1.5)
+# ancestors: GT-006,GT-001
+# === edge set ===
+GT-006 | PSY-006 | drives | cog-evolve-frame-1 | T-20261113-002 | 2026-11-13T08:55:34.577075+00:00 | 0.6 | canonical
+GT-001 | PSY-006 | extends | cog-evolve-frame-1 | T-20261113-002 | 2026-11-13T08:55:34.577075+00:00 | 0.6 | novel

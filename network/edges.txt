@@ -672,3 +672,9 @@ GT-002 | LOG-022 | drives | cog-evolution auto-register
 N013 | LOG-022 | drives | cog-evolution auto-register
 GT-002 | LOG-023 | drives | cog-evolution auto-register
 GT-004 | LOG-023 | refines | cog-evolution auto-register
+GT-006 | PSY-006 | drives | cog-evolution auto-register
+GT-001 | PSY-006 | extends | cog-evolution auto-register
+GT-016 | FI-016 | drives | cog-evolution auto-register
+FI-001 | FI-016 | extends | cog-evolution auto-register
+GT-021 | META-021 | drives | cog-evolution auto-register
+META-001 | META-021 | extends | cog-evolution auto-register
