@@ -8,7 +8,7 @@ description: 基于 SPUM 青囊中医本体论审阅体质曲线可视化代码�
 ## 触发条件
 
 当出现以下意图时触发本 skill：
-- 审阅 tizhi-curve 或 qingnang-APP 中"基于八字/PPG 推演体质曲线"的代码
+- 审阅 tizhi-curve 或 qingnang-app 中"基于八字/PPG 推演体质曲线"的代码
 - 代码公式与 SPUM 青囊中医本体论可能冲突，需要对照审计
 - 大运/流年/边界判定/出界检测等推演逻辑出现数值错误或视觉伪影
 - 新增或修改体质推演模块，需要先确认底层公式是否站得住脚
@@ -41,7 +41,7 @@ description: 基于 SPUM 青囊中医本体论审阅体质曲线可视化代码�
 代码文件：
   tizhi-curve/index.html      — 沙盒（主要迭代区）
   tizhi-curve/algorithm.md   — 算法设计文档
-  qingnang-APP/frontend/...  — 生产代码（同步对象）
+  qingnang-app/frontend/...  — 生产代码（同步对象）
 
 理论基准（按优先级）：
   1. 东方象数/README.md （阴阳本质）

@@ -47,7 +47,7 @@ jobs:
 
       # ⚠️ 范围说明（重要，勿误读为跨仓校验已生效）：
       # CI 只检出本仓，registry 中声明的 spum-engine / qingnang /
-      # GitHub_spum-core / qingnang-APP / SPUM-PROJECT 等部署点**不在此环境**。
+      # GitHub_spum-core / qingnang-app / SPUM-PROJECT 等部署点**不在此环境**。
       # `--ci` 模式据此把「其他仓不存在」视为正常，不判为失败。
       # 因此本作业只保证「registry 可解析 + 本仓真源文件存在」。
       # **跨仓内容漂移检测必须在本地工作区跑**：

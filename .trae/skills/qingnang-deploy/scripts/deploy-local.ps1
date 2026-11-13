@@ -1,9 +1,9 @@
 # qingnang-app · 本地 → 手机 一键部署
 # Build → Cap Sync → Gradle → ADB install
-# 用法: cd e:\工作\qingnang-APP\frontend; powershell -File ..\.trae\skills\qingnang-deploy\scripts\deploy-local.ps1
+# 用法: cd e:\工作\qingnang-app\frontend; powershell -File ..\.trae\skills\qingnang-deploy\scripts\deploy-local.ps1
 
 $ErrorActionPreference = 'Stop'
-$ROOT = Split-Path $PSScriptRoot -Parent 2    # 跳到 e:\工作\qingnang-APP
+$ROOT = Split-Path $PSScriptRoot -Parent 2    # 跳到 e:\工作\qingnang-app
 $FE   = "$ROOT\frontend"
 $AND  = "$FE\android"
 $APK  = "$AND\app\build\outputs\apk\debug\app-debug.apk"

@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Streamable HTTP 烟雾测试：spawn HTTP 节点 → initialize → tools/call 全链验证。
 
+> ⚠️ DEPRECATED（2026-10-25）：已随 MCP 分仓迁移至 spum-node/scripts/，本副本保留至 VPS 切换后删除。
+
 MCP Streamable HTTP 传输要点：
   POST /mcp，头 Accept: application/json, text/event-stream
   initialize 响应头返回 Mcp-Session-Id，后续请求必须携带

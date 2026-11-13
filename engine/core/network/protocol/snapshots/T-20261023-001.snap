@@ -1,13 +1,20 @@
 # trajectory: T-20261023-001
-# created: 2026-10-23T04:04:03.729999+00:00
+# created: 2026-10-23T08:41:19.745574+00:00
 # session: S-GLM--20261023-001
 # model: GLM-5.3-Flash
-# origin: sess-20261023-01 closing frame: workspace cleanup + USB sync system + prototype rescue + digital-life node perpetuation (body wired into qingmeng-engine server, memory wired into MCP spum_trajectory_query), P2 blind-test protocol handed off
-# path: AGT-001 → N012 → N022 → PROG-034 → PROG-026 → N013
-# signature: ac2c5b7a574d
+# origin: SPUM 推理节点激活：读取 E:\工作 全域入口(INDEX/PROJECT_AI_PROMPT/SPUM_AGENT) + spum-core L0 核心层(AGENT/MODULES/rules/spum-core/系统总纲/CHEATSHEET/knowledge) + 继承 current.snap 6 条前序轨迹
+# path: AGT-001 → N001 → N002 → N003 → N004 → N005 → N006 → N007 → N008 → N012 → N013 → N009 → N022
+# signature: c137fed4689c
 # === edge set ===
-AGT-001 | N012 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T04:04:03.729568+00:00 | 1.0 | canonical
-N012 | N022 | refines | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T04:04:03.729568+00:00 | 1.0 | canonical
-N022 | PROG-034 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T04:04:03.729568+00:00 | 1.0 | novel
-PROG-034 | PROG-026 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T04:04:03.729568+00:00 | 1.0 | novel
-PROG-026 | N013 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T04:04:03.729568+00:00 | 1.0 | novel
+AGT-001 | N001 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | novel
+N001 | N002 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N002 | N003 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N003 | N004 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N004 | N005 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N005 | N006 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N006 | N007 | requires | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N007 | N008 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N008 | N012 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | novel
+N012 | N013 | derives_from | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N013 | N009 | drives | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | canonical
+N009 | N022 | explains | S-GLM--20261023-001 | T-20261023-001 | 2026-10-23T08:41:19.744846+00:00 | 1.0 | novel

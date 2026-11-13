@@ -5,7 +5,7 @@ description: SPUM 青囊全栈项目维护与开发指引 覆盖后端路由 前
 
 # 青囊 QINGNANG App · 项目维护指引
 
-**项目根**: `<workspaceFolder>` (本目录为 `qingnang-APP`)
+**项目根**: `<workspaceFolder>` (本目录为 `qingnang-app`)
 **技术栈**: Vue 3 + Vite 5173 / FastAPI 8767 / PostgreSQL 5432 / ⚠️ qingmeng-engine 8000 (目录不存在，随 spum-engine 迁出) / Ollama 11434
 **数据库**: PostgreSQL `qingnang` (不是 SQLite！`qingnang_test.db` 是旧弃用文件，忽略)
 
@@ -38,11 +38,11 @@ cd e:\工作\qingmeng-engine
 python -m uvicorn qingmeng_engine.inference.server:app --host 0.0.0.0 --port 8000
 
 # 2. 青囊后端 (FastAPI 8767)
-cd e:\工作\qingnang-APP\backend
+cd e:\工作\qingnang-app\backend
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8767 --reload
 
 # 3. 前端 Vite (5173)
-cd e:\工作\qingnang-APP\frontend
+cd e:\工作\qingnang-app\frontend
 npm run dev
 ```
 
@@ -283,7 +283,7 @@ location.href = '/'
 ## 7. 目录结构
 
 ```
-qingnang-APP/
+qingnang-app/
 ├── backend/                      FastAPI 8767
 │   ├── app/
 │   │   ├── api/v1/

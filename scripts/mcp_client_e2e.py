@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """MCP 客户端真机接入测试——官方 SDK Client 走完整会话生命周期。
 
+> ⚠️ DEPRECATED（2026-10-25）：已随 MCP 分仓迁移至 spum-node/scripts/，本副本保留至 VPS 切换后删除。
+
 用法：
   python scripts/mcp_client_e2e.py [url]
   默认 url = http://110.40.143.164:8800/mcp（模式 A 公网节点）
@@ -37,7 +39,8 @@ async def main(url):
             names = sorted(t.name for t in tools.tools)
             print("tools:", names)
             assert names == ["spum_get_axioms", "spum_ontology_query",
-                             "spum_p_frame_infer", "spum_validate"], "工具集不齐"
+                             "spum_p_frame_infer", "spum_trajectory_query",
+                             "spum_validate"], "工具集不齐"
 
             # 3a. spum_validate 实调（公理哈希必须回传）
             res = await session.call_tool(

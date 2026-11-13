@@ -41,7 +41,10 @@ data/mitdb/
 *.npz
 *.pt
 *.pth
-experiments/MNIST/raw/
+
+# experiments/ 整目录永久排除（2026-10-25 用户裁决：实验脚本与结果数据仅本地保存，
+# 不推送 Gitee——experiments/ 从未被 git 跟踪，本条目即生效）
+experiments/
 
 # 微调产物（仅上传脚本/数据/评测报告；模型权重与中间 checkpoint 不入库）
 finetune/out/**/*.safetensors

@@ -21,8 +21,8 @@ Run these greps BEFORE changing decoder/bridge signatures:
 
 ```
 # ⚠️ 2026-09-23 qingmeng-engine 随 spum-engine 迁出，以下 greps 仅适用于原项目结构
-# qingnang-APP 和 qingmeng-engine 不应该有直接调用
-Grep "decode_syndrome|fuse_five_modalities" in qingnang-APP
+# qingnang-app 和 qingmeng-engine 不应该有直接调用
+Grep "decode_syndrome|fuse_five_modalities" in qingnang-app
 Grep "decode_syndrome|fuse_five_modalities" in qingmeng-engine
 ```
 
