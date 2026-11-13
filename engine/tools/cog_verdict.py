@@ -244,6 +244,112 @@ def cmd_check(args):
     print(f"  C1 (根锚定): 对已注册节点不强制（注册时已过审）")
 
 
+def cmd_propose_branch(args):
+    """分岔冲突提案（帧 3）。"""
+    paths = _load_paths()
+    engine = CognitiveFrameEngine()
+
+    repo_root = str(Path(paths["module_nodes"]).resolve().parent.parent)
+    edges = engine._parse_edges_txt(str(paths["edges"]))
+    engine.load_graph_from_edges_list(edges)
+    registered = engine._parse_module_nodes(str(paths["module_nodes"]))
+
+    # 解析 edges 参数
+    edges_parsed = []
+    for e_str in args.edges or []:
+        if "->" not in e_str:
+            continue
+        parts = e_str.split("->")
+        src = parts[0].strip()
+        rest = parts[1].strip()
+        tgt, etype = rest.split(":", 1) if ":" in rest else (rest, "drives")
+        edges_parsed.append((src.strip(), tgt.strip(), etype.strip()))
+
+    proposal = NewNodeProposal(
+        node_id=args.node_id,
+        title=args.title,
+        description="",
+        ancestors=args.ancestors or [],
+        edges=edges_parsed,
+        session_id=args.session or "cog_verdict_cli",
+        conflict_with=args.conflict_with or [],
+        proposal_id=f"branch-{args.node_id}",
+    )
+
+    # Step 1: 合法性审计（C1-C5）
+    print(f"=== 帧 3 分岔冲突提案 ===")
+    print(f"  node_id:         {proposal.node_id}")
+    print(f"  title:           {proposal.title[:80]}")
+    print(f"  ancestors:       {proposal.ancestors}")
+    print(f"  edges:           {proposal.edges}")
+    print(f"  conflict_with:   {proposal.conflict_with}")
+    print()
+
+    verdict = engine.is_legitimate_V_plus(proposal, existing_node_ids=registered)
+    print(f"=== Step 1: 合法性审计 (C1-C5) ===")
+    print(verdict.summary())
+
+    if not verdict.passed:
+        print(f"❌ 合法性审计未通过，帧 3 终止")
+        sys.exit(1)
+
+    # Step 2: 冲突检测
+    print()
+    print(f"=== Step 2: 冲突检测 ===")
+    conflict = engine.detect_conflict(proposal, repo_root)
+
+    if conflict is None:
+        print(f"  ✅ 未检测到冲突 — 正常帧演化，建议用 propose --apply 注册")
+        print()
+        print(f"  帧 3 未触发（冲突检测返回 None）")
+        sys.exit(0)
+
+    print(f"  ✅ 检测到冲突: {conflict.conflict_type}")
+    print(f"     conflicting_nodes: {conflict.conflicting_nodes}")
+    print(f"     reason: {conflict.reason}")
+
+    # Step 3: 写分岔快照
+    print()
+    print(f"=== Step 3: 写分岔快照 ===")
+    from spum.evolution import write_branch_snapshot
+    branch_path = write_branch_snapshot(proposal, conflict, repo_root)
+    print(f"  ✅ 分岔快照已写入: {branch_path}")
+    print(f"     Δμ (GT-006 锚点漂移): {conflict.anchor_drift:.6f}")
+    print(f"     drift_frames: {conflict.drift_frames}")
+    print(f"     status: {conflict.status}")
+
+    # Step 4: 验证主分支未被污染
+    print()
+    print(f"=== Step 4: 主分支完整性检查 ===")
+    import subprocess
+    current_snap = Path(paths["module_nodes"]).resolve().parent.parent / \
+                   "engine" / "core" / "network" / "protocol" / "merged" / "current.snap"
+    if current_snap.exists():
+        # 检查 LOG-024（如果冲突是 CF2）是否不在主分支 current.snap 里
+        content = current_snap.read_text(encoding="utf-8")
+        in_main = proposal.node_id in content
+        print(f"  main current.snap 包含 {proposal.node_id}: {in_main} {'❌ 应该不包含！' if in_main else '✅ 分岔正确隔离'}")
+
+    result = {
+        "proposal": {
+            "node_id": proposal.node_id,
+            "ancestors": proposal.ancestors,
+            "conflict_with": proposal.conflict_with,
+        },
+        "verdict": {"passed": verdict.passed, "checks": verdict.checks},
+        "conflict": {
+            "detected": True,
+            "conflict_type": conflict.conflict_type,
+            "conflicting_nodes": conflict.conflicting_nodes,
+            "anchor_drift_delta_mu": conflict.anchor_drift,
+        },
+        "branch_snapshot": branch_path,
+    }
+    print()
+    print(f"=== JSON ===")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description="SPUM 认知合法性审计")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -267,6 +373,17 @@ def main():
     p_check = sub.add_parser("check", help="审计已存在节点")
     p_check.add_argument("--node-id", required=True)
 
+    # propose_branch — 帧 3 分岔冲突提案
+    p_branch = sub.add_parser("propose_branch",
+                              help="提交分岔冲突提案（带 conflict_with → 写独立分支快照，不合并主分支）")
+    p_branch.add_argument("--node-id", required=True)
+    p_branch.add_argument("--title", required=True)
+    p_branch.add_argument("--ancestors", nargs="*", default=[])
+    p_branch.add_argument("--edges", nargs="*", default=[])
+    p_branch.add_argument("--conflict-with", nargs="*", default=[],
+                          help="显式冲突节点（CF1），或留空自动检测 CF2/CF3")
+    p_branch.add_argument("--session", default="cog_verdict_cli")
+
     args = parser.parse_args()
 
     if args.command == "audit_repo":
@@ -275,6 +392,8 @@ def main():
         cmd_propose(args)
     elif args.command == "check":
         cmd_check(args)
+    elif args.command == "propose_branch":
+        cmd_propose_branch(args)
 
 
 if __name__ == "__main__":
