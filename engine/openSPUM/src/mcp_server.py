@@ -524,6 +524,102 @@ def _build_mcp():
             }
         return {"ok": True, "query": query, "route": unique, "spum_hash": _spum_hash()}
 
+    @mcp.tool()
+    def spum_cog_verdict(node_id: str, title: str, ancestors: str = "",
+                         edges: str = "") -> dict:
+        """认知合法性审计——新节点提案的 5 条判据确定性检查。
+        判据追溯 GT-001~021 + 总纲 v5.2 A0-A5：
+          C1 根锚定 (ancestors 至少一个在 A0-A5/N001-N022/GT-001~021)
+          C2 节点 ID 格式 (PREFIX-NNN 如 LOG-022)
+          C3 最小度数 (初始边 ≥ 2)
+          C4 边目标合法 (已注册节点 ∪ 根节点)
+          C5 dv/dt 软检查 (初始边数 ≤ DV_DT_MAX)
+        ancestors/edges 用逗号分隔（CLI 风格）。"""
+        sys.path.insert(0, str(ROOT / "engine" / "core"))
+        sys.path.insert(0, str(ROOT / "engine" / "tools"))
+        try:
+            from spum.evolution import CognitiveFrameEngine, NewNodeProposal
+        except ImportError as e:
+            return {"ok": False, "error": f"evolution.py 导入失败: {e}",
+                    "spum_hash": _spum_hash()}
+
+        engine = CognitiveFrameEngine()
+        edges_path = ROOT / "network" / "edges.txt"
+        edges_list = engine._parse_edges_txt(str(edges_path))
+        engine.load_graph_from_edges_list(edges_list)
+        registered = engine._parse_module_nodes(str(ROOT / "network" / "module_nodes.txt"))
+
+        # 解析 ancestors 和 edges 字符串
+        anc_list = [a.strip() for a in ancestors.split(",") if a.strip()] if ancestors else []
+        edge_list = []
+        for e_str in (edges.split(",") if edges else []):
+            e_str = e_str.strip()
+            if not e_str or "->" not in e_str:
+                continue
+            parts = e_str.split("->")
+            if len(parts) == 2:
+                src = parts[0].strip()
+                rest = parts[1].strip()
+                tgt, etype = rest.split(":", 1) if ":" in rest else (rest, "drives")
+                edge_list.append((src, tgt.strip(), etype.strip()))
+
+        proposal = NewNodeProposal(
+            node_id=node_id, title=title, description="",
+            ancestors=anc_list, edges=edge_list,
+        )
+        verdict = engine.is_legitimate_V_plus(proposal, existing_node_ids=registered)
+
+        return {
+            "ok": verdict.passed,
+            "node_id": node_id,
+            "checks": verdict.checks,
+            "failures": verdict.failures,
+            "frame_metrics": {
+                "dangling_density": engine.compute_frame_metrics().dangling_density,
+                "sigma": engine.compute_frame_metrics().sigma,
+            },
+            "spum_hash": _spum_hash(),
+        }
+
+    @mcp.tool()
+    def spum_cog_audit_repo() -> dict:
+        """全仓库认知合法性审计（基准测试）——返回 469 节点注册表的帧状态指标、
+        根节点覆盖率、拓扑常数 12 满足状态。"""
+        sys.path.insert(0, str(ROOT / "engine" / "core"))
+        try:
+            from spum.evolution import CognitiveFrameEngine, ALL_ROOT_NODES
+        except ImportError as e:
+            return {"ok": False, "error": f"evolution.py 导入失败: {e}",
+                    "spum_hash": _spum_hash()}
+
+        engine = CognitiveFrameEngine()
+        edges_path = ROOT / "network" / "edges.txt"
+        edges_list = engine._parse_edges_txt(str(edges_path))
+        engine.load_graph_from_edges_list(edges_list)
+        registered = engine._parse_module_nodes(str(ROOT / "network" / "module_nodes.txt"))
+        metrics = engine.compute_frame_metrics()
+
+        roots_covered = registered & ALL_ROOT_NODES
+        return {
+            "ok": True,
+            "registered_nodes": len(registered),
+            "edges_count": len(edges_list),
+            "frame_metrics": {
+                "node_count": metrics.node_count,
+                "edge_count": metrics.edge_count,
+                "dangling_density": metrics.dangling_density,
+                "angle_deficit_sum": metrics.angle_deficit_sum,
+                "constant_12_satisfied": metrics.angle_deficit_constant_satisfied,
+                "sigma": metrics.sigma,
+            },
+            "root_coverage": {
+                "total_roots": len(ALL_ROOT_NODES),
+                "covered": len(roots_covered),
+            },
+            "note": "Σ(6-deg)≠12 是正常的——概念图非闭合球面子图。δ>0 符合 GT-002",
+            "spum_hash": _spum_hash(),
+        }
+
     return mcp
 
 
