@@ -32,6 +32,7 @@
     ".trae/rules/spum-root-nodes.md",
     ".trae/rules/spum-wuxing.md",
     ".trae/rules/spum-vspt-axioms.md",
+    ".trae/rules/spum-cog-evolution.md",
     "engine/core/network/protocol/merged/current.snap"
   ],
   "l1_route": "MODULES.md",
