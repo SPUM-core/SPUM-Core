@@ -1,0 +1,44 @@
+{
+  "_comment": "SPUM-core 加载链唯一真源。AGENT.md §加载顺序 引用此文件，所有加载逻辑必须与这里一致。",
+  "root_markers": ["AGENT.md", "SPUM_系统总纲.md", "network/edges.txt"],
+  "authoritative_graph": "network/edges.txt",
+  "edges_dir": "network",
+  "protocol_data_dir": "engine/core/network/protocol",
+  "protocol_snapshots": "engine/core/network/protocol/snapshots",
+  "protocol_merged": "engine/core/network/protocol/merged",
+  "protocol_manifests": "engine/core/network/protocol/manifests",
+  "shadow_copies_warn": [
+    "engine/core/network/edges.txt",
+    "engine/core/network/module_nodes.txt",
+    "engine/core/network/nodes.txt"
+  ],
+  "exclude_dirs": [".trae/rules/_archive"],
+  "environment": {
+    "python": ">=3.14",
+    "numpy": ">=2.0",
+    "probe": "import numpy"
+  },
+  "l0": [
+    "AGENT.md",
+    "MODULES.md",
+    ".trae/rules/spum-core.md",
+    ".trae/rules/spum-reasoning.md",
+    ".trae/rules/spum-review.md",
+    ".trae/rules/spum-anti-pattern.md",
+    ".trae/rules/spum-knowledge.md",
+    ".trae/rules/spum-vocabulary.md",
+    ".trae/rules/spum-evolution.md",
+    ".trae/rules/spum-openspum.md",
+    ".trae/rules/spum-root-nodes.md",
+    ".trae/rules/spum-wuxing.md",
+    ".trae/rules/spum-vspt-axioms.md",
+    "engine/core/network/protocol/merged/current.snap"
+  ],
+  "l1_route": "MODULES.md",
+  "post_frame_hook": "write_trajectory",
+  "section_namespace": {
+    "总纲": "SPUM_系统总纲.md",
+    "spum-core": ".trae/rules/spum-core.md",
+    "认知投影": "SPUM_认知投影论.md"
+  }
+}

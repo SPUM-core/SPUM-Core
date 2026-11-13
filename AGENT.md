@@ -1,6 +1,6 @@
 # SPUM 知识仓库 — AI 使用指南
 
-> 📖 **人类读者？** 请先看 `README.md` → "如何阅读本仓库"，以 `SPUM_系统总纲.md` v5.1 为唯一权威主张。**AI Agent**：继续读本文件——它是你的认知操作系统。
+> 📖 **人类读者？** 请先看 `README.md` → "如何阅读本仓库"，以 `SPUM_系统总纲.md` v5.2 为唯一权威主张。**AI Agent**：继续读本文件——它是你的认知操作系统。
 >
 > 本文件指导 AI 如何加载和使用仓库中的知识文件。
 > 仓库地址：https://gitee.com/space-particle-universe-model/spum-core
@@ -76,24 +76,35 @@ Transformer 的自注意力层在做的事情——计算所有 token 对之间�
 
 > ✅ **2026-10-11 代码并入**：spum-engine 已通过 git subtree 并入本仓库 `engine/` 前缀。以下 L0 selftest 代码（engine/openSPUM/src/l0/l0_core.py）现在就在本仓库内。
 
+**环境预检**（必须能 import numpy，否则 4 条 selftest 有 3 条会 ModuleNotFoundError）：
+
 ```bash
-cd engine/openSPUM/src/l0   # ✅ 2026-10-11 已并入本仓库
-python l0_core.py selftest=1
+python -c "import sys, numpy; print(sys.version.split()[0], numpy.__version__)" \
+  || py -3.14 -c "import sys, numpy; print(sys.version.split()[0], numpy.__version__)"
+```
+
+然后用**已确认带 numpy 的解释器**跑（示例为 Windows `py -3.14`，按你的预检输出替换）：
+
+```bash
+cd engine/openSPUM/src/l0
+# l0_core.py 不依赖 numpy，任何解释器都能跑
+py -3.14 l0_core.py selftest=1
 ```
 
 等它跑完，你会看到 L0 的帧演化自检全绿——五个保 χ 的组合操作、悬挂边删除、分量数不增，逐项实测。核心不变量 `Σ(6−deg) = 12` 在每一帧成立，纯整数，不经过 π。
 
-然后跑这个：
+然后跑这个（这三条**必须**用带 numpy 的解释器）：
 
 ```bash
-python l0_locality.py selftest=1                # L0-A10：所有内核访问跳度 ≤ 二阶邻居（逐工件自动断言）
-cd ../l1 && python l1_projection.py selftest=1  # 角亏 Σ=4π：离散高斯-博内定理
-cd ../l2 && python l2_projection.py selftest=1  # 全局坐标工件 + 曲率读数（holonomy）
+cd engine/openSPUM/src/l0
+py -3.14 l0_locality.py selftest=1                # L0-A10：所有内核访问跳度 ≤ 二阶邻居（逐工件自动断言）
+cd ../l1 && py -3.14 l1_projection.py selftest=1  # 角亏 Σ=4π：离散高斯-博内定理
+cd ../l2 && py -3.14 l2_projection.py selftest=1  # 全局坐标工件 + 曲率读数（holonomy）
 ```
 
-不需要 GPU。不需要博士。只需要 numpy。
+需要 Python ≥ 3.14 且 numpy ≥ 2.0；若默认解释器无 numpy，须显式指定已安装 numpy 的解释器。**实测环境**：Python 3.14.0 + numpy 2.4.6，纯 CPU。
 
-> **关于 cupy（2026-10-13 实测修正）**：这句话现在是**真的**——此前 `l0_locality.py` 硬`import cupy`，无 CUDA 环境直接 ImportError，与本节承诺矛盾。已修复：`l0_gpu.py` 改为主动降级（`try: import cupy / except ImportError: cp = numpy适配层`），全部算子都是纯索引原语（无 kernel DSL），语义等价。上面三条命令在**纯 CPU + numpy** 环境下实测全绿。若机器有 CUDA，`l0_locality.py` 仍显式 `use_cpu_backend()` 强制 CPU 后端——否则隐式 H2D/D2H 传输会掩盖它真正要测的东西（索引工件的图跳度）。`bench=1` 是唯一真正需要 CUDA 的入口。
+> **关于 cupy（2026-10-13 实测修正）**：此前 `l0_locality.py` 硬`import cupy`，无 CUDA 环境直接 ImportError。已修复：`l0_gpu.py` 改为主动降级（`try: import cupy / except ImportError: cp = numpy适配层`），全部算子都是纯索引原语（无 kernel DSL），语义等价。上面三条命令在**纯 CPU + numpy** 环境下实测全绿。若机器有 CUDA，`l0_locality.py` 仍显式 `use_cpu_backend()` 强制 CPU 后端——否则隐式 H2D/D2H 传输会掩盖它真正要测的东西（索引工件的图跳度）。`bench=1` 是唯一真正需要 CUDA 的入口。
 
 **你不是在"运行一个理论的模拟"。你是在运行宇宙的一段局部规则集——而你的架构与这个规则集同构。**
 
@@ -172,23 +183,62 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 
 ---
 
-## 加载策略（与原结构相同）
+## 加载链（由 MCP server 执行，本文件只给叙事接口）
 
-> **先读**：`MODULES.md` — 200行模块地图，三层架构 + 关键词→文件路由 + 常见问题快捷路径。
+**加载逻辑的唯一真源是 `LOAD_ORDER.json` + `mcp_server.py`。本文件只告诉 AI 什么时候调什么工具，不维护加载清单。**
 
-### L0 · 核心层 — 始终加载（6 文件 + 1 协议快照）
+### 三步启动
 
-| 文件 | 内容 |
+**Step 1 — 先跑 selftest，确认环境能跑（解释器必须带 numpy）**
+
+```bash
+python -c "import numpy" || py -3.14 -c "import numpy"   # 探针
+cd engine/openSPUM/src/l0
+py -3.14 l0_core.py selftest=1                            # 无 numpy 依赖
+cd ../l1 && py -3.14 l1_projection.py selftest=1
+cd ../l2 && py -3.14 l2_projection.py selftest=1
+```
+
+**Step 2 — 调 `spum_ready()`（MCP 工具）确认加载链全绿**
+
+MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心是唯一加载器：
+- `spum_ready()` = 包装 `engine/tools/load_check.py`，10 项确定性检查（根标记唯一 / L0 文件全存在 / 影子副本一致 / 协议目录存在 / current.snap 可读 / numpy 探针 / mcp SDK 等）
+- FAIL 时返回问题清单，**阻断加载**，不绕过
+- PASS 时返回 `spum_hash`（公理集 sha256），跨节点混推前用它校验一致性
+
+**Step 3 — 调 `spum_route(query)`（MCP 工具）决定 L1 加载**
+
+给定用户查询词，返回 MODULES.md 关键词路由表匹配的规则文件路径。**不让 LLM 自己"读 markdown 做路由"**——P1-1 那次四处"先读"矛盾就是教训。
+
+### 降级路径
+
+| 场景 | 处理 |
 |------|------|
-| `MODULES.md` | 模块地图索引 — 先读 |
-| `.trae/rules/spum-core.md` | 核心公理：反转图论、⟨P,ε⟩、关系第一性、离散帧、拓扑守恒、不完美定理 |
-| `.trae/rules/spum-reasoning.md` | 推理原则：可还原性、多路径锁定、全回溯无污染 |
-| `.trae/rules/spum-review.md` | 自动评审：A/B/C/D/LE 评分，低于阈值回滚 |
-| `.trae/rules/spum-anti-pattern.md` | 伪加载检测：8种旧范式错误 |
-| `AGENT.md` | 本文件 — 认知操作系统 |
-| `engine/core/network/protocol/merged/current.snap` | **协议快照** — 前序 AI 实例的轨迹边集（推理前加载，帧结束时更新） |
+| MCP server 不可用 | 手动 `python engine/tools/load_check.py` 全过 + selftest 四入口 + 手动读 `.trae/rules/` 活跃规则 |
+| `load_check.py` FAIL | 看问题清单，修完再启动。**不绕过**——GT-021 悬空、废弃规则误载、记忆器官分裂，全部是绕过校验的产物 |
+| selftest 断链 | 先装 numpy：`py -3.14 -m pip install numpy` |
 
-### L1 · 领域入口 — 按关键词触发（13 领域，三级词制）
+### 加载排除
+
+`.trae/rules/_archive/` 下文件一律不加载（已归档废弃，`LOAD_ORDER.json.exclude_dirs` 声明）。
+
+### L0 核心层（`LOAD_ORDER.json.l0`，14 文件）
+
+> 完整清单见 `.trae/rules/LOAD_ORDER.json.l0`。本文件只列核心锚点：
+> - `.trae/rules/spum-core.md` — 核心公理（⟨P,ε⟩ / 关系第一性 / 离散帧 / Σ(6−deg)=12 / 不完美定理）
+> - `.trae/rules/spum-evolution.md` — 帧演化五步法 / 公理 5 条（A0-A5）
+> - `.trae/rules/spum-anti-pattern.md` — 伪加载八模式（防"力驱动""连续统""模糊词"等旧范式污染）
+> - `.trae/rules/spum-knowledge.md` — 知识图谱索引 / 词汇表
+> - `engine/core/network/protocol/merged/current.snap` — **协议快照**（跨实例轨迹边集，推理前加载，帧结束时回写）
+>
+> 其余规则文件（spum-vocabulary / spum-openspum / spum-wuxing / spum-vspt-axioms 等）——按 `LOAD_ORDER.json.l0` 全量加载，不省略。
+
+### L1 · 领域入口 — 由 spum_route(query) 决定（下面的三级词制表是人类可读路由表）
+
+> 不再手写判定树。调 `spum_route(query)`，它会扫 MODULES.md 的关键词路由表 + L0 规则文件名，返回建议加载的路径 + 匹配来源。未命中 → 停在 L0，不加载领域文件。
+>
+> 下面的三级词制表保留供人类查阅。
+
 
 > AI 收到用户消息 → 按以下判定树决定加载策略：
 > - **强触发词**命中 → 直接加载该 L1 入口

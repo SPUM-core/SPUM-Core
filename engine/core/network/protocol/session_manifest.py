@@ -124,9 +124,10 @@ class SessionManifest:
 class ManifestStore:
     """Manifest 持久化存储。"""
 
-    def __init__(self, base_dir: str | Path):
+    def __init__(self, base_dir: str | Path, protocol_dir: str | Path | None = None):
         self.base_dir = Path(base_dir)
-        self.manifest_dir = self.base_dir / "protocol" / "manifests"
+        proto = Path(protocol_dir) if protocol_dir is not None else self.base_dir / "protocol"
+        self.manifest_dir = proto / "manifests"
 
     def write(self, manifest: SessionManifest) -> str:
         """写入 Manifest。"""

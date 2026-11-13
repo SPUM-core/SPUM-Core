@@ -33,7 +33,20 @@ AXIOM_FILES = [
     ".trae/rules/spum-core.md",
     ".trae/rules/spum-evolution.md",
     ".trae/rules/spum-anti-pattern.md",
+    ".trae/rules/spum-knowledge.md",
+    ".trae/rules/spum-vocabulary.md",
+    ".trae/rules/spum-openspum.md",
+    ".trae/rules/spum-root-nodes.md",
+    ".trae/rules/spum-wuxing.md",
+    ".trae/rules/spum-vspt-axioms.md",
+    ".trae/rules/spum-reasoning.md",
+    ".trae/rules/spum-review.md",
+    ".trae/rules/spum-output-template.md",
+    ".trae/rules/spum-structure.md",
+    ".trae/rules/spum-reasoner-skill.md",
 ]
+# 注：AXIOM_FILES 与 LOAD_ORDER.json.l0 的规则文件条目同步。
+# spum_hash 现在覆盖全部 14 个活跃规则文件，漂移即报错的阻断逻辑待实现（T4 剩余）。
 REGISTRY_FILES = [
     "network/module_nodes.txt",
     "network/edges.txt",
@@ -294,7 +307,21 @@ def tool_p_frame_infer(graph="concept", frames=6, mode="spum", max_steps=None):
 
 # ================= 工具 5：轨迹谱系查询（记忆器官） =================
 
-SNAP_REL = "engine/core/network/protocol/merged/current.snap"
+def _snap_rel() -> str:
+    """从 LOAD_ORDER.json.l0 动态找 current.snap 路径（替代硬编码 SNAP_REL）。"""
+    order_path = ROOT / ".trae" / "rules" / "LOAD_ORDER.json"
+    if order_path.exists():
+        try:
+            order = json.loads(order_path.read_text(encoding="utf-8"))
+            for entry in order.get("l0", []):
+                if entry.endswith("current.snap"):
+                    return entry
+        except Exception:
+            pass
+    return "engine/core/network/protocol/merged/current.snap"  # 兜底
+
+
+SNAP_REL = _snap_rel()
 
 
 def tool_trajectory_query(query="", kind="stats", limit=20):
@@ -413,6 +440,75 @@ def _build_mcp():
         kind: stats=谱系总览 | node=按节点查关联轨迹边（query=节点ID）
               | edges=轨迹边原文列表。"""
         return tool_trajectory_query(query, kind, limit)
+
+    @mcp.tool()
+    def spum_ready() -> dict:
+        """加载链全链校验——包装 engine/tools/load_check.py，
+        10 项确定性检查（根标记唯一 / L0 文件存在 / 影子副本一致 /
+        协议目录存在 / current.snap 可读 / numpy 探针 / mcp SDK 等）。
+        PASS 才可启动推理；FAIL 时返回问题清单，阻断加载。"""
+        sys.path.insert(0, str(ROOT / "engine" / "tools"))
+        try:
+            from load_check import check as _lc_check, find_repo_root
+            order_path = ROOT / ".trae" / "rules" / "LOAD_ORDER.json"
+            issues = _lc_check(ROOT, order_path)
+        except Exception as e:
+            return {"ok": False, "error": f"校验器自身异常: {e}", "spum_hash": _spum_hash()}
+        if issues:
+            return {
+                "ok": False, "check": "FAIL", "count": len(issues),
+                "issues": issues, "spum_hash": _spum_hash(),
+                "message": "加载链校验失败，请按问题清单修复后再启动推理。"
+            }
+        return {"ok": True, "check": "PASS", "spum_hash": _spum_hash()}
+
+    @mcp.tool()
+    def spum_route(query: str) -> dict:
+        """关键词路由——给定用户查询词，返回建议加载的规则文件路径与
+        段落锚点（匹配 MODULES.md 关键词路由表与 LOAD_ORDER.json.l0 清单）。
+        用途：替代 LLM 自己"读 markdown 做路由"的不可靠行为。"""
+        query_lower = query.lower().strip()
+        hits = []
+
+        # 1. 先扫 MODULES.md 的关键词路由表（人类可读主表）
+        modules_path = ROOT / "MODULES.md"
+        if modules_path.exists():
+            for line in modules_path.read_text(encoding="utf-8").splitlines():
+                line_lower = line.lower()
+                if query_lower and query_lower in line_lower:
+                    # 提取文件路径（markdown 链接）
+                    import re
+                    m = re.search(r"\[([^\]]+)\]\(([^)]+)\)", line)
+                    if m:
+                        hits.append({
+                            "match": m.group(1), "path": m.group(2).lstrip("./"),
+                            "source": "MODULES.md 关键词路由"
+                        })
+
+        # 2. 扫 L0 规则文件的文件名（简单覆盖：query 子串在文件名中）
+        for rule in AXIOM_FILES:
+            fname = Path(rule).name.lower()
+            if query_lower and query_lower.replace(".md", "") in fname:
+                hits.append({
+                    "match": Path(rule).name, "path": rule,
+                    "source": "L0 规则文件名匹配"
+                })
+
+        # 去重
+        seen = set()
+        unique = []
+        for h in hits:
+            key = (h["path"], h["match"])
+            if key not in seen:
+                seen.add(key)
+                unique.append(h)
+
+        if not unique:
+            return {
+                "ok": True, "query": query, "route": "L0 only",
+                "message": "未命中 L1 关键词路由——使用 L0 核心层推理即可。"
+            }
+        return {"ok": True, "query": query, "route": unique, "spum_hash": _spum_hash()}
 
     return mcp
 

@@ -6,7 +6,9 @@
 
 ## 入口
 
-**模块地图**：根目录 [`MODULES.md`](../../MODULES.md) — **先读此文件**。200行，三层架构(L0/L1/L2) + 关键词→文件路由表 + 常见问题快捷键。
+**模块地图**：根目录 [`MODULES.md`](../../MODULES.md) — 模块地图（行数随版本变化），三层架构(L0/L1/L2) + 关键词→文件路由表 + 常见问题快捷键。
+
+**加载顺序**：**唯一权威在** [`AGENT.md`](../../AGENT.md) §加载顺序。本文件只提供知识图谱索引，不维护加载链。
 
 **快速开始**：根目录 [`AGENT.md`](../../AGENT.md) — 加载指南 v3.0，分层架构说明。
 
@@ -28,7 +30,8 @@
 | `spum-output-template.md` | 输出模板：新建/修订/跨域知识条目的统一格式，联动 RULE-COUNT 与四维评审 | 创建或修订 SPUM 知识条目时加载 |
 | `spum-anti-pattern.md` | 伪加载检测：8种通用AI典型错误模式、自检协议 + **概念级反例库**（7 组核心概念 ❌/✅ 对照，原 spum-anti-examples.md 已并入） | 防止旧范式残留，每轮推理后与 review 同步执行 |
 | `spum-reasoner-skill.md` | SPUM 推理器 Skill 入口：核心文献索引、范式总纲、推理指引 | 用户提及 SPUM 概念时激活，提供文献导航与推理框架 |
-| `spum-qingmeng-guard.md` | 青檬引擎 SPUM 优化护栏：11条不变量速查、3级优化优先级 | 修改 qingmeng_engine 代码前进行合规校验 |
+| ~~`spum-qingmeng-guard.md`~~ | ~~2026-09-23 已废弃~~ | **不再加载**（青檬引擎已分离，跨仓约束见 `BRIDGE.md`） |
+| `spum-vspt-axioms.md` | VSPT 三律与 A4 状态标注：密度包络待合并提案 | 涉及 VSPT / 密度包络时 |
 | `spum-openspum.md` | OpenSPUM 开源宇宙实验室：L0–L4 分层投影架构（`src/l0`~`src/l4`）、各层 `python <layer>.py selftest=1` 统一入口、v1 `_archive_v1/` 归档说明 | 运行/修改 OpenSPUM 代码时加载 |
 
 ---
