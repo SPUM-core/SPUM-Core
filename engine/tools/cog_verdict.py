@@ -350,6 +350,54 @@ def cmd_propose_branch(args):
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
+def cmd_empirical(args):
+    """帧 4 实证反馈裁判。"""
+    paths = _load_paths()
+    repo_root = str(Path(paths["module_nodes"]).resolve().parent.parent)
+
+    from spum.experimental import experimental_verdict
+
+    node_id = args.node_id
+    module_hint = args.module_hint
+    module_guess = module_hint or node_id.split("-")[0] if "-" in node_id else node_id
+
+    print(f"=== 帧 4 实证反馈裁判 ===")
+    print(f"  node_id:       {node_id}")
+    print(f"  module_hint:   {module_guess}")
+    print(f"  referees:      {args.referees or 'all'}")
+    print()
+
+    verdict = experimental_verdict(node_id, repo_root, module_hint)
+
+    # 按 --referees 过滤输出（如果指定了）
+    if args.referees:
+        filtered = {}
+        for ref_name in args.referees:
+            key = f"{ref_name}_" if len(ref_name) == 2 else ref_name
+            for k, v in verdict.referees.items():
+                if k.startswith(key):
+                    filtered[k] = v
+                    break
+        verdict.referees = filtered
+
+    print(f"=== 实证判决 ===")
+    print(verdict.summary())
+
+    result = {
+        "node_id": node_id,
+        "module": module_guess,
+        "gate": verdict.gate,
+        "passed": verdict.passed,
+        "referees": verdict.referees,
+        "timestamp": verdict.timestamp,
+    }
+    print()
+    print(f"=== JSON ===")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+    sys.exit(0 if verdict.passed else 1)
+
+
 def main():
     parser = argparse.ArgumentParser(description="SPUM 认知合法性审计")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -384,6 +432,15 @@ def main():
                           help="显式冲突节点（CF1），或留空自动检测 CF2/CF3")
     p_branch.add_argument("--session", default="cog_verdict_cli")
 
+    # empirical — 帧 4 实证反馈
+    p_emp = sub.add_parser("empirical",
+                           help="给一个节点跑实证裁判(R1 selftest / R2 cosmology / R3 thermodynamics)")
+    p_emp.add_argument("--node-id", required=True)
+    p_emp.add_argument("--module-hint", default=None,
+                       help="模块前缀提示(FI/NUC/GEO/MATH/LOG...)，不填自动从 node_id 猜")
+    p_emp.add_argument("--referees", nargs="*", default=None,
+                       help="只跑指定裁判 (R1 R2 R3)，不填跑全部")
+
     args = parser.parse_args()
 
     if args.command == "audit_repo":
@@ -394,6 +451,8 @@ def main():
         cmd_check(args)
     elif args.command == "propose_branch":
         cmd_propose_branch(args)
+    elif args.command == "empirical":
+        cmd_empirical(args)
 
 
 if __name__ == "__main__":
