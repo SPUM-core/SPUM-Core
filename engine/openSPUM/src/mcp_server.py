@@ -526,15 +526,17 @@ def _build_mcp():
 
     @mcp.tool()
     def spum_cog_verdict(node_id: str, title: str, ancestors: str = "",
-                         edges: str = "") -> dict:
-        """认知合法性审计——新节点提案的 5 条判据确定性检查。
+                         edges: str = "", apply: str = "false",
+                         session_id: str = "mcp_cog") -> dict:
+        """认知合法性审计 + 可选自动注册。
         判据追溯 GT-001~021 + 总纲 v5.2 A0-A5：
           C1 根锚定 (ancestors 至少一个在 A0-A5/N001-N022/GT-001~021)
           C2 节点 ID 格式 (PREFIX-NNN 如 LOG-022)
           C3 最小度数 (初始边 ≥ 2)
           C4 边目标合法 (已注册节点 ∪ 根节点)
           C5 dv/dt 软检查 (初始边数 ≤ DV_DT_MAX)
-        ancestors/edges 用逗号分隔（CLI 风格）。"""
+        ancestors/edges 用逗号分隔（CLI 风格）。
+        apply="true"：审计通过后自动注册到 module_nodes.txt + edges.txt + protocol 层。"""
         sys.path.insert(0, str(ROOT / "engine" / "core"))
         sys.path.insert(0, str(ROOT / "engine" / "tools"))
         try:
@@ -565,9 +567,14 @@ def _build_mcp():
 
         proposal = NewNodeProposal(
             node_id=node_id, title=title, description="",
-            ancestors=anc_list, edges=edge_list,
+            ancestors=anc_list, edges=edge_list, session_id=session_id,
         )
         verdict = engine.is_legitimate_V_plus(proposal, existing_node_ids=registered)
+
+        # apply=true + verdict.pass → 自动注册
+        apply_result = None
+        if apply.lower() in ("true", "1", "yes") and verdict.passed:
+            apply_result = engine.merge_proposal(proposal, repo_root=str(ROOT))
 
         return {
             "ok": verdict.passed,
@@ -578,6 +585,7 @@ def _build_mcp():
                 "dangling_density": engine.compute_frame_metrics().dangling_density,
                 "sigma": engine.compute_frame_metrics().sigma,
             },
+            "apply": apply_result,
             "spum_hash": _spum_hash(),
         }
 
