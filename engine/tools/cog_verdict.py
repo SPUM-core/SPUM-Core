@@ -180,6 +180,22 @@ def cmd_propose(args):
     print(f"=== 合法性审计结果 ===")
     print(verdict.summary())
 
+    apply_result = None
+    if getattr(args, "apply", False):
+        if verdict.passed:
+            repo_root = str(Path(paths["module_nodes"]).resolve().parent.parent)
+            apply_result = engine.merge_proposal(proposal, repo_root)
+            print(f"=== 自动注册结果 (--apply) ===")
+            print(f"  ok:                 {apply_result['ok']}")
+            print(f"  node_registered:    {apply_result['node_registered']}")
+            print(f"  edges_added:        {apply_result['edges_added']}")
+            print(f"  trajectory_written: {apply_result['trajectory_written']}")
+            print(f"  trajectory_id:      {apply_result['trajectory_id']}")
+            if apply_result.get("error"):
+                print(f"  error:              {apply_result['error']}")
+        else:
+            print(f"=== --apply 被跳过：审计未通过 ===")
+
     result = {
         "proposal": {
             "node_id": proposal.node_id,
@@ -192,6 +208,7 @@ def cmd_propose(args):
             "checks": verdict.checks,
             "failures": verdict.failures,
         },
+        "apply": apply_result,
     }
     print()
     print(f"=== JSON ===")
@@ -243,6 +260,8 @@ def main():
     p_prop.add_argument("--edges", nargs="*", default=[], help="SRC->TGT:TYPE 格式（可空）")
     p_prop.add_argument("--session", default="cog_verdict_cli")
     p_prop.add_argument("--confidence", type=float, default=1.0)
+    p_prop.add_argument("--apply", action="store_true",
+                        help="审计通过后自动注册到 module_nodes.txt + edges.txt + protocol 层")
 
     # check
     p_check = sub.add_parser("check", help="审计已存在节点")

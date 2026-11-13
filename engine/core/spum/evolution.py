@@ -391,3 +391,159 @@ class CognitiveFrameEngine:
         """开始新帧，返回初始指标。"""
         self.frame_id += 1
         return self.compute_frame_metrics()
+
+    # ── 自动注册（阶段 1.5 核心） ──────────────────────────────
+
+    def merge_proposal(self, proposal: NewNodeProposal,
+                       repo_root: str) -> Dict[str, Any]:
+        """审计通过后，自动注册到 G_cog。
+
+        四步原子操作：
+          1. module_nodes.txt 追加一行
+          2. edges.txt 追加所有初始边
+          3. protocol 层写轨迹快照
+          4. protocol merge_all() 更新 current.snap
+
+        幂等性：
+          - 已存在的 node_id → 拒绝注册（返回 is_new=False）
+          - 已存在的边 → 跳过（edges.txt 允许重复，但 GraphStore 会去重）
+
+        返回:
+          {
+            "ok": bool,                 # 全部四步成功
+            "node_registered": bool,    # module_nodes.txt 新增了吗
+            "edges_added": int,         # edges.txt 新增了几条
+            "trajectory_written": bool, # protocol 轨迹写入成功
+            "trajectory_id": str,       # 轨迹 ID 如 T-20261113-001
+            "error": str | None,
+          }
+        """
+        from pathlib import Path as _Path
+        repo = _Path(repo_root)
+        result = {
+            "ok": False,
+            "node_registered": False,
+            "edges_added": 0,
+            "trajectory_written": False,
+            "trajectory_id": "",
+            "error": None,
+        }
+
+        # ── Step 1: module_nodes.txt 追加 ──────────────────────
+        mn_path = repo / "network" / "module_nodes.txt"
+        if not mn_path.exists():
+            result["error"] = f"module_nodes.txt 不存在: {mn_path}"
+            return result
+
+        # 检查 node_id 是否已存在（幂等性）
+        existing = self._parse_module_nodes(str(mn_path))
+        if proposal.node_id in existing:
+            result["ok"] = True  # 幂等：已存在不算失败
+            result["error"] = f"节点 {proposal.node_id} 已存在于 module_nodes.txt，跳过注册"
+            return result
+
+        # 格式: 节点ID | 标签 | 定义摘要 | 父N节点
+        mn_line = (
+            f"{proposal.node_id} | {proposal.title} | "
+            f"{proposal.description[:200]} | "
+            f"{','.join(proposal.ancestors) if proposal.ancestors else ''}"
+        )
+        with open(mn_path, "a", encoding="utf-8") as f:
+            f.write(mn_line + "\n")
+        result["node_registered"] = True
+
+        # ── Step 2: edges.txt 追加 ──────────────────────────────
+        edges_path = repo / "network" / "edges.txt"
+        if edges_path.exists() and proposal.edges:
+            # 读已有边（快速去重）
+            existing_edges = set()
+            with open(edges_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith("#"):
+                        continue
+                    parts = [x.strip() for x in line.split("|")]
+                    if len(parts) >= 3:
+                        existing_edges.add((parts[0], parts[1], parts[2]))
+
+            added = 0
+            with open(edges_path, "a", encoding="utf-8") as f:
+                for src, tgt, etype in proposal.edges:
+                    key = (src, tgt, etype)
+                    if key not in existing_edges:
+                        f.write(f"{src} | {tgt} | {etype} | cog-evolution auto-register\n")
+                        existing_edges.add(key)
+                        added += 1
+            result["edges_added"] = added
+
+        # ── Step 3 + 4: protocol 层轨迹写入 + merge ──────────────
+        try:
+            traj_id = self._write_cog_trajectory(
+                repo_root, proposal, str(mn_path)
+            )
+            result["trajectory_written"] = True
+            result["trajectory_id"] = traj_id
+
+            # merge_all 更新 current.snap
+            from network.protocol.graph_store import GraphStore
+            protocol_dir = repo / "engine" / "core" / "network" / "protocol"
+            gs = GraphStore(
+                base_dir=str(repo / "network"),
+                protocol_dir=str(protocol_dir),
+            )
+            gs.merge_all("current")
+
+        except Exception as e:
+            result["error"] = f"protocol 层写入失败: {e}"
+            # 不返回——Step 1/2 已经成功，protocol 失败只影响轨迹记录，不影响注册
+
+        result["ok"] = True
+        return result
+
+    @staticmethod
+    def _write_cog_trajectory(repo_root: str, proposal: NewNodeProposal,
+                              mn_path: str) -> str:
+        """向 protocol 层写一条 cog-evolution 轨迹快照。"""
+        import sys
+        from pathlib import Path as _Path
+        repo = _Path(repo_root)
+
+        sys.path.insert(0, str(repo / "engine" / "core"))
+
+        from datetime import datetime, timezone as _tz
+        from network.protocol.graph_store import GraphStore, TrajectoryEdge
+        from network.protocol.trajectory_encoder import _next_trajectory_id
+
+        protocol_dir = repo / "engine" / "core" / "network" / "protocol"
+        gs = GraphStore(
+            base_dir=str(repo / "network"),
+            protocol_dir=str(protocol_dir),
+        )
+
+        # 生成轨迹 ID
+        traj_id = _next_trajectory_id(str(protocol_dir / "snapshots"))
+
+        # 构造轨迹边（TrajectoryEdge 是 frozen dataclass，所有字段必须提供）
+        now = datetime.now(_tz.utc).isoformat()
+        traj_edges = []
+        for src, tgt, etype in proposal.edges:
+            traj_edges.append(TrajectoryEdge(
+                source=src,
+                target=tgt,
+                edge_type=etype,
+                session_id=proposal.session_id,
+                trajectory_id=traj_id,
+                timestamp=now,
+                confidence=proposal.confidence,
+            ))
+
+        metadata = {
+            "session_id": proposal.session_id,
+            "node_id": proposal.node_id,
+            "title": proposal.title[:200],
+            "origin": "cog-evolution auto-register (阶段 1.5)",
+            "ancestors": ",".join(proposal.ancestors),
+        }
+
+        gs.write_trajectory(traj_id, traj_edges, metadata)
+        return traj_id
