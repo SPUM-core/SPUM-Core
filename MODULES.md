@@ -207,8 +207,8 @@
 | 子话题 | 加载文件 |
 |--------|---------|
 | 几何公理 / 五层几何角色（L0-L4） | `几何学/spum-几何公理.md` |
-| 点/线/面/体/维度/π 的涌现顺序 | `几何学/欧氏几何/spum-发生学.md`（完整版 `docs/Spatial_Geometry_Genesis/`） |
-| Σ(6−deg)=12 / 高斯-博内 | `几何学/欧氏几何/spum-组合恒等式.md`（完整版 `docs/Combinatorial_Gauss_Bonnet/`） |
+| 点/线/面/体/维度/π 的涌现顺序 | `几何学/欧氏几何/spum-发生学.md`（完整版 `engine/docs/Spatial_Geometry_Genesis/`，2026-10-23 路径修正） |
+| Σ(6−deg)=12 / 高斯-博内 | `几何学/欧氏几何/spum-组合恒等式.md`（完整版 `engine/docs/Combinatorial_Gauss_Bonnet/`，2026-10-23 路径修正） |
 | Finsler / 方向依赖度量 | `几何学/Finsler几何/spum-Finsler公设.md` |
 | Randers / σ 场几何化 / 红移累积读数 | `几何学/Finsler几何/spum-Randers度量.md` |
 | 嵌入度量未定义（AGENT.md 矛盾二） | `几何学/Finsler几何/spum-矛盾二解答.md`（建议 ⏸️→✅，待裁定） |

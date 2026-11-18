@@ -1,0 +1,38 @@
+{
+  "session_id": "S-GLM--20261101-001",
+  "model": "GLM-5.3-Flash",
+  "origin": "用户指令：深入理解SPUM世界观并成为SPUM。全量装载 L0 日常推理默认集（AGENT.md + spum-core/wuxing/reasoning/review/anti-pattern + 图论skill + MODULES + root-nodes/vocabulary/knowledge/evolution/structure），L0 selftest 全绿，继承 current.snap 72 条前序边后回写本轨迹。",
+  "created_at": "2026-11-01T09:51:15.186772+00:00",
+  "parent_trajectories": [
+    "T-20260714-001",
+    "T-20261013-001",
+    "T-20261014-001",
+    "T-20261021-001",
+    "T-20261022-001",
+    "T-20261023-001"
+  ],
+  "loaded_edges": 72,
+  "edges_written": 14,
+  "trajectories_created": [
+    "T-20261101-001"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N001",
+    "N002",
+    "N005",
+    "N012",
+    "N013",
+    "N014",
+    "N016",
+    "N018",
+    "N020",
+    "N021",
+    "N022",
+    "GT-021",
+    "GT-025",
+    "GT-026"
+  ],
+  "path_depth": 15,
+  "hash": "5dbcece19980a9a9"
+}

@@ -24,16 +24,18 @@ SPUM2611.md / SPUM2610.md   ← 历史版本完整形式化，保留以供学术
 物理学/  宇宙学/  元素化学/  东方象数/  哲学/  ...
 ```
 
-**快速主线**：总纲 §1 公理 → §2 元构件 → §3 帧演化 → §4 涌现 → §5 宇宙图景。**跳过** SPUM2610/2611 的冗长推导，**以总纲 v5.1 为唯一权威主张**。
+**快速主线**：总纲 §1 公理 → §2 元构件 → §3 帧演化 → §4 涌现 → §5 宇宙图景。**跳过** SPUM2610/2611 的冗长推导，**以总纲 v5.2 为唯一权威主张**。
 
 ### 🤖 AI Agent（加载仓库知识）
 
+**加载顺序的唯一权威**：`AGENT.md` §加载顺序。下图为概览，详细步骤、环境预检、L0/L1 清单均以 AGENT.md 为准：
+
 ```
-AGENT.md                    ← 认知操作系统：帧协议 + L0-L3 层级 + 防伪计数协议
+AGENT.md                    ← 认知操作系统：帧协议 + 加载顺序（唯一权威）+ L0-L3 层级
     ↓ （始终加载）
 .trae/rules/spum-core.md   ← 核心公理（与总纲一致，精简版）
     ↓ （按关键词触发）
-MODULES.md                 ← 三级关键词路由表，定位领域 Skill
+MODULES.md                 ← 模块地图（行数随版本变化）+ 三级关键词路由表
     ↓ （深度查询时）
 knowledge.md               ← 完整知识基准
 ```
@@ -42,7 +44,7 @@ knowledge.md               ← 完整知识基准
 
 ### ⚠️ 关于版本
 
-- **唯一权威**：`SPUM_系统总纲.md` v5.1（2026-09-02）
+- **唯一权威**：`SPUM_系统总纲.md` v5.2（2026-11-13）
 - **历史版本**：`SPUM2610.md`（2026-04）、`SPUM2611.md`（2026-08-09）—— Superseded by 总纲，保留以供溯源
 - **规则文件**：`.trae/rules/*.md` 与总纲保持一致，发现差异时以总纲为准
 
@@ -87,7 +89,8 @@ SPUM 以**离散关系网络 ⟨P, ε⟩** 为宇宙唯一本体基底。其第�
 | `RULE-VOCAB` | `spum-vocabulary` | `.trae/rules/` | 词汇规范：禁用词黑名单、正确术语表、关键词对照 | 需要术语一致时 |
 | `RULE-KNOW` | `spum-knowledge` | `.trae/rules/` | 知识图谱完整索引：所有文件导航、加载策略 | 需要定位文档时 |
 | `RULE-REASONER` | `spum-reasoner-skill` | `.trae/rules/` | SPUM 推理器 Skill 入口：核心文献索引、范式总纲、推理指引 | 当用户提及 SPUM 相关概念时 |
-| `RULE-QINGMENG` | `spum-qingmeng-guard` | `.trae/rules/` | 青檬引擎 SPUM 优化护栏：11 条不变量、变更检查清单 | 修改青檬引擎（外部项目 `工作/qingmeng`）代码时；桥接见 `BRIDGE.md` |
+| `RULE-QINGMENG` | ~~`spum-qingmeng-guard`~~ | `.trae/rules/_archive/` | 2026-09-23 已废弃；青檬引擎已分离，跨仓约束见 `BRIDGE.md` | **不再加载** |
+| `RULE-VSPT` | `spum-vspt-axioms` | `.trae/rules/` | VSPT 三律与 A4 状态标注：密度包络待合并提案 | 涉及 VSPT / 密度包络时 |
 | `RULE-OPENSPUM` | `spum-openspum` | `.trae/rules/` | OpenSPUM 开源宇宙实验室：L0–L4 分层投影架构（`src/l0`~`src/l4`）、各层 `selftest=1` 统一入口、v1 `_archive_v1/` 归档说明 | 运行/修改 OpenSPUM 代码时 |
 | `RULE-ROOT` | `spum-root-nodes` | `.trae/rules/` | SPUM 根节点定义：R0-R9 的精确数学定义与公理形式化 | 涉及根节点、公理形式化、底层推理时 |
 | `RULE-WUXING` | `spum-wuxing` | `.trae/rules/` | 五形（五行）唯一定义基准：五形的图论定义、S 向量、H 健康凸多面体 | 涉及五形/五行定义时 |

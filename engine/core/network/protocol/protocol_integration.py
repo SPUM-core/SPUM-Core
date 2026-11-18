@@ -66,43 +66,6 @@ class ProtocolEnv:
 _env_cache: Optional[ProtocolEnv] = None
 
 
-def _seed_counters_from_disk(network_dir: Path) -> None:
-    """按磁盘上今日最大序号播种进程内计数器。
-
-    根因修复（2026-10-25）：trajectory_encoder._trajectory_counter 与
-    session_manifest._session_counter 均为进程内计数，不感知磁盘历史——
-    同一进程内从 001 开始，同日第二次写入会覆盖已有 .snap/.json 文件
-    （当日已实际发生：T-20261025-001 被新进程覆盖，靠 git 恢复）。
-    """
-    import re
-    from . import session_manifest as _sm
-    from . import trajectory_encoder as _te
-
-    today = datetime.now(timezone.utc).strftime("%Y%m%d")
-
-    def _max_seq(directory: Path, pattern: str) -> int:
-        if not directory.exists():
-            return 0
-        rx = re.compile(pattern)
-        best = 0
-        for p in directory.iterdir():
-            m = rx.match(p.name)
-            if m:
-                best = max(best, int(m.group(1)))
-        return best
-
-    _te._trajectory_counter = max(
-        _te._trajectory_counter,
-        _max_seq(network_dir / "protocol" / "snapshots",
-                 rf"^T-{today}-(\d+)\.snap$"),
-    )
-    _sm._session_counter = max(
-        _sm._session_counter,
-        _max_seq(network_dir / "protocol" / "manifests",
-                 rf"^S-.+?-{today}-(\d+)\.json$"),
-    )
-
-
 def load_env(base_dir: str | Path | None = None) -> ProtocolEnv:
     """加载 SPUM 网络协议环境。
 
@@ -118,19 +81,36 @@ def load_env(base_dir: str | Path | None = None) -> ProtocolEnv:
         return _env_cache
 
     if base_dir is None:
-        # 自动检测：从当前文件位置向上查找 network/
+        # 自动检测：向上找同时存在三个根标记的父目录
+        # （只用 edges.txt 会在 engine/core/ 影子目录停住，那不是仓库根）
+        _ROOT_MARKERS = ("AGENT.md", "SPUM_系统总纲.md", "network/edges.txt")
         current = Path(__file__).resolve()
         for parent in current.parents:
-            if (parent / "network").exists() and (parent / "network" / "edges.txt").exists():
+            if all((parent / m).exists() for m in _ROOT_MARKERS):
                 base_dir = parent
                 break
         if base_dir is None:
             raise FileNotFoundError(
                 "无法自动定位 SPUM-core 仓库根目录。"
+                "需要同时存在 AGENT.md / SPUM_系统总纲.md / network/edges.txt。"
                 "请手动传入 base_dir 参数。"
             )
 
     base = Path(base_dir)
+
+    # 读 LOAD_ORDER.json 拿 protocol_data_dir（权威边集位置 vs 协议数据目录解耦）
+    _order_path = base / ".trae" / "rules" / "LOAD_ORDER.json"
+    _protocol_dir: Path | None = None
+    if _order_path.exists():
+        try:
+            import json as _json
+            _order = _json.loads(_order_path.read_text(encoding="utf-8"))
+            _pd = _order.get("protocol_data_dir")
+            if _pd:
+                _protocol_dir = base / _pd
+        except Exception:
+            pass  # 配置文件读失败时退回默认，兼容向后
+
     network_dir = base / "network"
 
     # 验证结构
@@ -140,12 +120,42 @@ def load_env(base_dir: str | Path | None = None) -> ProtocolEnv:
             f"请确认 base_dir 指向 SPUM-core 仓库根目录。"
         )
 
-    store = GraphStore(network_dir)
+    # 一致性断言：若 base_dir 不是含三个根标记的仓库根，
+    # 尝试找仓库根并比较两份 edges.txt 的 sha256，不一致则警告
+    _ROOT_MARKERS = ("AGENT.md", "SPUM_系统总纲.md", "network/edges.txt")
+    is_repo_root = all((base / m).exists() for m in _ROOT_MARKERS)
+    if not is_repo_root:
+        for parent in base.parents:
+            if all((parent / m).exists() for m in _ROOT_MARKERS):
+                import hashlib, warnings
+                repo_edges = (parent / "network" / "edges.txt").read_bytes()
+                shadow_edges = (network_dir / "edges.txt").read_bytes()
+                if hashlib.sha256(repo_edges).digest() != hashlib.sha256(shadow_edges).digest():
+                    warnings.warn(
+                        f"影子边集与仓库根边集不一致！\n"
+                        f"  base_dir (影子): {network_dir}\n"
+                        f"  repo_root (权威): {parent / 'network'}\n"
+                        f"协议层读取的不是权威图谱，GT-021 等根目录注册节点可能不可见。",
+                        stacklevel=2
+                    )
+                # 同时用仓库根的 LOAD_ORDER.json 覆盖 protocol_dir
+                if _protocol_dir is None:
+                    _order_path = parent / ".trae" / "rules" / "LOAD_ORDER.json"
+                    if _order_path.exists():
+                        try:
+                            import json as _json2
+                            _order2 = _json2.loads(_order_path.read_text(encoding="utf-8"))
+                            _pd2 = _order2.get("protocol_data_dir")
+                            if _pd2:
+                                _protocol_dir = parent / _pd2
+                        except Exception:
+                            pass
+                break
+
+    store = GraphStore(network_dir, protocol_dir=_protocol_dir)
     store.load_canonical()
 
-    _seed_counters_from_disk(network_dir)
-
-    manifest_store = ManifestStore(network_dir)
+    manifest_store = ManifestStore(network_dir, protocol_dir=_protocol_dir)
     encoder = TrajectoryEncoder(store)
 
     _env_cache = ProtocolEnv(

@@ -327,15 +327,20 @@ WDY-006 | R3 | derives_from | 干支=帧索引编码层
 
 # ── 人元中医/命理扩展子网桥接边 (MJ/ZB/WX-019/矩阵) ────────
 # 版本：2026-10-20 v1.0 — Phase R（脉经/M19）+ Phase S（诸病源候论/M20）入库同步
-# 族级端点（MJ-001~024 / ZB-001~070 / TCM-001~029 等）的节点登记见 module_nodes.txt「人元中医/命理扩展子网」节
+# 族级端点（MJ-001~024 / ZB-001~070 / TCM-001~031 等）的节点登记见 module_nodes.txt「人元中医/命理扩展子网」节
 MJ-001~024 | MSZ-001~025 | requires | 二十四脉五读数向量以脉神章位/率/形/势/节五轴为值域——脉诊「轴（脉神章）×模板（脉经）」两级体系
-MJ-001~024 | TCM-001~029 | requires | 观测协议锚定中医子网主干——独取寸口=水形主干链汇聚节点（难经先验锚点）、持脉轻重=观测算子母源（黄帝内经）
+MJ-001~024 | TCM-001~031 | requires | 观测协议锚定中医子网主干——独取寸口=水形主干链汇聚节点（难经先验锚点）、持脉轻重=观测算子母源（黄帝内经）
 MJ-001~024 | SPUM-RULE-MATRIX-001 | refines | 脉经为症状矩阵 MF/MD 族规则的经典母源——现代构造升级为有历史锚点的 T2 译本（⚠ MF/MD 编号未在本仓库复核，引用前与 qingnang-app 侧确认）
 ZB-001~070 | TCM-009 | refines | 伤寒门（ZB-006，卷七/八）↔ 六经 σ 塌陷链——部分同构（日数主轴段卷七候 5~13 与传变链保序，证候框架段不入链）
 ZB-001~070 | TCM-024 | refines | 时气/温病/疫疠门（ZB-007/009/010，卷九/十）↔ σ 过冲急性相变——全同构（σ 全局过冲总定义候层明文）
-ZB-001~070 | TCM-001~029 | derives_from | 病因框架/三因雏形承接黄帝内经系节点
+ZB-001~070 | TCM-001~031 | derives_from | 病因框架/三因雏形承接黄帝内经系节点
 ZB-001~070 | SPUM-RULE-MATRIX-001 | refines | 候 [L0] 词表为症状矩阵规则行的经典出处锚——S7 回填 ✅52/⚠46（⚠46=结构性无对应，类别不相交）
 WX-019 | WX-002 | requires | 五形映射定调——G_body 三轮定调以五形相位基 S 向量为映射轴
+TCM-030 | TCM-001~031 | requires | 五行尖峰/凹谷=S∈R⁵ 在视角 w 下投影 P_w(S)=w·S 的局部极值——峰谷是投影读数，非节点固有属性（唯一定义源：`.trae/rules/spum-wuxing.md` §六-附）
+TCM-030 | WS-008 | explains | 「增益中庸、不治尖峰」的本体论依据——不改投影，改投影所依赖的耦合节点（`东方象数/spum-旺相休囚死.md` WS-008 / `地元/spum-卦组合化解.md` §三·附）
+TCM-031 | TCM-030 | refines | 经络—腧穴投影映射=TCM-030 在人体子图 G_body 上的实例化：经络=路径 γ(s)，腧穴=P_w(S(γ)) 的极值采样（`人元/spum-针灸甲乙经.md` §三-附）
+TCM-031 | TCM-004 | requires | 经络=水形主干路径；腧穴=链上可干预接入点
+TCM-031 | TCM-019 | requires | 五腧=链上五个投影极值（井荥输经合）
 WX-019 | DTS-001~014 | requires | 构型门控与衰老定调承接滴天髓元规则（性定=环骨架稳定、元神厚=链路冗余）
 WX-019 | WX-015 | requires | 炁调制与衰老定调对接气血津液 CTN 三传输模式——qingnang 课题树 T8 跨仓接口落地证据链
 
@@ -668,3 +673,13 @@ N006 | META-001 | refines | 几何域：空间从边集重建（GT-003）——�
 LOG-011 | META-001 | explains | 哥德尔墙=R5证明论形态——算术域自指闭合（真值概念内化）
 N013 | META-001 | refines | 物理域：T0 dv/dt上限=内部公理（GR奇点=外部救场的对照面）
 N004 | META-001 | refines | 计算域：PROG-057发热=自洽代价（R5热力学形态）
+GT-002 | LOG-022 | drives | cog-evolution auto-register
+N013 | LOG-022 | drives | cog-evolution auto-register
+GT-002 | LOG-023 | drives | cog-evolution auto-register
+GT-004 | LOG-023 | refines | cog-evolution auto-register
+GT-006 | PSY-006 | drives | cog-evolution auto-register
+GT-001 | PSY-006 | extends | cog-evolution auto-register
+GT-016 | FI-016 | drives | cog-evolution auto-register
+FI-001 | FI-016 | extends | cog-evolution auto-register
+GT-021 | META-021 | drives | cog-evolution auto-register
+META-001 | META-021 | extends | cog-evolution auto-register

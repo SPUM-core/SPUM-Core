@@ -114,11 +114,20 @@ def is_valid_node_id(node_id: str) -> bool:
 class GraphStore:
     """持久化边集存储。"""
 
-    def __init__(self, base_dir: str | Path):
+    def __init__(self, base_dir: str | Path, protocol_dir: str | Path | None = None):
+        """
+        GraphStore 持久化边集存储。
+
+        Args:
+            base_dir: 权威图谱所在目录（含 edges.txt，来自 LOAD_ORDER.json.edges_dir）。
+            protocol_dir: 协议数据目录（含 snapshots/merged/，来自 LOAD_ORDER.json.protocol_data_dir）。
+                若为 None，默认 base_dir / "protocol"（旧行为，兼容向后）。
+        """
         self.base_dir = Path(base_dir)
         self.canonical_path = self.base_dir / "edges.txt"
-        self.snapshot_dir = self.base_dir / "protocol" / "snapshots"
-        self.merged_dir = self.base_dir / "protocol" / "merged"
+        proto = Path(protocol_dir) if protocol_dir is not None else self.base_dir / "protocol"
+        self.snapshot_dir = proto / "snapshots"
+        self.merged_dir = proto / "merged"
 
         # 运行时缓存
         self._canonical_edges: Dict[str, CanonicalEdge] = {}
@@ -230,6 +239,12 @@ class GraphStore:
             self.validate_edge(e.source, e.target, e.edge_type)
 
         filepath = self.snapshot_dir / f"{trajectory_id}.snap"
+        if filepath.exists():
+            raise FileExistsError(
+                f"轨迹文件已存在，拒绝覆盖: {filepath}\n"
+                f"轨迹快照是只增的推理记忆——重号写入会静默污染 merged/current.snap。"
+                f"请改用新的 trajectory_id（_next_trajectory_id 已按磁盘序号分配）。"
+            )
 
         with open(filepath, "w", encoding="utf-8") as f:
             # 元数据头
