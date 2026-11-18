@@ -690,3 +690,17 @@ GT-016 | FI-016 | drives | cog-evolution auto-register
 FI-001 | FI-016 | extends | cog-evolution auto-register
 GT-021 | META-021 | drives | cog-evolution auto-register
 META-001 | META-021 | extends | cog-evolution auto-register
+
+# ===== v1.20 本体翻转：MATH-026 存在即阻断后的确定路径（2026-11-18，五判据 C1-C5 全 PASS）=====
+MATH-001 | MATH-026 | refines | 存在即关系 → 存在即"阻断不可达后剩下的确定路径"——把 deg≥1 的正向读数改写为阻断的负向读数
+GT-001 | MATH-026 | refines | 边=排他性确认事件——"排他/阻断"本就在连接定义内，MATH-026 把它读回本体侧
+GT-004 | MATH-026 | explains | 完美极限不达（δ>0）⇒ 阻断永不彻底 ⇒ 确定路径之外恒有残留悬挂端（R5）
+MATH-018 | MATH-026 | refines | Yoneda：对象由关系束唯一确定——确定路径即该对象在闭包内的唯一关系束读数
+LOG-011 | MATH-026 | explains | 可达闭包⊊全集（哥德尔墙）⇒ 不可达域必被阻断，否则存在边界不确立
+
+# ===== v1.21 三层读数 GT-022（等大接吻数12 / 全接触数42 / 容量50，2026-11-18 五判据全 PASS）=====
+GT-001 | GT-022 | refines | 边=排他性确认事件 → 排他分割在同一中心球上分三层封顶：12/42/50
+MATH-026 | GT-022 | explains | 存在=阻断不可达后的确定路径 → 三层读数是同一中心球被阻断到不同深度后的路径数
+GEO-004 | GT-022 | refines | π降级双路径：几何 D_max=4κ→k0≤12（等大接吻数）+ 纯组合Σ(6-deg)=12
+MATH-021 | GT-022 | refines | 整除强制 C∈{3,4,5}→N∈{4,6,12}——12是等大正则剖分上限，非全接触数
+NUC-012 | GT-022 | explains | 永恒粒子账本Ω(4)=42 与全接触数42 同数，提示42是壳层接触读数的跨域显影
