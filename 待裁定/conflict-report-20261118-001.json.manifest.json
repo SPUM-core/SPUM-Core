@@ -1,0 +1,7 @@
+{
+  "artifact": "conflict-report",
+  "producer": "spum-core@AGT-001",
+  "generated_at": "2026-11-18T10:40:00+08:00",
+  "sha256": "37e7c66fc422b3fcd630c105949fb36d548d7b9bbb25ed0959c364ec011234d6",
+  "notes": "膨胀机制竞争性候选上报：多中心收缩(COSM-002/006) vs 物质离散机制；含矛盾三改判的结构性观察"
+}
