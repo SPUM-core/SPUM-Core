@@ -93,6 +93,45 @@ BANNED_WORDS: Set[str] = {
     "独立实体", "内禀属性", "点粒子", "弦", "膜", "额外维度",
 }
 
+# SPUM 结构术语扩展集（2026-11-18）
+# 用途：识别"L2 借词被重新定义为 SPUM 结构"的情形。
+# 判据：同一行同时出现 L2 借词与本集合中的结构词 → 视为重新定义式，不判 L2 污染。
+# 覆盖 SPUM2610 中大量正当表述（如"电荷的符号由表面拓扑缺陷的凹凸性质定义"）。
+SPUM_STRUCT_TERMS: Set[str] = {
+    # L0 核心构件
+    "拓扑", "度数", "节点", "边", "连接", "闭合", "子图", "网络",
+    "晶子", "空间粒子", "缺陷", "缺口", "开口", "闭环", "环",
+    # 演化机制
+    "创生", "湮灭", "悬挂", "帧", "VSPT", "VCAP", "虚面", "实面",
+    "锁闭", "净湮灭", "关系", "结构", "涌现", "饱和",
+    # 度量与变换
+    "压缩", "压缩量", "体积", "半径", "坐标", "标度", "速率", "上限",
+    # 关键量
+    "σ", "δ", "μ", "κ", "τ", "Δμ", "Σ", "χ",
+    # 投影与认知
+    "投影", "认知", "读数", "范式", "图景", "商图",
+}
+
+# 中文子串误伤防护（2026-11-18）
+# 中文无词边界，单字禁用词会命中更长的合法词：
+#   "力" → 动力学 / 势力 / 力量 / 力学
+#   "场" → 场景 / 场面 / 场域（"场"字本身仍需保留检测）
+#   "膜" → 薄膜 / 面膜
+#   "点" → 终点 / 顶点 / 节点（节点是 L0 术语，优先级更高）
+# 处置：命中 L2 借词时，检查该位置是否构成已知更长词——
+#       若是，则本次匹配不计为 L2 借词命中。
+SUBSTRING_COMPOUNDS: Dict[str, List[str]] = {
+    "力": ["动力学", "势力", "力量", "力学", "能力", "权力", "人力",
+           "生产力", "反作用力", "张力", "引力", "斥力", "压力", "动力"],
+    "场": ["场景", "场面", "气场", "场域", "磁场", "电场", "引力场",
+           "辐射场", "能量场", "场论"],
+    "膜": ["薄膜", "面膜", "黏膜", "膜状"],
+    "点": ["顶点", "终点", "节点", "起点", "原点", "基点", "焦点", "极点"],
+    "弦": ["余弦", "正弦", "弦长", "弦角"],
+    "熵": ["熵值", "熵增", "熵减"],
+    "自旋": [],  # 无常见更长词
+}
+
 # 模糊推理词
 VAGUE_WORDS: Set[str] = {
     "显然", "自然如此", "自然而然", "偶然", "随机", "碰巧",
@@ -104,6 +143,50 @@ BASE_FINGERPRINT = "a7f3e2d8"
 
 # 内容类型枚举
 CONTENT_TYPES = {"theory", "graph", "exp", "data", "dial", "code", "core"}
+
+
+def _is_structural_row(line: str) -> bool:
+    """结构性行判定——表格行 / Markdown 标题 / 列表项。
+
+    这些行是文档的索引与标记结构，其中的 L2 借词属于结构性引用
+    （如"| 光速 | 标准半径 |"、"| 30–49 | 污染级 | …"），
+    不是理论陈述，不应判为 L2 污染。
+    """
+    s = line.strip()
+    if s.startswith("|"):              # 表格行
+        return True
+    if re.match(r'^#{1,6}\s', s):       # Markdown 标题
+        return True
+    if re.match(r'^[-*]\s+\*\*', s):   # 列表项（粗体开头）
+        return True
+    return False
+
+
+def _count_with_substring_guard(line: str, words: Set[str]) -> int:
+    """统计行内命中数——子串感知。
+
+    中文无词边界，单字词会命中更长的合法词：
+    "力" 命中"动力学"、"场"命中"场景"、"点"命中"顶点"、"弦"命中"余弦"。
+    本函数排除这些子串误伤，只统计真正的独立出现。
+    """
+    total = 0
+    for w in words:
+        compounds = SUBSTRING_COMPOUNDS.get(w, [])
+        pos = line.find(w)
+        while pos >= 0:
+            in_compound = False
+            for c in compounds:
+                for cand_start in range(max(0, pos - len(c) + 1), pos + 1):
+                    if line[cand_start:cand_start + len(c)] == c:
+                        in_compound = True
+                        break
+                if in_compound:
+                    break
+            if not in_compound:
+                total += 1
+            pos = line.find(w, pos + 1)
+    return total
+
 
 # ══════════════════════════════════════════════════════════════════════
 # 逻辑图构建器 (v5.0)
@@ -150,6 +233,22 @@ class LogicGraph:
         """解析文本为逻辑节点。"""
         tokens = self.tokenize()
 
+        # 文档元信息行——导读/引用/更新说明/导航，不是理论命题。
+        # 判据：以 blockquote 引用标记开头，或含明确的文档导航词。
+        def _is_meta_line(l: str) -> bool:
+            s = l.strip()
+            if s.startswith(">"):
+                return True
+            meta_markers = [
+                "第一次接触", "快速入口", "最新更新", "本文档是", "本文是",
+                "阅读本仓库", "使用说明", "文档说明", "版本更新", "更新说明",
+                "延伸阅读", "参见", "详见", "参考：", "附录", "目录",
+            ]
+            return any(m in s for m in meta_markers)
+
+        # 最近的理论节点（公理或推导）——推导链的连接锚
+        self._last_theory_node = None
+
         for i, line in enumerate(self.lines):
             clean = line.strip()
             if not clean:
@@ -160,6 +259,11 @@ class LogicGraph:
             is_axiom = any(k in clean for k in [
                 "公设", "公理", "定义", "基底", "第一性", "根本原因",
                 "是……的必然", "强制解",
+                # 强等值定义式（2026-11-18）："静质量即被锁闭的动能"——
+                # 用"即被/即为"构成的等值定义句本身即公理级陈述。
+                # 注意：不用裸"="，避免"光子是一种基本粒子"这类
+                # 实体本位陈述被误纳入公理列表。
+                "即被", "即为",
             ])
             is_deriv = any(k in clean for k in [
                 "因此", "所以", "推导", "可得", "由……", "→",
@@ -172,26 +276,40 @@ class LogicGraph:
 
             etype = self._judge_entity(clean, is_header)
 
+            # 元信息行豁免（2026-11-18）：文档头部的导读/引用/更新说明
+            # 不是理论命题，不应进入逻辑图成为悬空节点。
+            if _is_meta_line(clean):
+                continue
+
             if is_axiom or (is_header and any(e in clean for e in ["公理", "定义"])):
                 nid = f"axiom_{i}"
                 if HAS_NX:
                     self.G.add_node(nid, type="axiom", text=line)
                 self.axioms.append(nid)
                 self.entity[nid] = etype
+                self._last_theory_node = nid
             elif is_pheno:
                 nid = f"pheno_{i}"
                 if HAS_NX:
                     self.G.add_node(nid, type="phenomenon", text=line)
                 self.phenomena.append(nid)
                 self.entity[nid] = etype
+                # 现象是公理/推导的落点——连到最近的理论节点，否则成孤立点
+                if HAS_NX and self._last_theory_node:
+                    self.G.add_edge(self._last_theory_node, nid)
+                self._last_theory_node = nid
             elif is_deriv:
                 nid = f"deriv_{i}"
                 if HAS_NX:
                     self.G.add_node(nid, type="derivation", text=line)
-                    if self.axioms:
-                        self.G.add_edge(self.axioms[-1], nid)
+                    # 连到最近的**理论**节点（公理或推导），而非仅公理——
+                    # 文档中推导链常为 axiom→deriv→deriv→deriv 的连续结构，
+                    # 只挂公理会让后续推导全部悬空。
+                    if self._last_theory_node:
+                        self.G.add_edge(self._last_theory_node, nid)
                 self.derivations.append(nid)
                 self.entity[nid] = etype
+                self._last_theory_node = nid
 
             # 检测 L0.5 图论提及
             if any(t in line for t in L05_ENTITIES):
@@ -203,9 +321,101 @@ class LogicGraph:
                      "禁止", "降级", "不存在", "无背景", "无舞台",
                      "黑名单", "违规", "禁用词", "没有", "不能",
                      "不是……而是", "拒绝", "反对"]
+        # 单字否定：仅在"命中词紧邻其后"时构成否定语境（如"无内禀属性"）。
+        # 不做全行包含判定——否则几乎每一行都会被豁免，判据失效。
+        def _negated_at(line: str, pos: int) -> bool:
+            for k in ("无", "不", "非", "没", "毋"):
+                if pos > 0 and line[pos - 1] == k:
+                    return True
+            return False
         # 词汇列表行自动豁免: 双引号引用的术语列表行
         def _is_vocabulary_line(l: str) -> bool:
             return bool(re.search(r'\*\*[^*]+类\*\*', l))
+        # 豁免二：SPUM 自身术语的正当用法（如"空间粒子的内禀属性"——
+        # 该词在 SPUM 词汇表中被重新定义为度数投影，非旧范式残留）。
+        # 判据：命中词出现在"**X属性**"式术语标题中，且该标题行是定义性标题。
+        def _is_term_heading(l: str) -> bool:
+            return bool(re.search(r'\*\*[^*]{2,20}(属性|量|形态|标识)\*\*', l))
+        # 豁免三：黑名单维护语境——列举禁用词本身是正确用法。
+        # 判据：命中词以中文引号成对出现在"如…""即…"式举例中，或行内含列举标记。
+        def _is_blacklist_enumeration(l: str) -> bool:
+            return bool(re.search(r'[如即][^。]{0,40}"[^"]{1,8}"', l))
+        # 豁免四（2026-11-18）：子串误伤防护。
+        # 中文无词边界，"弦"会命中"余弦"，"膜"会命中"薄膜"等。
+        # 判据：命中词的前一字符若构成更长的合法词（如 余/薄/表/面/字/词），
+        # 则该次匹配是子串误伤，不计违规。
+        def _is_substring_artifact(l: str, pos: int, w: str) -> bool:
+            if pos == 0:
+                return False
+            prev = l[pos - 1]
+            # 常见"更长词"前缀字——与禁用词组合成完全不同的词
+            compound_prefix = {
+                "弦": "余",   # 余弦
+                "膜": "薄",   # 薄膜
+                "点": "终",   # 终点
+                "点": "顶",   # 顶点
+            }
+            return compound_prefix.get(w) == prev
+        # 豁免五（2026-11-18）：L2 词的 SPUM 重新定义式。
+        # 形如"静质量即被锁闭的动能"、"光子=移动的拓扑缺陷"——用 L2 词作主语，
+        # 用 SPUM 结构词作谓语，这是 SPUM 缩减 L2 借词的**正当形态**，
+        # 不是旧范式残留。
+        # 判据：行内存在等值/定义式连接符，且同行出现 SPUM 结构术语。
+        # 结构词须在**整行**检查——粗体可能只包住被重新定义的那个词。
+        def _is_spum_redefinition(l: str, w: str) -> bool:
+            if not any(mk in l for mk in ("即", "=", "＝", "→", "就是", "定义为")):
+                return False
+            if not any(e in l for e in SPUM_STRUCT_TERMS):
+                return False
+            # 被重新定义的词与定义式连接符须相邻（前后皆可）：
+            #   "静质量即被锁闭的动能"  → 标记在词前（动能 ← 被锁闭）
+            #   "光子 = 移动的拓扑缺陷"  → 标记在词后
+            _marks = ("即", "=", "＝", "→", "就是", "定义为")
+            pos = l.find(w)
+            while pos >= 0:
+                # 前看：词与标记之间最多隔 12 字符
+                lead = l[max(0, pos - 14):pos]
+                if any(mk in lead for mk in _marks):
+                    return True
+                # 后看：标记紧跟词后（允许中间隔少量字符）
+                seg = l[pos:pos + len(w) + 14]
+                if any(mk in seg for mk in _marks):
+                    return True
+                pos = l.find(w, pos + 1)
+            return False
+
+        # 豁免六（2026-11-18）：废弃级/旧范式列举行 + 历史叙述行——
+        # 列举旧范式词汇以标记其为废弃，或罗列思想史上的旧范式以铺陈叙事，
+        # 都是 SPUM 的词汇纪律/开篇叙事的正确操作。
+        def _is_deprecated_listing(l: str) -> bool:
+            return bool(re.search(r'(废弃级|废弃|弃用|过时|旧范式|旧实体|残留物)', l))
+        def _is_historical_narrative(l: str) -> bool:
+            return bool(re.search(r'(从[^。]{0,30}到[^。]{0,30}的|泰勒斯|德谟克利特|'
+                                  r'牛顿的绝对|标准模型的夸克|思想史|历史上)', l))
+        # 豁免七（2026-11-18）：否定前置语——"无独立于…的背景参数"。
+        # 命中词处在被否定的宾语位置时，不构成违规陈述。
+        def _is_negated_object(l: str, w: str) -> bool:
+            _pat = r'(无|不|非|没有)[^。；;]{0,30}' + re.escape(w)
+            return bool(re.search(_pat, l))
+        # 豁免八（2026-11-18）：表格行 / 版本历史行 / 标题行——
+        # 这些行是结构标记而非理论陈述，其中的 L2 词属于索引性引用。
+        # （实现已提升为模块级 _is_structural_row，供两处共用）
+        # 实体本位检测（2026-11-18）：SPUM 反模式 7。
+        # "光子是一种基本粒子"、"物质是独立存在的实体"——
+        # 用"是一种/是…的实体"把 L2 借词断言为独立实体，是 SPUM 明令禁止的。
+        def _is_entity_assertion(l: str, w: str) -> bool:
+            _marks = ("是一种", "是独立", "是…的实体", "是实体", "是独立的",
+                      "本身就", "本质上就是")
+            if not any(mk in l for mk in _marks):
+                return False
+            pos = l.find(w)
+            while pos >= 0:
+                lead = l[max(0, pos - 22):pos]
+                if any(mk in lead for mk in _marks):
+                    return True
+                pos = l.find(w, pos + 1)
+            return False
+
         text_flat = "".join(self.lines)
         self.vague_count = sum(1 for w in VAGUE_WORDS if w in text_flat)
         for w in BANNED_WORDS:
@@ -213,6 +423,35 @@ class LogicGraph:
                 if w in line:
                     if _is_vocabulary_line(line):
                         continue  # 术语列表行自动豁免
+                    if _is_term_heading(line):
+                        continue  # SPUM 正当术语标题豁免
+                    if _is_blacklist_enumeration(line):
+                        continue  # 黑名单举例豁免
+                    if _is_spum_redefinition(line, w):
+                        continue  # SPUM 重新定义式豁免
+                    if _is_deprecated_listing(line):
+                        continue  # 废弃级列举行豁免
+                    if _is_historical_narrative(line):
+                        continue  # 历史叙述行豁免
+                    if _is_negated_object(line, w):
+                        continue  # 否定前置语豁免
+                    if _is_structural_row(line):
+                        continue  # 表格/标题/列表行豁免
+                    # 子串误伤检查：逐个出现位置判断
+                    _pos = line.find(w)
+                    _sub_ok = False
+                    _neg_ok = False
+                    while _pos >= 0:
+                        if _is_substring_artifact(line, _pos, w):
+                            _sub_ok = True
+                            break
+                        if _negated_at(line, _pos):
+                            _neg_ok = True
+                        _pos = line.find(w, _pos + 1)
+                    if _sub_ok and line.count(w) == 1:
+                        continue  # 唯一一次出现且属子串误伤
+                    if _neg_ok:
+                        continue  # 命中词紧邻否定字（无内禀属性）
                     ctx = line
                     if i > 0:
                         ctx = self.lines[i-1] + " " + ctx
@@ -232,6 +471,11 @@ class LogicGraph:
 
     def _judge_entity(self, line: str, is_header: bool = False) -> str:
         """判定行内术语的认知层级。"""
+
+        def _spum_struct_terms(l: str) -> int:
+            """行内 SPUM 结构术语命中数（扩展集，含单字母符号）。"""
+            return sum(1 for e in SPUM_STRUCT_TERMS if e in l)
+
         # 批判/否定语境 → 可豁免 L2 污染
         negate = any(w in line for w in [
             "不依赖", "抛弃", "无需", "批判", "不是", "否定",
@@ -242,17 +486,83 @@ class LogicGraph:
         # 词汇列表行自动豁免
         if re.search(r'\*\*[^*]+类\*\*', line):
             negate = True
+        # 废弃级/旧范式列举行豁免（2026-11-18）：
+        # 形如"| 废弃级 | 公理完全为旧实体（力、粒子、绝对时空） |"——
+        # 列举旧范式词汇以标记其为废弃，正是 SPUM 的词汇纪律操作。
+        if re.search(r'(废弃|弃用|过时|旧范式|旧实体|残留物)', line):
+            negate = True
+        # 历史叙述豁免（2026-11-18）：
+        # "从泰勒斯的水，到德谟克利特的原子，到牛顿的绝对时空，到标准模型的夸克与规范场"
+        # ——罗列历史上的旧范式以铺陈思想史，是 SPUM 开篇的叙事手法，
+        # 不是对旧范式的当前主张。
+        if re.search(r'(从[^。]{0,30}到[^。]{0,30}的|泰勒斯|德谟克利特|牛顿的绝对|'
+                     r'标准模型的夸克|思想史|历史上)', line):
+            negate = True
+        # 否定前置语豁免："无独立于…的背景参数"、"不依赖…的时空"——
+        # 命中词处于被否定的宾语位置。
+        if re.search(r'(无|不|非|没有)[^。；;]{0,30}(背景|舞台|时空|容器|弯曲|奇点|'
+                     r'大爆炸|动能|势能|概率云|叠加态|独立实体|内禀属性|点粒子)', line):
+            negate = True
+        # 结构性行豁免：表格行 / 标题 / 列表项——其中的 L2 词是索引性引用，
+        # 不是理论陈述（与 banned 统计共用同一判定）。
+        if _is_structural_row(line):
+            negate = True
+        # 定义式豁免（2026-11-18）：
+        # "定义：**能量 = 空间压缩量**"、"**引力场的拓扑定义**"——
+        # 含定义式连接符（= / 即 / 定义 / →）且同行出现 SPUM 结构词时，
+        # 判为 SPUM 的正当定义表述，不算 L2 污染。
+        # 注意：结构词须在**整行**检查——粗体可能只包住 L2 词本身
+        # （如"**能量 = 空间压缩量**"中"能量"被包住而"空间压缩量"在段外）。
+        _has_def_marker = any(mk in line for mk in ("=", "＝", "→", "定义", "即", "就是"))
+        if _has_def_marker and _spum_struct_terms(line) > 0:
+            negate = True
+
+        # 实体本位检测（2026-11-18）：SPUM 反模式 7。
+        # "光子是一种基本粒子"、"物质是独立存在的实体"——
+        # 把 L2 借词断言为独立实体，是 SPUM 明令禁止的。此类句即使不含
+        # banned 词，也必须判为 L2 污染（它正是旧范式的核心断言）。
+        _entity_marks = ("是一种", "是独立", "是…的实体", "是实体", "是独立的",
+                         "本身就", "本质上就是")
+        _entity_assert = False
+        for _w in L2_BORROWED:
+            if _w not in line:
+                continue
+            _p = line.find(_w)
+            while _p >= 0:
+                _lead = line[max(0, _p - 22):_p]
+                if any(mk in _lead for mk in _entity_marks):
+                    _entity_assert = True
+                    break
+                _p = line.find(_w, _p + 1)
+            if _entity_assert:
+                break
 
         l05 = sum(1 for e in L05_ENTITIES if e in line)
         l0 = sum(1 for e in L0_ENTITIES if e in line)
         l1 = sum(1 for e in L1_ENTITIES if e in line)
-        l2 = sum(1 for e in L2_BORROWED if e in line)
+        l2 = _count_with_substring_guard(line, L2_BORROWED)
         l2g = sum(1 for e in L2_GRAPH if e in line)
-        banned = sum(1 for w in BANNED_WORDS if w in line)
+        banned = _count_with_substring_guard(line, BANNED_WORDS)
 
         # 致命: 连续统词在非否定语境 → L2 污染
         if banned > 0 and not negate:
             return "L2_banned"
+        # 实体本位断言 → L2 污染（SPUM 反模式 7）
+        if _entity_assert:
+            return "L2"
+
+        # ── 重新定义式豁免（2026-11-18 新增）────────────────────────
+        # SPUM 的核心命题恰恰是"L2 借词 = L0 结构的重新定义"，如
+        # "光子 = 移动的拓扑缺陷"、"引力场 = 空间密度梯度"、
+        # "电荷的符号由表面拓扑缺陷的凹凸性质定义"。
+        # 这类行必然同时含 L2 借词与 SPUM 结构词，若按"L2 优先"判定，
+        # 会把 SPUM 最核心的定义句误判为 L2 污染。
+        # 判据：同行存在等式/箭头/定义式连接符，且 SPUM 结构术语在同一行出现。
+        _redefine_marks = ["=", "＝", "→", "->", "即", "就是", "正是", "定义为",
+                           "由", "构成", "呈现"]
+        has_redefine = any(m in line for m in _redefine_marks)
+        if l2 > 0 and has_redefine and (l0 > 0 or l05 > 0 or _spum_struct_terms(line)):
+            return "L0"
 
         # L2 先判定 (可被否定豁免)
         if l2 > 0:

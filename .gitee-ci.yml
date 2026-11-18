@@ -19,14 +19,35 @@ stages:
         steps:
           - name: 检出代码
             uses: checkout@v1
-          - name: 运行单元测试
+          - name: 安装 Python
             script: |
               apt-get update
               apt-get install -y python3 python3-pip
-              python3 -m unittest discover -s tests -v
-              python3 tools/repro_core_invariants.py --frames 200 --steps 5000
+              pip3 install pytest
+          # ⚠️ 路径说明（2026-11-18 修正）：
+          # spum-engine 已并入本仓 `engine/` 前缀。根目录 `tests/` 不存在，
+          # 此前此步发现 0 个测试即通过——闸门形同虚设。
+          # 实际位置 `engine/tests/`，需两条 PYTHONPATH：
+          #   engine/core/src → spum_graph；engine/core → spum
+          - name: 运行单元测试
+            script: |
+              cd $CICD_WORKSPACE
+              export PYTHONPATH=$CICD_WORKSPACE/engine/core/src:$CICD_WORKSPACE/engine/core
+              python3 -m unittest discover -s engine/tests -v
+          - name: 复现核心拓扑不变量
+            script: |
+              cd $CICD_WORKSPACE
+              python3 engine/tools/repro_core_invariants.py --frames 200 --steps 5000
+          - name: OpenSPUM 分层自检
+            script: |
+              cd $CICD_WORKSPACE
+              pip3 install numpy
+              cd engine/openSPUM/src/l0 && python3 l0_core.py selftest=1
+              cd engine/openSPUM/src/l0 && python3 l0_locality.py selftest=1
+              cd engine/openSPUM/src/l1 && python3 l1_projection.py selftest=1
+              cd engine/openSPUM/src/l2 && python3 l2_projection.py selftest=1
 
-  - name: 评分与版本生成（信息性）
+  - name: 评分与版本生成
     jobs:
       - name: run-score
         runs-on: ubuntu-latest
@@ -37,7 +58,19 @@ stages:
             script: |
               apt-get update
               apt-get install -y python3 python3-pip jq
+              pip3 install -r engine/tools/requirements.txt
+          # networkx 缺失时评分器会静默降级为文本级兜底，
+          # 使 LE 被误判为 3、判定误报 ROLLBACK。
           - name: 运行 SPUM 评分
-            script: python3 tools/score_calculator.py knowledge.md theory
-          - name: 校验文档哈希
-            script: python3 tools/hash_validator.py generate knowledge.md || echo "哈希校验跳过"
+            script: |
+              cd $CICD_WORKSPACE
+              python3 engine/tools/score_calculator.py knowledge.md theory
+              cat score_result.json
+          # hash_validator 只接受目录（按目录内容算 Merkle 根），
+          # 此前传文件必然 ValueError 且被 `|| echo` 吞掉——校验从未真正执行。
+          # 现改为生成仓库内容 Merkle 根（结果写临时目录，不污染被哈希内容）。
+          # 信息性步骤：根随每次提交变化，其价值在于可与历史根比对检测漂移。
+          - name: 生成内容 Merkle 根
+            script: |
+              cd $CICD_WORKSPACE
+              python3 engine/tools/hash_validator.py generate .

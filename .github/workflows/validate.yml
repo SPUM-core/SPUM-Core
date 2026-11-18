@@ -24,13 +24,32 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # ⚠️ 路径说明（2026-11-18 修正）：
+      # spum-engine 已于 2026-10-11 并入本仓 `engine/` 前缀，此前 CI 仍跑
+      # 根目录 `tests/`（已不存在），导致闸门空跑——发现 0 个测试即视为通过。
+      # 实际测试位于 `engine/tests/`，且需两条 PYTHONPATH：
+      #   engine/core/src  → spum_graph 包
+      #   engine/core      → spum 包
+      # 缺任一条都会 ModuleNotFoundError。
       - name: 运行单元测试
         run: |
-          python -m unittest discover -s tests -v
+          python -m pip install --upgrade pip
+          pip install pytest
+          python -m unittest discover -s engine/tests -v
+        env:
+          PYTHONPATH: ${{ github.workspace }}/engine/core/src:${{ github.workspace }}/engine/core
 
       - name: 复现核心拓扑不变量
         run: |
-          python tools/repro_core_invariants.py --frames 200 --steps 5000
+          python engine/tools/repro_core_invariants.py --frames 200 --steps 5000
+
+      # L0/L1/L2 分层投影自检（纯 numpy，无需 GPU）
+      - name: OpenSPUM 分层自检
+        run: |
+          cd engine/openSPUM/src/l0 && python l0_core.py selftest=1
+          cd engine/openSPUM/src/l0 && python l0_locality.py selftest=1
+          cd engine/openSPUM/src/l1 && python l1_projection.py selftest=1
+          cd engine/openSPUM/src/l2 && python l2_projection.py selftest=1
 
   # ── skill 资产闸门：只校验本仓真源完整性 ──────────────────
   skill-assets:
@@ -62,12 +81,11 @@ jobs:
         run: |
           python tools/sync_skills.py --status --ci --workspace "$(pwd)" || true
 
-  # ── 评分作业：四维评审 + 版本号（信息性，不阻塞合并） ────
+  # ── 评分作业：四维评审 + 版本号 ───────────────────────────
   score:
     name: 四维评分与版本号
     runs-on: ubuntu-latest
     needs: test
-    continue-on-error: true  # 评分结果仅作报告，不阻塞 CI
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -77,16 +95,38 @@ jobs:
         with:
           python-version: '3.10'
 
+      # networkx 是评分器的逻辑图依赖——缺失时会静默降级为文本级兜底，
+      # 导致 LE(梯子依赖) 被误判为 3、判定误报 ROLLBACK。
+      - name: 安装评分依赖
+        run: pip install -r engine/tools/requirements.txt
+
       - name: 评分核心理论文档
         run: |
-          python tools/score_calculator.py knowledge.md theory
+          python engine/tools/score_calculator.py knowledge.md theory
           cat score_result.json
 
       - name: 评分完整理论正文
         run: |
-          python tools/score_calculator.py SPUM2610.md theory
+          python engine/tools/score_calculator.py SPUM2610.md theory
           cat score_result.json
 
-      - name: 校验文档哈希
+      # hash_validator 只接受**目录**（Merkle 根按目录内容计算），
+      # 此前传文件必然抛 ValueError，被 `|| echo` 静默吞掉——校验从未真正执行。
+      # 现改为生成仓库内容 Merkle 根并落盘（结果写到临时目录，不污染被哈希内容）。
+      # 说明：本步为**信息性**——根随每次提交变化，其价值在于可与
+      # git 历史中的历史根比对，检测内容漂移；不作为合并闸门。
+      - name: 生成内容 Merkle 根（信息性）
+        id: merkle
         run: |
-          python tools/hash_validator.py generate knowledge.md || echo "哈希校验跳过（无待处理变更）"
+          python engine/tools/hash_validator.py generate .
+          root=$(python - <<'PY'
+          import json, os
+          p = os.path.join(os.environ.get('TEMP', os.environ.get('TMP', '.')), 'merkle_result.json')
+          print(json.load(open(p))['merkle_root'])
+          PY
+          )
+          echo "root=$root" >> $GITHUB_OUTPUT
+
+      - name: 输出 Merkle 前缀
+        run: |
+          echo "内容 Merkle 根: ${{ steps.merkle.outputs.root }}"

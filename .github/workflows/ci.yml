@@ -1,23 +1,40 @@
 name: spum-core-pipeline
 displayName: "SPUM Core CI"
 
-triggers:
+# ⚠️ 格式修正（2026-11-18）：
+# 本文件此前使用 Gitee Go 流水线语法（triggers / stages / step: shell@1），
+# 却被放在 .github/workflows/ 下——GitHub Actions 解析时会因缺少 on/jobs 键而报错。
+# 现改为标准 GitHub Actions 格式，并修正全部失效路径：
+#   tools/score_calculator.py      → engine/tools/score_calculator.py
+#   tools/requirements.txt         → engine/tools/requirements.txt
+#   core/v1.0/theory.md            → knowledge.md（该路径已不存在）
+on:
   push:
-    - matchType: PRECISE
-      branch: main
-    - matchType: PRECISE
-      branch: master
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
 
-stages:
-  - stage:
-      name: score
-      displayName: "AI 架构评分"
-      steps:
-        - step: shell@1
-          name: run-score
-          displayName: "运行 score_calculator"
-          inputs:
-            script: |
-              python3 -m pip install --upgrade pip
-              pip install -r tools/requirements.txt
-              python tools/score_calculator.py core/v1.0/theory.md theory
+jobs:
+  score:
+    name: AI 架构评分
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # networkx 缺失时评分器静默降级为文本级兜底，
+      # 使 LE(梯子依赖) 被误判为 3、判定误报 ROLLBACK。
+      - name: 安装评分依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r engine/tools/requirements.txt
+
+      - name: 运行 score_calculator
+        run: |
+          python engine/tools/score_calculator.py knowledge.md theory
+          cat score_result.json

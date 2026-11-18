@@ -24,14 +24,31 @@ def sha256_file(file_path: str) -> str:
 
 
 def get_all_files(dir_path: str) -> List[str]:
-    """递归获取目录下所有文件，按字典序排序"""
+    """递归获取目录下所有文件，按字典序排序。
+
+    排除项（2026-11-18 修正）：
+      - .keep          —— 占位文件
+      - .git/          —— 版本库内部对象，每次提交都变，会让 Merkle 根永不稳定
+      - __pycache__/   —— 字节码缓存，随环境变动
+      - *.pyc          —— 同上
+      - bridge/exchange/ —— 运行时交换区（inbox/outbox），内容随每次同步变动
+    """
+    EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache",
+                     ".venv", "node_modules", ".idea", ".vscode"}
+    # 运行时产物：每次执行工具都会重写，纳入哈希会让 Merkle 根永不稳定。
+    # 其中 merkle_result.json 尤其关键——它由本脚本写出，若被计入哈希，
+    # 下一次运行就会把自己算进去，导致根每次都变（自引用）。
+    EXCLUDED_FILES = {
+        ".keep", "score_result.json", "score_result.sha256",
+        "merkle_result.json",
+        ".DS_Store", "Thumbs.db",
+    }
     file_list = []
     for root, dirs, files in os.walk(dir_path):
-        # 按字典序排序，保证Merkle树生成稳定
-        dirs.sort()
-        files.sort()
-        for file in files:
-            if file == ".keep":
+        # 就地裁剪排除目录（os.walk 的 dirs 可修改，实现剪枝）
+        dirs[:] = sorted(d for d in dirs if d not in EXCLUDED_DIRS)
+        for file in sorted(files):
+            if file in EXCLUDED_FILES or file.endswith(".pyc"):
                 continue
             file_path = os.path.join(root, file)
             file_list.append(file_path)
@@ -120,9 +137,21 @@ if __name__ == "__main__":
         result = generate_merkle_root(dir_path)
         print(f"Merkle根: {result['merkle_root']}")
         print(f"Merkle前缀(版本号用): {result['merkle_prefix']}")
-        # 写入merkle_result.json供CI读取
-        with open("merkle_result.json", "w", encoding="utf-8") as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
+        # 写入merkle_result.json供CI读取。
+        # 输出写到被哈希目录之外——否则下一轮运行会把这个文件本身算进
+        # 哈希，产生自引用，使 Merkle 根每次都不同（校验永不通过）。
+        out_path = os.path.join(
+            os.environ.get("TEMP", os.environ.get("TMP", ".")),
+            "merkle_result.json")
+        try:
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            print(f"结果已写入: {out_path}")
+        except OSError:
+            # 无法写入临时目录时退化到当前目录（该文件已被排除在哈希之外）
+            with open("merkle_result.json", "w", encoding="utf-8") as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            print("结果已写入: ./merkle_result.json")
 
     elif action == "validate":
         if len(sys.argv) < 4:
