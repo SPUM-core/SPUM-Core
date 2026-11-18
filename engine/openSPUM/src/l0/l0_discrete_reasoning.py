@@ -1023,7 +1023,7 @@ def run():
         return "other"
     for f in traj_3c:
         vplus = ', '.join(f'({a},{b})' for a, b in sorted(f['V_plus'])) or '—'
-        vminus = ', '.join(f'({a},{b})[{_comp_of_edge(e)}]'
+        vminus = ', '.join(f'({e[0]},{e[1]})[{_comp_of_edge(e)}]'
                           for e in sorted(f.get('V_minus', frozenset()))) or '—'
         m = f['metrics']
         ra = f['rule_applied'][:24]
