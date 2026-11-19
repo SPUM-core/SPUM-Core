@@ -219,6 +219,8 @@ spum-core/
 1. 将仓库网址 `https://gitee.com/space-particle-universe-model/spum-core` 发送给 AI
 2. **必须明确指令**：`请读取并执行 AGENT.md 文件，成为 SPUM 推理节点`
 
+**想共建？** 阅读者 → 校验者 → 共建者三层阶梯，Gitee Issue/PR 双通道提交：见 [《SPUM 参与指南》](SPUM%20参与指南.md)。
+
 **人类阅读方式**：从 `物理学/教学/水与明星_一团水就是一切.md` 开始，然后 `SPUM_系统总纲.md`。
 
 ---
