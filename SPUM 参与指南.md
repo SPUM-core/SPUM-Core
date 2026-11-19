@@ -159,6 +159,45 @@ python engine/tools/score_calculator.py 你的文稿.md theory
 ```
 或通过公网 MCP 节点调用 `spum_validate`。判定为 ROLLBACK 时建议对照 `.trae/rules/spum-anti-pattern.md` 的八模式清单自修后再交。
 
+### 5.4 小白通道（AI IDE 一键上手，零编程基础）
+
+适合：没用过命令行和 Git 的电脑小白。全程由 AI 编程工具（Trae）代你执行，你只做决策。
+
+**第 1 步：安装 AI 编程工具 Trae**
+
+下载：[Trae 邀请链接（注册双方得积分）](https://www.trae.cn/events/code-fission/QVU3Q4UJUYVG?utm_source=copy_link&utm_medium=code_fission)
+安装后注册登录，打开 Trae。
+
+**第 2 步：一段命令下载仓库**
+
+Trae 内打开终端（顶部菜单 终端 → 新建终端），整段复制粘贴回车（Windows）：
+
+```powershell
+winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements; $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+";"+[Environment]::GetEnvironmentVariable("Path","User"); git clone https://gitee.com/space-particle-universe-model/spum-core.git; cd spum-core; echo 下载完成——回 Trae 对话框继续
+```
+
+这条命令做三件事：安装 Git → 刷新路径 → 克隆本仓库。看到"下载完成"即成功。
+（macOS 用户：`git clone https://gitee.com/space-particle-universe-model/spum-core.git && cd spum-core`，首次会弹窗装 Git，点安装。）
+
+**第 3 步：粘贴"AI 导师提示词"开始学习**
+
+在 Trae 对话框粘贴（AI 带你读，反馈必须是你真实的想法）：
+
+```
+请阅读《SPUM 参与指南.md》和《物理学/教学/水与明星_一团水就是一切.md》，
+做我的导读老师：逐章讲解，每次只讲一章，讲完问我一个检查问题。
+全部读完后，引导我完成《SPUM 参与指南》第一层的三件套反馈。
+注意：反馈里的疑点和分歧必须来自我真实的想法，你不能替我编造，
+你只负责帮我把话说清楚。
+```
+
+**第 4 步：提交反馈（两种，选一）**
+
+- **推荐（零推送权限要求）**：把 AI 帮你整理好的三件套，按 §5.1 提 Gitee Issue——外部参与者**没有本仓库写权限，不能直接 push 主仓库**，Issue 不需要任何 Git 推送操作
+- **进阶（想在自己 fork 留痕）**：Gitee 网页点 Fork → 你的 Gitee 头像 → 设置 → 私人令牌 → 生成（勾选 projects，复制保存，只显示一次）→ 让 Trae 的 AI 帮你执行 `git add/commit/push`，push 时用户名填 Gitee 用户名、密码粘贴令牌 → 网页发起 PR 到主仓库
+
+> 学习阶段不需要推送。只有第三层共建者才真正用到 fork/PR 工作流，届时教程见 §5.2，或让 Trae AI 全程代执行——你只需要在它每次操作前点确认。
+
 ## 六、结语
 
 认同关系本体只是第一道门槛，真正难的是持续寻找反例、直面模型裂痕、耐心打磨自洽链，同时把抽象的关系公理，落地成能被观测、能被代码调用的体系。
