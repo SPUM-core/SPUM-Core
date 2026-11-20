@@ -123,3 +123,6 @@ engine/openSPUM/docs/
 # 删除将导致 OOD 评测不可复现；内含未跟踪的 .env / key.txt，且其 gitee 远程需认证、
 # 无法确认已备份 → 仅本地保留，不纳入 spum-core 版本库，避免双份维护。
 qingmeng - 副本/
+
+# commit message 临时文件（git commit -F 用，不入库）
+.git-commit-msg.txt
