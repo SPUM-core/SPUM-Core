@@ -43,13 +43,28 @@ jobs:
         run: |
           python engine/tools/repro_core_invariants.py --frames 200 --steps 5000
 
-      # L0/L1/L2 分层投影自检（纯 numpy，无需 GPU）
-      - name: OpenSPUM 分层自检
+      # L0–L4 + core 全层 selftest（纯 numpy，无需 GPU）
+      # 2026-11-18 收口到统一入口：此前 4 条散装命令只覆盖 L0×2/L1×1/L2×1，
+      # L3/L4/mcp_server 与其余 18 项在门禁之外。JSON 报告上传 artifact。
+      # 此处用 selftest 而非 all——all 含单元测试与评分，已由本矩阵和 score
+      # 作业分别承担，避免重复跑。
+      - name: OpenSPUM 全层 selftest
         run: |
-          cd engine/openSPUM/src/l0 && python l0_core.py selftest=1
-          cd engine/openSPUM/src/l0 && python l0_locality.py selftest=1
-          cd engine/openSPUM/src/l1 && python l1_projection.py selftest=1
-          cd engine/openSPUM/src/l2 && python l2_projection.py selftest=1
+          # --output 直写 UTF-8，跨平台不依赖 shell 重定向编码
+          python engine/openSPUM/openspum.py --json --output openspum-selftest.json selftest
+          python - <<'PY'
+          import json
+          r = json.load(open("openspum-selftest.json", encoding="utf-8"))
+          print(f"selftest: {r['summary']['passed']}/{r['summary']['total']} 通过")
+          assert r["ok"], "存在 selftest 失败"
+          PY
+
+      - name: 上传统一入口报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openspum-selftest-py${{ matrix.python-version }}
+          path: openspum-selftest.json
 
   # ── skill 资产闸门：只校验本仓真源完整性 ──────────────────
   skill-assets:

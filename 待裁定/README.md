@@ -15,7 +15,15 @@
 
 | 编号 | 类型 | 严重度 | 主题 | 状态 |
 |---|---|---|---|---|
-| [conflict-report-20261118-001](conflict-report-20261118-001.json) | 理论冲突 | major | 膨胀机制：多中心收缩（COSM-002/006）vs 物质离散机制 | ⏸️ 待裁定 |
+| [conflict-report-20261118-001](conflict-report-20261118-001.json) | 理论冲突 | major | 膨胀机制：多中心收缩（COSM-002/006）vs 物质离散机制 | 待裁定·L4 观测简并（裁定材料：[feedback-verdict-20261118-001](feedback-verdict-20261118-001.json) v2） |
+
+> **裁定进展（2026-11-18，v2 修订）**：`l4_arbitration.py` 做区分力审计（vminus dense/dangling × cap12/cap64 四组合）——
+> `rho_bg` 四组合恒为 −1.0000（**记账恒等式，零区分力**），`rho_core` 随规则变（**规则读数，非机制读数**）；
+> 且 A（空间流向物质）与 B（物质离散）**都预测核心净湮灭+背景净创生**，该读数两造共预测。
+> 裁定：`L4 单中心层观测简并（不可区分）`，不判任一造胜出。v1 的「B 9/9 胜出」已作废（把规则恒等式误作机制证据 + C3 硬编码常量）。
+> A 的差异化主张（膨胀=视界投影）落在 L4 不采样的观测者视角面（CTL-004/COG-008），**测不到不等于 A 错**。
+> **此判定限观察层区分力，不判外部宇宙膨胀本体**；最终采纳/驳回由人类 core 拍板。
+> 复现：`python engine/openSPUM/openspum.py arbitrate`（或独立 `python l4_arbitration.py selftest=1`，9/9，干净 GBK 控制台 exit=0）。
 
 ---
 

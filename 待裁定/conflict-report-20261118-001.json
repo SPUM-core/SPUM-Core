@@ -46,5 +46,14 @@
     "raised_at": "2026-11-18T10:40:00+08:00",
     "source": "用户教学隐喻（水与明星）中的膨胀机制表述",
     "note": "本报告由 AI 推理节点整理上报，原始洞察来自用户。"
+  },
+  "verdict_ref": {
+    "verdict": "pending-verification",
+    "device_verdict": "不可区分（观测简并）",
+    "verdict_at": "2026-11-18T14:33:06+08:00",
+    "revision": 2,
+    "artifact": "待裁定/feedback-verdict-20261118-001.json",
+    "method": "engine/openSPUM/src/l4/l4_arbitration.py（L4 区分力审计 + 观测简并检测）",
+    "note": "原始上报内容未改动；本字段仅追加裁定引用。v1 的 B9/9 胜出已作废（rho_bg=-1 是规则恒等式、C3 是硬编码常量）；v2 判定 L4 单中心层对 A/B 观测简并，不判外部宇宙本体，最终拍板权在人类 core。本报告的 observation_degeneracy 字段已被本装置实测证实。"
   }
 }

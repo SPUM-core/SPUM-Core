@@ -19,7 +19,7 @@
 | 锚点永不锁定（双层不完美） | B + C | `tools/repro_core_invariants.py` [4]；`experiments/n015|n016` | 非平稳学习/概念漂移 |
 | 宇宙是离散关系网络（⟨P, ε⟩） | B（哲学-物理纲领） | `spum/` 单元测试 | 因果集、量子图性、Wolfram 超图 |
 | 空间 = 连接关系（背景无关） | B（纲领） | — | Rovelli 圈量子引力、因果集 |
-| 引力 = 空间流（净湮灭驱动；读数 σ 梯度），预言 1/r³ | **C 原创预言** | `docs/Subgraph_CoMotion/fit_galaxy.py` | 需观测裁决（对比 MOND/ΛCDM） |
+| 引力 = 空间流（净湮灭驱动；局部读数 σ 梯度 ∝ r⁻³，可观测加速度 a = c²∇(ΔN) ∝ r⁻²） | **C 原创机制**（幂次对齐牛顿平方反比，区分在机制而非幂次） | `docs/Subgraph_CoMotion/fit_galaxy.py` | 需观测裁决（对比 MOND/ΛCDM）；全局 r⁻³ 弱场形式已于 2026-09-23 废弃 |
 | 子图协动替代暗物质解释旋转曲线 | **C 原创模型** | `docs/Subgraph_CoMotion/fit_galaxy.py --nfw` | 对比 NFW：SPARC 175 数据 |
 | 连续是离散的认知投影 / π 降级 | B（立场声明） | — | 离散外微分、Regge 微积分 |
 
@@ -135,13 +135,13 @@ SPUM 社会学中"群体规模上界"与人类学结论一致：
 | 完整拓扑闭合在标准 SGD 不可达（N016） | `experiments/n016_topological_closure/run.py` | `python experiments/n016_topological_closure/run.py` | torch |
 | 子图协动替代暗物质（旋转曲线） | `docs/Subgraph_CoMotion/fit_galaxy.py` | `python docs/Subgraph_CoMotion/fit_galaxy.py --nfw` | numpy/scipy |
 | 温差力矩（不对称空间抽运） | `温差力矩实验/invert_competition.py` | `python 温差力矩实验/invert_competition.py` | numpy |
-| 引力 r⁻³ 预言（区别于牛顿 r⁻²） | 理论推导见 `SPUM2610.md` | — | 需天文观测裁决 |
+| 引力远程读数：可观测 a ∝ r⁻²（与牛顿同幂，区分在净湮灭空间流机制）；局部场量 ∇σ ∝ r⁻³ 仅作中间读数、不作可观测预言 | 权威推导见 `SPUM2610.md` §5.3（含 ∇σ 与 ∇(ΔN) 不可混用判据） | `python engine/openSPUM/openspum.py verify` | 已对齐牛顿平方反比；早期全局 r⁻³ 弱场预言已废弃（2026-09-23 裁定） |
 
 > 学界对比基线（已发表）：
 > - 修正牛顿动力学：Milgrom, M. (1983). *A modification of the
 >   Newtonian dynamics as a possible alternative to the hidden mass
 >   hypothesis*. ApJ **270**, 365–370.（SPUM 与 MOND 同为
->   非暗物质路径，但机制与幂次不同——SPUM 预言 r⁻³。）
+>   非暗物质路径，但机制不同——SPUM 以净湮灭空间流解释，远程幂次与牛顿同为 r⁻²；早期 r⁻³ 全局形式已废弃。）
 > - 暗物质范式（对比对象）：Navarro, J. F., Frenk, C. S., White,
 >   S. D. M. (1996). *The structure of cold dark matter halos*.
 >   ApJ **462**, 563.（NFW 轮廓，`fit_galaxy.py --nfw` 内置比较。）
@@ -167,8 +167,9 @@ python tools/repro_core_invariants.py
    内部自洽。宇宙本体是否为 ⟨P, ε⟩ 网络，是类别 C 的实证问题。
 2. 类别 B 的文献锚点证明 SPUM "不是第一个这么想的"，但**共享思想
    不等于 SPUM 已被验证**。
-3. 类别 C 是 SPUM 的试金石：r⁻³ 引力、悬挂端梯度、锚点漂移、
-   子图协动——均以可运行脚本公开，等待独立复现与裁决。
+3. 类别 C 是 SPUM 的试金石：引力空间流机制（远程读数 r⁻²）、
+   悬挂端梯度、锚点漂移、子图协动——均以可运行脚本公开，
+   等待独立复现与裁决。已废弃的全局 r⁻³ 弱场形式不在此列。
 4. 引用版本信息以出版方为准；如引用条目与出版方记录有出入，
    以出版社/期刊官方页面为准。
 
@@ -176,13 +177,24 @@ python tools/repro_core_invariants.py
 
 ## 附：一键运行全部验证
 
-```bash
-# 1. 单元测试（207 项，纯标准库）
-python -m unittest discover -s tests -v
+推荐用统一入口（封装下列全部脚本，零新依赖、可 `--json` 输出供 CI 消费）：
 
-# 2. 核心拓扑不变量（零依赖）
-python tools/repro_core_invariants.py
+```bash
+python engine/openSPUM/openspum.py all          # 四不变量 + 全量 selftest + 单元测试 + 评分
+python engine/openSPUM/openspum.py --json all   # 机器可读报告
+python engine/openSPUM/openspum.py list         # 列出全部可跑项
+```
+
+等价的手工展开（保留给需要单跑的场景）：
+
+```bash
+# 1. 单元测试（211 项，纯标准库）
+PYTHONPATH="$PWD/engine/core/src:$PWD/engine/core" \
+  python -m unittest discover -s engine/tests -v
+
+# 2. 核心拓扑不变量（零依赖，4/4）
+python engine/tools/repro_core_invariants.py
 
 # 3. 四维评分（信息性）
-python tools/score_calculator.py knowledge.md theory
+python engine/tools/score_calculator.py knowledge.md theory
 ```

@@ -1,4 +1,4 @@
-﻿# 青囊三服务一键启动 (Windows PowerShell)
+﻿﻿# 青囊三服务一键启动 (Windows PowerShell)
 # 用法: powershell -ExecutionPolicy Bypass -File start.ps1
 
 $ErrorActionPreference = "Continue"

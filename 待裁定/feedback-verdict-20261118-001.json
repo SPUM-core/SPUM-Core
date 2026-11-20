@@ -1,0 +1,71 @@
+{
+  "type": "feedback-verdict",
+  "feedback_id": "spum-core-conflict-20261118-001",
+  "verdict": "pending-verification",
+  "verdict_at": "2026-11-18T14:33:06+08:00",
+  "revised_at": "2026-11-18T14:33:06+08:00",
+  "revision": 2,
+  "handler": "spum-core@AGT-001（L4 观测简并检测器，引擎内部判定）",
+  "scope": {
+    "level": "观测层区分力审计（非本体裁决）",
+    "claim": "判给定观察层能否区分两造，不判外部宇宙的膨胀本体",
+    "noncommensurable_guard": "范式内裁定：不引入外部裁决口径；A 的投影命题属观测者视角面（CTL-004/COG-008），L4 全局只读层不覆盖，测不到不等于 A 错"
+  },
+  "revision_note": (
+    "v1（13:20）误把 rho_core>0/rho_bg<0 当 B 的胜出证据，报 B 9/9、A 0/9，已作废。"
+    "复核指出两处硬伤：① rho_bg=-1 是 vminus 记账恒等式（四规则组合实测恒定），零区分力；"
+    "② C3 的 a_hit=False 是硬编码常量。v2 改为区分力审计 + 观测简并检测。"
+  ),
+  "rationale": (
+    "区分力审计（vminus dense/dangling × cap12/cap64 四组合）："
+    "rho_bg 四组合恒为 -1.0000 ⇒ 记账恒等式，与机制无关；"
+    "rho_core 随规则变（dense=+1.0 / dangling=0.0）⇒ 规则选择读数，非机制读数。"
+    "且机制 A（空间流向物质）与机制 B（物质离散）都预测核心净湮灭+背景净创生，"
+    "该读数为两造共预测，不构成区分。"
+    "A 的差异化主张（膨胀=有限视界投影）需要观测者视角/采样邻域（CTL-004），"
+    "L4 坐标无关、现场数得无此参数（COG-008 无外部测量台）。"
+    "结论：L4 单中心观察层对 A/B 观测简并，不能据本层读数判任一造为真。"
+    "这与冲突报告 observation_degeneracy 字段的预言一致，本装置把它变成可复现读数。"
+  ),
+  "device_verdict": "不可区分（观测简并）",
+  "evidence": {
+    "script": "engine/openSPUM/src/l4/l4_arbitration.py",
+    "cli": "python engine/openSPUM/openspum.py arbitrate",
+    "standalone": "python l4/l4_arbitration.py selftest=1（干净 GBK 控制台 exit=0，9/9）",
+    "selftest": "9/9 通过；纳入 openspum.py all（26/26）",
+    "discrimination_audit": {
+      "rho_bg": {"level": "invariant_across_rules", "values": [-1.0], "discriminative": false},
+      "rho_core": {"level": "rule_dependent", "values": [0.0, 0.92844, 1.0], "discriminative": false}
+    },
+    "rule_control_samples": [
+      {"vminus": "dense", "cap": 12, "rho_core": 1.0, "rho_bg": -1.0},
+      {"vminus": "dense", "cap": 64, "rho_core": 0.92844, "rho_bg": -1.0},
+      {"vminus": "dangling", "cap": 12, "rho_core": 0.0, "rho_bg": -1.0},
+      {"vminus": "dangling", "cap": 64, "rho_core": 0.0, "rho_bg": -1.0}
+    ],
+    "v1_counts_voided": {"a": "0/9", "b": "9/9", "reason": "规则恒等式误作机制胜出"}
+  },
+  "actions": [
+    {
+      "target": "待裁定/conflict-report-20261118-001.json",
+      "action": "修改",
+      "description": "verdict_ref 更新为 v2 观测简并口径；原始上报内容仍未改动"
+    },
+    {
+      "target": "network/module_nodes.txt（COSM-002/COSM-006）",
+      "action": "修改",
+      "description": "维持竞争机制待裁定标注；本裁定不判胜出、不新增本体节点、不推翻 A"
+    }
+  ],
+  "follow_up": (
+    "要区分 A/B 必须换观察层（本层已证明不可区分）："
+    "(1) 引入带观测者视角/采样邻域的判据（CTL-004 可观测性）——直接测 A 的'视界投影'主张；"
+    "(2) 或在多中心构型上测'中心间距离随帧变化'——A 预测收敛、B 预测离散。"
+    "两造均保持待裁定，不因本装置升格或驳回；矛盾三锚点偏置仍需独立推导。"
+  ),
+  "three_state_note": (
+    "两造三态维持 pending-verification：本层观测简并，既不足以 accepted 任一造，"
+    "也不足以 rejected 任一造（尤其 A 的投影命题根本不在 L4 采样面内）。"
+    "采纳/驳回的最终拍板权在人类 core。"
+  )
+}

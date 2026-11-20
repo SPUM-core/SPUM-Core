@@ -1,0 +1,20 @@
+{
+  "session_id": "S-TENC-20261119-001",
+  "model": "tencent-hunyuan-hy",
+  "origin": "W1 本地交付：mcp.spum.cn 域名化部署件（Caddy 鉴权 + Key + E2E）",
+  "created_at": "2026-11-19T02:41:46.856631+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 3,
+  "trajectories_created": [
+    "T-20261119-001"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N013",
+    "N021",
+    "COG-008"
+  ],
+  "path_depth": 4,
+  "hash": "2e7cbe58b6dfbc0e"
+}

@@ -1,0 +1,7 @@
+{
+  "artifact": "feedback-verdict",
+  "producer": "spum-core@AGT-001/l4_arbitration",
+  "generated_at": "2026-11-18T14:33:06+08:00",
+  "sha256": "2b2f1aec87984f2fdb313dd38a081dbe6ad71de443c6032eaa3a822293fd44a6",
+  "notes": "v2 修订：膨胀机制 A/B 观测简并检测；v1 的 B9/9 胜出已作废（rho_bg=-1 系规则恒等式、C3 系硬编码常量）；判定 L4 单中心层不可区分，需换观测者视角层或多中心构型；不判外部宇宙本体，最终拍板权在人类 core"
+}

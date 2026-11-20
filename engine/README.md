@@ -21,6 +21,21 @@
 
 **三层接触读数（GT-022）**：同一中心球被阻断到不同深度，给出三个不得混列的数——**等大接吻数 12**（二十面体顶点，最大球的最大数）/ **全接触数 42**（12 顶点 + 30 边位）/ **容量 50**（30 边位 + 20 面位）。12 ≠ "中心球最多连 12 个球"，它只是等大球子集的上限。落地件 `openSPUM/src/l1/l1_kissing.py`（`python l1_kissing.py selftest=1`，9/9 全绿）。
 
+**自持移动光子结构（定理5.1 落地）**：`openSPUM/src/l1/l1_photon.py` 把"开口驱动的自持位移"写成离散帧算子——带单开口二十面体（悬挂端集=开口）按 id 轮转做**前吞后排**，逐帧净位移 4κ、`|ε|` 守恒、悬挂端必残留。大开口 L=5κ>2κ ⇒ 自持循环逐帧锁定（速度读数 4κ/τ）；小开口 L=2κ=L_c 不满足 L>L_c ⇒ 循环不启动、零位移（轻子候选）；闭合 L=0 ⇒ 循环不启动、零位移（暗物质候选）。**术语纪律**：SPUM 无"阻尼"——自持是 R3 离散帧上的二值判定（L>L_c 启动，否则不启动），不是连续介质式的速度衰减；小开口的"不自持"=循环不启动。**观测简并显式登记**：位移读数上闭合/小开口同为 0 不可分，开口计数上 L=5/2/0 三者可分。边界：c=4κ/τ 是 R12 给定上限，本层只验自持条件、不判外部宇宙光子本体；小开口只判"循环不启动"，静质量按 R13 锁闭深度计、不由阻尼给出。selftest 18/18 全绿。
+
+**统一验证入口**：`openSPUM/openspum.py` 把所有 selftest、四不变量、单元测试、评分器收成一个命令，零新依赖，可机读：
+
+```bash
+python engine/openSPUM/openspum.py list                 # 列出全部可跑项（24 selftest + 1 交互）
+python engine/openSPUM/openspum.py all                  # 一键：四不变量 + 全量 selftest + 单元测试 + 评分（27 项）
+python engine/openSPUM/openspum.py selftest l1          # 单层 / 单模块：selftest l1_photon
+python engine/openSPUM/openspum.py readout              # 场景读数：icosa12 → 12/42/50
+python engine/openSPUM/openspum.py photon               # 光子结构：大开口 12 帧自持位移
+python engine/openSPUM/openspum.py photon closed        # 反向控制：闭合零位移
+python engine/openSPUM/openspum.py arbitrate            # 膨胀机制 A/B 净湮灭对照裁定（引擎内一致性，不判外部本体）
+python engine/openSPUM/openspum.py --json all           # 机器可读报告（CI 用）
+```
+
 ---
 
 ## 层级架构
@@ -55,7 +70,7 @@ spum-engine/
 │   └─ _archive_v1/                   ← Phase 0-4 历史存档
 ├─ experiments/                       ← 实证实验场
 │   ├─ chemistry/                     ← 核物理锁壳、碳12结合能、水三相态
-│   ├─ cosmology/                     ← 宇宙学：诱导度量、引力 r⁻³、红移验证
+│   ├─ cosmology/                     ← 宇宙学：诱导度量、引力 r⁻² 读数、红移验证
 │   └─ thermodynamics/                ← 热力学竞争实验
 ├─ tests/                             ← 引擎单元测试（axioms, closure, frame, graph...）
 ├─ tools/                             ← 工具脚本（一致性审计、不变量验证、版本号规范）
@@ -90,7 +105,7 @@ spum-engine/
 
 | 实验 | 层级 | 状态 |
 |------|------|------|
-| σ 梯度引力场（r⁻³ 预言） | L1 | 运行中 |
+| σ 场引力（remote a ∝ r⁻²，空间流机制） | L1 | 已验证（权威口径 r⁻²，早期 r⁻³ 已废弃） |
 | 12 晶子闭环 | L0 | 已实现 |
 | 不完美定理（双层） | L0 | 已验证 |
 | 水三相态几何推演 | L3 | 进行中 |
