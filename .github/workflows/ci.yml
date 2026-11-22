@@ -5,8 +5,8 @@ displayName: "SPUM Core CI"
 # 本文件此前使用 Gitee Go 流水线语法（triggers / stages / step: shell@1），
 # 却被放在 .github/workflows/ 下——GitHub Actions 解析时会因缺少 on/jobs 键而报错。
 # 现改为标准 GitHub Actions 格式，并修正全部失效路径：
-#   tools/score_calculator.py      → engine/tools/score_calculator.py
-#   tools/requirements.txt         → engine/tools/requirements.txt
+#   tools/score_calculator.py      → OpenSPUM/tools/score_calculator.py
+#   tools/requirements.txt         → OpenSPUM/tools/requirements.txt
 #   core/v1.0/theory.md            → knowledge.md（该路径已不存在）
 on:
   push:
@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
+      - name: 拉取 OpenSPUM 代码层（独立仓库）
+        run: |
+          git clone --depth 1 -b openspum-v1 https://gitee.com/space-particle-universe-model/OpenSPUM.git OpenSPUM
 
       - name: 设置 Python
         uses: actions/setup-python@v5
@@ -32,9 +35,9 @@ jobs:
       - name: 安装评分依赖
         run: |
           python -m pip install --upgrade pip
-          pip install -r engine/tools/requirements.txt
+          pip install -r OpenSPUM/tools/requirements.txt
 
       - name: 运行 score_calculator
         run: |
-          python engine/tools/score_calculator.py knowledge.md theory
+          python OpenSPUM/tools/score_calculator.py knowledge.md theory
           cat score_result.json

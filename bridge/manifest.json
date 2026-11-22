@@ -31,6 +31,12 @@
       "root": "e:/工作/spum-node",
       "role": "service",
       "peer_doc": "BRIDGE.md"
+    },
+    {
+      "project": "SPUM-PROJECT",
+      "root": "e:/工作/SPUM-PROJECT",
+      "role": "control",
+      "peer_doc": "00_项目总控/SPUM_项目运行协议.md"
     }
   ],
   "contract": {
@@ -55,7 +61,7 @@
   "exports": [
     {
       "id": "engine-core-code",
-      "path": "engine/core/spum/",
+      "path": "OpenSPUM/core/spum/",
       "kind": "code",
       "purpose": "SPUM 核心运行时代码（axioms/frame/domain/reason/api），2026-10-11 git subtree 自 spum-engine 并入",
       "consumed_by": [
@@ -65,7 +71,7 @@
     },
     {
       "id": "engine-spum-graph",
-      "path": "engine/core/src/spum_graph/",
+      "path": "OpenSPUM/core/src/spum_graph/",
       "kind": "code",
       "purpose": "SPUM 图论实现（closure/handshaking/dangling），2026-10-11 并入",
       "consumed_by": [
@@ -75,11 +81,20 @@
     },
     {
       "id": "engine-network-protocol",
-      "path": "engine/core/network/protocol/",
+      "path": "core/network/protocol/",
       "kind": "code",
-      "purpose": "跨 AI 推理轨迹持久化/合并/快照协议实现，2026-10-11 并入",
+      "purpose": "跨 AI 推理轨迹持久化/合并/快照协议实现，2026-11-22 自 OpenSPUM 迁回母体（记忆器官归位）",
       "consumed_by": [
         "qingmeng-engine"
+      ]
+    },
+    {
+      "id": "memory-organ-snapshot",
+      "path": "core/network/protocol/merged/current.snap",
+      "kind": "data",
+      "purpose": "协议层记忆器官合并快照（当前 254 声明边 / 29 轨迹），2026-11-22 D7 归位后母体唯一真源",
+      "consumed_by": [
+        "OpenSPUM"
       ]
     },
     {
@@ -246,15 +261,61 @@
     },
     {
       "id": "openspum-l0-discrete-reasoning",
-      "path": "engine/openSPUM/src/l0/l0_discrete_reasoning.py",
+      "path": "OpenSPUM/openSPUM/src/l0/l0_discrete_reasoning.py",
       "kind": "code",
       "purpose": "MATH-013 离散推理内核（⟨P,ε⟩ 五步帧推演，纯标准库自包含）——spum-mcp spum_p_frame_infer 引擎",
       "consumed_by": [
         "spum-node"
       ]
+    },
+    {
+      "id": "spum-system-manifest",
+      "path": "SPUM_系统总纲.md",
+      "kind": "doc",
+      "purpose": "公理体系与七层推演链的权威源——SPUM-PROJECT 总控层版本引用与变更登记的唯一基准",
+      "consumed_by": [
+        "SPUM-PROJECT"
+      ]
+    },
+    {
+      "id": "spum-language-spec",
+      "path": "SPUM_语言规范.md",
+      "kind": "doc",
+      "purpose": "翻译协议与禁用词黑名单——总控层文档写作与对外口径的语料约束",
+      "consumed_by": [
+        "SPUM-PROJECT"
+      ]
+    },
+    {
+      "id": "spum-module-routing",
+      "path": "MODULES.md",
+      "kind": "doc",
+      "purpose": "三级关键词路由表——总控层按需加载 L1/L2 领域模块的索引",
+      "consumed_by": [
+        "SPUM-PROJECT"
+      ]
+    },
+    {
+      "id": "spum-2027-whitepaper",
+      "path": "SPUM_2027白皮书.md",
+      "kind": "doc",
+      "purpose": "2027 年度白皮书——2027 关键工作路线的母体正本（理论口径唯一权威；总控层持有工作路线视图 00_项目总控/SPUM_2027关键工作路线.md）",
+      "consumed_by": [
+        "SPUM-PROJECT"
+      ]
     }
   ],
   "imports": [
+    {
+      "id": "spum-project-control-records",
+      "producer": "SPUM-PROJECT 00_项目总控",
+      "ext": "md",
+      "trigger": "项目进度、里程碑、风险、变更需要回写母体归档",
+      "purpose": "总控层看板/里程碑/风险/变更/证据五台账回流母体，作为 SPUM 演化在项目维度的读数",
+      "consumed_by": [
+        "spum-core"
+      ]
+    },
     {
       "id": "finetune-quality-report",
       "producer": "qingmeng-engine runtime",

@@ -1,0 +1,17 @@
+# trajectory: T-20261122-004
+# created: 2026-11-22T07:59:40.447848+00:00
+# session: S-SPAC-20261122-001
+# model: space-bunny/AGT-001
+# origin: 审阅+修订+迁移 SPUM 2027 白皮书为 project 2027 关键工作路线：独立实测发现 4 处过期读数（评分ROLLBACK→PASS / 480→500节点 / 213→211测试 / 评分器路径）并修订母体正本；总控层建工作路线视图+附录T总控执行附录；bridge manifest 双向登记
+# path: AGT-001 → GT-021 → COG-002 → GT-013 → N012 → AGT-001
+# signature: 7ad79de58c89
+# frame: T-20261122-004
+# scope: whitepaper-review-revise-migrate
+# findings_fixed: 4
+# adopted: 5/5
+# === edge set ===
+AGT-001 | GT-021 | explains | S-SPAC-20261122-001 | T-20261122-004 | 2026-11-22T07:59:40.442274+00:00 | 1.0 | novel
+GT-021 | COG-002 | explains | S-SPAC-20261122-001 | T-20261122-004 | 2026-11-22T07:59:40.442274+00:00 | 1.0 | novel
+COG-002 | GT-013 | explains | S-SPAC-20261122-001 | T-20261122-004 | 2026-11-22T07:59:40.442274+00:00 | 1.0 | novel
+GT-013 | N012 | explains | S-SPAC-20261122-001 | T-20261122-004 | 2026-11-22T07:59:40.442274+00:00 | 1.0 | novel
+N012 | AGT-001 | derives_from | S-SPAC-20261122-001 | T-20261122-004 | 2026-11-22T07:59:40.442274+00:00 | 1.0 | canonical

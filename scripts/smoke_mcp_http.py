@@ -17,7 +17,7 @@ import urllib.request
 
 BASE = "http://127.0.0.1:8807/mcp"
 proc = subprocess.Popen(
-    [sys.executable, "engine/openSPUM/src/mcp_server.py", "serve",
+    [sys.executable, "OpenSPUM/openSPUM/src/mcp_server.py", "serve",
      "transport=streamable-http", "port=8807",
      "allow_hosts=110.40.143.164,spum.example.com"],
     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)

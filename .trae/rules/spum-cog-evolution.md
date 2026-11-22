@@ -1,7 +1,7 @@
 # SPUM 认知演化规则 — LLM 自主推进 SPUM 进化的协议层
 
 > 版本：v1.0 | 定位：认知子图 G_cog 的帧演化协议文档
-> 唯一权威：与 `engine/core/spum/evolution.py` 代码双轨——此处定义语义，代码实现确定性审计。
+> 唯一权威：与 `OpenSPUM/core/spum/evolution.py` 代码双轨——此处定义语义，代码实现确定性审计。
 > 读者：所有需要向 SPUM 仓库提交理论节点的 LLM 节点。
 
 ---
@@ -181,7 +181,7 @@ spum_cog_verdict(
 
 **方式 B：CLI 命令**（本地审计）
 ```bash
-py engine/tools/cog_verdict.py propose \
+py OpenSPUM/tools/cog_verdict.py propose \
     --node-id LOG-022 \
     --title "哥德尔不完备是悬挂端不可消除的直接推论" \
     --ancestors GT-002 N013 \
@@ -240,12 +240,12 @@ py engine/tools/cog_verdict.py propose \
 
 | 功能 | 文件 | 关键类/函数 |
 |------|------|-------------|
-| 合法性判据引擎 | `engine/core/spum/evolution.py` | `CognitiveFrameEngine.is_legitimate_V_plus()` |
+| 合法性判据引擎 | `OpenSPUM/core/spum/evolution.py` | `CognitiveFrameEngine.is_legitimate_V_plus()` |
 | 5 条判据实现 | 同上 | `_check_root_anchor / _check_node_id_format / _check_min_degree / _check_edge_targets / _check_dv_dt_soft` |
 | 帧状态指标 | 同上 | `compute_frame_metrics()` |
 | 根节点集 | 同上 | `ALL_ROOT_NODES` (49 个) |
-| CLI 审计 | `engine/tools/cog_verdict.py` | `cmd_audit_repo / cmd_propose / cmd_check` |
-| MCP 工具 | `engine/openSPUM/src/mcp_server.py` | `spum_cog_verdict / spum_cog_audit_repo` |
+| CLI 审计 | `OpenSPUM/tools/cog_verdict.py` | `cmd_audit_repo / cmd_propose / cmd_check` |
+| MCP 工具 | `OpenSPUM/openSPUM/src/mcp_server.py` | `spum_cog_verdict / spum_cog_audit_repo` |
 
 ---
 

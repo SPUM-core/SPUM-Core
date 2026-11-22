@@ -3,14 +3,14 @@
   "root_markers": ["AGENT.md", "SPUM_系统总纲.md", "network/edges.txt"],
   "authoritative_graph": "network/edges.txt",
   "edges_dir": "network",
-  "protocol_data_dir": "engine/core/network/protocol",
-  "protocol_snapshots": "engine/core/network/protocol/snapshots",
-  "protocol_merged": "engine/core/network/protocol/merged",
-  "protocol_manifests": "engine/core/network/protocol/manifests",
+  "protocol_data_dir": "core/network/protocol",
+  "protocol_snapshots": "core/network/protocol/snapshots",
+  "protocol_merged": "core/network/protocol/merged",
+  "protocol_manifests": "core/network/protocol/manifests",
   "shadow_copies_warn": [
-    "engine/core/network/edges.txt",
-    "engine/core/network/module_nodes.txt",
-    "engine/core/network/nodes.txt"
+    "OpenSPUM/core/network/edges.txt",
+    "OpenSPUM/core/network/module_nodes.txt",
+    "OpenSPUM/core/network/nodes.txt"
   ],
   "exclude_dirs": [".trae/rules/_archive"],
   "environment": {
@@ -33,7 +33,7 @@
     ".trae/rules/spum-wuxing.md",
     ".trae/rules/spum-vspt-axioms.md",
     ".trae/rules/spum-cog-evolution.md",
-    "engine/core/network/protocol/merged/current.snap"
+    "core/network/protocol/merged/current.snap"
   ],
   "l1_route": "MODULES.md",
   "post_frame_hook": "write_trajectory",

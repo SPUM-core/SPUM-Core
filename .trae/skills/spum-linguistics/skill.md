@@ -149,7 +149,7 @@ LING-017 语言变化 → LING-018 语法化 → LING-019 语言分化
 LING-020 语言-认知耦合 → LING-021 语言习得 → LING-022 翻译极限
 ```
 
-> 子网 15 条边已于 2026-10-21 注册进 `network/edges.txt` 与 `engine/core/network/edges.txt` 双副本（语言学 Phase 0.1）。
+> 子网 15 条边已于 2026-10-21 注册进 `network/edges.txt` 与 `OpenSPUM/core/network/edges.txt` 双副本（语言学 Phase 0.1）。
 
 ---
 

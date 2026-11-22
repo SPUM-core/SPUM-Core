@@ -2,8 +2,8 @@
 """注册表一致性校验（CI 用）——纯标准库，零依赖。
 
 对账四处注册表：
-  network/module_nodes.txt      ↔ engine/core/network/module_nodes.txt   （节点）
-  network/edges.txt             ↔ engine/core/network/edges.txt          （边）
+  network/module_nodes.txt      ↔ OpenSPUM/core/network/module_nodes.txt   （节点）
+  network/edges.txt             ↔ OpenSPUM/core/network/edges.txt          （边）
 
 检查项：
   1. 节点计数一致 + 节点 ID 集合一致（含 BUD-001~035 族级展开）
@@ -97,7 +97,7 @@ def main():
 
     # —— 1/2. 节点对账 ——
     root_nodes_lines = read_lines("network/module_nodes.txt")
-    eng_nodes_lines = read_lines("engine/core/network/module_nodes.txt")
+    eng_nodes_lines = read_lines("OpenSPUM/core/network/module_nodes.txt")
     if root_nodes_lines is None or eng_nodes_lines is None:
         err("module_nodes.txt 文件缺失")
         sys.exit(1)
@@ -119,7 +119,7 @@ def main():
 
     # —— 3/4. 边对账 ——
     root_edges_lines = read_lines("network/edges.txt")
-    eng_edges_lines = read_lines("engine/core/network/edges.txt")
+    eng_edges_lines = read_lines("OpenSPUM/core/network/edges.txt")
     if root_edges_lines is None or eng_edges_lines is None:
         err("edges.txt 文件缺失")
         sys.exit(1)

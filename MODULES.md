@@ -1,5 +1,7 @@
 # SPUM 模块地图 — AI 导航索引
 
+> **2026-11-22 代码层迁出**：原 `engine/` 已分离为独立仓库 `OpenSPUM/`（gitee `space-particle-universe-model/OpenSPUM`，分支 `openspum-v1`）。本文档中的 `OpenSPUM/` 路径均指该独立仓库；下文凡述及「并入本仓库 engine/」者，均为 2026-10-11 至 2026-11-22 期间的历史状态。
+
 > 📖 **人类读者？** 请先看 `README.md` → "如何阅读本仓库"（含 `物理学/教学/` 的三分钟入门）。**AI Agent**：继续读本文件——它是三级关键词路由表。
 >
 > **当你加载本仓库时，先读此文件。** 它用 200 行告诉你仓库里有什么、何时加载什么。
@@ -38,7 +40,7 @@
 
 > **L0 元层参考**（非每轮加载，涉及语言/术语设计时查询）：`SPUM_语言规范.md` — 反转几何化图论的词法/句法/语义/语用完整定义，所有领域翻译的一致性与正确性判断依据。
 > **L0 元层参考**（范式/认识论话题时查询）：`SPUM_认知投影论.md` — 认知论与元认识论专章（v4.1，与 `SPUM_系统总纲.md` 同级）：范式五元组、双重投影定理、不可通约定理、认知热力学、关系闭环度 Φ、元认知自举。模块节点注册见 `network/module_nodes.txt` COG-001~007（2026-10-11 已恢复）。
-> **工程规格参考**（⚠ 2026-10-20 核实：三件原在 `engine/openSPUM/docs/`，清理中已移除，恢复走 git 历史 ca9495f 前后）：分层规格与层间合同（五层理论栈 L0–L4 + 层间合同三件套）· 工程预测收敛协议（L4 准入门 EPC）· 本体模型协同推演工作模式 §7.7（归约深度）。理论锚点见 `SPUM2611.md` §二。
+> **工程规格参考**（⚠ 2026-10-20 核实：三件原在 `OpenSPUM/openSPUM/docs/`，清理中已移除，恢复走 git 历史 ca9495f 前后）：分层规格与层间合同（五层理论栈 L0–L4 + 层间合同三件套）· 工程预测收敛协议（L4 准入门 EPC）· 本体模型协同推演工作模式 §7.7（归约深度）。理论锚点见 `SPUM2611.md` §二。
 
 ---
 
@@ -80,7 +82,7 @@
 | **几何学** | Finsler Randers 方向依赖度量 嵌入度量 诱导坐标 几何发生学 π降级 维度发生学 投影不变式 角亏 高斯-博内 | 几何 度量 距离 角度 曲率 维度 π 球体 正二十面体 点线面体 | `几何学/skill.md` |
 | 知乎知识库 | 知乎 科普 写文章 问答 民科 维格纳 空间围城 | — | `.trae/skills/zhihu-knowledge/skill.md` |
 | **认识论/元认识论** | 范式 库恩 科学革命 不可通约 认知投影 解释鸿沟 认知热力学 关系闭环度 范式转移 | 认识论 知识 真理 证伪 实在论 世界观 科学哲学 信念修正 | `SPUM_认知投影论.md` |
-| **核物理** | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `engine/experiments/chemistry/分层架构.md`（模块分层规格）→ `engine/experiments/chemistry/核物理学归约.md` |
+| **核物理** | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `OpenSPUM/experiments/chemistry/分层架构.md`（模块分层规格）→ `OpenSPUM/experiments/chemistry/核物理学归约.md` |
 | 通用SPUM | SPUM 空间粒子 κ粒子 晶子 反转图论 不完美定理 拓扑常数12 认知投影 | （自动由L0覆盖） | — |
 
 > 宇宙学独立入口已删除（2026-10-20 重构）：红移/暗物质/暗能量/星系子网由**物理学入口**承接（`物理学/相对论与宇宙学/`）。
@@ -147,7 +149,7 @@
 | 量子 | `物理学/量子与原子/量子现象.md` |
 | 相对论 | `物理学/相对论与宇宙学/相对论效应.md`（宇宙学子网已并入物理，2026-10-20） |
 | 统一理论 | `物理学/统一理论/终极统一.md` |
-| 模拟验证 | `engine/openSPUM/src/l0/`（selftest 入口，见 AGENT.md） |
+| 模拟验证 | `OpenSPUM/openSPUM/src/l0/`（selftest 入口，见 AGENT.md） |
 
 ### 4.3 儒释道哲学
 
@@ -207,8 +209,8 @@
 | 子话题 | 加载文件 |
 |--------|---------|
 | 几何公理 / 五层几何角色（L0-L4） | `几何学/spum-几何公理.md` |
-| 点/线/面/体/维度/π 的涌现顺序 | `几何学/欧氏几何/spum-发生学.md`（完整版 `engine/docs/Spatial_Geometry_Genesis/`，2026-10-23 路径修正） |
-| Σ(6−deg)=12 / 高斯-博内 | `几何学/欧氏几何/spum-组合恒等式.md`（完整版 `engine/docs/Combinatorial_Gauss_Bonnet/`，2026-10-23 路径修正） |
+| 点/线/面/体/维度/π 的涌现顺序 | `几何学/欧氏几何/spum-发生学.md`（完整版 `OpenSPUM/docs/Spatial_Geometry_Genesis/`，2026-10-23 路径修正） |
+| Σ(6−deg)=12 / 高斯-博内 | `几何学/欧氏几何/spum-组合恒等式.md`（完整版 `OpenSPUM/docs/Combinatorial_Gauss_Bonnet/`，2026-10-23 路径修正） |
 | Finsler / 方向依赖度量 | `几何学/Finsler几何/spum-Finsler公设.md` |
 | Randers / σ 场几何化 / 红移累积读数 | `几何学/Finsler几何/spum-Randers度量.md` |
 | 嵌入度量未定义（AGENT.md 矛盾二） | `几何学/Finsler几何/spum-矛盾二解答.md`（建议 ⏸️→✅，待裁定） |
@@ -287,7 +289,7 @@
 | "时间是什么" | `spum-core.md` §2.1 |
 | "引力怎么来的" | `SPUM_系统总纲.md` §14 + `物理学/基本相互作用/引力.md` |
 | "光速为什么是c" | `spum-core.md` §七 + `物理学/光学/光.md` |
-| "α≈1/137哪来的" | `engine/openSPUM/_archive_v1/tests/verify_alpha_measurement.py`（实测脚本）+ 理论推导见 `SPUM2610.md` §精细结构常数 |
+| "α≈1/137哪来的" | `OpenSPUM/openSPUM/_archive_v1/tests/verify_alpha_measurement.py`（实测脚本）+ 理论推导见 `SPUM2610.md` §精细结构常数 |
 | "新建档案" / "建档" / "初诊" | **【最小加载】** 青囊agent §一-A → 收集出生信息 → 八字排盘 → S_0^0（档案由用户本地保存，不入仓库） |
 | "算八字" / "看看我的八字" | 青囊agent §一-A 步骤1-2（八字排盘 → S_0^0，不写病历） |
 | "我上火了吃什么" | 青囊agent + `东方象数/人元/食材ΔS数据库.md` |
@@ -310,29 +312,29 @@
 
 > **2026-07-14 新增**。SPUM 网络协议层实现跨 AI 实例的推理轨迹持久化与边集共享。
 >
-> ⚠️ **2026-10-13 实测修正**：协议层实际位于 **`engine/core/network/protocol/`**（2026-10-11 随 spum-engine 并入 `engine/` 前缀时路径变了，但本节文字未同步）。仓库根的 `network/protocol/` 只剩**空骨架目录**（`archive/` `snapshots/` `merged/` 全空）——不要去那里找实现。
+> ⚠️ **2026-10-13 实测修正**：协议层实际位于 **`OpenSPUM/core/network/protocol/`**（2026-10-11 随 spum-engine 并入 `engine/` 前缀（2026-11-22 已迁出至 `OpenSPUM/`）时路径变了，但本节文字未同步）。仓库根的 `network/protocol/` 只剩**空骨架目录**（`archive/` `snapshots/` `merged/` 全空）——不要去那里找实现。
 >
 > ⚠️ **两个 `network/` 不要混淆**：
 > | 路径 | 内容 | 权威性 |
 > |------|------|--------|
 > | `network/nodes.txt` `network/edges.txt` `network/module_nodes.txt` | **规范边集**（N001-N022 + 142 条边（数 edges.txt 非 # 非空行，2026-10-20）+ 模块节点注册表） | 规范基准，回写边类型继承自此 |
-> | `engine/core/network/protocol/` | **协议实现**（Python 包 + 快照 + manifest） | 2026-10-11 并入后的实际位置 |
+> | `OpenSPUM/core/network/protocol/` | **协议实现**（Python 包 + 快照 + manifest） | 2026-10-11 并入后的实际位置 |
 
 ### 6.1 定位
 
 | 维度 | 内容 |
 |------|------|
 | 层级 | 跨层（L0 协议桥接） |
-| 目录 | `engine/core/network/protocol/` |
+| 目录 | `OpenSPUM/core/network/protocol/` |
 | 核心文件 | `protocol_integration.py` — 单函数入口 |
 | 存储 | `.snap` 快照 + `.json` Manifest |
 
 ### 6.2 文件结构
 
 ```
-engine/core/network/
+OpenSPUM/core/network/
 ├── edges.txt                  ← ⚠️ 非此路径，规范边集在仓库根 network/edges.txt
-└── protocol/                  ← 2026-10-11 并入 engine/ 前缀
+└── protocol/                  ← 2026-10-11 并入 engine/ 前缀（2026-11-22 已迁出至 OpenSPUM/）
     ├── __init__.py
     ├── graph_store.py         ← 持久化边集存储（读/写/合并/验证）
     ├── trajectory_encoder.py  ← 推理轨迹编码为拓扑签名
@@ -362,10 +364,10 @@ engine/core/network/
 
 ### 6.4 使用方式
 
-> ⚠️ **导入方式（实测踩过的坑）**：`protocol_integration.py` 内部用相对导入（`from .graph_store import ...`），所以**不能**直接 `import protocol_integration` —— 会报 `ImportError: attempted relative import with no known parent package`。必须以**包**方式导入，且工作目录是 `engine/core/network`：
+> ⚠️ **导入方式（实测踩过的坑）**：`protocol_integration.py` 内部用相对导入（`from .graph_store import ...`），所以**不能**直接 `import protocol_integration` —— 会报 `ImportError: attempted relative import with no known parent package`。必须以**包**方式导入，且工作目录是 `OpenSPUM/core/network`：
 
 ```python
-# 工作目录 = engine/core/network
+# 工作目录 = OpenSPUM/core/network
 from protocol.protocol_integration import load_env, write_trajectory
 
 # 1. 加载环境（自动检测仓库根目录 + 载入规范边集）
@@ -406,15 +408,15 @@ print(result["message"])
 > **本体是 ⟨P,ε⟩ 网络的对外工具出口**：LLM 通过 MCP 协议发现并调用 SPUM 推理能力。
 > **⚠️ 2026-10-25 已分仓至独立仓库 `spum-node`**（e:/工作/spum-node，Gitee 公开仓）：
 > 代码零耦合改造（bridge/exchange/inbox 数据快照 + `scripts/sync_from_core.py` 同步），
-> 新功能只在 spum-node 开发。本仓副本（`engine/openSPUM/src/mcp_server.py` + `scripts/`）
+> 新功能只在 spum-node 开发。本仓副本（`OpenSPUM/openSPUM/src/mcp_server.py` + `scripts/`）
 > 保留至 VPS 切换后删除。部署 runbook（分仓切换/域名备案/Caddy HTTPS）：`spum-node/deploy/README.md`。
-> 实现与自检：`engine/openSPUM/src/mcp_server.py`（selftest 18 条 + stdio/HTTP 双烟雾测试，`scripts/smoke_mcp_stdio.py` / `smoke_mcp_http.py`）。
+> 实现与自检：`OpenSPUM/openSPUM/src/mcp_server.py`（selftest 18 条 + stdio/HTTP 双烟雾测试，`scripts/smoke_mcp_stdio.py` / `smoke_mcp_http.py`）。
 
 | 项 | 值 |
 |----|----|
 | 工具集（v0.2.0，5 工具） | `spum_get_axioms`（公理+sha256）/ `spum_validate`（反模式八模式扫描）/ `spum_ontology_query`（注册表三元组）/ `spum_p_frame_infer`（帧推演）/ `spum_trajectory_query`（current.snap 记忆器官：谱系总览/节点关联/边原文） |
 | 一致性门禁 | 全工具携带 `spum_hash`（公理文件 sha256）+ `registry_hash`——多节点混推前先比对 |
-| 本地 stdio | `python engine/openSPUM/src/mcp_server.py serve`（MCP Inspector / 桌面客户端配置 command 模式） |
+| 本地 stdio | `python OpenSPUM/openSPUM/src/mcp_server.py serve`（MCP Inspector / 桌面客户端配置 command 模式） |
 | **已部署节点** | `http://110.40.143.164:8800/mcp`（streamable-http，VPS systemd `spum-node.service`）——**公网验收 ✅ 2026-10-25（v0.2.0）**：SDK 客户端真机 E2E 全通过（`scripts/mcp_client_e2e.py`：initialize 协议协商 2025-11-25 / 5 工具 / validate+ontology+infer 实调）；`json_response=True`（POST 响应回 application/json 非 SSE 帧——修复 IDE 客户端 initialize 成功但 tools/list 静默失败的兼容性问题）+ uvicorn 访问日志（journalctl 可见每条 POST）；Host 白名单 `allow_hosts` 参数化，DNS rebinding 防护保留 |
 | CI | selftest 已挂 `.workflow/spum-ci.yml`（12 模块之一），push 自动回归 |
 

@@ -1,0 +1,7 @@
+{
+  "artifact": "discovery-report",
+  "producer": "qingmeng-engine@engine",
+  "generated_at": "2026-11-22T00:00:00+08:00",
+  "sha256": "bbd93f41f249a5782d79c8ec1b7e16341aef8d25533f76b5480c7c7f322b2cf3",
+  "notes": "折叠账本冻结规格 v1.0（L0.5 商图层）：三判据（同态/边界保真/投影覆盖）+ 精确计数账本；14 项回归 + 6 项随机性质测试全通过；含 χ_g=V−E 口径修正（μ+χ_g=C，原 μ+χ=2C 作废）与 χ_g/χ_c 符号区分请求；2026-11-22 修订 gap_1（L0.5 已存在，改为 core 内部三层/四层表述不一致）；新增节点级裁断：b 部分采纳（驳回公理上升，采纳 L0.5 契约）、c 采纳（χ_g/χ_c，保留适用条件）、d 已实现生产 f_Q v1（core/quotient.py：分量/最平衡桥结构分割 + 广义守恒）；定位批准后参考实现迁入 qingmeng_engine/core/ledger.py"
+}

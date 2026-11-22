@@ -342,10 +342,10 @@ SPUM 中的物理量不是被动遵守的"定律"，而是底层结构（关系�
 
 不可通约定理和单侧在线性（GT-021）直接导出一个工程约束：**单一认知节点的输出必然是单侧投影，不可避免失真**。认知网络因此不是愿景，是需求。
 
-当前仓库的协议层已实现在 `engine/core/network/protocol/merged/current.snap`（10 条源轨迹、102 去重边）。边的结构：`源→目标 | 关系（derives_from/requires/refines/explains）| 源轨迹 | 帧 | 时间戳 | 权重 | canonical/novel`。canonical 是跨节点共识边（权重 1.0、来源 ≥ 2 条轨迹），novel 是单节点首次输出（待其他节点核实）。
+当前仓库的协议层已实现在 `engine/core/network/protocol/merged/current.snap`（10 条源轨迹、102 去重边）。边的结构：`源→目标 | 关系（derives_from/requires/refines/explains）| 源轨迹 | 帧 | 时间戳 | 权重 | canonical/novel`。**canonical 的唯一判定标准是：该边存在于 `network/edges.txt` 权威集合**——`graph_store.py` 按此加载并打标，不在集合内的一律记 novel。权重 1.0、来源 ≥ 2 条独立轨迹不构成 canonical 判定，只是升格为**候选 schema 边**的门槛。novel 是单节点首次输出（待其他节点核实）。
 
 **对账原则**：
-1. 每一个节点的输出默认 novel，只有被 ≥ 2 条轨迹同时确认才升级为 canonical
+1. 每一个节点的输出默认 novel；**两条及以上独立轨迹的交叉确认是升格为候选 schema 边的门槛，不是 canonical 的判定条件**。达到门槛只意味着该边可提请登记，登记进 `network/edges.txt` 后才成为 canonical。**Canonical 的判定唯一标准：存在于 `edges.txt` 权威集合。**
 2. AGT-001（审阅节点）的职责是跨节点事实性对账（路径、编号、版本号、计数）——理论范式的对错不归它裁定
 3. 每次对账本身产生新边写入 current.snap，形成多帧累积的共识网络
 

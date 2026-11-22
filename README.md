@@ -1,5 +1,7 @@
 # SPUM — 空间粒子宇宙模型
 
+> **2026-11-22 代码层迁出**：原 `engine/` 已分离为独立仓库 `OpenSPUM/`（gitee `space-particle-universe-model/OpenSPUM`，分支 `openspum-v1`）。本文档中的 `OpenSPUM/` 路径均指该独立仓库；下文凡述及「并入本仓库 engine/」者，均为 2026-10-11 至 2026-11-22 期间的历史状态。
+
 [![star](https://gitee.com/space-particle-universe-model/spum-core/badge/star.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/stargazers)
 [![fork](https://gitee.com/space-particle-universe-model/spum-core/badge/fork.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/fork)
 [![CI](https://img.shields.io/badge/CI-Gitee_Go-informational)](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch) · [流水线运行记录](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch)
@@ -71,7 +73,7 @@
 **代码不是理论的演示，代码就是理论本身。** 一个不可执行的拉氏量只能被人解读；一串帧规则可以直接运行、预测下一帧状态。
 
 ```bash
-cd engine/openSPUM/src/l0
+cd OpenSPUM/openSPUM/src/l0
 python l0_core.py selftest=1        # 帧演化：Σ(6−deg)=12 逐帧成立，纯整数，不过 π
 python l0_locality.py selftest=1    # 跳度 ≤ 二阶邻居
 cd ../l1 && python l1_projection.py selftest=1   # 离散高斯-博内：Σ=4π
@@ -90,7 +92,7 @@ cd ../l2 && python l2_projection.py selftest=1   # holonomy 曲率读数
 | 旋转曲线 | 子图协动替代暗物质 | **SPARC 175** ✅ |
 | 拓扑认知 | 悬挂端梯度 2.5 倍 / 锚点漂移 Δμ | **N015/N016** 🧪 |
 | 形式化 | ⟨P, ε⟩ → ℝ³ 内生嵌入 | [几何学/](几何学/README.md)（原 L0.5_induced_metric.md 已迁出）🔶 |
-| 代码 | 帧演化 + 验证管道 + 测试 | **engine/tests/ 211+2 项** ✅ |
+| 代码 | 帧演化 + 验证管道 + 测试 | **OpenSPUM/tests/ 211+2 项** ✅ |
 | 跨域 | 物理/社会学/经济/语言/数学/几何/东方象数/哲学/计算机科学/逻辑/控制/生物 | **13 领域子网** ✅ |
 
 **最难验证的那条**，来自不完美定理：删除悬挂边必然产生新悬挂边，所以**"完美闭合"在标准演化中不可达**。DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，0/18 次通过闭合阈值。
@@ -184,7 +186,7 @@ spum-core/
 ├── BRIDGE.md             # 跨仓桥接契约（青檬 / 青囊 / spum-node）
 ├── 待裁定/                # 理论冲突/新发现的上交与裁定登记区
 ├── .trae/                # 规则层（18 Rule）+ Skill 层（18 独立库）
-├── engine/               # 可执行层（帧引擎 + 验证管道 + 实验）
+├── OpenSPUM/               # 可执行层（帧引擎 + 验证管道 + 实验）
 │   ├── core/             #   协议层（轨迹持久化）+ spum 核心 + spum_graph
 │   ├── openSPUM/         #   L0–L4 分层投影代码（selftest=1 统一入口）
 │   ├── experiments/      #   红移验证（10 簇 2090 星系）等实验管道
@@ -229,7 +231,7 @@ spum-core/
 
 ```bash
 # ── 帧演化自检（纯 CPU + numpy，无需 GPU）──
-cd engine/openSPUM/src/l0
+cd OpenSPUM/openSPUM/src/l0
 python l0_core.py selftest=1
 python l0_locality.py selftest=1
 cd ../l1 && python l1_projection.py selftest=1
@@ -241,18 +243,18 @@ python l0_discrete_reasoning.py run=1
 
 # ── 单元测试（211/213 通过；另 2 项需 pytest）──
 cd engine
-PYTHONPATH="<repo>/engine/core/src;<repo>/engine/core" python -m unittest discover -s tests
+PYTHONPATH="<repo>/OpenSPUM/core/src;<repo>/OpenSPUM/core" python -m unittest discover -s tests
 
 # ── 核心拓扑不变量复现（零依赖，确定性）──
-python engine/tools/repro_core_invariants.py
+python OpenSPUM/tools/repro_core_invariants.py
 
 # ── 红移验证（10 簇 2090 星系；需 numpy/scipy/matplotlib/astropy）──
-cd engine/experiments/cosmology/redshift_verification
+cd OpenSPUM/experiments/cosmology/redshift_verification
 pip install -r requirements.txt
 python run.py --clusters Coma Abell1367 Abell2199 Virgo Abell1656 Abell2147 Abell2151 Abell2634 Abell2666 Abell2065
 
 # ── 旋转曲线（SPARC 175）──
-python engine/docs/Subgraph_CoMotion/fit_galaxy.py --nfw
+python OpenSPUM/docs/Subgraph_CoMotion/fit_galaxy.py --nfw
 ```
 
 ---

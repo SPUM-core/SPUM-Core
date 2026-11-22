@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 proc = subprocess.Popen(
-    [sys.executable, "engine/openSPUM/src/mcp_server.py", "serve"],
+    [sys.executable, "OpenSPUM/openSPUM/src/mcp_server.py", "serve"],
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     text=True, encoding="utf-8", cwd=".",
 )

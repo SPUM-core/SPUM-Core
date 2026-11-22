@@ -19,25 +19,29 @@ stages:
         steps:
           - name: 检出代码
             uses: checkout@v1
+          - name: 拉取 OpenSPUM 代码层（独立仓库）
+            script: |
+              cd $CICD_WORKSPACE
+              git clone --depth 1 -b openspum-v1 https://gitee.com/space-particle-universe-model/OpenSPUM.git OpenSPUM
           - name: 安装 Python
             script: |
               apt-get update
               apt-get install -y python3 python3-pip
               pip3 install pytest
           # ⚠️ 路径说明（2026-11-18 修正）：
-          # spum-engine 已并入本仓 `engine/` 前缀。根目录 `tests/` 不存在，
+          # spum-engine 已并入本仓 `engine/` 前缀（2026-11-22 已迁出至 `OpenSPUM/`）。根目录 `tests/` 不存在，
           # 此前此步发现 0 个测试即通过——闸门形同虚设。
-          # 实际位置 `engine/tests/`，需两条 PYTHONPATH：
-          #   engine/core/src → spum_graph；engine/core → spum
+          # 实际位置 `OpenSPUM/tests/`，需两条 PYTHONPATH：
+          #   OpenSPUM/core/src → spum_graph；OpenSPUM/core → spum
           - name: 运行单元测试
             script: |
               cd $CICD_WORKSPACE
-              export PYTHONPATH=$CICD_WORKSPACE/engine/core/src:$CICD_WORKSPACE/engine/core
-              python3 -m unittest discover -s engine/tests -v
+              export PYTHONPATH=$CICD_WORKSPACE/OpenSPUM/core/src:$CICD_WORKSPACE/OpenSPUM/core
+              python3 -m unittest discover -s OpenSPUM/tests -v
           - name: 复现核心拓扑不变量
             script: |
               cd $CICD_WORKSPACE
-              python3 engine/tools/repro_core_invariants.py --frames 200 --steps 5000
+              python3 OpenSPUM/tools/repro_core_invariants.py --frames 200 --steps 5000
           # 2026-11-18 收口到统一入口：此前 4 条散装只覆盖 L0×2/L1×1/L2×1，
           # L3/L4/mcp_server 与其余 18 项在门禁外。JSON 报告落盘供排查。
           # 用 selftest 而非 all——单元测试与评分已由本 stage 其他步骤承担。
@@ -46,7 +50,7 @@ stages:
               cd $CICD_WORKSPACE
               pip3 install numpy
               # --output 直写 UTF-8，跨平台不依赖 shell 重定向编码
-              python3 engine/openSPUM/openspum.py --json --output openspum-selftest.json selftest
+              python3 OpenSPUM/openSPUM/openspum.py --json --output openspum-selftest.json selftest
               python3 - <<'PY'
               import json
               r = json.load(open("openspum-selftest.json", encoding="utf-8"))
@@ -61,17 +65,21 @@ stages:
         steps:
           - name: 检出代码
             uses: checkout@v1
+          - name: 拉取 OpenSPUM 代码层（独立仓库）
+            script: |
+              cd $CICD_WORKSPACE
+              git clone --depth 1 -b openspum-v1 https://gitee.com/space-particle-universe-model/OpenSPUM.git OpenSPUM
           - name: 安装 Python 和依赖
             script: |
               apt-get update
               apt-get install -y python3 python3-pip jq
-              pip3 install -r engine/tools/requirements.txt
+              pip3 install -r OpenSPUM/tools/requirements.txt
           # networkx 缺失时评分器会静默降级为文本级兜底，
           # 使 LE 被误判为 3、判定误报 ROLLBACK。
           - name: 运行 SPUM 评分
             script: |
               cd $CICD_WORKSPACE
-              python3 engine/tools/score_calculator.py knowledge.md theory
+              python3 OpenSPUM/tools/score_calculator.py knowledge.md theory
               cat score_result.json
           # hash_validator 只接受目录（按目录内容算 Merkle 根），
           # 此前传文件必然 ValueError 且被 `|| echo` 吞掉——校验从未真正执行。
@@ -80,4 +88,4 @@ stages:
           - name: 生成内容 Merkle 根
             script: |
               cd $CICD_WORKSPACE
-              python3 engine/tools/hash_validator.py generate .
+              python3 OpenSPUM/tools/hash_validator.py generate .

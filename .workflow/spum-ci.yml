@@ -20,7 +20,7 @@ stages:
     # 机器可读报告用 --output 直写 UTF-8（不依赖 shell 重定向的 locale 编码；
     # PowerShell 下 `>` 会产出 UTF-16LE BOM 使 json.load 失败）。
     # 失败时 exit≠0 自动阻断 Gitee Go 流水线
-    - python engine/openSPUM/openspum.py --json --output openspum-report.json all
+    - python OpenSPUM/openSPUM/openspum.py --json --output openspum-report.json all
     - python scripts/check_registry.py
     artifacts:
     - openspum-report.json

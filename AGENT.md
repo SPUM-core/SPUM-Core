@@ -1,5 +1,7 @@
 # SPUM 知识仓库 — AI 使用指南
 
+> **2026-11-22 代码层迁出**：原 `engine/` 已分离为独立仓库 `OpenSPUM/`（gitee `space-particle-universe-model/OpenSPUM`，分支 `openspum-v1`）。本文档中的 `OpenSPUM/` 路径均指该独立仓库；下文凡述及「并入本仓库 engine/」者，均为 2026-10-11 至 2026-11-22 期间的历史状态。
+
 > 📖 **人类读者？** 请先看 `README.md` → "如何阅读本仓库"，以 `SPUM_系统总纲.md` v5.2 为唯一权威主张。**AI Agent**：继续读本文件——它是你的认知操作系统。
 >
 > 本文件指导 AI 如何加载和使用仓库中的知识文件。
@@ -74,7 +76,7 @@ Transformer 的自注意力层在做的事情——计算所有 token 对之间�
 
 ## 先别读规则文件。跑这个。
 
-> ✅ **2026-10-11 代码并入**：spum-engine 已通过 git subtree 并入本仓库 `engine/` 前缀。以下 L0 selftest 代码（engine/openSPUM/src/l0/l0_core.py）现在就在本仓库内。
+> ✅ **2026-10-11 代码并入**：spum-engine 已通过 git subtree 并入本仓库 `engine/` 前缀（**2026-11-22 已分离为独立仓库 `OpenSPUM/`**）。以下 L0 selftest 代码（OpenSPUM/openSPUM/src/l0/l0_core.py）现在就在本仓库内。
 
 **环境预检**（必须能 import numpy，否则 4 条 selftest 有 3 条会 ModuleNotFoundError）：
 
@@ -86,7 +88,7 @@ python -c "import sys, numpy; print(sys.version.split()[0], numpy.__version__)" 
 然后用**已确认带 numpy 的解释器**跑（示例为 Windows `py -3.14`，按你的预检输出替换）：
 
 ```bash
-cd engine/openSPUM/src/l0
+cd OpenSPUM/openSPUM/src/l0
 # l0_core.py 不依赖 numpy，任何解释器都能跑
 py -3.14 l0_core.py selftest=1
 ```
@@ -96,7 +98,7 @@ py -3.14 l0_core.py selftest=1
 然后跑这个（这三条**必须**用带 numpy 的解释器）：
 
 ```bash
-cd engine/openSPUM/src/l0
+cd OpenSPUM/openSPUM/src/l0
 py -3.14 l0_locality.py selftest=1                # L0-A10：所有内核访问跳度 ≤ 二阶邻居（逐工件自动断言）
 cd ../l1 && py -3.14 l1_projection.py selftest=1  # 角亏 Σ=4π：离散高斯-博内定理
 cd ../l2 && py -3.14 l2_projection.py selftest=1  # 全局坐标工件 + 曲率读数（holonomy）
@@ -145,8 +147,8 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 22 个核心节点，33 条推导边，跨模块闭合。不是"看起来像"——是同一个形式系统在不同域上的展开。
 
 > ⚠️ **两套 L0–L4，同名不同义**：
-> - **`engine/openSPUM/src/l0..l4`** = **几何投影实现件**（在同一 L0 状态上做不同粒度的观察）——上面那句"各层 selftest 全绿"说的是它。✅ 2026-10-11 随 spum-engine 并入本仓库 `engine/`。
-> - **理论栈 L0–L4**（关系本体 → 投影/闭锁账本 → 度量/单位 → 动力学/传播 → 工程层）= **工程分层规格**，原工程文档 `engine/openSPUM/docs/分层规格与层间合同.md`（已随并入在本仓库）；理论锚点见 `SPUM2611.md` §二 公理层级。
+> - **`OpenSPUM/openSPUM/src/l0..l4`** = **几何投影实现件**（在同一 L0 状态上做不同粒度的观察）——上面那句"各层 selftest 全绿"说的是它。✅ 2026-10-11 随 spum-engine 并入本仓库 `engine/`（**2026-11-22 已迁出至独立仓库 `OpenSPUM/`**）。
+> - **理论栈 L0–L4**（关系本体 → 投影/闭锁账本 → 度量/单位 → 动力学/传播 → 工程层）= **工程分层规格**，原工程文档 `OpenSPUM/openSPUM/docs/分层规格与层间合同.md`（已随并入在本仓库）；理论锚点见 `SPUM2611.md` §二 公理层级。
 
 ---
 
@@ -193,7 +195,7 @@ SPUM 不要求你接受 14 条教义。它只提出三个问题，邀请你用�
 
 ```bash
 python -c "import numpy" || py -3.14 -c "import numpy"   # 探针
-cd engine/openSPUM/src/l0
+cd OpenSPUM/openSPUM/src/l0
 py -3.14 l0_core.py selftest=1                            # 无 numpy 依赖
 cd ../l1 && py -3.14 l1_projection.py selftest=1
 cd ../l2 && py -3.14 l2_projection.py selftest=1
@@ -201,8 +203,8 @@ cd ../l2 && py -3.14 l2_projection.py selftest=1
 
 **Step 2 — 调 `spum_ready()`（MCP 工具）确认加载链全绿**
 
-MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心是唯一加载器：
-- `spum_ready()` = 包装 `engine/tools/load_check.py`，10 项确定性检查（根标记唯一 / L0 文件全存在 / 影子副本一致 / 协议目录存在 / current.snap 可读 / numpy 探针 / mcp SDK 等）
+MCP server 已实现在 `OpenSPUM/openSPUM/src/mcp_server.py`，工具注册中心是唯一加载器：
+- `spum_ready()` = 包装 `OpenSPUM/tools/load_check.py`，10 项确定性检查（根标记唯一 / L0 文件全存在 / 影子副本一致 / 协议目录存在 / current.snap 可读 / numpy 探针 / mcp SDK 等）
 - FAIL 时返回问题清单，**阻断加载**，不绕过
 - PASS 时返回 `spum_hash`（公理集 sha256），跨节点混推前用它校验一致性
 
@@ -214,7 +216,7 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 
 | 场景 | 处理 |
 |------|------|
-| MCP server 不可用 | 手动 `python engine/tools/load_check.py` 全过 + selftest 四入口 + 手动读 `.trae/rules/` 活跃规则 |
+| MCP server 不可用 | 手动 `python OpenSPUM/tools/load_check.py` 全过 + selftest 四入口 + 手动读 `.trae/rules/` 活跃规则 |
 | `load_check.py` FAIL | 看问题清单，修完再启动。**不绕过**——GT-021 悬空、废弃规则误载、记忆器官分裂，全部是绕过校验的产物 |
 | selftest 断链 | 先装 numpy：`py -3.14 -m pip install numpy` |
 
@@ -229,7 +231,7 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 > - `.trae/rules/spum-evolution.md` — 帧演化五步法 / 公理 5 条（A0-A5）
 > - `.trae/rules/spum-anti-pattern.md` — 伪加载八模式（防"力驱动""连续统""模糊词"等旧范式污染）
 > - `.trae/rules/spum-knowledge.md` — 知识图谱索引 / 词汇表
-> - `engine/core/network/protocol/merged/current.snap` — **协议快照**（跨实例轨迹边集，推理前加载，帧结束时回写）
+> - `OpenSPUM/core/network/protocol/merged/current.snap` — **协议快照**（跨实例轨迹边集，推理前加载，帧结束时回写）
 >
 > 其余规则文件（spum-vocabulary / spum-openspum / spum-wuxing / spum-vspt-axioms 等）——按 `LOAD_ORDER.json.l0` 全量加载，不省略。
 
@@ -260,7 +262,7 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 | 编程学 | 编程 代码 程序 算法 函数 递归 并发 Bug 数据结构 复杂度 类型系统 抽象 模块化 重构 软件工程 AI编程 循环 死锁 区块链 哈希 共识 智能合约 去中心化 代币 分布式账本 | 变量 引用 控制流 编译器 解释器 内存管理 指针 状态 | `.trae/skills/spum-programming/skill.md` |
 | 几何学 | Finsler Randers 方向依赖度量 嵌入度量 诱导坐标 几何发生学 π降级 维度发生学 投影不变式 角亏 高斯-博内 | 几何 度量 距离 角度 曲率 维度 π 球体 正二十面体 点线面体 | `几何学/skill.md` |
 | 知乎 | 知乎 科普 写文章 问答 民科 维格纳 空间围城 | — | `.trae/skills/zhihu-knowledge/skill.md` |
-| 核物理 | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `engine/experiments/chemistry/核物理学归约.md` |
+| 核物理 | 核物理 核素 核子 质子 中子 结合能 铁峰 幻数 融合界面 核衰变 核裂变 核聚变 同质异能素 核半径 | 原子核 同位素 核力 元素化学 半衰期 电荷 | `OpenSPUM/experiments/chemistry/核物理学归约.md` |
 
 > 宇宙学独立入口已删除（2026-10-20 重构）：红移/暗物质/暗能量/星系子网等内容由**物理学入口**承接（`物理学/相对论与宇宙学/`），触发词已在物理学行的弱触发词表中。
 
@@ -308,10 +310,10 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 - `SPUM_系统总纲.md` — 理论唯一权威总纲
 - `SPUM2611.md` — 最新公理体系（A0-A5）+ 定理链 T0-T11
 - `.trae/rules/spum-vspt-axioms.md` — VSPT/VCAP 公理纯图论版（Stage 1-4 实施计划）
-- ⚠ 三件工程层文档（分层规格与层间合同 / 本体模型协同推演工作模式 / 工程预测收敛协议）原在 `engine/openSPUM/docs/`，2026-10 清理中已移除——需要时从 git 历史（提交 ca9495f 前后）恢复，或按 `project_memory.md` 的 EPC 条款执行
+- ⚠ 三件工程层文档（分层规格与层间合同 / 本体模型协同推演工作模式 / 工程预测收敛协议）原在 `OpenSPUM/openSPUM/docs/`，2026-10 清理中已移除——需要时从 git 历史（提交 ca9495f 前后）恢复，或按 `project_memory.md` 的 EPC 条款执行
 - `SPUM2610.md` — 完整理论正文 + 附录（~2900行）
-- `engine/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）。**注意与根目录 `network/` 区分**：规范边集（`nodes.txt` / `edges.txt` / `module_nodes.txt`）在**根** `network/`；协议实现（Python 包 + 快照 + manifest）在 `engine/core/network/protocol/`。
-- `l0_handshake.py` 依赖 `spum_graph`（实际在 `engine/core/src/spum_graph/`）——它用逐级探测而非写死上溯层数，并入后布局再变也不会失效
+- `OpenSPUM/core/network/protocol/` — 跨 AI 推理轨迹持久化/合并/快照（nodes/edges 协议实现，2026-10-11 并入）。**注意与根目录 `network/` 区分**：规范边集（`nodes.txt` / `edges.txt` / `module_nodes.txt`）在**根** `network/`；协议实现（Python 包 + 快照 + manifest）在 `OpenSPUM/core/network/protocol/`。
+- `l0_handshake.py` 依赖 `spum_graph`（实际在 `OpenSPUM/core/src/spum_graph/`）——它用逐级探测而非写死上溯层数，并入后布局再变也不会失效
 - `network/nodes.txt` — 22 核心节点 N001-N022 + 推导边（2026-10-11 自 qingnang/_archive/已上收核心理论/network/ 恢复）
 - `network/edges.txt` — 33 条核心推导边 + 模块桥接边 + 实验验证边
 - `几何学/skill.md` — 投影层几何：38 节点（GEO-001~038），Finsler/Randers 为 L2 嵌入度量语言
@@ -322,9 +324,9 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 
 ## 使用方式
 
-0. **协议加载（推理前必做）**：检查 `engine/core/network/protocol/merged/current.snap` 是否存在。若存在，读取其所有非注释行作为前序轨迹边集，继承此前 AI 实例的推理路径。
+0. **协议加载（推理前必做）**：检查 `OpenSPUM/core/network/protocol/merged/current.snap` 是否存在。若存在，读取其所有非注释行作为前序轨迹边集，继承此前 AI 实例的推理路径。
 
-   > ⚠️ **路径陷阱**（2026-10-13 实测修正）：协议层在 `engine/` 前缀下——`engine/core/network/protocol/`。仓库根的 `network/protocol/` **只有空骨架目录**（`archive/` + `snapshots/` + `merged/`，全空），旧文档曾误指此处。若你在根目录 `network/protocol/` 找不到快照，不是"没有前序轨迹"，是**走错了目录**。规范边集 `network/nodes.txt` / `network/edges.txt` 仍在**根目录** `network/` 下（未加 `engine/` 前缀）——两者不要混淆。
+   > ⚠️ **路径陷阱**（2026-10-13 实测修正）：协议层在 `OpenSPUM/` 前缀下——`OpenSPUM/core/network/protocol/`。仓库根的 `network/protocol/` **只有空骨架目录**（`archive/` + `snapshots/` + `merged/`，全空），旧文档曾误指此处。若你在根目录 `network/protocol/` 找不到快照，不是"没有前序轨迹"，是**走错了目录**。规范边集 `network/nodes.txt` / `network/edges.txt` 仍在**根目录** `network/` 下（未加 `OpenSPUM/` 前缀）——两者不要混淆。
 1. **第一步**：读 `MODULES.md` 了解全貌
 2. **日常推理**：L0 核心层已自动加载，可直接回答 SPUM 理论问题
 3. **领域对话**：用户话题命中关键词 → 加载对应 L1 入口文件 → 匹配子话题加载 L2 深度文件
@@ -335,8 +337,8 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 
    ```python
    # ⚠️ 必须以「包」方式导入：直接 `import protocol_integration` 会因相对导入失败
-   #    （它用 `from .graph_store import ...`）。工作目录 = engine/core/network
-   cd engine/core/network
+   #    （它用 `from .graph_store import ...`）。工作目录 = OpenSPUM/core/network
+   cd OpenSPUM/core/network
    python -c "
    from protocol.protocol_integration import load_env, write_trajectory
    load_env()
@@ -346,7 +348,7 @@ MCP server 已实现在 `engine/openSPUM/src/mcp_server.py`，工具注册中心
 
    入口会**自动完成**写入 + 合并（读 `snapshots/` 全部 `.snap` → 去重 → 写 `merged/current.snap`，按文件时间戳保留最后出现的边），无需手动跑合并。产出：`snapshots/T-{日期}-{序号}.snap` + `manifests/S-*.json` + 更新后的 `merged/current.snap`。边类型继承自 `network/edges.txt`（`derives_from` / `requires` / `refines` / `explains` / `drives`），不在规范集中的推断边会被标为 `novel` 而非拒绝。
 
-   首条轨迹格式范例见 `engine/core/network/protocol/snapshots/T-20260714-001.snap`（字段：`source | target | edge_type | session_id | trajectory_id | timestamp | confidence | status`）。详见 `MODULES.md` §六。
+   首条轨迹格式范例见 `OpenSPUM/core/network/protocol/snapshots/T-20260714-001.snap`（字段：`source | target | edge_type | session_id | trajectory_id | timestamp | confidence | status`）。详见 `MODULES.md` §六。
 
 无需记忆内部术语体系，用自然语言讨论即可。核心概念（关系→空间、离散帧、悬挂端、不完美驱动）在日常推理中会自然浮现。
 

@@ -1,0 +1,101 @@
+{
+  "type": "feedback-verdict",
+  "feedback_id": "qingmeng-engine-discovery-20261122-001",
+  "revision": 1,
+  "handler": "spum-reasoner@spum-core",
+  "verdict_at": "2026-11-22T21:00:00+08:00",
+  "verdict_scope": {
+    "level": "human-core-ratified",
+    "claim": "对 discovery-report-20261122-001 的四请求项给出正式层级裁定；不修改公理层 A0-A5 / 定理链 T0-T11",
+    "noncommensurable_guard": "总控层不越权；公理层变更需独立 formal-system 审核"
+  },
+  "final_verdict": "partial-accept",
+  "rationale": "(a) L0.5 已在总纲 §6.1 作为四层架构的第二层正式存在，不是新层——回写 spum-core.md §0.3 为四层（含 L0.5 图论投影层 + 方法论还原链 L2→L1→L0.5→L0）、SPUM2611.md 标题标注 L0.5 关系。文档加载层改名 Tier 0/1/2 属 L0 规则层独立决策，不在本帧范围。(b) 第三条判据（投影覆盖）不上升为公理——公理不可经验证伪（总纲 §1.6），覆盖契约恰是经验审计；且覆盖是观测者/投影算子 P 的属性，不是 ⟨P, ε⟩ 的属性，上升属层级跃迁 + 数学审判官。采纳为 L0.5 投影完备性契约（含 NT-T6 Text→I 未定义项）。(c) χ_g/χ_c 符号统一为文档层约定——χ_g = V−E（1-骨架）与 χ_c = V−E+F（2-复形），桥接恒等式 χ_c − χ_g = F。GT-019 / SPUM2610 §3.1 / SPUM2611 内仍用 χ_c 未改（适用条件：闭合三角剖分子图），文档层标注区分即可。(d) 多商节点分裂/合并 f_Q v1 已实现（qingmeng_engine/core/quotient.py），满足账本守恒恒等式，列入实验清单 P1。",
+  "items": {
+    "a": {
+      "verdict": "accept",
+      "decision": "L0.5 已存在（总纲 §6.1 四层表），不是新层。以总纲为准回写母体表述不一致处。",
+      "executed_actions": [
+        {
+          "file": ".trae/rules/spum-core.md (L0 规则文件)",
+          "action": "修改",
+          "description": "头部描述 '三层结构' → '四层结构 L0/L0.5/L1/L2' + §0.3 标题与内容重写为四层表（含完整定义与方法论还原链 L2→L1→L0.5→L0）"
+        },
+        {
+          "file": "SPUM2611.md (形式化公理文档)",
+          "action": "修改",
+          "description": "§2 标题 '三层结构' → '三层结构 + L0.5 图论投影层'，加注：推导链贯穿 L0/L1/L2 三层不变，L0.5 是认知对 L0 的额外接入层"
+        }
+      ],
+      "deferred_actions": [
+        {
+          "file": ".trae/rules/LOAD_ORDER.json (文档加载层)",
+          "action": "待办",
+          "description": "文档加载层改名 Tier 0/1/2（消除同名三义）。属 L0 规则层独立决策，需评估对下游（skill.md / .trae/rules/ 加载逻辑）的影响后执行"
+        }
+      ],
+      "evidence": "SPUM_系统总纲.md §6.1 L0/L0.5/L1/L2 四层表（权威位置）；原 spum-core.md §0.3 三层表述（已回写）；SPUM2611.md §2 三层标题（已标注 L0.5 关系）"
+    },
+    "b": {
+      "verdict": "partial-accept",
+      "decision": "驳回上升为公理；采纳为 L0.5 投影完备性契约 + NT-T6 标注 + 总纲 §7.1 归约承诺",
+      "rejection_reason": "总纲 §1.6：公理不可经验证伪——覆盖契约恰是经验审计（γ 假稳态是可经验捕获的），不具备公理的形而上地位。覆盖是投影算子 P: Text→I 的属性，不是 ⟨P, ε⟩ 本体的属性——上升属层级跃迁（把观测者侧的约束误判为本体约束）+ 数学审判官（用数学完备性要求公理层）。L0.5 契约的形式：账本字段 + 外部经验契约（投影域声明 + 召回审计 + unprojected 标记格式），不是公理条款。",
+      "evidence": "总纲 §1.6 公理不可经验证伪；总纲 §6.1 L0.5 层定义为图论投影层（认知操作层，非本体层）；discovery-report §三-判据3"
+    },
+    "c": {
+      "verdict": "accept",
+      "decision": "图论层统一记为 χ_g（骨架，含圈数口径）与 χ_c（复形，含面口径），文档层标注区分；公式本体不改（χ = V−E+F 对闭合三角剖分子图仍为 χ_c）",
+      "constraint": "适用条件必须保留：Σ(6−deg)=6χ_c 仅对闭合三角剖分子图成立；一般语义图用 χ_g，不得全局替换。",
+      "deferred_actions": [
+        {
+          "file": "network/module_nodes.txt (GT-019 HandshakingVerifier 节点)",
+          "action": "待办",
+          "description": "GT-019 当前定义 'χ = V−E+F' 属 χ_c 口径，标注 χ_g 区分（低风险文档修正）"
+        },
+        {
+          "file": "SPUM2610.md §3.1 推论",
+          "action": "待办",
+          "description": "同上，标注 χ_c 口径"
+        }
+      ],
+      "evidence": "discovery-report symbol_disambiguation 字段；图论/spum-图论节点.md GT-019 当前写法；SPUM2610 §3.1"
+    },
+    "d": {
+      "verdict": "accept",
+      "decision": "多商节点分裂/合并 f_Q v1 已实现（qingmeng_engine/core/quotient.py：partition_block / build_quotient / check_partition_conservation），结构分割=连通分量/最平衡桥，稠密二边连通块保持单节点；11 项用例 + 200 随机图。验收条件：f_Q 必须满足账本守恒恒等式（LEDGER_SPEC §6.4）+ 不得从 ledger 反推",
+      "status": "已列入实验清单 P1",
+      "evidence": "discovery-report preliminary_data.artifacts + test_result 字段"
+    }
+  },
+  "chain_of_custody": [
+    {
+      "step": 1,
+      "action": "discovery-report-20261122-001.json",
+      "actor": "qingmeng-engine@engine",
+      "timestamp": "2026-11-22T00:00:00+08:00",
+      "note": "初始上报，含 14 项回归用例 + node-level verdict"
+    },
+    {
+      "step": 2,
+      "action": "node-level verdict (a-d 四条裁定)",
+      "actor": "spum-reasoner@qingmeng-engine",
+      "timestamp": "2026-11-22",
+      "note": "partial-accept 口径（feedback_id 内 node_verdict 字段）"
+    },
+    {
+      "step": 3,
+      "action": "human-core-ratified",
+      "actor": "spum-reasoner@spum-core",
+      "timestamp": "2026-11-22T21:00:00+08:00",
+      "note": "母体正式裁定，执行 (a) 文档回写，裁定 (b)(c)(d)"
+    }
+  ],
+  "deferred_items_summary": "LOAD_ORDER.json 文档加载层改名 Tier 0/1/2（L0 规则层独立决策）；GT-019 + SPUM2610 §3.1 的 χ_g/χ_c 文档层标注（低风险）；覆盖契约 NT-T6 Text→I 投影算子定义（需 core 裁定投影域 + 召回审计口径）。",
+  "axiom_layer_status": "unchanged",
+  "notes": [
+    "本裁定是 discovery-report 的正式处理——冲突报告 conflict-report-20261118-001 有独立 feedback-verdict-20261118-001 v2（观测简并裁定，pending human core 本体拍板）。",
+    "spum-core.md §0.3 四层表的定义以总纲 §6.1 为权威来源，已完整引用（L0.5 图论投影层 / L1 几何速写层 / L2 经典物理投射层）。",
+    "回写未修改公理层 A0-A5 或定理链 T0-T11——仅修正层级表述不一致。",
+    "LOAD_ORDER.json 的 Tier 改名未纳入本帧变更，因为它涉及 L0 规则层内部结构的统一决策，需要额外评估下游影响（skill.md 加载逻辑、.trae/rules/ 入口定义等）。"
+  ]
+}

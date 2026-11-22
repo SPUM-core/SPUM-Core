@@ -1,0 +1,31 @@
+{
+  "session_id": "S-SPAC-20261122-001",
+  "model": "Space-Bunny",
+  "origin": "计算机科学前沿归约：采集 2026-11 计算机/编程/LLM 进展（MoE稀疏激活/混合状态空间/INT4量化/评测饱和/Rust1.100/Agent记忆分层/无评测自改进/上下文锚根），新增 PROG-058~066 九节点 + 两子领域文件，注册表三处同步修正45→66节点漂移",
+  "created_at": "2026-11-22T12:41:05.950314+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 14,
+  "trajectories_created": [
+    "T-20261122-009"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "PROG-001",
+    "PROG-026",
+    "PROG-061",
+    "PROG-062",
+    "PROG-063",
+    "PROG-058",
+    "PROG-059",
+    "PROG-060",
+    "PROG-064",
+    "PROG-065",
+    "PROG-066",
+    "PROG-034",
+    "PROG-032",
+    "AGT-001"
+  ],
+  "path_depth": 15,
+  "hash": "12360a31ddefa774"
+}
