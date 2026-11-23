@@ -1,0 +1,102 @@
+{
+  "type": "discovery-report",
+  "id": "agt-001-discovery-20261123-001",
+  "severity": "minor",
+  "title": "阴阳二分 = V⁺ 覆盖域划分（定理级候选）——容量阳部 = 拓扑缺陷位（χ=2）",
+  "phenomenon": {
+    "summary": "用户直觉『比关系定义存在更底层的是阴阳二分：阴阳不是两种元素，而是关系的可达性，限制可达的因素是自身（山与太阳只能阳面建立关系）』。AGT-001 归约为：阴阳 = 每次确认事件 V⁺ 必然自带的覆盖域划分（阳=本次可确认，阴=本次不可确认但仍存在 deg≥1），划分线由受体自身拓扑决定。",
+    "mechanism": "三步推论（全部为既有公理的直接后果，零新增本体承诺）：① A2 排他性 ⇒ 一次 V⁺ 只确认一个位置 ⇒ 必有未被本次确认的其余位置；② V⁺ 局域性 ⇒ 确认域有边界 ⇒ 边界两侧天然构成可达/不可达二分；③ 二分线由受体拓扑决定 ⇒ 『限制可达的因素是自身』。",
+    "user_intuition": "『比关系定义存在更底层的是阴阳二分，阴阳不是两种元素，而是关系到可达性，而限制关系可达的因素又是自身。一个山子图，与太阳建立关系，山子图只能有一半（阳面）建立关系。』（用户原话，2026-11-23）",
+    "gamma_case": "山—太阳：山 = 子图 S（内部 deg≥1 全部存在），太阳 = 外部节点 t，『建立关系』= t 发起的排他确认事件流。阳部不是太阳决定的，是 S 的边界形状与容量占用决定的——同一轮事件照圆球照一半、照山体照出不规则覆盖域，覆盖域形状就是受体自身的读数。",
+    "why_new": "『隐隐感觉它在一切之下』的准确解释：不是位置比存在判据更低，而是它随每次 V⁺ 出现于每一层（出现次数无限多）。若阴阳先于关系存在则违反公理链第一环（度 0 = 不存在）——阴阳自身必须满足『关系先于实体』，故为定理级推论而非新公理。"
+  },
+  "coverage_gap": {
+    "gap_1": "公理链无此概念：A2 排他性 + V⁺ 局域性的事件级覆盖域划分未被任何节点承载。最接近的是 MATH-026（存在即确定路径，全图级阻断）——阴阳是它在单事件尺度的展开（每次 V⁺ 执行一次微型阻断+剩余）。",
+    "gap_2": "草案四元组错误已由实测抓出（YB-001）：可见冠占比 = (1−R/d)/2，『趋于 1/2』仅在 d→∞ 极限成立；有限距离 t（3.068R）实测 0.3364 vs 理论 0.3370（误差 0.0006）精确吻合。",
+    "gap_3": "几何遮挡语义降级：弦面体视线遮挡读数（0.500/0.420）对离散化方式敏感（弦面/凸包/球面插值不同读数），不具 SPUM 本体资格（SPUM 无连续几何）——几何读数归 L1 投影层，本体判据回归组合语义。",
+    "gap_4": "与 PROG-057（计算发热=A2 排他竞争失败耗散）的接续未登记：落败的 V⁺ = 对该次关系为阴的事件——阴阳在事件侧的对应物即竞争耗散；两条通道（竞争胜败 / 容量余量）的统一表述待 core 裁定。"
+  },
+  "symbol_disambiguation": {
+    "yin_yang_A": "阳部 A(S,t) = { v∈S : v 与 t 在当前帧存在直接成边的容量余量，且 v 在 S 的 t 侧边界连通域内 }",
+    "yin_yang_B": "阴部 B(S,t) = S \\ A(S,t)。B 中节点 deg≥1 仍然存在；阴只对『这一场关系』成立。阴阳互换：帧演化或 t 位移后 A/B 可互换。",
+    "red_line": "表述为『未被确认』（本体层，事件未及），不得表述为『不可观测』（观测者属性）——后者违反『观测者属性不得写成世界公理』红线。"
+  },
+  "preliminary_data": {
+    "artifacts": {
+      "experiment": "../OpenSPUM/experiments/yinyang_coverage/run_yinyang.py",
+      "report": "../OpenSPUM/experiments/yinyang_coverage/results/yb001_report.json",
+      "draft_md": "./discovery-report-20261123-001-yinyang-AGT001.md"
+    },
+    "frozen_at": "2026-11-23",
+    "layer_claim": "定理级候选（A2+V⁺局域性的推论），不修改 L0 公理",
+    "readouts": {
+      "A_crown_analytic": "icosphere L=1..3 阳比例 0.357→0.346→0.3364，收敛 (1−R/d)/2=0.3370（d=3.068R，误差 0.0006）——公式精确验证",
+      "B_sight_occlusion": "弦面体 0.500/0.420/山形 0.173——对离散化敏感，无本体资格",
+      "C_capacity_kappa6": "κ=6 时阳部 = 恰好 12 个五价缺陷顶点（欧拉强制 χ=2）；κ=7 全阳（162/162）"
+    },
+    "key_finding": "C 组新发现：容量通道的阴阳二分 = 拓扑缺陷位 vs 正常位——『限制关系可达的因素是自身』的最本体读数不是几何朝向，而是受体自身拓扑上被欧拉公式强制留下的缺陷位（χ=2）。比几何 1/2 更本体，直接连通 SPUM 拓扑常数读数。",
+    "test_result": {
+      "command": "python run_yinyang.py selftest=1",
+      "cwd": "e:/工作/OpenSPUM/experiments/yinyang_coverage",
+      "result": "全部通过（8 用例：icosa 基本量/欧拉闭合×2/MT与独立实现一致20/20/解析冠公式/退化测例）"
+    },
+    "v1_lessons": "MT 实现 bug（tvec=p−e1 误写，应为 p−vertexA）由独立平面交点法对照暴露；v1 掠射带分析被污染作废；修复后两实现 20/20 一致——矛盾驱动重整的实录。"
+  },
+  "reproduction": {
+    "steps": [
+      "读取 ../OpenSPUM/experiments/yinyang_coverage/run_yinyang.py（读数组 A/B/C + v1 教训链 docstring）",
+      "python run_yinyang.py selftest=1（8 用例机检）",
+      "python run_yinyang.py run=1（产出 results/yb001_report.json）",
+      "对照本登记 preliminary_data.readouts 三组数字"
+    ],
+    "command": "python run_yinyang.py selftest=1 && python run_yinyang.py run=1",
+    "expected": "A 组收敛 (1−R/d)/2；C 组 κ=6 阳部=12"
+  },
+  "suggestion": {
+    "action_1": "节点注册候选：YIN-YANG | V⁺覆盖域划分；父节点二选一（N009 创生事件 V⁺ / N005 边=排他性确认事件），core 裁定",
+    "action_2": "定位建议：定理级（A2+V⁺局域性推论），不上升公理——阴阳若先于关系即有独立存在性，违反公理链第一环",
+    "action_3": "验证清单：κ=6 容量阳部=χ 强制缺陷位数（不同亏格曲面推广实测）——若成立，容量通道阴阳二分可升级为 L0.5 定理条目",
+    "action_4": "与 PROG-057 的统一表述（竞争胜败/容量余量双通道）登记为后续归约任务"
+  },
+  "node_verdict": {
+    "submitter": "AGT-001（Space Bunny，spum-mcp 维护专员，代述用户直觉）",
+    "position": "待验证→采纳路径已给（suggestion.action_3），最终裁定权在 human core"
+  },
+  "evidence": [
+    {
+      "kind": "L2 独立实测",
+      "item": "解析冠占比 0.3364 vs 理论 (1−R/d)/2=0.3370（icosphere L=3, n=642）",
+      "repro": "run_yinyang.py run=1"
+    },
+    {
+      "kind": "L2 独立实测",
+      "item": "κ=6 容量阳部=12（=五价缺陷顶点数，欧拉强制）",
+      "repro": "run_yinyang.py run=1"
+    },
+    {
+      "kind": "L2 独立实测",
+      "item": "MT 与独立平面交点法 20/20 一致（修复 tvec bug 后）",
+      "repro": "run_yinyang.py selftest=1"
+    },
+    {
+      "kind": "L1 理论",
+      "item": "三步推论：A2 排他 ⇒ 未确认位置存在；V⁺ 局域 ⇒ 确认域有边界；边界由受体拓扑决定",
+      "repro": "公理链直接推演"
+    },
+    {
+      "kind": "L3 转述",
+      "item": "用户直觉原话（山—太阳一半阳面）——本登记的触发源，未独立验证其哲学文献对应",
+      "repro": "无"
+    }
+  ],
+  "provenance": {
+    "producer": "AGT-001@spum-node v2.2.0",
+    "generated_at": "2026-11-23T17:44:00+08:00",
+    "related_commits": {
+      "openspum_experiment": "2f1fa04 / 3b14c94",
+      "spum_core_draft": "48f0c6a"
+    },
+    "trajectory": "T-20261123-003（spum-core 协议层，34 轨迹/285 边）",
+    "draft_md": "discovery-report-20261123-001-yinyang-AGT001.md（人读全文，含定义 v0.1、层级论证、反模式自查）"
+  }
+}
