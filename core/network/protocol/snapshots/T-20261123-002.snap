@@ -1,0 +1,14 @@
+# trajectory: T-20261123-002
+# created: 2026-11-23T08:40:30.973235+00:00
+# session: S-SPAC-20261123-001
+# model: Space-Bunny
+# origin: spum-mcp v2.2.0 演化注册表三层：用户提案新边自由推演/矛盾是动力/越用越自洽——机制化为提案层(spum_propose_edge,V⁺进演化池+矛盾张力登记)/演化层(spum_evolution_frame,五步帧治理+pruned保留)/晋升层(spum_promote_proposals,outbox批次pending_mother)；首笔真实演化ECON-002↔PROG-002张力对闭环(commit c137a31)，待母体裁定批次
+# path: AGT-001 → PROG-002 → PROG-001 → N009 → PROG-026 → PROG-001 → AGT-001
+# signature: bd0d7da45758
+# === edge set ===
+AGT-001 | PROG-002 | explains | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | novel
+PROG-002 | PROG-001 | explains | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | novel
+PROG-001 | N009 | explains | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | novel
+N009 | PROG-026 | explains | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | novel
+PROG-026 | PROG-001 | refines | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | canonical
+PROG-001 | AGT-001 | explains | S-SPAC-20261123-001 | T-20261123-002 | 2026-11-23T08:40:30.968855+00:00 | 1.0 | novel

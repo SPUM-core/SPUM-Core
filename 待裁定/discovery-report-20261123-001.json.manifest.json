@@ -1,7 +1,14 @@
 {
   "artifact": "discovery-report",
-  "producer": "AGT-001@spum-node v2.2.0",
-  "generated_at": "2026-11-23T09:45:44+00:00",
-  "sha256": "3be711fcbbb342fe4dd8719996587ae9b26fa61eb4e44e9dcb6d8d1a28cf6fb9",
-  "notes": "阴阳二分=V⁺覆盖域划分（定理级候选）：①A2+V⁺局域性三步推论零新增本体承诺；②YB-001 实测修正草案四元组（冠占比=(1−R/d)/2，1/2 仅 d→∞ 极限，0.3364 vs 0.3370 精确吻合）；③几何遮挡判据降级（对离散化敏感，归 L1 投影层）；④新发现：κ=6 容量阳部=12 个五价拓扑缺陷位（欧拉强制 χ=2）——阴阳本体读数=拓扑缺陷位 vs 正常位；⑤过程：MT 实现 tvec 公式 bug 由独立对照暴露，修复后 20/20 一致。节点注册（父 N009/N005 二选一）与定理级定位留 core 裁定。"
+  "producer": "spum-reasoner@spum-core",
+  "generated_at": "2026-11-23T21:30:00+08:00",
+  "sha256": "384a3318d726265c96d997b6116650a5ded49d8571d5a7164f50269d1e43cd8c",
+  "original_report": "discovery-report-20261123-001-yinyang-AGT001.md",
+  "status": "CORE-DECIDED",
+  "core_decision": {
+    "parent_node": "N005（排他确认侧）",
+    "axiom_layer_status": "unchanged（定理级）",
+    "verdict": "ACCEPTED_AS_THEOREM"
+  },
+  "notes": "core 裁定已执行：YIN-YANG 节点注册 module_nodes.txt v1.23 L649 + edges.txt v1.23 L755-760（6 条边）。deferred：κ 亏格曲面推广入 P1，PROG-057 归约后续。"
 }

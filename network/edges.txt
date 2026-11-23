@@ -750,3 +750,11 @@ PROG-064 | PROG-063 | refines | 推理期帧复用 = 量化压缩后的σ梯度�
 # ===== v1.22 补 PROG-065 缺的 refines（子网边图新增） =====
 PROG-065 | PROG-021 | refines | never型! = 类型系统显式承认"此路径不产生值"（编译期σ约束句的可判定空分支——Rust trait 系统的最小闭合）
 PROG-065 | PROG-015 | refines | Cargo min-publish-age = 依赖边引入前的时间闸门（σ边建立的时序约束——延迟引入即延迟暴露恶意边）
+
+# ===== v1.23 阴阳覆盖域登记（core 裁定·父节点 N005） =====
+YIN-YANG | N005 | derives_from | 排他占据 ⇒ 未确认位置存在（A2 是覆盖域划分的直接本体约束源）
+YIN-YANG | N009 | derives_from | V⁺ 创生是覆盖域扩张的唯一帧内驱动力（局域性⇒确认域有边界）
+YIN-YANG | N013 | derives_from | χ 强制缺陷位数是容量阳部的本体读数（Σ(6−deg)=6χ）
+YIN-YANG | GT-002 | refines | 悬挂端不可消除 ⇒ 阴阳部边界永远不闭合（帧演化残留缺陷是阳部持续活跃的拓扑保证）
+YIN-YANG | MATH-026 | refines | 全图级 Σ(6−deg)=6χ 向单事件级投影的桥——阴阳覆盖域填补了公理链从全局到局域的缺口
+YIN-YANG | PROG-057 | refines | 阳部 = σ 触达域，锚根可达 = 阳部的可达子集——待归约为双通道统一表述
