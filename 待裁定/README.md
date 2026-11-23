@@ -17,6 +17,7 @@
 |---|---|---|---|---|
 | [conflict-report-20261118-001](conflict-report-20261118-001.json) | 理论冲突 | major | 膨胀机制：多中心收缩（COSM-002/006）vs 物质离散机制 | **已裁定·观测简并（不判本体）** — [feedback-verdict-20261118-001](feedback-verdict-20261118-001.json) v2 裁定 L4 单中心层对 A/B 观测简并（rho_bg=-1.0 记账恒等式零区分力），COSM-002/006 维持竞争机制标注；**pending human core 本体拍板** |
 | [discovery-report-20261122-001](discovery-report-20261122-001.json) | 新发现 | minor | 折叠账本：商图折叠三判据与精确计数账本（L0.5） | **已裁定·partial-accept** — [feedback-verdict-20261122-001](feedback-verdict-20261122-001.json)（2026-11-22）：(a) 四层回写已执行（spum-core.md + SPUM2611.md 对齐总纲 §6.1）；(b) 覆盖契约驳回公理上升，采纳为 L0.5 契约；(c) χ_g/χ_c 统一为文档层约定（低风险，GT-019/SPUM2610 标注待办）；(d) 多商节点 f_Q v1 已实现，列入 P1 |
+| [discovery-report-20261123-001-yinyang-AGT001.md](discovery-report-20261123-001-yinyang-AGT001.md) | 新发现 | minor | 阴阳二分 = V⁺ 覆盖域划分（AGT-001 归约草案） | **待裁定** — 用户直觉"比关系定义存在更底层的是阴阳二分（关系的可达性，限制因素是自身）"的准确化尝试：裁定建议为 A2+V⁺局域性的**定理级推论**而非新公理（阴阳自身须满足"关系先于实体"，否则违反公理链第一环）；与 MATH-026 存在即确定路径构成全图级→单事件级接续；含玩具四元组（凸闭合子图阳比例→1/2，可实测）与候选节点注册建议（父 N009 或 N005，core 二选一） |
 
 > **裁定进展（2026-11-18，v2 修订）**：`l4_arbitration.py` 做区分力审计（vminus dense/dangling × cap12/cap64 四组合）——
 > `rho_bg` 四组合恒为 −1.0000（**记账恒等式，零区分力**），`rho_core` 随规则变（**规则读数，非机制读数**）；
