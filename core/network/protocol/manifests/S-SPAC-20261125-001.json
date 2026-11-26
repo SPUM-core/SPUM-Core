@@ -1,0 +1,23 @@
+{
+  "session_id": "S-SPAC-20261125-001",
+  "model": "Space-Bunny",
+  "origin": "SOC-054 超验子图介数涌现注册审阅采纳（变更管理#38）：机检5项全过（ID顺延/父N005/无悬空/禁用词零命中/Power(v)引用合法），超验锚定目标=制度边累积→BC(v)起飞的涌现产物非先验实体，A0还原；双向边对SOC-054↔SOC-032登记为全库首例先例（涌现闭环结构表达）；YIN-YANG core裁定cd9e6f2（父N005定理级）确认不复议",
+  "created_at": "2026-11-25T01:27:25.633537+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 6,
+  "trajectories_created": [
+    "T-20261125-001"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N001",
+    "SOC-054",
+    "SOC-032",
+    "SOC-008",
+    "N005",
+    "AGT-001"
+  ],
+  "path_depth": 7,
+  "hash": "b8893618b13039d4"
+}
