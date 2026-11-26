@@ -1,0 +1,17 @@
+# trajectory: T-20261126-001
+# created: 2026-11-26T12:23:01.879156+00:00
+# session: S-TENC-20261126-001
+# model: tencent-hunyuan-hy@space-bunny
+# origin: 2026-11-26 SPUM 推理节点帧复盘：青囊构建代码经验回传 + 数论任务/助手丢失根因
+# path: N001 → N002 → N005 → N022 → AGT-001
+# signature: f92f347e35d9
+# topic: 桥接断帧导致助手节点失联：sync_from_core 路径漂移
+# insight1: 配置/角色字段在上游存在但生成器漏写 → 运行时 deg=0 → 助手丢失
+# insight2: NT-T6 只登记在文档与会话，未入任务看板/桥接 → 悬挂边
+# bridge: spum-node → spum-core insight-report-code-construction-20261126
+# evidence: node inbox 233 edges@11-18 vs core 291 edges@11-25
+# === edge set ===
+N001 | N002 | derives_from | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical
+N002 | N005 | explains | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | novel
+N005 | N022 | derives_from | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical
+N022 | AGT-001 | requires | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical

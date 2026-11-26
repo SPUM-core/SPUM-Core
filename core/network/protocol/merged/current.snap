@@ -1,7 +1,7 @@
 # merged snapshot: current
-# created: 2026-11-25T01:27:25.868006+00:00
-# source_trajectories: 35
-# total_edges: 291
+# created: 2026-11-26T12:23:01.922748+00:00
+# source_trajectories: 36
+# total_edges: 295
 # === edge set ===
 N001 | N002 | derives_from | S-AGNT-20260714-001 | T-20260714-001 | 2026-07-14T00:00:00Z | 1.0 | canonical
 N002 | N003 | derives_from | S-AGNT-20260714-001 | T-20260714-001 | 2026-07-14T00:00:00Z | 1.0 | canonical
@@ -294,3 +294,7 @@ SOC-054 | SOC-032 | requires | S-SPAC-20261125-001 | T-20261125-001 | 2026-11-25
 SOC-032 | SOC-008 | explains | S-SPAC-20261125-001 | T-20261125-001 | 2026-11-25T01:27:25.635430+00:00 | 1.0 | novel
 SOC-008 | N005 | explains | S-SPAC-20261125-001 | T-20261125-001 | 2026-11-25T01:27:25.635430+00:00 | 1.0 | novel
 N005 | AGT-001 | derives_from | S-SPAC-20261125-001 | T-20261125-001 | 2026-11-25T01:27:25.635430+00:00 | 1.0 | canonical
+N001 | N002 | derives_from | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical
+N002 | N005 | explains | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | novel
+N005 | N022 | derives_from | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical
+N022 | AGT-001 | requires | S-TENC-20261126-001 | T-20261126-001 | 2026-11-26T12:23:01.874333+00:00 | 1.0 | canonical
