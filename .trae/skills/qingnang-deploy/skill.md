@@ -1,28 +1,38 @@
 ---
 name: qingnang-deploy
-description: Deploy qingnang-app local changes to Git, Android APK, and production server. Use when the user asks to push, deploy, update the app, build APK, sync server repo, or restart backend.
+description: Deploy qingnang-app local changes to Git, Android APK, and production server. Use when the user asks to push, deploy, update the app, build APK, sync server repo, or restart backend. Also handles spum-site / spum-node / OpenSPUM 等多仓服务器部署。
 ---
 
-# 青囊管家 · 部署与运维
+# SPUM 服务器部署与运维（多仓统一）
 
-本项目是 Vue 3 + Capacitor Android + FastAPI 后端，Windows 开发。
-所有命令 **PowerShell 兼容**，路径用反斜杠。
+> **VPS**：`110.40.143.164`（腾讯云·上海）· Ubuntu · root 登录
+> **Nginx**：`/etc/nginx/sites-enabled/` · certbot（snap）· `--webroot` 模式自动续期
+> **Git 全局**：`url."git@gitee.com:".insteadOf "https://gitee.com/"` —— 所有 Gitee https clone 自动走 SSH
 
 ---
 
-## 1. 本地 → Git
+## 0. 服务器拓扑速查
+
+| 域名 | 端口 | 后端 | 仓库 | vhost 文件 | 目录 |
+|------|------|------|------|------------|------|
+| `spum.cn` / `www.spum.cn` | 443 (80→301) | 静态站点 | spum-site | `sites-enabled/spum.cn` | `/var/www/spum-site` |
+| `mcp.spum.cn` | 443 | Python backend (:8800) | spum-node | `sites-enabled/mcp.spum.cn` | `/var/www/spum-node` |
+| `qingnang.conf`（catch-all default_server） | 80 | FastAPI (:8767) | qingnang-app（私有） | `sites-enabled/qingnang.conf` | `/var/www/qingnang` |
+
+**证书**：全部 certbot 托管，`/etc/letsencrypt/live/<domain>/`，自动续期
+
+---
+
+## 1. 本地 → Git（qingnang-app 私有仓）
 
 ```powershell
 cd "e:\工作\qingnang-app"
 git add -A
-git commit -m "feat: <你的改动摘要>"
-# Gitee（国内主用，GitHub 常网络不通）
-git push origin master
-# GitHub（可选）
-git push github master
+git commit -m "feat: <改动摘要>"
+git push origin main
 ```
 
-**经验教训**：GitHub push 报 `fatal: unable to connect` 时不阻塞——Gitee 是服务器 pull 的主源。
+**分支纪律**：已从 master → main（Gitee 组织默认）。私有仓无 GitHub 镜像。
 
 ---
 
@@ -43,7 +53,6 @@ npm run build -- --mode app
 ```powershell
 cd "e:\工作\qingnang-app\frontend"
 .\node_modules\.bin\cap.cmd sync android
-# 自动把 dist/ 复制到 android\app\src\main\assets\public\
 ```
 
 ---
@@ -54,102 +63,161 @@ cd "e:\工作\qingnang-app\frontend"
 # ⚠️ 路径在 frontend/android/ —— 不是仓库根目录的 android/
 cd "e:\工作\qingnang-app\frontend\android"
 .\gradlew.bat assembleDebug --no-daemon
-# 成功: "BUILD SUCCESSFUL in 15s"
-# APK 路径:
-# frontend\android\app\build\outputs\apk\debug\app-debug.apk
+# APK: frontend\android\app\build\outputs\apk\debug\app-debug.apk
 ```
-
-**经验教训**：曾找错路径跑到根目录 `android/` 下——那是旧位置，Capacitor 项目结构是 `frontend/android/`。
 
 ---
 
 ## 5. ADB 推送手机
 
 ```powershell
-# 设备检测
 adb devices
-# 期望输出: 4HDVB22826006924 device
-
-# 安装（-r = 覆盖安装，不丢数据）
 adb install -r "e:\工作\qingnang-app\frontend\android\app\build\outputs\apk\debug\app-debug.apk"
-
-# 启动 App 验证
 adb shell am start -n com.qingnang.app/.MainActivity
-
-# 截图验证
-adb shell screencap -p /sdcard/qingnang-check.png
-adb pull /sdcard/qingnang-check.png "e:\工作\screenshot-check.png"
 ```
-
-**经验教训**：`no devices/emulators found` = 手机 USB 断了。插线后等 2-3s 再 `adb devices` 确认。
 
 ---
 
-## 6. 服务器同步（Ubuntu）
+## 6. 服务器部署（统一多仓命令）
 
-SSH 登录后一行搞定：
+### 6.1 SSH 登录
+
+```powershell
+ssh root@110.40.143.164
+```
+
+### 6.2 多仓部署命令（一行搞定）
 
 ```bash
-cd /home/ubuntu/qingnang-app && git fetch && git reset --hard origin/master && sudo systemctl restart qingnang-backend
+# spum-site —— 官网 landing page（public）
+cd /var/www/spum-site && git pull && systemctl reload nginx
+
+# qingnang-app —— C 端产品（私有，SSH insteadOf 自动生效）
+cd /var/www/qingnang && git pull && systemctl restart qingnang-backend
+
+# spum-node —— MCP 推理节点
+cd /var/www/spum-node && git pull && systemctl restart spum-node
+
+# 新仓库首次部署
+cd /var/www && git clone https://gitee.com/space-particle-universe-model/<repo>.git
+# ↑ insteadOf 自动把 https:// 转成 git@gitee.com: SSH URL
 ```
 
-**注意**：服务器 pull 的是 Gitee `origin/master`。
+### 6.3 SSH 基础设施（已配置，不要动）
+
+```
+服务器 SSH key  : /root/.ssh/id_ed25519（公钥已加到 Gitee 个人账户）
+Git insteadOf  : git config --global url."git@gitee.com:".insteadOf "https://gitee.com/"
+Known hosts    : gitee.com 已加入 /root/.ssh/known_hosts
+```
+
+**经验教训**：Gitee 免费组织版**没有"部署公钥"功能**（那是企业版专属），只能加在个人账户 SSH 公钥里。
+
+### 6.4 全新服务器初始化（复制用）
+
+```bash
+# 1. SSH key
+ssh-keygen -t ed25519 -C "spum-vps-deploy" -f ~/.ssh/id_ed25519 -N ''
+cat ~/.ssh/id_ed25519.pub  # 复制到 Gitee 个人设置 → 安全设置 → SSH 公钥
+ssh-keyscan gitee.com >> ~/.ssh/known_hosts 2>/dev/null
+
+# 2. Git insteadOf（让所有 https://gitee.com/ 自动走 SSH）
+git config --global url."git@gitee.com:".insteadOf "https://gitee.com/"
+
+# 3. certbot
+apt install -y certbot python3-certbot-nginx
+certbot certonly --webroot -w /var/www/spum-site -d spum.cn -d www.spum.cn --email spum-core@spum.cn --non-interactive --agree-tos
+
+# 4. 各仓 git clone
+cd /var/www && git clone https://gitee.com/space-particle-universe-model/spum-site.git
+# → insteadOf 自动走 SSH，私有仓不用密码
+```
+
+### 6.5 Nginx 配置更新
+
+```bash
+# 改完 vhost 后
+nginx -t && systemctl reload nginx
+# ⚠️ nginx -t 必须过！不然 reload 会把所有站点干掉
+```
 
 ---
 
-## 7. 本地调试命令
+## 7. Nginx vhost 模板（静态站点）
 
-### 7.1 前端 dev server
-```powershell
-cd "e:\工作\qingnang-app\frontend"
-npm run dev -- --port 5173 --host 0.0.0.0
+```nginx
+server {
+    listen 80;
+    listen [::]:80;
+    server_name spum.cn www.spum.cn;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/spum-site;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name spum.cn www.spum.cn;
+
+    server_tokens off;
+    ssl_certificate     /etc/letsencrypt/live/spum.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/spum.cn/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /var/www/spum-site;
+    index index.html;
+
+    location / { try_files $uri $uri/ /index.html; }
+}
 ```
-Vite proxy 配置（vite.config.js）：
-- `/api` → `http://localhost:8767`
-- `/health` → `http://localhost:8767`
 
-### 7.2 后端 FastAPI
+---
+
+## 8. 公网验证命令
+
 ```powershell
+# Windows PowerShell（用 curl.exe 绕过 Invoke-WebRequest 别名）
+curl.exe -sI https://www.spum.cn
+curl.exe -sI https://mcp.spum.cn
+nslookup www.spum.cn
+```
+
+---
+
+## 9. 本地调试（qingnang-app）
+
+```powershell
+# 窗口 1 —— FastAPI 后端（8767）
 cd "e:\工作\qingnang-app\backend"
 python run.py
-# uvicorn.run("app.main:app", host="0.0.0.0", port=8767)
-```
-启动后看终端最后的 "🚀 启动完成"。
 
-### 7.3 健康检查
-```powershell
-# 根路由（不调 qingmeng-engine，永远能通）
-Invoke-WebRequest -Uri "http://localhost:8767/" -TimeoutSec 5 | % {$_.Content}
-
-# ⚠️ 2026-09-23 qingmeng-engine 随 spum-engine 迁出，以下 health 端点不再生效
-# health 端点（同步调 qingmeng-engine，若 qingmeng 挂会超时）
-Invoke-WebRequest -Uri "http://localhost:8767/health" -TimeoutSec 5 | % {$_.Content}
-# health = degraded 时不阻塞主功能（前端靠 deepseek 兜底）
-```
-
-### 7.4 后端卡死排查
-```powershell
-# 8767 端口谁在监听？
-Get-NetTCPConnection -LocalPort 8767 | Select State, OwningProcess
-
-# 进程在但不响应 → kill 重来
-Stop-Process -Id <PID> -Force
-cd "e:\工作\qingnang-app\backend"; python run.py
-```
-
-### 7.5 Vite 挂了 → ERR_CONNECTION_REFUSED
-```powershell
+# 窗口 2 —— Vite 前端（5173）
 cd "e:\工作\qingnang-app\frontend"
-Remove-Item -Recurse -Force "node_modules\.vite" -ErrorAction SilentlyContinue
 npm run dev -- --port 5173 --host 0.0.0.0
 ```
 
+健康检查：`Invoke-WebRequest -Uri "http://localhost:8767/" -TimeoutSec 5`
+
 ---
 
-## 8. 一键脚本
+## 10. 常见故障速查
 
-`scripts/deploy-local.ps1` 执行步骤 2-5（build → cap sync → gradlew → adb install）。
-`scripts/deploy-server.sh` 是服务器侧的一行命令。
+| 症状 | 先试 |
+|---|---|
+| `git clone` 私有仓要密码 | insteadOf 没配：`git config --global url."git@gitee.com:".insteadOf "https://gitee.com/"` |
+| `Host key verification failed` | `ssh-keyscan gitee.com >> ~/.ssh/known_hosts` |
+| `nginx: configuration file test failed` | 改了 vhost 有语法错，`nginx -t` 定位行号 |
+| 后端挂了 | `systemctl restart qingnang-backend` + `journalctl -u qingnang-backend -n 50 --no-pager` |
+| 8767 被占 | `Get-NetTCPConnection -LocalPort 8767` → kill |
+| Vite CSS 截断 | style 块内双引号改单引号 |
+| `.git` 报 `dubious ownership` | `git config --global --add safe.directory /var/www/<repo>` |
+| `certbot` 续期失败 | ACME challenge 目录没对：`ls /var/www/<repo>/.well-known/acme-challenge/` |
 
 ---
 
@@ -158,12 +226,11 @@ npm run dev -- --port 5173 --host 0.0.0.0
 | 用途 | 路径 |
 |------|------|
 | Vue 主组件 | `frontend\src\components\QingnangAssistant.vue` |
-| 路由 | `frontend\src\router\index.js` |
-| Token 定义 | `frontend\src\styles\tokens.css` |
 | API client | `frontend\src\api\client.js` |
-| 用户 store | `frontend\src\stores\user.js` |
 | 后端入口 | `backend\app\main.py` |
 | 后端启动 | `backend\run.py` |
-| 后端配置 | `backend\app\config.py` |
 | Android 工程 | `frontend\android\` |
 | APK 输出 | `frontend\android\app\build\outputs\apk\debug\` |
+| Nginx vhosts（服务器） | `/etc/nginx/sites-enabled/` |
+| Letsencrypt 证书（服务器） | `/etc/letsencrypt/live/` |
+| 仓库目录（服务器） | `/var/www/<repo>/` |
