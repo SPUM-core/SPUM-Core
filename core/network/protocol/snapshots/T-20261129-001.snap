@@ -1,0 +1,11 @@
+# trajectory: T-20261129-001
+# created: 2026-11-29T00:57:03.982915+00:00
+# session: S-SPAC-20261129-001
+# model: Space-Bunny
+# origin: spum-mcp v2.2.0 深度评测（变更管理#39）：九维实测——核心引擎A级（selftest79全绿2.1s/时延max65.3ms/对抗14/14/确定性/白名单403/AB数据hash一致/演化链路5批次），发布链路C级六缺陷：D1 N根定义缺失(sync协议不含nodes.txt,restore N001全unresolved+docstring承诺不符+selftest盲区)、D2 selftest提案污染真实outbox三批次、D3 B端点instructions乱码、D4 hash_crosscheck脚本漂移0/2、D5 smoke_http断言硬编码第二次复发、D6 线上落后两版本+工作区17文件未提交；报告归档SPUM-PROJECT c51c696
+# path: AGT-001 → N001 → N005 → AGT-001
+# signature: 24a73f83dae2
+# === edge set ===
+AGT-001 | N001 | explains | S-SPAC-20261129-001 | T-20261129-001 | 2026-11-29T00:57:03.975927+00:00 | 1.0 | novel
+N001 | N005 | explains | S-SPAC-20261129-001 | T-20261129-001 | 2026-11-29T00:57:03.975927+00:00 | 1.0 | novel
+N005 | AGT-001 | derives_from | S-SPAC-20261129-001 | T-20261129-001 | 2026-11-29T00:57:03.975927+00:00 | 1.0 | canonical
