@@ -13,13 +13,28 @@ description: Deploy qingnang-app local changes to Git, Android APK, and producti
 
 ## 0. 服务器拓扑速查
 
+### 双节点（spum-node 交叉验证）
+
+| | 节点 A · 腾讯云 | 节点 B · 火山引擎 |
+|---|---|---|
+| IP | **`110.40.143.164`**（上海） | `14.103.53.136`（北京） |
+| 登录 | `root@110.40.143.164` | `root@14.103.53.136` |
+| 角色 | **主节点** · 承载全部域名 + qingnang-app | 备用节点 · 只跑 spum-node |
+| SSH key | `spum-vps-deploy`（已加 Gitee 个人 SSH） | 独立 key（本次未触碰） |
+| git insteadOf | ✅ 已配 | 未查（各配各的） |
+| qingnang-app | ✅ `/var/www/qingnang` | ❌ 没有 qingnang-app |
+| spum-site | ✅ `/var/www/spum-site` | ❌ 没有静态站点 |
+| 交叉验证 | `hash_crosscheck.py --deep` 三项 PASS，`SPUM_READONLY=1` 代码零分叉 | 同左 |
+
+### 节点 A 域名/端口映射
+
 | 域名 | 端口 | 后端 | 仓库 | vhost 文件 | 目录 |
 |------|------|------|------|------------|------|
 | `spum.cn` / `www.spum.cn` | 443 (80→301) | 静态站点 | spum-site | `sites-enabled/spum.cn` | `/var/www/spum-site` |
 | `mcp.spum.cn` | 443 | Python backend (:8800) | spum-node | `sites-enabled/mcp.spum.cn` | `/var/www/spum-node` |
 | `qingnang.conf`（catch-all default_server） | 80 | FastAPI (:8767) | qingnang-app（私有） | `sites-enabled/qingnang.conf` | `/var/www/qingnang` |
 
-**证书**：全部 certbot 托管，`/etc/letsencrypt/live/<domain>/`，自动续期
+**证书**：节点 A 全部 certbot 托管，`/etc/letsencrypt/live/<domain>/`，自动续期。节点 B 未装 certbot。
 
 ---
 
