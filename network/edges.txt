@@ -767,3 +767,10 @@ YIN-YANG | N013 | derives_from | χ 强制缺陷位数是容量阳部的本体�
 YIN-YANG | GT-002 | refines | 悬挂端不可消除 ⇒ 阴阳部边界永远不闭合（帧演化残留缺陷是阳部持续活跃的拓扑保证）
 YIN-YANG | MATH-026 | refines | 全图级 Σ(6−deg)=6χ 向单事件级投影的桥——阴阳覆盖域填补了公理链从全局到局域的缺口
 YIN-YANG | PROG-057 | refines | 阳部 = σ 触达域，锚根可达 = 阳部的可达子集——待归约为双通道统一表述
+
+# ===== v1.24 PROG-067 补注册（ITER-043 KWM 逆向实战；授权 B 2026-11-30） =====
+PROG-067 | PROG-017 | refines | 帧计数上界——求 f:A→B 的计算量必须 O(size(B))，时间复杂度给出单帧换算
+PROG-067 | PROG-018 | refines | σ 成本过高的 AES/hash 应优先排除——空间复杂度约束搜索空间分层
+PROG-067 | N004 | derives_from | R4 dv/dt≤const 是最小实现原则的公理来源（根节点 N004）
+PROG-067 | PROG-022 | refines | 预设复杂=违反搜索空间约束引入隐性 σ 漂移
+PROG-067 | PROG-039 | refines | 正向验证失败时用差分反推=正确的约束句建立路径
