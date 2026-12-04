@@ -1,0 +1,22 @@
+{
+  "status": "candidate",
+  "created_at": "2026-12-04",
+  "note": "正式 rootskeywords.json 在 spum-core 全仓 0 命中（2026-12-04 实测）；本件为候选层新建建议，并非对既有文件的改动。若正式文件存在别处，须先纠正路径再谈接入。",
+  "candidate_entries": [
+    {
+      "candidate_id": "EX-003",
+      "proposed_root": "N020",
+      "domain_hint": "FI/EX",
+      "keywords": [
+        "真空模量场",
+        "引力不可屏蔽",
+        "真空能量—引力耦合",
+        "NEVBD边界引力",
+        "卡西米尔腔",
+        "超导相变"
+      ],
+      "source": "候选登记 2026-12-04；落点依据注册表现行文本 FI-006 / FI-011 / FI-004 / EX-001（N020 同根）"
+    }
+  ],
+  "red_line": "未走 propose_edge → promote_proposals → pending_mother → 母体裁定前，不得并入正式注册表；本件不构成理论断言。"
+}

@@ -1,0 +1,7 @@
+# 候选层节点表 —— EX-003 阿基米德实验
+# 登记日期：2026-12-04
+# 状态：candidate（未裁定）。本文件不是正式注册表。
+# 升格路径：spum-node propose_edge → promote_proposals → pending_mother → 母体裁定 → 方可并入 network/module_nodes.txt
+# 红线：正式 registry/network/module_nodes.txt、network/edges.txt 与公理层零改动。
+
+EX-003 | 阿基米德实验 | 宏观真空能量—引力耦合实验：以高温铜氧化物超导体（YBCO/GdBCO）跨越 T_c 相变调制卡西米尔腔边界反射率，双臂扭摆天平读出样品重量变化。落在 FI 域「NEVBD 边界引力」子网，形态归 EX 域，与 EX-001 温差力矩实验同族。EX-003 为候选工作编号，正式编号待提案链分配；候选身份 ≠ 理论断言。 | N020
