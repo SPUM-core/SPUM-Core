@@ -5,9 +5,30 @@ description: Deploy qingnang-app local changes to Git, Android APK, and producti
 
 # SPUM 服务器部署与运维（多仓统一）
 
-> **VPS**：`110.40.143.164`（腾讯云·上海）· Ubuntu · root 登录
+## 🔗 交叉引用（桥接兄弟文档）
+
+| 本文件 | 兄弟文档 | 主责任域 | 跳转路径 |
+|--------|---------|---------|---------|
+| qingnang-deploy | [spum-server-deploy](file:///E:/工作/spum-node/.trae/skills/spum-server-deploy/skill.md) | spum-node 双节点完整运维 | spum-node 仓库内 AI 读 |
+| qingnang-deploy | [spum-site-deploy](file:///E:/工作/spum-site/.trae/skills/spum-site-deploy/skill.md) | spum-site 静态站 | spum-site 仓库内 AI 读 |
+| qingnang-deploy | [TEAM.md](file:///e:/工作/qingnang-app/docs/TEAM.md) | 团队岗位分工 + 16 条防坑清单 | `docs/TEAM.md` |
+| qingnang-deploy | [PITFALLS.md](file:///e:/工作/qingnang-app/docs/PITFALLS.md) | 防坑速查表 + 构建/部署命令抄本 | `docs/PITFALLS.md` |
+
+**本文件不覆盖的内容**：
+- spum-node 双节点交叉验证（`hash_crosscheck.py --deep`、B 只读节点 301 跳转 A）→ 读 spum-server-deploy
+- spum-node W1 Bearer 鉴权 + nginx rate_limit（mcp_rl / mcp_key 双桶）→ 读 spum-server-deploy
+- qingnang-app 防坑清单（generate.py guarded_write bug、adjustPan→adjustNothing、APK build:web vs build:app）→ 读 PITFALLS.md
+- qingnang-app 完整岗位分工架构 → 读 TEAM.md
+
+---
+
+> **VPS**：`110.40.143.164`（腾讯云·上海）· Ubuntu 22.04 · `ubuntu@110.40.143.164` · key: `~/.ssh/qingnang.pem`
 > **Nginx**：`/etc/nginx/sites-enabled/` · certbot（snap）· `--webroot` 模式自动续期
 > **Git 全局**：`url."git@gitee.com:".insteadOf "https://gitee.com/"` —— 所有 Gitee https clone 自动走 SSH
+> **SSH config**：`Host gitee.com · IdentityFile ~/.ssh/id_ed25519 · IdentitiesOnly yes`（私有仓必备）
+> 
+> 🧰 **桥接兄弟 skill**：spum-server-deploy（spum-node 双节点） · spum-site-deploy（静态站）
+> 📋 **青囊完整团队规范**：qingnang-app 仓库 `docs/TEAM.md` + `docs/PITFALLS.md`
 
 ---
 
