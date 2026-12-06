@@ -3,9 +3,16 @@
   "self": {
     "project": "spum-core",
     "root": "e:/工作/spum-core",
-    "version": "source-of-truth",
     "role": "source-of-truth",
-    "entrypoint": "spum:SPUM"
+    "entrypoint": "spum:SPUM",
+    "version": {
+      "semver": "4.1.0",
+      "generated_at": "2026-12-06",
+      "format_provider": "scripts/version.py --semver",
+      "git_hash_provider": "scripts/version.py --git",
+      "full_provider": "scripts/version.py --full",
+      "notes": "本字段是 spum-core 的**唯一真源**。值由 scripts/version.py 每次在 git 提交后自动更新。母体 .md 文件头部的 > **版本**：x.y.z 字样引用本值，不再手写。"
+    }
   },
   "peers": [
     {
