@@ -3,8 +3,8 @@
 > 节点 GEO-027~030 | Randers 度量具体形式 + σ 场对应 + 引力退化 + 红移累积读数
 >
 > 前置：[spum-Finsler公设.md](spum-finsler-postulates.md) F1~F6
-> 升级对象：[宇宙学/L0.5_induced_metric.md](../../宇宙学/L0.5_induced_metric.md) §2.2.1
-> 代码关联：[openSPUM/src/l2/l2_projection.py](../../openSPUM/src/l2/l2_projection.py)
+> 升级对象：宇宙学/L0.5_induced_metric.md (source repository only) §2.2.1
+> 代码关联：openSPUM/src/l2/l2_projection.py (source repository only)
 
 ---
 
@@ -89,7 +89,7 @@ $$|b| \propto |\nabla\sigma| \propto \frac{1}{r^3}$$
 
 Riemannian 度量在均匀球对称极限下只能给出 r⁻²（从 f(σ) 的径向变化推导）。Finsler 额外给出**方向依赖的扰动项**——沿径向和沿切向的度量畸变不同。这在非均匀场（如子图协动、星系旋转曲线）中会产生 Riemannian 无法预测的差异。
 
-参考：[宇宙学/induced_metric/uniform_limit.py](../../宇宙学/induced_metric/uniform_limit.py) 的均匀极限数值验证。
+参考：宇宙学/induced_metric/uniform_limit.py (source repository only) 的均匀极限数值验证。
 
 ---
 

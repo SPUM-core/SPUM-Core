@@ -3,8 +3,8 @@
 > 节点 GEO-021~026 | F1~F6 公设——L2 投影层的正确几何语言
 >
 > 前置：[spum-几何公理.md](../spum-geometric-axioms.md) GEO-001~008
-> 分层互补：[图论/spum-几何图论.md](../../图论/spum-geometric-graph-theory.md) GT-027~032 球体几何（L3 层）
-> 升级对象：[宇宙学/L0.5_induced_metric.md](../../宇宙学/L0.5_induced_metric.md) Riemannian 诱导度量
+> 分层互补：[`spum-geometric-graph-theory.md`](../../graph-theory/spum-geometric-graph-theory.md) GT-027~032 球体几何（L3 层）
+> 升级对象：宇宙学/L0.5_induced_metric.md (source repository only) Riemannian 诱导度量
 
 ---
 
@@ -78,7 +78,7 @@ $$F = \sqrt{g_{ij} \, dx^i \, dx^j} + b_i \, dx^i$$
 | 层 | 公设 | 回答的问题 | 语言 |
 |----|------|-----------|------|
 | L2 Finsler | **F1~F6**（本文件） | 嵌入度量是什么？（方向依赖） | Finsler |
-| L3 球体 | G1~G5（[GT-028~032](../../图论/spum-geometric-graph-theory.md)） | 结构怎么动？（角度自由度） | 球体 |
+| L3 球体 | G1~G5（[GT-028~032](../../graph-theory/spum-geometric-graph-theory.md)） | 结构怎么动？（角度自由度） | 球体 |
 
 **不可互推**：
 - F1~F6 回答"全局嵌入的方向依赖度量"——投影工件

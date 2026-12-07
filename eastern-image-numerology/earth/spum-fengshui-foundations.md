@@ -292,7 +292,7 @@ W 低 → 方向场紊乱、波动 → 人体节律被随机扰动
 
 ### 4.3 与面相宅舍定理 2 的接合
 
-[spum-面相宅舍.md](../../qingnang/physiognomy/spum-physiognomy-dwellings.md) 定理 2：人体 S 向量向 ⟨P_env⟩ 的 σ 分布方向漂移。地基原理三是其**方向端精化**：漂移的方向与幅度由纤维丛规整度 W 决定，而非笼统的"σ 分布"。
+[`spum-physiognomy-dwellings.md`](../human/physiognomy/spum-physiognomy-dwellings.md) 定理 2：人体 S 向量向 ⟨P_env⟩ 的 σ 分布方向漂移。地基原理三是其**方向端精化**：漂移的方向与幅度由纤维丛规整度 W 决定，而非笼统的"σ 分布"。
 
 ---
 

@@ -3,11 +3,11 @@
 
 > 本文以 SPUM 五形框架翻译《伤寒论》的六经传变体系。与《金匮要略》处理慢性杂病的"S 向量亚稳态吸引子"不同，《伤寒论》面对的是**外部 σ 梯度差驱动的急性网络相变**——人作为移动的晶子集合移入外部 σ 骤降区域（寒邪），内外 σ 梯度（温差力矩）驱动边界节点的关系网络重新平衡，触发一连串沿固定拓扑轨迹发展的 S 向量级联偏移。治疗的核心是**一次性强脉冲**——在正确的帧窗口内将偏离的 S 分量快速弹回 H 内部。
 >
-> 前提：已阅读 [SPUM 重读金匮要略](file:///f:/spum-core/东方象数/human/spum-jingui-yaolue.md) 第一节（伤寒 vs 金匮的 SPUM 定位对比）、[SPUM 重读黄帝内经](file:///f:/spum-core/东方象数/spum-huangdi-neijing.md) 第 2.5 节（dv/dt ≤ const 与病变起源）。
+> 前提：已阅读 [SPUM 重读金匮要略](spum-jingui-yaolue.md) 第一节（伤寒 vs 金匮的 SPUM 定位对比）、[SPUM 重读黄帝内经](spum-huangdi-neijing.md) 第 2.5 节（dv/dt ≤ const 与病变起源）。
 >
-> 标准译例参考：[金匮附录 A — 麻黄汤五帧翻译](file:///f:/spum-core/东方象数/human/spum-jingui-yaolue.md#附录a-麻黄汤帧翻译示例)。
+> 标准译例参考：[金匮附录 A — 麻黄汤五帧翻译](spum-jingui-yaolue.md#附录a-麻黄汤帧翻译示例)。
 >
-> 药性基础：每味药的 ΔS 向量定义详见 [SPUM 重读神农本草经](file:///f:/spum-core/东方象数/human/spum-shennong-bencao-jing.md)。
+> 药性基础：每味药的 ΔS 向量定义详见 [SPUM 重读神农本草经](spum-shennong-bencao-jing.md)。
 
 ---
 
@@ -104,7 +104,7 @@ SPUM 翻译这段服法：**热稀粥 = 从水形链的入口端一次性注入�
 
 ### 2.3 麻黄汤：表实的强力火形脉冲
 
-（标准译例详见 [金匮附录 A](file:///f:/spum-core/东方象数/human/spum-jingui-yaolue.md#附录a-麻黄汤帧翻译示例)）
+（标准译例详见 [金匮附录 A](spum-jingui-yaolue.md#附录a-麻黄汤帧翻译示例)）
 
 - **SPUM 特点**：比桂枝汤的火形强 3-4 倍，因为边界节点被完全锁死（无汗），需要更强的 ∇σ 推动汗孔开放
 - **不啜粥**：因为麻黄本身的火形强度已足够，不需要外源性高 σ 补充

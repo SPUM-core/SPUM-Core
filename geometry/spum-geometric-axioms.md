@@ -2,8 +2,8 @@
 
 > 节点 GEO-001~008 | 形式化几何公理 + L0→L4 五层几何角色
 >
-> 前置：[spum-core.md](../.trae/rules/spum-core.md) 核心公理 | [spum-structure.md](../.trae/rules/spum-structure.md) 空间结构
-> 交叉：[图论/spum-几何图论.md](../图论/spum-geometric-graph-theory.md) GT-027~032 球体几何层
+> 前置：spum-core.md (source repository only) 核心公理 | spum-structure.md (source repository only) 空间结构
+> 交叉：[`spum-geometric-graph-theory.md`](../graph-theory/spum-geometric-graph-theory.md) GT-027~032 球体几何层
 
 ---
 
@@ -79,7 +79,7 @@ OpenSPUM L0→L4 五层中，每层有明确几何角色，不可越界：
 
 L0 是纯组合旋转系统。节点是整数 id，边是 `(a,b)` 对，三角面由 dart 环导出。**没有坐标、没有角度、没有 π、没有曲率。**
 
-核心数据结构（[combinatorial_proto.py](../openSPUM/src/l0/combinatorial_proto.py)）：
+核心数据结构（combinatorial_proto.py (source repository only)）：
 
 ```python
 class RotNet:
@@ -99,7 +99,7 @@ class RotNet:
 
 L1 给每个节点建立**局部坐标系**——基于该节点的环序邻居在球面上的排列。
 
-核心操作（[l1_projection.py](../openSPUM/src/l1/l1_projection.py)）：
+核心操作（l1_projection.py (source repository only)）：
 - **球面码**：度数 d 的节点，其 d 个邻居在半径 f(σ) 的球面上按最优 d-码排列
 - **步长**：f(σ) = (σ₀/σ)^{1/3}——高 σ 区域步长缩短（嵌入压缩）
 - **角亏**：2π − A_v，其中 A_v = Σ(三角面内角)——局部曲率的离散度量
@@ -110,7 +110,7 @@ L1 给每个节点建立**局部坐标系**——基于该节点的环序邻居�
 
 L2 把局部标架拼接成**全局坐标工件**——通过 BFS 平行移动 + 松弛。
 
-核心操作（[l2_projection.py](../openSPUM/src/l2/l2_projection.py)）：
+核心操作（l2_projection.py (source repository only)）：
 - `aligned_tree`：BFS 树 + 局部标架传播
 - `relax`：Gauss-Seidel 松弛（迭代消解冲突）
 - `holonomy`：环路闭合残差（曲率的离散度量）
@@ -124,7 +124,7 @@ L2 把局部标架拼接成**全局坐标工件**——通过 BFS 平行移动 +
 
 L3 计算**跨帧的几何指标**——不依赖坐标嵌入的拓扑距离。
 
-核心操作（[l3_projection.py](../openSPUM/src/l3/l3_projection.py)）：
+核心操作（l3_projection.py (source repository only)）：
 - `d_topo` = |E_τ Δ E_{τ+1}| / max(|E_τ|, |E_{τ+1}|)：帧间拓扑距离
 - `Δμ`：锚点漂移率——张力场重分布导致的认知漂移
 - `σ_global`：全局空间密度
@@ -135,7 +135,7 @@ L3 计算**跨帧的几何指标**——不依赖坐标嵌入的拓扑距离。
 
 L4 把每帧的节点按度数变化分入三类事件区——纯组合，无几何。
 
-核心操作（[l4_evolution.py](../openSPUM/src/l4/l4_evolution.py)）：
+核心操作（l4_evolution.py (source repository only)）：
 - **core**（过度饱和）：deg 上升的节点——闭合子图净湮灭区
 - **shell**（稳定）：deg 不变的节点——饱和壳层
 - **bg**（欠饱和）：deg 下降的节点——背景活跃区
@@ -161,8 +161,8 @@ L4 把每帧的节点按度数变化分入三类事件区——纯组合，无�
 
 | 本文件节点 | 引用目标 | 引用类型 |
 |-----------|---------|---------|
-| GEO-001~003 | [spum-core.md](../.trae/rules/spum-core.md) §一~三 | 精炼引用 |
-| GEO-004 | [spum-structure.md](../.trae/rules/spum-structure.md) §二 | 精炼引用 |
-| GEO-006 | [spum-structure.md](../.trae/rules/spum-structure.md) §四 | 精炼引用 |
-| GEO-008 | [L0L1L2_架构设计.md](../openSPUM/docs/L0L1L2_架构设计.md) | 形式化补充 |
-| GEO-019 | [L0_闭合与隔绝.md](../openSPUM/docs/L0_闭合与隔绝_χ2的局部来源.md) B1-B6 | 闭合判据 |
+| GEO-001~003 | spum-core.md (source repository only) §一~三 | 精炼引用 |
+| GEO-004 | spum-structure.md (source repository only) §二 | 精炼引用 |
+| GEO-006 | spum-structure.md (source repository only) §四 | 精炼引用 |
+| GEO-008 | L0L1L2_架构设计.md (source repository only) | 形式化补充 |
+| GEO-019 | L0_闭合与隔绝.md (source repository only) B1-B6 | 闭合判据 |

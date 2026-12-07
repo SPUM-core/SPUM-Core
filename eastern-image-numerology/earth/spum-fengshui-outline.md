@@ -5,7 +5,7 @@
 > **地基声明**：本总纲的一切耦合机制建立在 [spum-风水地基.md](spum-fengshui-foundations.md) 的四条地基原理之上——日月调制纤维丛 → 山水近场缓存 → 纤维规整⇔人体子网 → 气运=身体→精力→抉择频率→迭代收敛。人宅 σ 耦合是"纤维规整"原理的边界端实现；气运（频率主导的迭代收敛）是耦合优化的最终目的。
 >
 > 权威基准：`spum-core.md` §4（σ 空间密度）、§6（五形）；`东方象数/skill.md`（三级归约）
-> 前提：已阅读 [spum-风水地基.md](spum-fengshui-foundations.md)、[spum-面相宅舍.md](../../qingnang/physiognomy/spum-physiognomy-dwellings.md)（人宅耦合桥接）、[spum-奇门遁甲.md](../heaven/spum-qimen-dunjia.md)（九宫 σ 离散化语言）
+> 前提：已阅读 [spum-风水地基.md](spum-fengshui-foundations.md)、[`spum-physiognomy-dwellings.md`](../human/physiognomy/spum-physiognomy-dwellings.md)（人宅耦合桥接）、[spum-奇门遁甲.md](../heaven/spum-qimen-dunjia.md)（九宫 σ 离散化语言）
 > 归约路径：风水 → 边界 σ 耦合 → ⟨P_env⟩↔⟨P_body⟩ 的 S 向量帧间漂移
 
 ---
@@ -158,7 +158,7 @@ V⁻_出(τ) = 帧内由内向外湮灭的关系事件（内源 V⁻ 流）
 **外置探针 × 内置探针互为校准**：
 - 罗盘（外置）= 观察者持于宅中某点 → 该点地炁纤维丛 ρ_κ 局部特征（罗盘 §3.4 可采样性）
 - 人体自身（内置）= 受光/背阴差 = 所在处纤维丛规整度 W 对人体的**实际耦合效果**
-- 两者关系：外置测"场"，内置测"场对人之作用"——P6 与罗盘采集并行的意义在此（[spum_comb_collect.py](spum_comb_collect.py)：同会话同时记录八针与受光/背阴 I_comb，互为校准）
+- 两者关系：外置测"场"，内置测"场对人之作用"——P6 与罗盘采集并行的意义在此（spum_comb_collect.py (source repository only)：同会话同时记录八针与受光/背阴 I_comb，互为校准）
 
 ---
 
@@ -196,7 +196,7 @@ V⁻_出(τ) = 帧内由内向外湮灭的关系事件（内源 V⁻ 流）
 
 | 通道 | 实测代理 | 测量工具 | 输出字段 |
 |------|---------|---------|---------|
-| 光梳入边 V⁺_光 | ΔI_comb = I_comb(受光) − I_comb(背阴) | [spum_comb_collect.py](spum_comb_collect.py) P6（照度+入射角+F(ρ_κ)×帧数） | solar.lux / icomb / side |
+| 光梳入边 V⁺_光 | ΔI_comb = I_comb(受光) − I_comb(背阴) | spum_comb_collect.py (source repository only) P6（照度+入射角+F(ρ_κ)×帧数） | solar.lux / icomb / side |
 | 驻留入边 V⁺_驻 | 八针读数（正=规整, 异常=紊乱, 沉/坹=垂直梯度） | 罗盘落盘（同脚本 compass 字段） | theta / amplitude / f_osc / time_behavior |
 | 交换入边 V⁺_交 | **边界交换节律规整度 C ∈ {+1, 0, −1}**（规整=+1 / 亚稳=0 / 紊乱=−1） | 人元八步临床协议建档（S_金 金形桥边 + 水形链输布判定） | S_金 ∈ H 判定 |
 
@@ -229,7 +229,7 @@ w_光 = w_驻 = w_交 = 1/3                         ← 占位, 待实测标定
 | Ĵ_τ ≈ 0 | 驻留态（净交换近零） | S 维持 H 内自稳 | 稳态驻留 |
 | Ĵ_τ << 0 | 净出（边界失流） | S_水滞↑ / S_土滞↑（表虚） | 水湿宅 / 土滞宅 |
 
-**可检验预测**：驻留 Ĵ_τ 长期为正的宅 → 人体 S 向量沿 §2.3 对应行漂移。**端到端检验 = Ĵ_τ 自身即是三联合成**：光梳通道（P6 差分 ΔI_comb = 边界读数）× 驻留通道（罗盘八针 ψ = 环境读数）× 交换通道（人元 S_金 判定 C = 内天地读数）——三通道同会话采集后由 [spum_comb_collect.py](spum_comb_collect.py) `--jtau` 一键合成，交叉验证把 Ĵ_τ 从占位推向实测。
+**可检验预测**：驻留 Ĵ_τ 长期为正的宅 → 人体 S 向量沿 §2.3 对应行漂移。**端到端检验 = Ĵ_τ 自身即是三联合成**：光梳通道（P6 差分 ΔI_comb = 边界读数）× 驻留通道（罗盘八针 ψ = 环境读数）× 交换通道（人元 S_金 判定 C = 内天地读数）——三通道同会话采集后由 spum_comb_collect.py (source repository only) `--jtau` 一键合成，交叉验证把 Ĵ_τ 从占位推向实测。
 
 **混淆控制**（与地基 §2.6.7 一致）：三通道同测次、同位点、同体位；光梳用差分消除环境 Φ 的日变化；驻留入边用八针相对判定（正/异常）而非绝对读数。
 

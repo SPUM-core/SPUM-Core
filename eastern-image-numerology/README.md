@@ -74,7 +74,7 @@
 
 ## 水火耦合与生气判据（v2.0，2026-10-24）
 
-> 本节是"两个操作方向"的动力学补充：它回答两个方向为什么能自持、在哪里断。完整定义以 [`.trae/rules/spum-wuxing.md`](../.trae/rules/spum-wuxing.md) 为准。
+> 本节是"两个操作方向"的动力学补充：它回答两个方向为什么能自持、在哪里断。完整定义以 `.trae/rules/spum-wuxing.md` (source repository only) 为准。
 
 ### 1. 符号
 

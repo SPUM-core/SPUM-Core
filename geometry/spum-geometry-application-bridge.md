@@ -32,8 +32,8 @@ $$z \propto \int_{\gamma}\frac{\sigma - \sigma_0}{\sigma_0}\,dl\quad\Longleftrig
 
 **与 induced_metric.md 的关系**：升级而非废弃。Riemannian g_ij 是 Finsler 在 b=0 的特例。保留现有 `embedding.py` 的 BFS 实现，新增 b_i = ∇σ 项。
 
-- 对接：[宇宙学/skill.md](../宇宙学/skill.md) | [宇宙学/L0.5_induced_metric.md](../宇宙学/L0.5_induced_metric.md)
-- 代码：[宇宙学/induced_metric/embedding.py](../宇宙学/induced_metric/embedding.py) | [宇宙学/induced_metric/uniform_limit.py](../宇宙学/induced_metric/uniform_limit.py)
+- 对接：宇宙学/skill.md (source repository only) | 宇宙学/L0.5_induced_metric.md (source repository only)
+- 代码：宇宙学/induced_metric/embedding.py (source repository only) | 宇宙学/induced_metric/uniform_limit.py (source repository only)
 
 ---
 
@@ -52,7 +52,7 @@ $$z \propto \int_{\gamma}\frac{\sigma - \sigma_0}{\sigma_0}\,dl\quad\Longleftrig
 
 **与本模块的关系**：GT-027~032 是 L3 球体几何（直接本体），本模块 Finsler 是 L2 投影工件。两者由同一张关系网络锁定，但投影层不同。
 
-- 对接：[图论/spum-几何图论.md](../图论/spum-geometric-graph-theory.md) GT-027~032
+- 对接：[`spum-geometric-graph-theory.md`](../graph-theory/spum-geometric-graph-theory.md) GT-027~032
 
 ---
 
@@ -67,7 +67,7 @@ $$z \propto \int_{\gamma}\frac{\sigma - \sigma_0}{\sigma_0}\,dl\quad\Longleftrig
 | δ | 悬挂端密度 | 嵌入不稳定度——f(σ) 在 δ>0 区域不一致 |
 | Δμ | 锚点漂移率 | 度量帧间重分布——F(x,dx) 在 Δμ 大的区域帧间变化大 |
 
-- 对接：[图论/spum-图论指标.md](../图论/spum-graph-metrics.md) GT-005~008
+- 对接：[`spum-graph-metrics.md`](../graph-theory/spum-graph-metrics.md) GT-005~008
 
 ---
 

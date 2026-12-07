@@ -3,7 +3,7 @@
 
 > 归约路径：青囊奥语 = 葬书（地表网络 ∇σ 分析）的操作手册——阴宅/阳宅选址中"生气"的拓扑动力学精算
 >
-> 前置阅读：[spum-葬书.md](../spum-zangshu.md)（龙穴砂水向的宏观拓扑判据） + [spum-黄帝内经.md](../spum-huangdi-neijing.md) §扉页（五炁行于地中 + 人法地约束链 + VSPT 场）
+> 前置阅读：[spum-葬书.md](../spum-zangshu.md)（龙穴砂水向的宏观拓扑判据） + [`spum-huangdi-neijing.md`](../../human/spum-huangdi-neijing.md) §扉页（五炁行于地中 + 人法地约束链 + VSPT 场）
 
 ---
 

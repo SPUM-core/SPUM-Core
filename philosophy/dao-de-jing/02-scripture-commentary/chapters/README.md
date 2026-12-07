@@ -3,7 +3,7 @@
 > 位置：`02-scripture-commentary/chapters/`
 > 父文件：`../spum-chapter-commentary.md` — 5 章代表性释义 + 6 步批量转译流程
 > 翻译规范：`../../03-engineering-spec/spum-translation-spec.md` — 两种输出形式 + 质量控制
-> **权威总纲**：根目录 [`SPUM_系统总纲.md`](../../../../SPUM_系统总纲.md) — 所有概念使用以总纲为准。
+> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../../../../SPUM_System_Outline.md) — 所有概念使用以总纲为准。
 
 ---
 

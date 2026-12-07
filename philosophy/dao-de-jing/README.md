@@ -4,9 +4,9 @@
 >
 > **核心命题**：道 = ε（边集），字面即定义。老子捕捉到了 ⟨P, ε⟩ 最核心的关系网络本质。
 >
-> **权威总纲**：根目录 [`SPUM_系统总纲.md`](../../SPUM_系统总纲.md) — 所有 SPUM 概念的最高定义标准。本子网所有定义的最终一致性依据。
+> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../../SPUM_System_Outline.md) — 所有 SPUM 概念的最高定义标准。本子网所有定义的最终一致性依据。
 >
-> **导航**：[skill.md](skill.md) — 研究范式（33节点+R1-R9+10锚点+边图+加载策略） | [node-index.md](node-index.md) — DJ→DAO双向映射
+> **导航**：skill.md (source repository only) — 研究范式（33节点+R1-R9+10锚点+边图+加载策略） | [node-index.md](node-index.md) — DJ→DAO双向映射
 
 ---
 
@@ -91,7 +91,7 @@
 
 | 文件 | 核心命题 | 层 | 节点 |
 |------|---------|----|------|
-| [skill.md](skill.md) | 研究范式入口：33 节点 + R1-R9 映射 + 10 锚点速查 + 边图 + 加载策略 | — | DJ-001~033 |
+| skill.md (source repository only) | 研究范式入口：33 节点 + R1-R9 映射 + 10 锚点速查 + 边图 + 加载策略 | — | DJ-001~033 |
 | [node-index.md](node-index.md) | DJ → DAO 双向映射 + 增量贡献 + 三角文件定位 | — | — |
 | [migrate-record.md](migrate-record.md) | 14段落来源追踪 + 5项关键决策 + 新旧文件对应速查 | — | — |
 | [01-本体公理/spum-核心映射.md](01-ontology-axioms/spum-core-mapping.md) | 10项核心映射锚点（道=ε/名=P/常道vs可道/无有/玄/德/一/无为/水）+ 三层翻译规则 | L1 | DJ-001~010 |

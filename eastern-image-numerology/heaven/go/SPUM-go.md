@@ -2,7 +2,7 @@
 
 > 归约路径：围棋 = ⟨P, ε⟩ 网络的实验室级物化——棋盘=网络基底，棋子=V⁺事件，气=度数，提子=V⁻湮灭，眼=不可约环，地=子图σ主导区
 >
-> 前置阅读：[spum-黄帝内经.md](../spum-huangdi-neijing.md) §扉页（五炁行于地中 + 人法地四层约束链）
+> 前置阅读：[`spum-huangdi-neijing.md`](../../human/spum-huangdi-neijing.md) §扉页（五炁行于地中 + 人法地四层约束链）
 
 ---
 

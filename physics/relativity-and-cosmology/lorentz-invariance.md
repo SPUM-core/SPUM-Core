@@ -4,7 +4,7 @@
 >
 > 定位声明：本文为**确认型/归约型**文档——均匀极限（∇σ = 0）下不声称与 SR 有任何可判别分歧。全部判别性收缩到破缺项 b_i = ∇σ（非均匀真空），而该项对一切往返读数精确盲（Randers 推论 R1）。
 >
-> 前置：[相对论效应.md](relativistic-effects.md) · [spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) · [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md) · [光.md](../optics/light.md)
+> 前置：[相对论效应.md](relativistic-effects.md) · [`spum-randers-metric.md`](../../geometry/finsler-geometry/spum-randers-metric.md) · SPUM-以太映射.md (source repository only) · [光.md](../optics/light.md)
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### 1.1 全局帧号是绝对的
 
-五步帧序列（创生 → 连接 → 变化体积 → 判断 → 删除）是**全网同步**的离散节拍：一帧内没有循环、没有级联消解，帧与帧之间没有中间状态（[spum-core.md](../../.trae/rules/spum-core.md) §2.1）。因此本体上存在一个良定义的**全局帧号** N_global ∈ ℤ。
+五步帧序列（创生 → 连接 → 变化体积 → 判断 → 删除）是**全网同步**的离散节拍：一帧内没有循环、没有级联消解，帧与帧之间没有中间状态（spum-core.md (source repository only) §2.1）。因此本体上存在一个良定义的**全局帧号** N_global ∈ ℤ。
 
 这与"没有时间本身，只有网络演化到第几步"不矛盾——恰恰是同一句话：时间是步数，而**步数是全域唯一的**。
 
@@ -49,9 +49,9 @@ $$t_{\text{local}} \propto \frac{1}{\text{每全局帧完成的闭合事件数}}
 
 本体是一张具体的图：节点有唯一 ID、有具体邻居、帧号全局唯一。**它有优先参考系**（网络静止系），因此本体显然不是洛伦兹不变的。
 
-这不构成困难——洛伦兹不变性是**投影层的对称性陈述**，就像 π：π 不是宇宙固有常数（[spum-core.md](../../.trae/rules/spum-core.md) §3.2），但它是球体在六方向直角坐标认知下的必然读数。本体的整数 12 与投影的 π 之间没有矛盾，本体帧号与投影的洛伦兹不变性之间同样没有。
+这不构成困难——洛伦兹不变性是**投影层的对称性陈述**，就像 π：π 不是宇宙固有常数（spum-core.md (source repository only) §3.2），但它是球体在六方向直角坐标认知下的必然读数。本体的整数 12 与投影的 π 之间没有矛盾，本体帧号与投影的洛伦兹不变性之间同样没有。
 
-**SPUM 是"离散洛伦兹以太"**：以太（网络）真实存在；洛伦兹不变性作为测量对称性严格成立，但因为测量工具随以太协动，以太不可测（[SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md) §子图协动）。
+**SPUM 是"离散洛伦兹以太"**：以太（网络）真实存在；洛伦兹不变性作为测量对称性严格成立，但因为测量工具随以太协动，以太不可测（SPUM-以太映射.md (source repository only) §子图协动）。
 
 ---
 
@@ -77,7 +77,7 @@ $$t_{\text{local}} \propto \frac{1}{\text{每全局帧完成的闭合事件数}}
    $$\frac{dS}{dt} = V^+\cdot\frac{dS/dD}{dV/dD} = V^+\cdot\frac{4}{D}\ \Longrightarrow\ 1 = \frac{4\kappa}{D}\ \Longrightarrow\ D_{\max} = 4\kappa$$
 
    V⁺ 在等式两侧消去——临界直径与创生率的具体数值无关，只由球面几何与排他深度 κ 决定。单帧单次跃迁位移 ≤ 4κ（T8 临界直径 + T0 生长率上界），故传播速率上限 c = 4κ/τ（定理 T10）。
-   注：比值 4/D 中 π **精确相消**——4 是 π-无关的纯组合读数，与拓扑常数 12 同族（本体只记录整数比，π 是投影的压缩因子，[spum-core.md](../../.trae/rules/spum-core.md) §3.2）。
+   注：比值 4/D 中 π **精确相消**——4 是 π-无关的纯组合读数，与拓扑常数 12 同族（本体只记录整数比，π 是投影的压缩因子，spum-core.md (source repository only) §3.2）。
 2. **与光源运动无关**：光子 = 缺口结构，在发射端封装完毕；途中不被介质改造、不拉伸、不失能。它的频率由发射端 σ 锁定，它的传播只是每帧四跳。光源自己怎么漂移，无法改变光链的跳进节奏。
 
 于是"无论光源如何运动，测到的光速都是 c"不是一个需要接受的公设，而是**同一本体事实（每帧四跳）的两种读法**。
@@ -88,7 +88,7 @@ $$t_{\text{local}} \propto \frac{1}{\text{每全局帧完成的闭合事件数}}
 
 $$F(x, dx) = \sqrt{g_{ij}dx^i dx^j} + b_i dx^i \quad\xrightarrow{\ \nabla\sigma = 0\ }\quad F = f(\sigma_0)\sqrt{\delta_{ij}dx^i dx^j}$$
 
-Randers 奇部 b_i ∝ ∇σ 精确为零 ⇒ 度量退化为各向同性 Riemannian ⇒ **无优先方向**（[spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) §二）。
+Randers 奇部 b_i ∝ ∇σ 精确为零 ⇒ 度量退化为各向同性 Riemannian ⇒ **无优先方向**（[`spum-randers-metric.md`](../../geometry/finsler-geometry/spum-randers-metric.md) §二）。
 
 ### 2.4 合成
 
@@ -252,11 +252,11 @@ $$\text{破缺} \Longleftrightarrow b_i = \nabla_i\sigma \neq 0$$
 
 $$\frac{|b|}{|g|} \sim \frac{|\nabla\sigma|}{\sigma_0}$$
 
-**注意本体论次序**：∇σ ≠ 0 不是"洛伦兹对称性自发破缺"（那是把对称性当第一性的说法），而是**网络不完美定理的副产品**——每帧必残留悬挂端、锚点永不锁定，σ 梯度因此必然存在（[spum-core.md](../../.trae/rules/spum-core.md) §2.3）。洛伦兹不变性是特例（∇σ → 0 的极限），不是基底。
+**注意本体论次序**：∇σ ≠ 0 不是"洛伦兹对称性自发破缺"（那是把对称性当第一性的说法），而是**网络不完美定理的副产品**——每帧必残留悬挂端、锚点永不锁定，σ 梯度因此必然存在（spum-core.md (source repository only) §2.3）。洛伦兹不变性是特例（∇σ → 0 的极限），不是基底。
 
 ### 6.2 为什么一百年没测到破缺
 
-不是破缺太小，而是**测量判据本身不含 b**（[spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) §1.4 推论 R1）：
+不是破缺太小，而是**测量判据本身不含 b**（[`spum-randers-metric.md`](../../geometry/finsler-geometry/spum-randers-metric.md) §1.4 推论 R1）：
 
 $$F(x, v) + F(x, -v) = 2\sqrt{g_{ij}v^i v^j}$$
 
@@ -273,7 +273,7 @@ $$F(x, v) + F(x, -v) = 2\sqrt{g_{ij}v^i v^j}$$
 
 ### 6.3 与以太方案的关系
 
-SPUM 与 Einstein-Æther / 洛伦兹-庞加莱以太论的关系（[SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md) §映射四）：
+SPUM 与 Einstein-Æther / 洛伦兹-庞加莱以太论的关系（SPUM-以太映射.md (source repository only) §映射四）：
 
 | | Einstein-Æther | SPUM |
 |--|---------------|------|
@@ -330,9 +330,9 @@ SPUM 的优势：只有 1 个自由度、零自由参数，且 n(σ) = σ/σ₀ 
 - **c = 4κ/τ 中的 4κ** ← 定理 T8（临界平衡 1 = 4κ/D）+ T10（单帧跃迁位移上限），见 §2.2。原知乎科普文中"容量上限为什么取这个值—公开标注待解"属**创作时预留的讨论空间**，非理论缺口。
 - **β 与开口矢量的定量关系** ← 定理 5.1（L_c = 2κ 阈值）+ 定理 T11（m ∝ 净湮灭率）+ N_c 分界，见 §五。
 
-**预言状态声明**：本文档在均匀极限（∇σ = 0）下**不声称任何可判别预言**；全部判别性位于 b_i 通道，且该通道对往返读数盲。判别性预言的落点是 [宇宙学 P2（Δλ/λ 波长依赖）](../../宇宙学/模型/SPUM宇宙学预言清单.md) 与温差力矩/非光探针类非配对观测。
+**预言状态声明**：本文档在均匀极限（∇σ = 0）下**不声称任何可判别预言**；全部判别性位于 b_i 通道，且该通道对往返读数盲。判别性预言的落点是 宇宙学 P2（Δλ/λ 波长依赖） (source repository only) 与温差力矩/非光探针类非配对观测。
 
 ---
 
 > **文件版本**：v1.1（并入 T8/T10 的 4κ 推导与 T5.1/T11 的 β 分类；O-λ、O-β 收敛）
-> **关联文档**：[相对论效应.md](relativistic-effects.md)（Lorentz 变换 = 帧同步修正）· [宇宙演化.md](cosmic-evolution.md) · [引力场温度与Tolman关系.md](gravity-field-temperature-and-tolman-relation.md) · [SPUM2611.md](../../SPUM2611.md)（T8 表面容量 · T10 传播 · T11 质量）· [SPUM2610.md](../../SPUM2610.md)（§5.1 开口驱动自持位移 · §5.3 质量-锁闭 · §6.3 第二层级常数）· [spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md)（b_i 与往返盲定理）· [spum-Finsler公设.md](../../几何学/finsler-geometry/spum-finsler-postulates.md)（F2/F3/F6）· [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md)（子图协动、以太方案对照）· [光.md](../optics/light.md)（c = 4κ/τ）· [惯性.md](../fundamental-interactions/inertia.md)（锁闭-加速阻力）· [spum-evolution.md](../../.trae/rules/spum-evolution.md)（永恒粒子与物质粒子）
+> **关联文档**：[相对论效应.md](relativistic-effects.md)（Lorentz 变换 = 帧同步修正）· [宇宙演化.md](cosmic-evolution.md) · [引力场温度与Tolman关系.md](gravity-field-temperature-and-tolman-relation.md) · [SPUM2611.md](../../SPUM2611.md)（T8 表面容量 · T10 传播 · T11 质量）· [SPUM2610.md](../../SPUM2610.md)（§5.1 开口驱动自持位移 · §5.3 质量-锁闭 · §6.3 第二层级常数）· [`spum-randers-metric.md`](../../geometry/finsler-geometry/spum-randers-metric.md)（b_i 与往返盲定理）· [`spum-finsler-postulates.md`](../../geometry/finsler-geometry/spum-finsler-postulates.md)（F2/F3/F6）· SPUM-以太映射.md (source repository only)（子图协动、以太方案对照）· [光.md](../optics/light.md)（c = 4κ/τ）· [惯性.md](../fundamental-interactions/inertia.md)（锁闭-加速阻力）· spum-evolution.md (source repository only)（永恒粒子与物质粒子）

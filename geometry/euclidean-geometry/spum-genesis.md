@@ -2,7 +2,7 @@
 
 > 节点 GEO-009~017 | 关系→节点→点→线→面→体→维度→距离→面积→体积→角度→π
 >
-> **本文是 SGG 的精炼索引**——完整推导见 [docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md](../../docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md)
+> **本文是 SGG 的精炼索引**——完整推导见 docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md (source repository only)
 >
 > 前置：[spum-几何公理.md](../spum-geometric-axioms.md) GEO-001~008
 
@@ -103,4 +103,4 @@
 - GEO-010（节点涌现）↔ GT-001（连接优先于属性）
 - GEO-014（体涌现=闭合）↔ GEO-019（Σ(6−deg)=12）
 - GEO-017（π 涌现）↔ GEO-004（π 降级定理）
-- 拓扑原型表中的"边/路径/环/子图"定义见 [图论/spum-图论公理.md](../../图论/spum-graph-axioms.md)
+- 拓扑原型表中的"边/路径/环/子图"定义见 [`spum-graph-axioms.md`](../../graph-theory/spum-graph-axioms.md)

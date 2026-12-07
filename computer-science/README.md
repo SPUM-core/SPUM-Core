@@ -6,7 +6,7 @@
 >
 > **双重目的**：本模块既做"概念归约"（编程概念→SPUM 图论），又做"AI 编程启示"（SPUM 直觉→编程实践）。归约只是手段——**通过 SPUM 统一编程与宇宙底层，增强 AI 对编程代码的理解、提高 AI 编程能力**才是目的。让 AI 在写循环、选数据结构、调并发 Bug、做重构时，能调用 SPUM 宇宙拓扑直觉作为认知锚点。
 >
-> **导航**：[skill.md](skill.md) — 研究范式（节点数以 `network/module_nodes.txt` 实数为准，当前 67 + AI 编程应用场景）｜[编程速查.md](programming-quick-reference.md) — Single-Shot 速查卡｜[迭代协议.md](迭代协议.md) — 迭代接口（经验回写）
+> **导航**：skill.md (source repository only) — 研究范式（节点数以 `network/module_nodes.txt` 实数为准，当前 67 + AI 编程应用场景）｜[编程速查.md](programming-quick-reference.md) — Single-Shot 速查卡｜迭代协议.md (source repository only) — 迭代接口（经验回写）
 
 ---
 
@@ -179,7 +179,7 @@
 
 ## 迭代接口
 
-> 本模块是"活"的——日后每一次编程任务中产生的经验，都通过 [迭代协议.md](迭代协议.md) 回流迭代，使 SPUM 编程学随真实编程实践持续生长，而非一次性写死的静态文档。
+> 本模块是"活"的——日后每一次编程任务中产生的经验，都通过 迭代协议.md (source repository only) 回流迭代，使 SPUM 编程学随真实编程实践持续生长，而非一次性写死的静态文档。
 
 - **触发时机**：遇到无法归约到现有 PROG 节点的新概念 / 现有定义与实际经验冲突 / 新"SPUM 直觉→编程动作"启示 / 现有归约落入 anti-pattern 八模式
 - **五步管线**：采集 → 归约 → 节点化 → 注册 → 索引

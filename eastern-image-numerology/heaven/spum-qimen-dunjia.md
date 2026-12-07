@@ -4,7 +4,7 @@
 >
 > 本文不做吉凶预测——SPUM 不预测，只分析结构条件。纳入的仅是可还原为网络结构描述的部分，纯粹占断断言不在纳入范围内。
 >
-> 前提：已阅读 [SPUM 重读黄帝内经](spum-huangdi-neijing.md)（取向场 + 十二时辰）、[SPUM 重读葬书](spum-zangshu.md)（地表子网的 ∇σ 分布）、[SPUM 重读阳宅三要](spum-three-essentials-of-dwellings.md)（子图边界接口与 σ 耦合）。
+> 前提：已阅读 [SPUM 重读黄帝内经](../human/spum-huangdi-neijing.md)（取向场 + 十二时辰）、[SPUM 重读葬书](../earth/spum-zangshu.md)（地表子网的 ∇σ 分布）、[SPUM 重读阳宅三要](../earth/spum-three-essentials-of-dwellings.md)（子图边界接口与 σ 耦合）。
 >
 > 归约路径：九宫→3×3 σ 离散化、八门→8 种边界可接入性、天干地支→帧复合索引、九星→9 种 σ 梯度模式、值符/值使→最优 (∇σ 方向, 水形链) 组合。
 

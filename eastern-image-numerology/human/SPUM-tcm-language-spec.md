@@ -2,8 +2,8 @@
 
 > **工作名**：SPUM 中医语言（青囊语）
 > **版本**：v1.0（2026-08）
-> **层级定位**：L1.5 领域语言层——[SPUM_语言规范.md](../../SPUM_语言规范.md)（L0 元层）在中医领域的实例化。同一套 ⟨P, ε⟩ 词法/句法/语义/语用，实例化为中医的诊断、辨证、处方、调平表达。
-> **权威基准**：[spum-core.md](../../.trae/rules/spum-core.md)（A0-A5/T1-T11、五形定义）、[spum-青囊（中医）总纲.md](spum-qingnang-tcm-outline.md)（识偏·调平·归一方法论）、[spum-五形完备性.md](../spum-five-phase-completeness.md)（S 向量语义基）、[spum-图论公理.md](../../图论/spum-graph-axioms.md)（GT-001~005）、[SPUM_语言规范.md](../../SPUM_语言规范.md)（元层语法）
+> **层级定位**：L1.5 领域语言层——[`SPUM_Language_Spec.md`](../../SPUM_Language_Spec.md)（L0 元层）在中医领域的实例化。同一套 ⟨P, ε⟩ 词法/句法/语义/语用，实例化为中医的诊断、辨证、处方、调平表达。
+> **权威基准**：spum-core.md (source repository only)（A0-A5/T1-T11、五形定义）、[spum-青囊（中医）总纲.md](spum-qingnang-tcm-outline.md)（识偏·调平·归一方法论）、[spum-五形完备性.md](../spum-five-phase-completeness.md)（S 向量语义基）、[`spum-graph-axioms.md`](../../graph-theory/spum-graph-axioms.md)（GT-001~005）、[`SPUM_Language_Spec.md`](../../SPUM_Language_Spec.md)（元层语法）
 > **本文件是语言规范，不是理论正文**——理论推导见上述权威文件；此处只定义中医语言的词法、句法、语义、语用。
 
 ---
@@ -315,11 +315,11 @@ S_current + ΔS_pulse → 等待一帧 → 测量 ΔS_actual // 帧句：效不�
 | 组件 | 状态 | 位置 |
 |------|------|------|
 | 五形完备性验证（覆盖性 + 语义独立性） | ✅ 成果已收录 | `spum-five-phase-completeness.md` §9（seed=42/7 全 PASS，Δ∇k=1.746 轨迹分岔） |
-| FrameGraph / DanglingDetector / HandshakingVerifier | ✅ 已实现 | [src/spum_graph/](../../src/spum_graph/) |
-| FrameProtocol（帧序列管理） | ✅ 已实现 | [src/core/frame.py](../../src/core/frame.py) |
+| FrameGraph / DanglingDetector / HandshakingVerifier | ✅ 已实现 | src/spum_graph/ (source repository only) |
+| FrameProtocol（帧序列管理） | ✅ 已实现 | src/core/frame.py (source repository only) |
 | 症状→S 向量查表 | ✅ 已建立 | [症状-S向量规则矩阵.md](symptom-S-vector-rule-matrix.md) |
 | 食材 ΔS 数据库 | ✅ 已建立 | [食材ΔS数据库.md](food-delta-S-database.md) |
-| 脉诊管线（PPG→五形桥） | ✅ 已实现 | [青囊/脉诊/ppg_to_wuxing_bridge.py](../../qingnang/pulse-diagnosis/ppg_to_wuxing_bridge.py) |
+| 脉诊管线（PPG→五形桥） | ✅ 已实现 | 青囊/脉诊/ppg_to_wuxing_bridge.py (source repository only) |
 | 临床八步协议 | ✅ 已运行 | [spum-青囊（中医）总纲.md](spum-qingnang-tcm-outline.md) 卷六（CASE-001 已复盘） |
 
 ---
@@ -328,12 +328,12 @@ S_current + ΔS_pulse → 等待一帧 → 测量 ΔS_actual // 帧句：效不�
 
 | 规范章节 | 权威来源 |
 |---------|---------|
-| 一、语言全景 | [SPUM_语言规范.md](../../SPUM_语言规范.md) §一 |
-| 二、本体层 | [spum-core.md](../../.trae/rules/spum-core.md) §一、[总纲](spum-qingnang-tcm-outline.md) 卷一 |
-| 三、词法层 | [spum-root-nodes.md](../../.trae/rules/spum-root-nodes.md)（R1-R9）、[图论指标](../../图论/spum-graph-metrics.md)、[五形完备性](../spum-five-phase-completeness.md) |
-| 四、句法层 | [图论公理](../../图论/spum-graph-axioms.md)（GT-001~005）、[症状-S向量规则矩阵.md](symptom-S-vector-rule-matrix.md) |
+| 一、语言全景 | [`SPUM_Language_Spec.md`](../../SPUM_Language_Spec.md) §一 |
+| 二、本体层 | spum-core.md (source repository only) §一、[总纲](spum-qingnang-tcm-outline.md) 卷一 |
+| 三、词法层 | spum-root-nodes.md (source repository only)（R1-R9）、[图论指标](../../graph-theory/spum-graph-metrics.md)、[五形完备性](../spum-five-phase-completeness.md) |
+| 四、句法层 | [图论公理](../../graph-theory/spum-graph-axioms.md)（GT-001~005）、[症状-S向量规则矩阵.md](symptom-S-vector-rule-matrix.md) |
 | 五、语义层 | [spum-五形完备性.md](../spum-five-phase-completeness.md)、[总纲](spum-qingnang-tcm-outline.md) 卷二 |
-| 六、语用层 | [东方象数/skill.md](../skill.md) §1.3（三级归约）、[总纲](spum-qingnang-tcm-outline.md) 附录 A |
+| 六、语用层 | 东方象数/skill.md (source repository only) §1.3（三级归约）、[总纲](spum-qingnang-tcm-outline.md) 附录 A |
 | 七、能力边界 | [spum-五形完备性.md](../spum-five-phase-completeness.md) §1.1、[总纲](spum-qingnang-tcm-outline.md) 附录 C |
 
 ---

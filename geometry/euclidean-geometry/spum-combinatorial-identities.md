@@ -2,10 +2,10 @@
 
 > 节点 GEO-018~020 | 球面欧拉 / 角度亏损 / 高斯-博内投影
 >
-> **本文是 CGB 的精炼索引**——完整推导见 [docs/Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md](../../docs/Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md)
+> **本文是 CGB 的精炼索引**——完整推导见 docs/Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md (source repository only)
 >
 > 前置：[spum-几何公理.md](../spum-geometric-axioms.md) GEO-004（π 降级）
-> 交叉：[图论/spum-计数关系.md](../../图论/spum-counting-relations.md) C1~C9
+> 交叉：[`spum-counting-relations.md`](../../graph-theory/spum-counting-relations.md) C1~C9
 
 ---
 
@@ -22,7 +22,7 @@ $$V - E + F = 2$$
 - `seed_icosa`：V=12, E=30, F=20, χ=2 ✓
 - `seed_patch(R=1)`：V=7, E=12, F=7, χ=2（但挂着六边形洞——χ=2 不蕴含闭合球面，这是圆盘）
 
-**关键澄清**：χ=2 不意味着"球面"。圆盘（带边界）也有 χ=2。闭合无洞的 χ=2 才是球面。详见 [L0_闭合与隔绝.md](../../openSPUM/docs/L0_闭合与隔绝_χ2的局部来源.md) B1 修正。
+**关键澄清**：χ=2 不意味着"球面"。圆盘（带边界）也有 χ=2。闭合无洞的 χ=2 才是球面。详见 L0_闭合与隔绝.md (source repository only) B1 修正。
 
 通用形式：E = 3V − 3χ（闭合三角剖分恒等式）。
 - χ=2（球面）：E = 3V − 6
@@ -98,4 +98,4 @@ $$\sum \delta_v = 2\pi V - \frac{2\pi E}{3} = 2\pi\left(V - \frac{E}{3}\right) =
 | GEO-019 Σ(6−deg)=12 | C2 Σ(6−deg)=12 | 同一恒等式 |
 | GEO-020 4π=12·(π/3) | C3 V=12/E=30/F=20 | 计数实例 |
 
-完整计数审计见 [图论/spum-计数关系.md](../../图论/spum-counting-relations.md)。
+完整计数审计见 [`spum-counting-relations.md`](../../graph-theory/spum-counting-relations.md)。

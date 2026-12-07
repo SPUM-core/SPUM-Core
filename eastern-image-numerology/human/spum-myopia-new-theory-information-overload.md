@@ -57,7 +57,7 @@ core_insight_author: 胡运涛（SPUM 范式作者）
 
 ### 2.2 伏矢的 SPUM 拓扑定义
 
-从[黄帝内经 SPUM 翻译](file:///f:/spum-core/东方象数/human/spum-huangdi-neijing.md#L498-L512)：
+从[黄帝内经 SPUM 翻译](spum-huangdi-neijing.md#L498-L512)：
 
 > **伏矢** = **水形链的入口分流器 + 金形桥边切换决策器**
 
@@ -70,7 +70,7 @@ core_insight_author: 胡运涛（SPUM 范式作者）
 
 ### 2.3 伏矢与五形的关系
 
-从[七魄-五形映射表](file:///f:/spum-core/东方象数/human/spum-huangdi-neijing.md#L514-L528)：
+从[七魄-五形映射表](spum-huangdi-neijing.md#L514-L528)：
 
 | 魄 | 主导五形模式 | 本假说的进一步细化 |
 |----|------------|-----------------|
