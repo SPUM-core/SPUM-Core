@@ -138,4 +138,16 @@ This page is the **interface contract**: what the node is, where it listens, wha
 
 The server implementation, the registry data, deployment runbooks and the two-node verification scripts stay in the `spum-node` repository (Gitee), alongside the Chinese authoritative edition. Nothing here forks that code; if behaviour and this page ever disagree, the running node's `tools/list` and `spum_health` outputs are the truth and this page is the bug.
 
+Operator-level manuals, translated from that repository and maintained here as an independent English copy, are in **[node/](node/)**:
+
+| Page | Covers |
+|------|--------|
+| [node/README.md](node/README.md) | the service itself: all fifteen tools in detail, edge types, anti-drift protocol, architecture, acceptance gate, production shape |
+| [node/bridge-contract.md](node/bridge-contract.md) | parent–child constraints, import manifest, sync protocol, hash-consistency gate |
+| [node/deployment.md](node/deployment.md) | repository switch → ICP filing → nginx + certbot go-live, with a troubleshooting table |
+| [node/two-node.md](node/two-node.md) | standing up node B and running the two-node hash cross-check |
+| [node/w1-checklist.md](node/w1-checklist.md) | the W1 go-live checklist, kept as the historical execution record |
+
+These translations are copies: they may be edited freely here without touching the Chinese originals, and they are not authoritative where they differ.
+
 License: tools and scripts MIT; registry content and documentation CC BY-SA 4.0.
