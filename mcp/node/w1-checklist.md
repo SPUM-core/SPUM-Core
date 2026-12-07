@@ -1,6 +1,7 @@
 # W1 go-live checklist — mcp.spum.cn domain + authentication + E2E
 
 > Chinese original (authoritative, not mirrored here): Gitee `space-particle-universe-model/spum-node`.
+> **Masked**: host IPs appear as `<node-a-ip>` in this public copy; the concrete value is in the source repository.
 
 > **Nature**: every software artifact already exists locally (nginx_mcp.conf / service / key script / E2E script);
 > this checklist is the handover document for **the author to execute in order on the VPS and the cloud console**.
@@ -9,7 +10,7 @@
 > **Local verification boundary**: this box has no nginx, no mcp SDK and no SSH channel, so
 > `nginx -t`, certbot, real-machine E2E and VPS operations were not executed here — they are delivered as a checklist to be ticked off item by item.
 >
-> Server: `110.40.143.164` (Tencent Cloud Shanghai) | target endpoint: `https://mcp.spum.cn/mcp`
+> Server: `<node-a-ip>` (Tencent Cloud Shanghai) | target endpoint: `https://mcp.spum.cn/mcp`
 > Version at the time of writing: spum-node **v0.4.1 / 9 tools** (production then still ran v0.3.0 / 5 tools, upgraded in the same pass)
 > *Historical record: the node has since advanced to v2.3.0 / 15 tools. This checklist is kept verbatim as the W1 execution record; for current values see `/health` and `tools/list`.*
 
@@ -17,7 +18,7 @@
 
 ## A. Cloud console (Tencent Cloud)
 
-- [ ] **A1 DNS**: in DNSPod add an A record `mcp` → `110.40.143.164`, TTL 600
+- [ ] **A1 DNS**: in DNSPod add an A record `mcp` → `<node-a-ip>`, TTL 600
   - verify: `dig +short mcp.spum.cn` returns that IP (checkable locally; continue only after DNS is in effect)
 - [ ] **A2 Security group**: open TCP **80** (required for the ACME HTTP-01 challenge) + **443**; keep 22
   - 80 closed = Caddy's certificate signing hangs silently (the pit recorded in tutorial 01 §7)
@@ -30,7 +31,7 @@
 - [ ] **B2 Dependencies**: `pip3 install -U mcp uvicorn` (needed for E2E and serve)
 - [ ] **B3 Server self-test**: `python3 -m spum_node.server selftest=1` → 53/53 PASS
 - [ ] **B4 systemd unit**: confirm `/etc/systemd/system/spum-node.service` has
-  `allow_hosts` containing `mcp.spum.cn,110.40.143.164`, module name `spum_node.server`, directory `/opt/spum-node`
+  `allow_hosts` containing `mcp.spum.cn,<node-a-ip>`, module name `spum_node.server`, directory `/opt/spum-node`
   ```bash
   sudo cp deploy/spum-node.service /etc/systemd/system/
   sudo systemctl daemon-reload && sudo systemctl restart spum-node

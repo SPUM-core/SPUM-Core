@@ -1,8 +1,9 @@
 # spum-node deployment runbook — repository split + HTTPS domain go-live
 
 > Chinese original (authoritative, not mirrored here): Gitee `space-particle-universe-model/spum-node`.
+> **Masked**: `<node-a-ip>` stands for the VPS public IP; the concrete value is in the source repository.
 
-> Applies to: Tencent Cloud mainland VPS (current 110.40.143.164, internal beta shape `http://110.40.143.164:8800/mcp`)
+> Applies to: Tencent Cloud mainland VPS (current <node-a-ip>, internal beta shape `http://<node-a-ip>:8800/mcp`)
 > Target shape: `https://mcp.spum.cn/mcp`, nginx + certbot TLS, backend on loopback and never exposed raw.
 > Domain: **spum.cn** (registered 2026-10-25, the brand frontage); the MCP node uses the subdomain `mcp.spum.cn`.
 > Hard constraint: port 80 on the VPS is already taken by nginx (Qingnang), so this plan reuses the existing nginx,
@@ -47,7 +48,7 @@ pip3 install mcp uvicorn          # runtime dependencies for serving (selftest n
 python3 -m spum_node.server selftest=1        # pure-stdlib self-test, T1-T6 all PASS
 python3 scripts/smoke_mcp_stdio.py           # stdio smoke
 python3 scripts/smoke_mcp_http.py            # HTTP smoke (starts 8807 locally for the test)
-python3 scripts/mcp_client_e2e.py http://110.40.143.164:8800/mcp   # public real-machine E2E
+python3 scripts/mcp_client_e2e.py http://<node-a-ip>:8800/mcp   # public real-machine E2E
 ```
 
 ### 3. Rollback plan
@@ -73,8 +74,8 @@ Domain console → DNS records → add two A records (before filing, DNS resolut
 
 | Host | Type | Value | Purpose |
 |------|------|-------|---------|
-| `@` | A | 110.40.143.164 | frontage homepage (reserved) |
-| `mcp` | A | 110.40.143.164 | MCP node |
+| `@` | A | <node-a-ip> | frontage homepage (reserved) |
+| `mcp` | A | <node-a-ip> | MCP node |
 
 ### 1. Submit the filing
 
@@ -97,13 +98,13 @@ Domain console → DNS records → add two A records (before filing, DNS resolut
 - [x] nginx installed (Qingnang uses it; skip)
 - [x] certbot + python3-certbot-nginx installed (Qingnang should need them too): `sudo apt list --installed | grep certbot`
 - [ ] Tencent Cloud security group allows 80 + 443 (TCP)
-- [ ] DNS A record in effect: `dig +short mcp.spum.cn` returns 110.40.143.164
+- [ ] DNS A record in effect: `dig +short mcp.spum.cn` returns <node-a-ip>
 - [ ] ICP filing passed (an unfiled domain resolving to a mainland IP gets 80/443 blocked by Tencent Cloud)
 - [ ] The webroot path Qingnang's certbot uses is known (e.g. `/var/www/html`)
 
 ### 2. systemd whitelist (preconfigured; just confirm)
 
-Behind the nginx reverse proxy the backend receives the **domain** rather than the IP in the Host header — the unit file's `allow_hosts=mcp.spum.cn,110.40.143.164` already carries both forms, so the switch needs zero changes. If the unit was edited by hand, confirm the domain is included and then `sudo systemctl daemon-reload && sudo systemctl restart spum-node`.
+Behind the nginx reverse proxy the backend receives the **domain** rather than the IP in the Host header — the unit file's `allow_hosts=mcp.spum.cn,<node-a-ip>` already carries both forms, so the switch needs zero changes. If the unit was edited by hand, confirm the domain is included and then `sudo systemctl daemon-reload && sudo systemctl restart spum-node`.
 
 ### 3. W1 authentication + nginx vhost configuration
 

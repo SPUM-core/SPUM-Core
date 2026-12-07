@@ -5,7 +5,7 @@
 > Split from [spum-core](https://gitee.com/space-particle-universe-model/spum-core) as an independent service (2026-10-25; parent-separation rulings S1/S2/S3 all passed).
 > It exposes the SPUM discrete-relational ontology as an MCP tool set that an LLM can discover, verify against, and call.
 
-**Public nodes**: A primary `https://mcp.spum.cn/mcp` (nginx + certbot TLS) | B read-only cross-check `http://14.103.53.136:8800/mcp` (bare HTTP, `SPUM_READONLY=1`, zero code fork)
+**Public nodes**: A primary `https://mcp.spum.cn/mcp` (nginx + certbot TLS) | B read-only cross-check (bare HTTP on a raw port, `SPUM_READONLY=1`, zero code fork — address in the source repository only)
 **Open endpoints**: `/mcp-public` no key · `/health` liveness · `/w` open write · `/llms.txt` agent brief
 
 ---

@@ -328,4 +328,4 @@
 ---
 
 *本文为归约工作的执行件，不改变任何现有处方的临床决定。*
-*v1.0 · 2026-09-30 · 与 `E:\工作\qingnang\qingnang\知识库\流派归约与收敛裁决-实验方案.md`（方法论纲领）配套：那份讲"怎么裁决"，本文讲"在权威译文里归约成什么样"。*
+*v1.0 · 2026-09-30 · 与 the reduction-adjudication methodology charter in the Qingnang repository (source repository only)（方法论纲领）配套：那份讲"怎么裁决"，本文讲"在权威译文里归约成什么样"。*

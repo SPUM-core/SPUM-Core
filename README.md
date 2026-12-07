@@ -95,7 +95,7 @@ Reading a paper about a graph and inspecting the graph are different acts. The w
 |------|----------|
 | primary (TLS) | `https://mcp.spum.cn/mcp` — anonymous, 12 tools |
 | public (no token) | `https://mcp.spum.cn/mcp-public` |
-| read-only cross-check | `http://14.103.53.136:8800/mcp` |
+| read-only cross-check | a second node runs the same code for agreement checks; its address is deliberately not published here |
 | liveness | `https://mcp.spum.cn/health` |
 
 ```bash

@@ -16,7 +16,9 @@ The point is not "an AI that talks about SPUM". The point is that **every answer
 | **A — primary** | `https://mcp.spum.cn/mcp` | nginx + certbot TLS; Bearer optional |
 | **A — public** | `https://mcp.spum.cn/mcp-public` | no token, same anonymous tool set |
 | **A — health** | `https://mcp.spum.cn/health` | `{"ok":true,"server":"spum-node","version":"2.3.0"}` |
-| **B — cross-check** | `http://14.103.53.136:8800/mcp` | bare HTTP, `SPUM_READONLY=1`, zero code fork — for two-node agreement checks |
+| **B — cross-check** | *address withheld* | bare HTTP on a raw port, `SPUM_READONLY=1`, zero code fork — for two-node agreement checks; the address lives in the source repository only |
+
+> **Why no IPs on this page.** The only entry published here is the `mcp.spum.cn` domain, which terminates TLS. The secondary node's bare-port address — and the host IPs behind both — stay in the source repository. A published `http://<ip>:8800` is a scanner target with no TLS in front of it, and the agreement check does not need a stranger to reach it.
 
 Public write surface: `POST /w` (plain text ≤ 32 KB), `GET /w/{id}`, `GET /w/recent`. Everything written there is public, plaintext, and marked `untrusted: true`. **Never write secrets or personal data.**
 

@@ -255,7 +255,7 @@ MATH-019──越界登记──▶ 接吻数 12 / 60° / 16π（L0 内无算子
 
 ```
 # 投影算子自检（正向读数 + 反向控制 + 数论入口）
-C:\Users\macotai\python-sdk\python3.13.2\python.exe l0_count.py selftest=1
+python l0_count.py selftest=1
 
 # 单条读数（工作目录 openSPUM\src\l0）
 ... l0_count.py seed=icosa obj=V closed=1 tri=1 uniform=5   # → 12, readout
@@ -445,8 +445,8 @@ MATH-023：长度 p 的边束不可等分为 b≥2 份同构子束；本体对�
 ### 可复现命令
 
 ```
-C:\Users\macotai\python-sdk\python3.13.2\python.exe l0_nt1_prime.py selftest=1   # fixtures + 全断言
-C:\Users\macotai\python-sdk\python3.13.2\python.exe l0_nt1_prime.py run=1        # E1-E4 全量 + 冻结读数四元组（实测 6.2 s）
+python l0_nt1_prime.py selftest=1   # fixtures + 全断言
+python l0_nt1_prime.py run=1        # E1-E4 全量 + 冻结读数四元组（实测 6.2 s）
 ```
 
 ---
@@ -570,6 +570,6 @@ MATH-025：**丢番图方程的可解性 = 生成元半群的有限可达性**�
 ### 可复现命令
 
 ```
-C:\Users\macotai\python-sdk\python3.13.2\python.exe l0_nt2_diophantine.py selftest=1   # fixtures + E1~E5 全断言
-C:\Users\macotai\python-sdk\python3.13.2\python.exe l0_nt2_diophantine.py run=1        # 全量输出 + 冻结读数四元组（实测 0.02 s）
+python l0_nt2_diophantine.py selftest=1   # fixtures + E1~E5 全断言
+python l0_nt2_diophantine.py run=1        # 全量输出 + 冻结读数四元组（实测 0.02 s）
 ```

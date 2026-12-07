@@ -36,7 +36,7 @@
 | D1 | **子网 15 条内部边未注册** | skill.md §四链在 edges.txt 命中数为 0 | 轨迹协议回写时这些边被标 `novel`，长期无法升 `canonical`；MODULES.md 路由表「按语言网络→子文件加载」在边集层无对应 |
 | D2 | **跨模块 5 类连接零落地** | skill.md §五列 SOC/RU/MATH/ECON/五形，edges.txt 交叉检索 0 条（仅 PROG 1 条） | 「一套公理七领域」的母体闭合要求在 LING 侧未兑现；言语行为=社会V⁺（LING-015↔SOC-002）等命题单侧可查 |
 | D3 | **双 skill.md 漂移** | `语言学/skill.md`=11,720B（6 章，含 §六加载策略）vs `.trae/skills/spum-linguistics/skill.md`=10,297B（5 章，缺 §六），差 1,423B | L1 入口与模块范式不同源；sync_skills.py 无 `spum-skills/_registry.yaml`（目录实测不存在），无法机械校验 |
-| D4 | **旧绝对路径残留** | `语言学/skill.md` 第 9 行「研究母目录：`f:\spum-core\语言学`」，manifest.json self.root=`e:/工作/spum-core` | 跨机/CI 部署按变量→路径映射会失效（AGENT.md 路径解析协议明令禁止硬编码盘符） |
+| D4 | **旧绝对路径残留** | `语言学/skill.md` 第 9 行「研究母目录：`f:\spum-core\语言学`」，manifest.json self.root=`<workspace>/spum-core` | 跨机/CI 部署按变量→路径映射会失效（AGENT.md 路径解析协议明令禁止硬编码盘符） |
 | D5 | **MODULES.md 导航缺口** | §4.5 语言学仅一行「`spum-language-network.md` → 语音/词汇/语用 按需」；7 主题文件未逐行索引 | 三级词路由中「索绪尔/格赖斯/语法化/互译阈值」等命中不到对应子文件 |
 | D6 | **零代码验证** | 无任何 .py；v1.2/v2.0 里程碑悬空 | 不完美定理「图→序列永有损失」是断言非可复算；D 维度（方法论透明度）无法过 70 |
 | D7 | **外部数值未标四元组/出处** | 句法文件「5-7 层嵌套上限」、演化文件「巴布亚新几内亚 800 多种语言」、语音文件格里姆定律 `p→f/t→θ/k→h` 均无出处年份 | 违反 RULE-COUNT：给不出计数操作的数字须标「待核实/外部实测投影」 |

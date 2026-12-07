@@ -1,9 +1,10 @@
 # Two-node deployment runbook — node B (Volcengine) + hash cross-check
 
 > Chinese original (authoritative, not mirrored here): Gitee `space-particle-universe-model/spum-node`.
+> **Masked**: `<node-a-ip>` stands for the primary host's public IP; the concrete value is in the source repository.
 
 > Position: deployment material for the tutorial "Two-node hash cross-check: consistency design for an MCP semantic network".
-> Node A (Tencent Cloud 110.40.143.164, mcp.spum.cn) is already in production; this document covers node B from scratch.
+> Node A (Tencent Cloud <node-a-ip>, mcp.spum.cn) is already in production; this document covers node B from scratch.
 
 ## 0. Two-node topology
 
@@ -14,7 +15,7 @@
             ▼                         ▼
    node A · Tencent Cloud · Guangzhou      node B · Volcengine · mainland
    /opt/spum-node                          /opt/spum-node
-   110.40.143.164                          <node2-ip>
+   <node-a-ip>                          <node2-ip>
    mcp.spum.cn (primary ICP entry)         node2.spum.cn (needs a Volcengine access filing)
    Caddy HTTPS · systemd                   internal beta bare port → Caddy after the access filing
             │                         │
@@ -73,7 +74,7 @@ python3 -m spum_node.server selftest=1        # expected: T1-T6 all PASS
 
 ```bash
 # Derive a public-interface variant from the primary node's unit: host to 0.0.0.0, allow_hosts plus this machine's public IP
-sudo sed "s/host=127.0.0.1/host=0.0.0.0/; s/allow_hosts=mcp.spum.cn,110.40.143.164/allow_hosts=mcp.spum.cn,110.40.143.164,<node2-ip>/" \
+sudo sed "s/host=127.0.0.1/host=0.0.0.0/; s/allow_hosts=mcp.spum.cn,<node-a-ip>/allow_hosts=mcp.spum.cn,<node-a-ip>,<node2-ip>/" \
   deploy/spum-node.service | sudo tee /etc/systemd/system/spum-node.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now spum-node
@@ -86,7 +87,7 @@ journalctl -u spum-node -n 5 --no-pager       # "listening on http://0.0.0.0:880
 ### 4. Security-group verification + real-machine E2E (run on your local Windows box)
 
 ```powershell
-cd e:\工作\spum-node
+cd <path-to-spum-node>
 python scripts/mcp_client_e2e.py http://<node2-ip>:8800/mcp
 # CLIENT E2E PASS = node B is live
 ```

@@ -78,7 +78,7 @@
   ✅ 改端口只改 ports.toml → generate.py 全同步到 backend/.env + nginx.conf + systemd + vite
   ✅ 改版本号只改 version.toml → generate.py 派生到 5 处（version.json / package.json / capacitor.config / version.py / 更新响应）
   ❌ 反模式：本地 generate.py 生成服务器配置推上去 → 破坏 R4 职责分离
-  ❌ 反模式：env.example.toml 里放真实 IP（如 SERVER_HOST=110.40.143.164）→ 抄一遍又硬编码回去
+  ❌ 反模式：env.example.toml 里放真实 IP（如 SERVER_HOST=<vps-ip>）→ 抄一遍又硬编码回去
 ```
 
 ---
@@ -272,7 +272,7 @@ AGENT.md 是 AI 协作者的**认知帧协议**：六步帧（加载→对齐→
 
 ### ITER-022 · 配置真源硬编码服务器 IP → 抄一遍硬编码回去
 
-- **症状**：env.example.toml 写了 SERVER_HOST=110.40.143.164 → 新开发者抄到自己的 env.local.toml → 打包进 APK
+- **症状**：env.example.toml 写了 SERVER_HOST=<vps-ip> → 新开发者抄到自己的 env.local.toml → 打包进 APK
 - **根因**：example 文件不是纯占位符
 - **修复**：改 CHANGE_ME_SERVER_HOST（R3 约束）
 - **归约**：[PROG-032] 配置单一信源的边界条件 → 占位符必须绝对占位
