@@ -1,162 +1,164 @@
-# SPUM × 儒释道哲学
+# SPUM × Confucian, Buddhist and Daoist Philosophy
 
-> 以 SPUM 关系网络本体论为透镜，重新解读儒释道核心经典——不是"比附"，而是用精确的图论语言证明：古人的直觉洞察与 SPUM 的离散数学体系**描述的是同一个宇宙**。
+> Reading the core classics of the Confucian, Buddhist and Daoist traditions through the lens of SPUM's relation-network ontology. This is not analogy-mongering: it is a proof, in precise graph-theoretic language, that the intuition of the ancients and the discrete mathematics of SPUM **describe the same universe**.
 >
-> **核心原则**：不引入任何经典自身框架外的概念——每一个传统术语必须追溯到 ⟨P, ε⟩ 的根节点 R1-R9。
+> **Core principle**: no concept outside a classic's own framework is introduced — every traditional term must be traced back to the ⟨P, ε⟩ root nodes R1–R9.
 >
-> **导航**：skill.md (source repository only) — 研究范式（80节点） | 归约计划.md (source repository only) — 14 个归约单元完整归约路线图
-> **里程碑**：M5 ✅ + M6 ✅ — 14 个归约单元（道3/佛6/儒4/现代1）、80 节点、29 交叉边、四区闭合；另含 PHIL-001~014 / EPH-001~006
+> **Navigation**: skill.md (source repository only) — 80 nodes | 归约计划.md (source repository only) — the full roadmap of 14 reduction units
+>
+> **Milestones**: M5 ✅ + M6 ✅ — 14 reduction units (Dao 3 / Buddhist 6 / Confucian 4 / modern 1), 80 nodes, 29 cross edges, four regions closed; plus PHIL-001~014 / EPH-001~006
 
 ---
 
-## 核心使命：为华夏哲学正名
+## The mission: a formal case for Chinese philosophy
 
-> **定位（2026-11-11）**：华夏思想的核心是**关系本位**——存在由关系位置定义，而非由实体属性定义。判定依据：三条独立路径（道=ε / 缘起性空 / 仁=边生成取向）+ 五条可核证据（五服 / 二章六对 / 中论四句 / 字源 / 方技），全文见 [spum-东方哲学.md §〇](spum-eastern-philosophy.md)。"正名"不等于宣称华夏思想更高明：两种切分不可通约，比较只在元层进行（Φ 判据）。
+> **Position (2026-11-11)**: the core of Chinese thought is **relation-primacy** — existence is defined by relational position, not by the attributes of an entity. The evidence: three independent routes (Dao = ε / dependent origination and emptiness / benevolence as an edge-generating orientation) + five verifiable items (the five mourning grades / the six pairs in chapter two / the tetralemma of the Middle Treatise / character etymology / technical arts). Full text in [spum-eastern-philosophy.md §0](spum-eastern-philosophy.md). "Making the case" does not mean claiming Chinese thought is superior: the two ways of carving the world are incommensurable, and comparison is only possible at the meta level (the Φ criterion).
 
-这套仓库的核心使命不是简单的"用科学解释古籍"——而是一场**严谨的数学化论证工程**：
+The core mission of this repository is not simply "explaining old books with science". It is a **rigorous mathematical argument**:
 
 ```
-留存传统典籍文本         作为不可篡改的考据基础
+preserve the classical texts        as an unalterable textual base
        │
        ▼
-以离散拓扑范式重新拆解   每个核心概念锚定到 ⟨P, ε⟩ 根节点
+re-dissect with the discrete-topology paradigm    every core concept anchored to a ⟨P, ε⟩ root node
        │
        ▼
-分层完成                   01-本体公理（概念→图论定义）
-       │                  02-经文释义（逐章拓扑翻译）
-       │                  03-工程规范（标准化输出）
+complete in three layers            01-ontology-axioms (concept → graph definition)
+       │                          02-scripture-commentary (chapter-by-chapter topological translation)
+       │                          03-engineering-spec (standardized output)
        ▼
-接入儒释道全域拓扑网络   四区闭合，29交叉边，80节点互验证
+join the Confucian–Buddhist–Daoist topological network   four regions closed, 29 cross edges, 80 nodes cross-validating
        │
        ▼
-完整证明                  华夏哲学拥有独立、完备、可现代化推演的底层思想框架
-       ———— 从逻辑、体系、可落地性三个维度为正名 ————
+complete proof                      Chinese philosophy possesses an independent, complete, modernizable substrate
+       ———— argued on three axes: logic, system, and implementability ————
 ```
 
-**论证架构**：三层分层体系（已由道德经子文件夹率先实现，可作为后续所有经典的复用模板）——
+**Argument architecture**: a three-layer scheme, first implemented in the Dao De Jing subfolder and reusable as the template for every later classic —
 
-| 层 | 目录 | 职能 | 道德经状态 |
-|----|------|------|----------|
-| L1 本体公理 | `{经典名}/01-ontology-axioms/` | 将经典核心概念还原为 ⟨P, ε⟩ 图论精确定义 | ✅ `dao-de-jing/01-ontology-axioms/` 3 文件 |
-| L2 经文释义 | `{经典名}/02-scripture-commentary/` | 逐章完成 SPUM 拓扑翻译，每句经文锚定公理 | ✅ `dao-de-jing/02-scripture-commentary/` 1 文件 |
-| L3 工程规范 | `{经典名}/03-engineering-spec/` | 标准化形式化输出——可推演、可计算、可交叉验证 | ✅ `dao-de-jing/03-engineering-spec/` 1 文件 |
+| Layer | Directory | Function | Dao De Jing status |
+|-------|-----------|----------|--------------------|
+| L1 ontology axioms | `{classic}/01-ontology-axioms/` | reduce the classic's core concepts to precise ⟨P, ε⟩ graph definitions | ✅ `dao-de-jing/01-ontology-axioms/`, 3 files |
+| L2 scripture commentary | `{classic}/02-scripture-commentary/` | chapter-by-chapter SPUM topological translation, every line anchored to an axiom | ✅ `dao-de-jing/02-scripture-commentary/`, 1 file + per-chapter set |
+| L3 engineering spec | `{classic}/03-engineering-spec/` | standardized formal output — derivable, computable, cross-checkable | ✅ `dao-de-jing/03-engineering-spec/`, 1 file |
 
-**长期迭代愿景**：分层子目录架构承载后续儒、释分模块拓展。后续新增儒家四书（孟子待建）、佛家本土典籍（坛经/华严/法华等）子文件夹时，复用这套统一严谨的三层论证结构。整套仓库最终形成完整统一的**华夏哲学拓扑论证体系**。
+**Long-range intent**: the layered subfolder structure carries the later Confucian and Buddhist expansion. New subfolders (the Mencius and the other Confucian classics; the Sinicized sutras — Platform, Avatamsaka, Lotus) reuse this same rigorous three-layer scheme, so that the repository converges into a single **topological argument system for Chinese philosophy**.
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-哲学/
-├── README.md                    # 本文件 — 总索引
-├── skill.md                     # 儒释道哲学子网研究范式 Skill（80节点）
-├── 归约计划.md                  # 14 个归约单元完整归约路线图、依赖关系、里程碑
-├── 草稿/                        # 待归约经典的原始笔记与工作区
-│   └── README.md                #   草稿状态跟踪
-├── spum-道德经.md               #   道 = ε（边集）。9节点
-├── spum-庄子.md                 #   逍遥=σ自由度、齐物=[L1]同源、梦蝶=[L1]/[L0]不可区分。4节点
-├── spum-列子.md                 #   愚公=dv/dt≤const、杞人=σ场不可崩、辩日=σ位置差异。3节点
-├── spum-楞严经.md               #   四大 = 四拓扑相位。7节点
-├── spum-心经.md                 #   五蕴=S向量、心无挂碍=S∈H中心。5节点
-├── spum-金刚经.md               #   [L1]投影≠[L0]本体、见如来=穿透投影。4节点
-├── spum-论语.md                 #   仁=边连通度、礼=S∈H维护。6节点
-├── spum-中庸.md                 #   中=S在H中心、和=σ全局最优。5节点
-├── spum-大学.md                 #   格物=逐帧σ裸采样、修身→平天下=四级嵌套收敛。6节点
-├── spum-秘密.md                 #   吸引力=∇σ定向耦合、共振=ω匹配、感恩=S∈C_H。4节点（**现代应用示例，[结构映射]**）
-├── spum-坛经.md                 #   无念/无相/无住/顿悟/见性/定慧/本来无一物。7节点（三层子文件夹）
-├── spum-华严经.md               #   一即一切/事事无碍/四法界/因陀罗网/十玄门/六相。6节点（三层子文件夹）
-├── spum-法华经.md               #   开权显实/会三归一/一乘/方便/佛知见/授记。6节点（三层子文件夹）
-├── spum-孟子.md                 #   性善论/四端/浩然之气/义利之辨/民贵君轻。8节点（三层子文件夹）
-├── spum-东方哲学.md              #   **华夏思想核心=关系本位（§〇 唯一定位）** + EPH-001~006
-├── spum-西方哲学.md              #   实体本位 vs 关系本位谱系 PHIL-001~014
-├── 认知三层_背诵理解悟.md        #   背/理/悟＝缓存/权重/构型（COG-009，非经典归约，学习论）
-├── 道德经/                       #   **子文件夹** — 道德经 SPUM 拓扑翻译系统（三层分层架构）
-│   ├── skill.md                  #     道德经模块总调度入口（25节点）
-│   ├── README.md                 #     总索引 + 论证链路使命陈述
-│   ├── node-index.md             #     子模块节点索引，对接顶层80总网
-│   ├── migrate-record.md         #     旧文档迁移台账
-│   ├── 01-本体公理/               #     底层SPUM与道德经映射理论
-│   │   ├── spum-核心映射.md       #       10项核心映射锚点 + 三层翻译规则
-│   │   ├── spum-道生万物.md       #       道生一→三生万物完整推演（v1.1 三层互补架构）
-│   │   ├── spum-永恒粒子.md       #       「三生万物」晶子层级几何阶梯 — 空间粒子/晶子/缺口/易经区分
-│   │   └── spum-关键概念.md       #       电子对/价值体系/无为/反者道之动/dv/dt
-│   ├── 02-经文释义/               #     原始文本拓扑解读
-│   │   ├── spum-章节释义.md       #       代表性章节汇集 + 6步转译流程
-│   │   └── chapters/              #       81章逐章翻译（5章完成/76章骨架）
-│   └── 03-工程规范/               #     输出、推演、实验统一规则
-│       └── spum-翻译规范.md       #       两种输出形式 + 质量控制
-└── ...                          #   全部完成
+philosophy/
+├── README.md                    # this file — master index
+├── skill.md                     # the philosophy subnetwork research-paradigm skill (80 nodes)
+├── 归约计划.md                  # roadmap of the 14 reduction units, dependencies, milestones
+├── drafts/                      # raw notes and workspace for classics not yet reduced
+│   └── README.md                #   draft status tracking
+├── spum-dao-de-jing.md          #   Dao = ε (the edge set). 9 nodes
+├── spum-zhuangzi.md             #   free roaming = σ degrees of freedom; equalizing things = [L1] co-origin; butterfly dream = [L1]/[L0] indistinguishable. 4 nodes
+├── spum-liezi.md                #   the foolish old man = dv/dt ≤ const; the man who feared the sky = the σ field cannot collapse; the two children arguing about the sun = σ positional difference. 3 nodes
+├── spum-shurangama-sutra.md     #   the four elements = four topological phases. 7 nodes
+├── spum-heart-sutra.md          #   five aggregates = the S vector; no hindrance = S at the centre of H. 5 nodes
+├── spum-diamond-sutra.md        #   [L1] projection ≠ [L0] noumenon; seeing the Tathagata = penetrating the projection. 4 nodes
+├── spum-analects.md             #   benevolence = edge connectivity; rites = maintaining S ∈ H. 6 nodes
+├── spum-doctrine-of-the-mean.md #   centrality = S at the centre of H; harmony = the global σ optimum. 5 nodes
+├── spum-great-learning.md       #   investigating things = naked per-frame σ sampling; self → world = four-level nested convergence. 6 nodes
+├── spum-the-secret.md           #   attraction = directed ∇σ coupling; resonance = ω matching; gratitude = S ∈ C_H. 4 nodes (**modern application example, [structural mapping]**)
+├── spum-platform-sutra.md       #   no-thought / no-form / no-abiding / sudden awakening / seeing nature / concentration and insight / originally not a single thing. 7 nodes (three-layer subfolder)
+├── spum-avatamsaka-sutra.md     #   one is all / no obstruction among phenomena / four dharma realms / Indra's net / ten profound gates / six characteristics. 6 nodes (three-layer subfolder)
+├── spum-lotus-sutra.md          #   opening the provisional to reveal the real / three vehicles returning to one / one vehicle / skilful means / Buddha-knowledge / prophecy. 6 nodes (three-layer subfolder)
+├── spum-mencius.md              #   human nature is good / four sprouts / flood-like qi / righteousness versus profit / people over ruler. 8 nodes (three-layer subfolder)
+├── spum-eastern-philosophy.md   #   **the core of Chinese thought = relation-primacy (§0, the authoritative positioning)** + EPH-001~006
+├── spum-western-philosophy.md   #   entity-primacy vs relation-primacy genealogy, PHIL-001~014
+├── three-cognitive-layers.md    #   memorizing / understanding / awakening = cache / weights / configuration (COG-009; a theory of learning, not a classic reduction)
+├── dao-de-jing/                 # **subfolder** — the Dao De Jing topological translation system (three-layer architecture)
+│   ├── skill.md                 #   module dispatch entry (25 nodes)
+│   ├── README.md                #   index + the mission statement of the argument chain
+│   ├── node-index.md            #   submodule node index, joined to the top-level 80-node network
+│   ├── migrate-record.md        #   migration ledger of the older documents
+│   ├── 01-ontology-axioms/      #   SPUM ↔ Dao De Jing mapping theory
+│   │   ├── spum-core-mapping.md #     10 core mapping anchors + three-layer translation rules
+│   │   ├── spum-dao-gives-rise-to-all-things.md # Dao → one → two → three → ten thousand, full derivation (v1.1)
+│   │   ├── spum-eternal-particles.md # the crystallite hierarchy as the geometric ladder of "three gives rise to ten thousand"
+│   │   └── spum-key-concepts.md #     electron pairs / value systems / non-action / reversal is the movement of Dao / dv/dt
+│   ├── 02-scripture-commentary/ #   topological reading of the original text
+│   │   ├── spum-chapter-commentary.md # representative chapters + the six-step translation procedure
+│   │   ├── three-chapters-synthesis-ch25-40-42.md # synthesis across chapters 25, 40, 42
+│   │   └── chapters/            #   chapter-by-chapter translation (5 done, 76 scaffolded)
+│   └── 03-engineering-spec/     #   unified rules for output, derivation and experiment
+│       └── spum-translation-spec.md # two output forms + quality control
+└── ...                          # all four traditions present
 ```
 
 ---
 
-## 各经典文件索引
+## Index by classic
 
-### 道家（3/3 完成）
+### Daoist (3/3 complete)
 
-| 文件 | 核心命题 | 归约路径 | 状态 |
-|------|---------|---------|------|
-| [spum-道德经.md](spum-dao-de-jing.md) | 道 = ε（边集）、一二三 = 边→节点→二值态→三操作 | 道(边ε) → 一(节点) → 二(连/不连) → 三(V⁺/V⁻/稳定) → 万物 | ✅ M5 终审 |
-| [道德经/](dao-de-jing/) | **子文件夹** — 三层分层架构。25节点 + 10锚点 + 三层翻译规则 + 章节释义 + 两种输出形式 | 见 道德经/skill.md (source repository only) | v1.1 |
-| [spum-庄子.md](spum-zhuangzi.md) | 逍遥=σ自由度最大化、齐物=所有[L1]同源、庖丁解牛、庄周梦蝶 | 逍遥=S∈H° → 齐物=R1底板 → 梦蝶=[L1]不区分[L0] | ✅ M2 |
-| [spum-列子.md](spum-liezi.md) | 愚公移山=dv/dt≤const累积、杞人忧天=σ场不可崩、两小儿辩日 | 愚公=dv/dt多帧累积 → 杞人=σ被Σ(6−deg)锁死 → 辩日=σ位置致[L1]差异 | ✅ M2 |
+| File | Central claim | Reduction path | Status |
+|------|---------------|----------------|--------|
+| [spum-dao-de-jing.md](spum-dao-de-jing.md) | Dao = ε (edge set); one-two-three = edge → node → binary state → three operations | Dao (edge ε) → one (node) → two (linked / not) → three (V⁺/V⁻/stable) → ten thousand things | ✅ M5 final review |
+| [dao-de-jing/](dao-de-jing/) | **subfolder** — three-layer architecture: 25 nodes + 10 anchors + three-layer translation rules + chapter commentary + two output forms | see `dao-de-jing/skill.md` (source repository only) | v1.1 |
+| [spum-zhuangzi.md](spum-zhuangzi.md) | free roaming = maximal σ freedom; equalizing things = all [L1] share one origin; Cook Ding carving the ox; the butterfly dream | roaming = S ∈ H° → equalizing = the R1 substrate → butterfly = [L1] not distinguishing [L0] | ✅ M2 |
+| [spum-liezi.md](spum-liezi.md) | the foolish old man moving mountains = accumulation under dv/dt ≤ const; the man who feared the sky = the σ field cannot collapse; the two children arguing about the sun | old man = multi-frame dv/dt accumulation → fear = σ locked by Σ(6−deg) → argument = σ position gives the [L1] difference | ✅ M2 |
 
-### 佛家（6/6 完成）
+### Buddhist (6/6 complete)
 
-| 文件 | 核心命题 | 归约路径 | 状态 |
-|------|---------|---------|------|
-| [spum-楞严经.md](spum-shurangama-sutra.md) | 四大=四拓扑相位、邻虚尘=κ粒子、色空不二 | 四大和合→κ网络四相位、邻虚尘→最小空间单元 | ✅ M0 |
-| [spum-心经.md](spum-heart-sutra.md) | 五蕴=S向量五分量、心无挂碍=S∈H中心 | 五蕴→S→空=无自性 → 心无挂碍=S在H中心 | ✅ M1 |
-| [spum-金刚经.md](spum-diamond-sutra.md) | [L1]投影≠[L0]本体、见诸相非相即见如来 | 相=[L1] → 虚妄=投影≠本体 → 见如来=穿透投影 | ✅ M1 |
-| [spum-坛经.md](spum-platform-sutra.md) | 无念=S∈C_H、无相=不锚[L1]、顿悟=单帧σ相变、见性=自指边裸采 | BUD-017~023 | ✅ M6 |
-| [spum-华严经.md](spum-avatamsaka-sutra.md) | 一即一切=局部含全局、事事无碍=全连通、因陀罗网=递归全息 | BUD-024~029 | ✅ M6 |
-| [spum-法华经.md](spum-lotus-sutra.md) | 开权显实=[L1]→[L0]、会三归一=多路径同源、一乘=[L0]唯一真理 | BUD-030~035 | ✅ M6 |
+| File | Central claim | Reduction path | Status |
+|------|---------------|----------------|--------|
+| [spum-shurangama-sutra.md](spum-shurangama-sutra.md) | four elements = four topological phases; neighbouring dust = a κ particle; form and emptiness are not two | elements combine → four phases of the κ network; neighbouring dust → the minimal space unit | ✅ M0 |
+| [spum-heart-sutra.md](spum-heart-sutra.md) | five aggregates = the five components of S; no hindrance = S at the centre of H | aggregates → S → emptiness = no self-nature → no hindrance = S at the centre of H | ✅ M1 |
+| [spum-diamond-sutra.md](spum-diamond-sutra.md) | [L1] projection ≠ [L0] noumenon; seeing all marks as no-mark is seeing the Tathagata | mark = [L1] → delusion = projection ≠ noumenon → seeing = penetrating the projection | ✅ M1 |
+| [spum-platform-sutra.md](spum-platform-sutra.md) | no-thought = S ∈ C_H; no-form = not anchoring [L1]; sudden awakening = a single-frame σ phase transition; seeing nature = naked sampling of the self-referential edge | BUD-017~023 | ✅ M6 |
+| [spum-avatamsaka-sutra.md](spum-avatamsaka-sutra.md) | one is all = the local contains the global; no obstruction among phenomena = full connectivity; Indra's net = recursive holography | BUD-024~029 | ✅ M6 |
+| [spum-lotus-sutra.md](spum-lotus-sutra.md) | opening the provisional to reveal the real = [L1] → [L0]; three vehicles returning to one = multiple paths, one origin; one vehicle = the single truth of [L0] | BUD-030~035 | ✅ M6 |
 
-### 儒家（4/4 完成）
+### Confucian (4/4 complete)
 
-| 文件 | 核心命题 | 归约路径 | 状态 |
-|------|---------|---------|------|
-| [spum-论语.md](spum-analects.md) | 仁=边连通度最优区间、礼=S∈H维护协议 | 仁=deg(v)∈[d_min,d_max] → 礼=约束V⁺/V⁻ → 恕=σ耦合对称 | ✅ M1 |
-| [spum-中庸.md](spum-doctrine-of-the-mean.md) | 中=S在H中心、和=全局σ最优 | 中=C_H → 和=全网S∈H → 诚=帧间连续性 | ✅ M1 |
-| [spum-大学.md](spum-great-learning.md) | 格物致知诚意正心修身齐家治国平天下 | 格物=逐帧σ裸采样 → 修身→平天下=四级嵌套子图收敛 | ✅ M2 |
-| [spum-孟子.md](spum-mencius.md) | 性善论=S→C_H、四端=四种拓扑原始驱动、浩然之气=∇σ自持流 | RU-018~025 | ✅ M6 |
+| File | Central claim | Reduction path | Status |
+|------|---------------|----------------|--------|
+| [spum-analects.md](spum-analects.md) | benevolence = the optimal interval of edge connectivity; rites = the protocol that maintains S ∈ H | benevolence = deg(v) ∈ [d_min, d_max] → rites = constraining V⁺/V⁻ → reciprocity = σ coupling symmetry | ✅ M1 |
+| [spum-doctrine-of-the-mean.md](spum-doctrine-of-the-mean.md) | centrality = S at the centre of H; harmony = the global σ optimum | centrality = C_H → harmony = network-wide S ∈ H → sincerity = inter-frame continuity | ✅ M1 |
+| [spum-great-learning.md](spum-great-learning.md) | investigate things, extend knowledge, make the intent sincere, rectify the heart, cultivate the self, order the family, govern the state, pacify the world | investigating things = naked per-frame σ sampling → self to world = four-level nested subgraph convergence | ✅ M2 |
+| [spum-mencius.md](spum-mencius.md) | human nature is good = S → C_H; four sprouts = four primitive topological drives; flood-like qi = a self-sustaining ∇σ flow | RU-018~025 | ✅ M6 |
 
-### 现代（1/1，应用示例）
+### Modern (1/1, application example)
 
-| 文件 | 核心命题 | 归约路径 | 状态 |
-|------|---------|---------|------|
-| [spum-秘密.md](spum-the-secret.md) | 吸引力法则=∇σ定向耦合、同频共振=σ振荡主频匹配、感恩=S∈C_H最优广播 | 吸引=σ同构→∇σ→0 → 共振=ω匹配→V⁺同步 → 感恩=S∈C_H纯信号 | ⚠️ 现代应用示例（[结构映射]，非传统经典，不主张 M2 闭合） |
+| File | Central claim | Reduction path | Status |
+|------|---------------|----------------|--------|
+| [spum-the-secret.md](spum-the-secret.md) | law of attraction = directed ∇σ coupling; same-frequency resonance = matching of the dominant σ oscillation; gratitude = the optimal S ∈ C_H broadcast | attraction = σ isomorphism → ∇σ → 0 → resonance = ω match → V⁺ sync → gratitude = pure signal at S ∈ C_H | ⚠️ modern application example ([structural mapping]); not a traditional classic, no claim of M2 closure |
 
-### 分类哲学（东方 6 + 西方 14）
+### Classification layer (Eastern 6 + Western 14)
 
-| 文件 | 核心命题 | 范围 |
-|------|---------|------|
-| [spum-东方哲学.md](spum-eastern-philosophy.md) | **华夏思想核心 = 关系本位**（§〇 唯一定位）；道/儒/佛/名辩/气论/理学六分类 | EPH-001~006 |
-| [spum-西方哲学.md](spum-western-philosophy.md) | 实体本位 vs 关系本位谱系；每节点标 [反转]/[先声]/[同构]/[结构映射] | PHIL-001~014 |
-
----
-
-## 里程碑进度
-
-| 里程碑 | 描述 | 节点数 | 状态 |
-|--------|------|--------|------|
-| **M0** | 底层底板 | 16 | ✅ |
-| **M1** | 核心经典全部归约 | 39 | ✅ |
-| **M2** | 辅助经典归约 | 52 | ✅ |
-| **M3** | 现代解读归约 | 56 | ✅ |
-| **M4** | 跨域连接闭合 | 57 | ✅ |
-| **M5** | 归约计划终审 | 57 | ✅ |
-| **M6** | 东西方分类扩展（+坛经/华严/法华/孟子；+PHIL/EPH 分类层） | 80（四区）+ 20（分类层） | ✅ 2026-11-11 复核 |
+| File | Central claim | Range |
+|------|---------------|-------|
+| [spum-eastern-philosophy.md](spum-eastern-philosophy.md) | **the core of Chinese thought = relation-primacy** (§0, authoritative); six families: Daoist / Confucian / Buddhist / names-and-disputation / qi theory / Neo-Confucian | EPH-001~006 |
+| [spum-western-philosophy.md](spum-western-philosophy.md) | entity-primacy vs relation-primacy genealogy; each node tagged [reversal] / [precursor] / [isomorphic] / [structural mapping] | PHIL-001~014 |
 
 ---
 
-## 引用规范
+## Milestones
 
-所有儒释道经典 SPUM 释义必须：
+| Milestone | Description | Nodes | Status |
+|-----------|-------------|-------|--------|
+| **M0** | base substrate | 16 | ✅ |
+| **M1** | all core classics reduced | 39 | ✅ |
+| **M2** | auxiliary classics reduced | 52 | ✅ |
+| **M3** | modern interpretations reduced | 56 | ✅ |
+| **M4** | cross-region connections closed | 57 | ✅ |
+| **M5** | roadmap final review | 57 | ✅ |
+| **M6** | East–West classification expanded (+Platform/Avatamsaka/Lotus/Mencius; +PHIL/EPH classification layer) | 80 (four regions) + 20 (classification layer) | ✅ reviewed 2026-11-11 |
 
-1. **原文标注**：引用经典原文作为归约起点
-2. **归约路径完整**：从传统概念 → SPUM 中间层 → R1-R9 根节点的完整链条
-3. **[L0] 还原表**：每篇末尾必须有传统概念 ↔ 图论/拓扑对应的对照表
-4. **不做辩护律师**：经典中与 SPUM 不可调和的部分明确指出，不强行调和
-5. **区分直觉与推导**：标注哪些是古人的直觉准确命中（如"邻虚尘"≈κ粒子），哪些是 SPUM 的严格推导
+---
+
+## Citation discipline
+
+Every SPUM reading of a classic must:
+
+1. **quote the original** as the starting point of the reduction;
+2. give the **complete reduction path** — traditional concept → SPUM intermediate layer → R1–R9 root node;
+3. end with a **[L0] correspondence table** mapping traditional concepts to graph/topological terms;
+4. **not act as defence counsel** — where a classic cannot be reconciled with SPUM, say so plainly;
+5. **separate intuition from derivation** — mark which items are the ancients' intuition landing exactly (e.g. "neighbouring dust" ≈ κ particle) and which are strict SPUM derivations.

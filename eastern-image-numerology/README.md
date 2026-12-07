@@ -1,162 +1,151 @@
-# SPUM 东方象数 · 公理源头层
+# SPUM Eastern Image-Numerology · the axiom-source layer
 
-> **模块使命 v2｜2026-10-22 更名定调**
+> **Module mission v2 | renamed and restated 2026-10-22**
 >
-> 本模块对**传统象数符号体系做形式化归约**：剥离吉凶占断语义，提取五元制衡、旺相休囚等**关系公理**，转化为 SPUM 质点拓扑扰动演算规则，用于 **MCP 信道、Agent 边界的建模推演**。
+> This module performs a **formal reduction of the traditional image-numerology symbol systems**: the divinatory and auspicious/inauspicious semantics are stripped away, the *relational axioms* — the five-element balance of checks, the flourishing/resting states, and so on — are extracted, and they are converted into perturbation-calculus rules over SPUM's point-particle topology, for use in **modelling and reasoning about MCP channels and agent boundaries**.
 >
-> 提取传统象数体系中的相互作用规则，**剔除占卜、吉凶预判内容**，将五元流转制衡关系向量化、图论化，输出标准化拓扑约束，支撑 SPUM 体系下节点信道、智能调用流的仿真与治理。
+> The rules of interaction are extracted from the traditional systems with **divination and fortune-telling removed**; the cycling and checking relations of the five elements are vectorized and turned into graph form, producing standardized topological constraints that support simulation and governance of node channels and agent call flows inside SPUM.
 >
-> **边界声明**：本目录不产出任何占断结论——卦爻/干支/星宫仅作为关系公理的历史载体，输出物只有拓扑约束与演算规则。
+> **Boundary statement**: nothing in this directory yields a divinatory conclusion. Hexagrams, stems and branches, and star palaces serve only as the historical carriers of relational axioms; the only outputs are topological constraints and calculus rules.
 
 ---
 
-## 本目录保留的文件（唯一权威）
+## Files kept in this directory (the sole authority)
 
-| 文件 | 定位 | 为什么留在母体 |
-|------|------|---------------|
-| `spum-five-phase-completeness.md` | 五形形式化定义 + 公理还原路径 | **公理源头**——五形从 ⟨P, ε⟩ 公理自发生成的完备性证明 |
-| `spum-wuxing-dayi.md` | 五行文献奠基归约（WDY-001~007） | **T1 权威入口**——释名「行」训诂=流转范式文献本源、论四时休王=WS-001 定义历史源、论数=洛书数源（2026-10-19 纳入） |
-| `spum-sanming-tonghui.md` | 命理分部经典归约（SMTH-001~006） | **历史锚定**——十神同构定理 SMTH-003（已入 T11 验证）、十二长生宫=R1 墓定义库、大运 σ 嵌套（2026-10-19 纳入） |
-| `spum-twelve-life-stages.md` | 十二长生宫深化归约（SMTH-007~010） | **周期粒度状态机**——三合环定理（三合局=建-盛-藏三帧压缩）、汇池冲开定理（冲墓者必为库、实库/虚库）、双分类正交定理（墓位投影遍历五态=R1 墓≠死完备性证明）、待时窗口协议（帧距 12−p）（2026-10-19 纳入） |
-| `spum-five-qi-states.md` | 五态边可达性归约（WS-001~008，含三类拓扑病分类） | **公理源头**——旺相休囚死 = 生环月距五分类 + 状态机 + 拓扑病诊断，权威归约版（2026-10-19 纳入并二修） |
-| `spum-qiongtong-baojian.md` | 调候用神归约（QTB-001~012） | **命理·调候**——调候总纲→五维四时截面因子→用神抽样→结构断语族（Phase O · 2026-10-20 纳入） |
-| `spum-ditiansui.md` | 命理元规则归约（DTS-001~014） | **命理·元规则**——通神论元规则→何知章寿夭→六亲/疾病选章（Phase P · 2026-10-20 纳入） |
-| `spum-seventy-two-pentads.md` | 节气-五态当令归约（YLH-001~172） | **时空截面**——24 节×72 候→五态当令截面→候应事件词表（Phase Q · 2026-10-20 纳入） |
-| `human/spum-four-sages-heart-source.md` | 一气周流归约（SSX-001~020） | **中医·枢轴**——一气周流→中气枢轴→四象相位→轮轴-轮枝-叶花果模型（Phase M · 2026-10-20 纳入） |
-| `human/pulse-diagnosis/spum-pulse-spirit-chapter.md` | 脉诊五读数轴归约（MSZ-001~025） | **诊法层·轴级**——脉义→位/率/形/势/节五读数轴→胃气/真脏→从舍辨（Phase N · 2026-10-20 纳入） |
-| `human/pulse-diagnosis/spum-maijing.md` | 脉经二十四脉归约（MJ-001~024） | **诊法层·模板级母源**——二十四脉=水形主干链帧序列观测的 24 种边界时序波形模板，五读数向量完备表 + 六部×脏腑-S 投影矩阵；与脉神章构成"轴×模板"两级体系；扩容候选 MJ-025~037 待批（Phase R · 第 22 步 · M19 ✅ · 2026-10-20 纳入） |
-| `human/spum-zhubing-yuanhou-lun.md` | 症候层母源归约（ZB-001~070，70 门实点） | **症候层母源**——候 [L0]=局域子图单帧截面拓扑偏移读数组，205 候 S 向量约束抽样；伤寒门↔TCM-009 部分同构、时气温病↔TCM-024 全同构；症状矩阵回填 ✅52（Phase S · 第 23 步 · M20 ✅ · 2026-10-20 纳入） |
-| `human/medicine/spum-human-body-medicine.md` | G_body 定调包（五形映射/构型门控/炁调制与衰老） | **人体医学定调**——2026-10-20 三轮定调 + 落地证据链回填（qingnang 课题树 T8 跨仓接口）；`human/medicine/` 共 5 件（自 `东方象数/medicine/` 迁入） |
-| `skill.md` | 五形子网研究范式 Skill | **加载协议**——AI 如何正确加载五形模块 |
-| `inclusion-plan.md` | 经典纳入路线图 | **迁移历史**——Phase A–Q 21 步（M1–M18 ✅）；§三/§七 已回填 Phase R（第 22 步 ✅）与 Phase S（第 23 步 ✅） |
-| `inclusion-plan-extended.md` | 扩展归约计划（Phase R–Y + Z 待批） | **第二批路线图**——Phase R 脉经/S 诸病源候论 ✅，T–Y 已规划（金元三家/千金方/外台秘要/标幽赋/傅青主女科/医林改错），Phase Z 增智篇待批 |
-| `verify_fire_witness.py` | 火形见证者验证脚本 | **母体自证**——验证 ∇σ 梯度的拓扑强制存在 |
-| `verify_wuxing_completeness.py` | 五形完备性验证脚本 | **母体自证**——验证五形从公理推导的完备性 |
-| `verify_wangxiang_xiuqiusi.py` | 旺相休囚死验证脚本 | **母体自证**——克环引理/核心定理/状态机/拓扑病治法/十神同构 18 断言全绿（2026-10-19） |
-| `edgeflow_model.py` | 边流向量图模型（R 系列收敛参考实现） | **母体自证**——R2 节点炁只读导出 + 对边干预 + R1 墓汇池 + R5 待时切换，selftest 九项全绿（2026-10-19） |
-| `verify_sanmingtonghui.py` | 三命通会归约验证脚本 | **母体自证**——十二长生藏干判据/阳顺阴逆方向标签/合冲刑害（害≡冲∘合）/σ 嵌套非交换，4 测试 13 断言全绿（2026-10-19） |
-| `verify_shiergong.py` | 十二长生宫深化验证脚本 | **母体自证**——三合环定理/汇池冲开定理/藏干结构/双分类正交/待时窗口，5 测试 19 断言全绿；基底表 import 自 verify_sanmingtonghui.py（唯一权威源）（2026-10-19） |
+| File | Position | Why it stays |
+|------|----------|--------------|
+| `spum-five-phase-completeness.md` | formal definition of the five phases + the axiom-reduction path | **axiom source** — proof that the five phases follow necessarily from the ⟨P, ε⟩ axioms |
+| `spum-wuxing-dayi.md` | foundational reduction of the Five Phases literature (WDY-001~007) | **the T1 authoritative entry** — the philology of 行 as a circulation paradigm, the four-season flourishing/resting doctrine as the historical source of WS-001, the numerology section as the source of Luoshu numbers (added 2026-10-19) |
+| `spum-sanming-tonghui.md` | reduction of the Mingli classic (SMTH-001~006) | **historical anchoring** — the ten-god isomorphism theorem SMTH-003 (now in T11 verification), the twelve life-stage palaces as the R1 tomb definition base, the σ nesting of major periods (added 2026-10-19) |
+| `spum-twelve-life-stages.md` | deeper reduction of the twelve life stages (SMTH-007~010) | **period-granularity state machine** — the triple-harmony ring theorem, the pool-flushing theorem (real vs empty storehouses), the two-classification orthogonality theorem, the waiting-window protocol (frame distance 12−p) (added 2026-10-19) |
+| `spum-five-qi-states.md` | reduction of five-state edge reachability (WS-001~008, including three classes of topological pathology) | **axiom source** — flourishing/resting/imprisoned/dead states as a five-way classification of generative-ring month distance + state machine + topological diagnosis; the authoritative version (added and twice revised 2026-10-19) |
+| `spum-qiongtong-baojian.md` | reduction of seasonal-balance useful-god doctrine (QTB-001~012) | **Mingli · seasonal balance** — general doctrine → five-dimensional four-season section factors → useful-god sampling → structural verdict families (Phase O, 2026-10-20) |
+| `spum-ditiansui.md` | reduction of Mingli meta-rules (DTS-001~014) | **Mingli · meta-rules** — meta-rules of the penetrating-spirit doctrine → longevity chapters → six-relations and illness chapters (Phase P, 2026-10-20) |
+| `spum-seventy-two-pentads.md` | reduction of solar terms and five-state dominance (YLH-001~172) | **space–time cross-section** — 24 terms × 72 pentads → five-state dominance sections → a pentad-event word list (Phase Q, 2026-10-20) |
+| `human/spum-four-sages-heart-source.md` | reduction of the single-qi circulation (SSX-001~020) | **Chinese medicine · pivot** — single-qi circulation → central-qi pivot → four-image phases → the wheel-axle / wheel-branch / leaf-fruit model (Phase M, 2026-10-20) |
+| `human/pulse-diagnosis/spum-pulse-spirit-chapter.md` | reduction of the five pulse reading axes (MSZ-001~025) | **diagnostic layer · axis level** — pulse meaning → position/rate/shape/force/rhythm axes → stomach-qi and true-organ pulses → the follow-or-discard discrimination (Phase N, 2026-10-20) |
+| `human/pulse-diagnosis/spum-maijing.md` | reduction of the twenty-four pulses of the Pulse Classic (MJ-001~024) | **diagnostic layer · template-level master source** — the twenty-four pulses as 24 boundary time-series waveform templates observed along the water-phase trunk chain; complete five-axis vector table + six-position × organ-S projection matrix; together with the pulse-spirit chapter it forms an "axis × template" two-tier system; expansion candidates MJ-025~037 pending approval (Phase R, step 22, M19 ✅, 2026-10-20) |
+| `human/spum-zhubing-yuanhou-lun.md` | reduction of the symptomatology master source (ZB-001~070, 70 sections) | **symptomatology master source** — a syndrome [L0] is the single-frame topological offset reading set of a local subgraph; 205 syndromes sampled against S-vector constraints; the cold-damage section partially isomorphic to TCM-009, seasonal warm-disease fully isomorphic to TCM-024; symptom matrix back-filled ✅52 (Phase S, step 23, M20 ✅, 2026-10-20) |
+| `human/medicine/spum-human-body-medicine.md` | the G_body framing set (five-phase mapping / configuration gating / qi modulation and ageing) | **human-body medicine framing** — three rounds of framing (2026-10-20) plus the back-filled evidence chain (the Qingnang project tree's T8 cross-repo interface); `human/medicine/` holds five pieces |
+| `skill.md` | five-phase subnetwork research-paradigm skill (source repository only) | **loading protocol** — how an AI should load the five-phase module |
+| `inclusion-plan.md` | classic-inclusion roadmap | **migration history** — Phases A–Q, 21 steps (M1–M18 ✅); §3 and §7 back-filled with Phase R (step 22 ✅) and Phase S (step 23 ✅) |
+| `inclusion-plan-extended.md` | extended reduction plan (Phases R–Y + Z pending) | **second batch roadmap** — Phase R (Pulse Classic / symptomatology) ✅, T–Y planned (the Jin–Yuan three masters, the Thousand Ducat Formulas, Arcane Essentials, the Biaoyou Fu, Fu Qingzhu's gynaecology, Corrections on Medical Circles), Phase Z pending |
+| `verify_fire_witness.py` | fire-phase witness verification | **self-verification** — confirms the topologically forced existence of the ∇σ gradient |
+| `verify_wuxing_completeness.py` | five-phase completeness verification | **self-verification** — confirms the derivation of the five phases from the axioms |
 
-## 已迁出的应用层（请访问 qingnang/东方象数/）
+The remaining self-verification scripts (the flourishing/resting state machine, the edge-flow vector model, the Sanming Tonghui and twelve-palace verifiers) are kept in the source repository only.
 
-> ⚠️ **2026-10-20 状态同步**：上表为陈旧注记——`human/`、`earth/`、`heaven/` 实际仍保留在本目录（与根 `README.md`「仓库结构」节一致）；原 `东方象数/medicine/` 5 件已迁入 `human/medicine/`。
+## How to load
 
-| 原子目录 | 内容 | 新位置 |
-|---------|------|--------|
-| `human/` | 18 部中医经典 + 病历/ + 脉诊/ + 面相/ | `qingnang/东方象数/human/` |
-| `earth/` | 10 部风水经典 + 青囊/ | `qingnang/东方象数/earth/` |
-| `heaven/` | 7 部天元经典 + 梅花易数/ + 围棋/ | `qingnang/东方象数/heaven/` |
-
-## 如何加载
-
-- **AI 加载五形公理层** → 读本目录的 `spum-five-phase-completeness.md` + `skill.md`
-- **AI 加载五形应用层** → 读 `qingnang/东方象数/` 对应子目录的文档
-- **五形词汇规范** → 读 `.trae/rules/spum-vocabulary.md` 演化引擎节
-- **五形公理还原** → 读 `.trae/rules/spum-core.md` 第六节
+- **The five-phase axiom layer** → read `spum-five-phase-completeness.md` + `skill.md` in this directory.
+- **The five-phase application layer** → read the corresponding documents under `human/`, `earth/`, `heaven/`.
+- **The five-phase vocabulary standard** → read the evolution-engine section of the vocabulary rules (source repository only).
+- **The five-phase axiom reduction** → read §6 of the core rules (source repository only).
 
 ---
 
-## 五形公理速查（保留作为母体锚点）
+## The five phases at a glance (kept here as the parent anchor)
 
-| 形 | 拓扑相位 | 核心图论指标 | 公理来源 |
-|----|---------|-------------|---------|
-| **水** | 链式传输 | L, E_glob, 边介数分布 | V⁺ 创生阶段 |
-| **木** | 环路骨架 | μ, C_Δ, λ₂ | 拓扑守恒 Σ(6−deg)=12 |
-| **土** | 分散储备 | 低度节点占比, F | 悬挂边删除 + 不完美定理 |
-| **金** | 拆解 (V⁻传导) | 桥边数, 割集, 传导频率 f_gold | 判断→删除第五步 |
-| **火** | 密度梯度 | ⟨∇k⟩, Φ | σ = |P|/|ε| 梯度 |
+| Phase | Topological phase | Core graph metrics | Axiom source |
+|-------|-------------------|--------------------|--------------|
+| **Water** | chain transport | L, E_glob, edge-betweenness distribution | the V⁺ creation stage |
+| **Wood** | ring skeleton | μ, C_Δ, λ₂ | topological conservation Σ(6−deg)=12 |
+| **Earth** | dispersed reserve | share of low-degree nodes, F | dangling-edge deletion + the imperfection theorem |
+| **Metal** | disassembly (V⁻ conduction) | bridge count, cut sets, conduction frequency f_gold | step five: judge → delete |
+| **Fire** | density gradient | ⟨∇k⟩, Φ | the gradient of σ = \|P\|/\|ε\| |
 
-**两个操作方向（替代固定生克链）**：
-```
-组装方向：土 + 水(载具) + 火(驱动) → 木
-拆解方向：木 + 金(信号/V⁻) → 土
-```
-
-## 水火耦合与生气判据（v2.0，2026-10-24）
-
-> 本节是"两个操作方向"的动力学补充：它回答两个方向为什么能自持、在哪里断。完整定义以 `.trae/rules/spum-wuxing.md` (source repository only) 为准。
-
-### 1. 符号
-
-ρ = |ε|/|P| = 1/σ 为连接密度（越密越大）。火 = \|∇ρ\|；S_火 记幅度，不记符号。涉及流向时必须说明用的是 +∇ρ 还是 −∇ρ。
-
-### 2. 水火 = 依赖 + 抵消
+**Two operation directions (replacing a fixed generating–checking chain)**
 
 ```
-J > 0   ⇔   G > 0 且 A(μ) > 0
-G 下一帧 =  max(0, G + 再生(Δμ, R) − 耗散(J, G))
+assembly:    earth + water(carrier) + fire(drive) → wood
+disassembly: wood + metal(signal/V⁻)               → earth
 ```
 
-- **依赖**：没有梯度，路径仍在（水形潜态），但没有定向重接（水形显态）。火给水赋向，不制造水。
-- **抵消**：同一个 J 沿火面给定的方向重接，把两端的 ρ 差抹平（方向见 §5）。水就是梯度的耗散过程本身。
+## Water–fire coupling and the living-qi criterion (v2.0, 2026-10-24)
 
-所以"水克火"不是两个实体打架，是水在消耗自己的前提。
+> This section adds the dynamics to the "two operation directions": it explains why the two directions are self-sustaining and where they break. The full definition lives in the five-phase rules (source repository only).
 
-### 3. 水与土是同一批低度节点的两种状态
+### 1. Symbols
 
-- 无定向重接前沿 → 土（储备）
-- 有定向重接前沿 → 水（输送）
-- 闭合环骨架、deg≥3 → 木
+ρ = |ε|/|P| = 1/σ is the connection density (higher = denser). Fire = \|∇ρ\|; S_fire records magnitude, never sign. Whenever a flow direction is involved, state whether +∇ρ or −∇ρ is meant.
 
-"静止液体不是水是土"成立；"流沙是水不是土"应读作"沙粒是土，流动是水"。同一堆 H₂O 可以读作木（冰）、土（静止液体）、水（流动液体）；水汽是分散低度节点（土相），高 σ 不等于火，火是梯度。
-
-### 4. 完整环
+### 2. Water and fire = dependence + cancellation
 
 ```
-火(∇ρ) → 水(载土) → 木(μ↑) → 火(新∇ρ)
-              ↑                    │
-              └──── 土(R) 是燃料 ───┘
+J > 0   ⇔   G > 0 and A(μ) > 0
+G next frame = max(0, G + regeneration(Δμ, R) − dissipation(J, G))
 ```
 
-水→木→火只是中段；没有火→水的赋向，它是直线耗散；没有土，中段没有货。
+- **Dependence**: without a gradient the path still exists (water in latent state) but there is no directed reconnection (water in manifest state). Fire gives water a direction; it does not manufacture water.
+- **Cancellation**: the same J reconnects along the direction set by the fire face and flattens the ρ difference at both ends (direction per §5). Water *is* the dissipation process of the gradient.
 
-### 5. 火的两面
+So "water checks fire" is not two entities fighting: water is consuming its own precondition.
 
-| 面 | 事件 | 本地 ρ | 结构读法 |
-|---|---|---|---|
-| **增密面** | 化合 / V⁺ | ρ↑ | 汇聚、组装 |
-| **疏密面** | 湮灭 / V⁻ | ρ↓ | 塌陷、拆解、引力 |
+### 3. Water and earth are two states of the same low-degree nodes
 
-两面是同一个守恒转移的两个端点。增密面水沿 +∇ρ；疏密面水沿 −∇ρ。火不是某地的属性，是两地之间的差。
+- No directed reconnection frontier → earth (reserve)
+- Directed reconnection frontier → water (transport)
+- Closed-ring skeleton, deg ≥ 3 → wood
 
-### 6. 三个断点
+"Still liquid is not water but earth" holds; "quicksand is water, not earth" should be read as "the grains are earth, the flowing is water". One pile of H₂O can be read as wood (ice), earth (still liquid) or water (flowing liquid); vapour is dispersed low-degree nodes (earth phase). High σ is not fire — fire is a gradient.
 
-| 断点 | 条件 | 后果 |
-|---|---|---|
-| **土亏** | R < R_c | 增密再生→0，水只剩耗散 → 火灭 |
-| **木僵** | μ > μ_c，A→0 | 水路阻断，组装停 |
-| **金亢** | K > K_c | 土碎片化，路径断 |
-
-土亏是货没了，木僵是路被吃了。金不足→木僵持续；金亢→碎散。金有健康带。
-
-### 7. 生气判据
+### 4. The full ring
 
 ```
-生气 ⇔ (增密火>0 或 疏密火>0)
-       ∧ J>0
-       ∧ R>R_c
-       ∧ μ∈(μ_min, μ_max)
-       ∧ K∈(K_min, K_max)
+fire(∇ρ) → water(carries earth) → wood(μ↑) → fire(new ∇ρ)
+                ↑                              │
+                └──── earth(R) is the fuel ────┘
 ```
 
-五个条件对应五形，缺一即断。阈值待标定，不是普适常数。生气不是物质，是环的持续通量；"逆化"是换面（组装↔拆解），不是熄火。
+Water→wood→fire is only the middle segment: without fire→water direction-setting it is straight dissipation, and without earth the middle segment has no cargo.
 
-### 8. 文档适用边界
+### 5. The two faces of fire
 
-- 本目录的理论文档（README / skill / 经典重读）以本节与 `spum-wuxing.md` 为准。
-- `human/病历/` 中的传统"生克"表述是临床速记，不是规范定义；引用时须按本节翻译。
-- 64 卦逐卦文档中的"体用生克"沿用 `heaven/plum-blossom-divination/SPUM-plum-blossom-divination.md` §五 的映射，不单独改写。
+| Face | Event | Local ρ | Structural reading |
+|------|-------|---------|--------------------|
+| **densifying** | combination / V⁺ | ρ↑ | convergence, assembly |
+| **rarefying** | annihilation / V⁻ | ρ↓ | collapse, disassembly, gravity |
 
-## 五行尖峰、凹谷与颜色投影（v2.1，2026-10-24）
+The two faces are the two ends of one conserved transfer. On the densifying face water flows along +∇ρ; on the rarefying face along −∇ρ. Fire is not a property of a place — it is the difference between two places.
 
-> 五形不是"均衡五格"；同一物在不同视角下会显出尖峰或凹谷。颜色是这一投影在人类色觉空间中的方向，不是五行的标签。
+### 6. Three break points
 
-- **尖峰/凹谷**：S∈R⁵，视角 w，投影 `P_w(S)=w·S` 的局部极大/极小。换视角，峰谷改变。
-- **复合体**：风、水、桌子、树木都是五形复合体；均衡是特例。
-- **颜色=方向**：纯色=轴方向；复合色=轴间方向。绿=水+木显、金隐；黑=木僵（默认）或水藏（少数）。
-- **颜色=关系**：颜色=`R(O,M,V)`（对象—介质—观察者）。蓝天是大气 σ 梯度筛分后的蓝色残余，不是天空的属性。
-- **绿/黑判据**：绿=木μ在健康带且金K在健康带（环在跑）；黑（结构型）=木僵μ>μ_c且金缺（环锁死）；黑（色素型）=水藏（潜藏）。
-- **经络映射**：经络=水形主干路径；腧穴=投影 `P_w(S)` 的极值采样；五腧=五个投影极值；详见 [针灸甲乙经](human/spum-zhenjiu-jiayi-jing.md) §三-附。
-- **完整推导**：[颜色材质五形映射](human/color-material-five-phase-mapping.md) §一-附；光学底座见 [反射](../physics/optics/reflection.md)。
+| Break | Condition | Consequence |
+|-------|-----------|-------------|
+| **earth deficit** | R < R_c | densifying regeneration → 0, water left with dissipation only → fire dies |
+| **wood rigidity** | μ > μ_c, A → 0 | the water route is blocked, assembly stops |
+| **metal excess** | K > K_c | earth fragments, paths break |
 
-详见 `.trae/rules/spum-vocabulary.md` §演化引擎五形。
+Earth deficit means the cargo is gone; wood rigidity means the road is eaten. Insufficient metal prolongs wood rigidity; metal excess shatters. Metal has a healthy band.
+
+### 7. The living-qi criterion
+
+```
+living qi ⇔ (densifying fire > 0 or rarefying fire > 0)
+          ∧ J > 0
+          ∧ R > R_c
+          ∧ μ ∈ (μ_min, μ_max)
+          ∧ K ∈ (K_min, K_max)
+```
+
+Five conditions for five phases; drop one and the ring breaks. The thresholds are to be calibrated and are not universal constants. Living qi is not a substance but the sustained flux of the ring; "reversal" means switching faces (assembly ↔ disassembly), not extinguishing the fire.
+
+### 8. Scope of this document
+
+- The theoretical documents here (README, skill, classic re-readings) defer to this section and to the five-phase rules.
+- The traditional generating/checking phrasing in the clinical material is shorthand, not a normative definition; translate it per this section when quoting.
+- The per-hexagram "body–use generating/checking" documents follow the mapping in §5 of the plum-blossom divination document and are not rewritten separately.
+
+## Peaks, valleys and colour projection (v2.1, 2026-10-24)
+
+> The five phases are not five balanced boxes; the same object shows peaks or valleys depending on the viewpoint. Colour is the direction of that projection inside human colour space, not a label for a phase.
+
+- **Peak / valley**: S ∈ R⁵, viewpoint w, local maxima/minima of the projection `P_w(S) = w·S`. Change the viewpoint and the peaks move.
+- **Composite**: wind, water, a table, a tree are all five-phase composites; balance is the special case.
+- **Colour = direction**: a pure colour is an axis direction; a composite colour lies between axes. Green = water + wood manifest with metal hidden; black = wood rigidity (default) or water stored (rare).
+- **Colour = relation**: colour = `R(O, M, V)` (object–medium–viewer). A blue sky is the blue residue after atmospheric σ-gradient filtering, not a property of the sky.
+- **Green/black criterion**: green = wood μ inside the healthy band and metal K inside the healthy band (the ring is running); black (structural) = wood rigidity μ > μ_c with metal absent (the ring is locked); black (pigmentary) = water stored (concealed).
+- **Meridian mapping**: meridians = water-phase trunk paths; acupoints = extrema sampling of the projection `P_w(S)`; the five transport points = five projection extrema; see §3-appendix of [spum-zhenjiu-jiayi-jing.md](human/spum-zhenjiu-jiayi-jing.md).
+- **Full derivation**: [color-material-five-phase-mapping.md](human/color-material-five-phase-mapping.md) §1-appendix; the optical substrate is in [reflection](../physics/optics/reflection.md).
+
+See the evolution-engine section of the five-phase vocabulary rules (source repository only) for the full treatment.
