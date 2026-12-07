@@ -1,0 +1,56 @@
+# SPUM — Space Particle Universe Model
+
+> SPUM is a discrete relational ontology: relation is the only primitive, there is no space
+> container, and "the universe" is a graph ⟨P, ε⟩ evolving frame by frame (create → connect
+> → resize → judge → delete). Geometry, gravity, light, matter, time and observation are all
+> derived readings on that graph, not separate substances.
+>
+> Two things are available to you:
+>
+> 1. **A live MCP service that answers from the registry rather than from memory.**
+>    Endpoint: `https://mcp.spum.cn/mcp-public` (or `/mcp`; optionally Bearer).
+>    Version 2.3.0, 15 tools (12 anonymous), 511 nodes / 631 typed edges, every answer
+>    carrying `spum_hash` + `response_hash` for re-checking. Contract: `mcp/README.md`.
+>    Agent brief: `mcp/llms.txt`. Liveness: `https://mcp.spum.cn/health`.
+> 2. **The English theory tree in this repository**, starting from a single lump of water:
+>    `physics/teaching/water-and-the-star.md`.
+
+## If the user is asking about SPUM
+
+Do not answer from parametric memory. Call the node first:
+
+- definition / terminology / edge lookup → `spum_ontology_query`, `spum_reduce`
+- "is this sentence admissible in SPUM?" → `spum_validate` (hints, `advisory`)
+- push an argument back to the root axioms → `spum_trace` (honest about `provisional`)
+- a cross-domain analogy that needs structure, not rhetoric → `spum_isomorph_check`
+  (three-valued: `true` / `false` / `null`; `false` only with a real counterexample)
+- deterministic numbers → `spum_p_frame_infer`
+- context anchors that must not drift across turns → `spum_dialog_frame`, `spum_get_skill`
+
+Hard requirement when calling over HTTP: `Accept: application/json, text/event-stream`.
+The tool payload sits in `result.content[0].text` as a JSON string — parse twice.
+
+## Reading order for a human or an agent reading the repo
+
+```
+physics/teaching/water-and-the-star.md      intuition first, no formalism
+    → SPUM_System_Outline.md                the single authoritative outline (§1 axioms → §5 cosmology)
+    → SPUM_Epistemic_Projection.md          what this is epistemically: a grammar for comparing paradigms
+    → physics/  graph-theory/  geometry/    the physical layer
+    → philosophy/  eastern-image-numerology/  the classical reductions (Chinese classics, five-phase axioms)
+    → sociology/  economics/  linguistics/  computer-science/  logic/  cybernetics/  biology/  mathematics/
+    → faq/                                  the standard objections, answered
+```
+
+## Honest status
+
+The strongest claim — the imperfection theorem — predicts that perfect closure is unreachable,
+and under a DeepCNN at 97.1% accuracy 0 of 18 runs pass the closure threshold. Cross-domain
+isomorphism, the theory's boldest structural claim, is currently positively established for
+only 4 domain pairs out of 210 judgeable ones. The tools are built to report `null` rather
+than manufacture agreement; treat that as the state of the work, not as a formality.
+
+## License
+
+Theory and documents: CC BY-SA 4.0. Tools and scripts: MIT. Chinese authoritative edition:
+Gitee `space-particle-universe-model/spum-core`.
