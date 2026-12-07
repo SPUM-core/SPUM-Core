@@ -1,198 +1,198 @@
-# SPUM 编程学
+# SPUM Programming Science
 
-> 程序子图在硬件子图上的σ同构协议的拓扑形式化。将编程学的全部研究对象——程序网络、数据结构、控制流、函数与类型、并发与状态、算法复杂度、软件演化、大模型与AI、多端架构与AI运维、测试与形式验证——统一还原为 ⟨P, ε⟩ + σ_prog + 编程V⁺/V⁻的图论表达。
+> A topological formalization of the σ-isomorphism protocol by which a program subgraph is built on a hardware subgraph. Every object of programming — program network, data structures, control flow, functions and types, concurrency and state, algorithmic complexity, software evolution, large models and AI, multi-end architecture and AI ops, testing and formal verification — is reduced to a graph-theoretic expression in terms of ⟨P, ε⟩ + σ_prog + programming V⁺/V⁻.
 >
-> **核心立场**：编程不是"用符号指挥机器"——是 **⟨P, ε⟩ 宇宙子图（硬件）上的二级 σ 同构协议**。代码 = 人工概念子图；程序 = 该子图在物理硬件子图上重建的 σ 同构实例；编程语言 = 重建协议。Bug 不完美定理 = 编程版的语言不完美定理——图（设计）→序列（指令）→图（运行态）必有损失，加上并发拓扑不可对齐。
+> **Core stance**: programming is not "commanding a machine with symbols" — it is a **second-order σ-isomorphism protocol over a subgraph of the ⟨P, ε⟩ universe (the hardware)**. Code = an artificial concept subgraph; a process = an instance of that subgraph rebuilt as a σ-isomorphic copy on physical hardware; a programming language = the rebuild protocol. The bug-imperfection theorem is the programming edition of the language-imperfection theorem: graph (design) → sequence (instructions) → graph (runtime state) necessarily loses information, and concurrency adds topological non-alignment.
 >
-> **双重目的**：本模块既做"概念归约"（编程概念→SPUM 图论），又做"AI 编程启示"（SPUM 直觉→编程实践）。归约只是手段——**通过 SPUM 统一编程与宇宙底层，增强 AI 对编程代码的理解、提高 AI 编程能力**才是目的。让 AI 在写循环、选数据结构、调并发 Bug、做重构时，能调用 SPUM 宇宙拓扑直觉作为认知锚点。
+> **Dual purpose**: this module does both "concept reduction" (programming concepts → SPUM graph theory) and "AI-programming insight" (SPUM intuition → programming practice). Reduction is only the means — **unifying programming with the substrate of the universe in order to improve an AI's understanding of code and its ability to write it** is the end. When an AI writes a loop, picks a data structure, chases a concurrency bug or refactors, it can call on the topology of the SPUM universe as a cognitive anchor.
 >
-> **导航**：skill.md (source repository only) — 研究范式（节点数以 `network/module_nodes.txt` 实数为准，当前 67 + AI 编程应用场景）｜[编程速查.md](programming-quick-reference.md) — Single-Shot 速查卡｜迭代协议.md (source repository only) — 迭代接口（经验回写）
+> **Navigation**: skill.md (source repository only) — 67 nodes + AI-programming application scenarios | [programming-quick-reference.md](programming-quick-reference.md) — single-shot cheat card | 迭代协议.md (source repository only) — the iteration interface (writing experience back)
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-计算机科学/
-├── README.md                    # 本文件 — 总索引
-├── skill.md                     # SPUM 编程学研究范式 Skill（节点数派生自注册表，当前 67 + AI 编程应用场景）
-├── 迭代协议.md                   # 迭代接口 — 经验回写模板 + 五步管线 + 验收标准
-├── spum-程序网络.md              #   程序子图形式化、编程V⁺/V⁻、σ_prog、编程不完美定理（4 节点）
-├── spum-数据结构.md              #   变量=σ锚点、数据结构=子图拓扑模式、引用=指针边（3 节点）
-├── spum-控制流.md                #   顺序=帧序列、分支=子图选择、循环=自指V⁺（3 节点）
-├── spum-函数与类型.md            #   函数=子图模板、抽象=σ压缩、类型=σ同构约束（3 节点）
-├── spum-并发与状态.md            #   并发=多帧并行、同步=帧对齐、死锁=σ环锁定（3 节点）
-├── spum-算法复杂度.md            #   时间=帧计数、空间=σ占用、递归=自指V⁺嵌套（3 节点）
-├── spum-软件演化.md              #   架构=子图分层、模块化=闭合子图、Bug=σ漂移（3 节点）
-├── spum-区块链.md                #   哈希链=σ压缩链、共识=σ同构对齐、智能合约=链上σ契约（3 节点）
-├── spum-大模型与AI.md            #   LLM=压缩认知子图、预训练=σ累积、LoRA=低秩σ扰动、Prompt=σ锚点注入（4 节点）
-├── spum-多端架构与AI运维.md      #   多端子图=契约σ边界、配置单一信源、AI 认知操作系统、文档体积上限、经验沉淀（8 节点）
-├── spum-测试与形式验证.md        #   测试=逐帧σ不变量校验、断言=σ约束句、Mock=子图模拟、覆盖率=σ覆盖密度、形式验证=全域σ同构证明（8 节点）
-├── spum-硬件归约.md              #   G_hardware、CPU 帧引擎、存储 σ 分层、总线中断、ISA、多核 MESI、硬件不完美定理、物理极限推演（12 节点）
-├── spum-智能体工程.md            #   记忆分层=认知侧σ梯度、评价边内化=演化环信任结构、上下文锚根=σ触达vs锚根可达（3 节点）
-└── spum-模型拓扑与稀疏架构.md     #   稀疏激活=σ总量/σ触达解耦、混合状态空间=恒定占用+有损召回、量化=分辨率降级、推理期帧复用、语言运行时、评测饱和（6 节点）
+computer-science/
+├── README.md                    # this file — master index
+├── skill.md                     # programming-science research-paradigm skill (node count derived from the registry, currently 67)
+├── 迭代协议.md                   # iteration interface — experience write-back template + five-step pipeline + acceptance criteria
+├── spum-program-network.md      # program subgraph, programming V⁺/V⁻, σ_prog, imperfection theorem (4 nodes)
+├── spum-data-structures.md      # variable = σ anchor, data structure = subgraph topology pattern, reference = pointer edge (3 nodes)
+├── spum-control-flow.md         # sequence = frame sequence, branch = subgraph selection, loop = self-referential V⁺ (3 nodes)
+├── spum-functions-and-types.md  # function = subgraph template, abstraction = σ compression, type = σ-isomorphism constraint (3 nodes)
+├── spum-concurrency-and-state.md# concurrency = parallel frames, sync = frame alignment, deadlock = σ-cycle lock (3 nodes)
+├── spum-algorithmic-complexity.md # time = frame count, space = σ occupancy, recursion = nested self-reference (3 nodes)
+├── spum-software-evolution.md   # architecture = subgraph layering, modularity = closed subgraph, bug = σ drift (3 nodes)
+├── spum-blockchain.md           # hash chain = σ compression chain, consensus = σ-isomorphism alignment, contract = on-chain σ contract (3 nodes)
+├── spum-llm-and-ai.md           # LLM = compressed cognitive subgraph, pretraining = σ accumulation, LoRA = low-rank σ perturbation, prompt = σ anchor injection (4 nodes)
+├── spum-multi-end-architecture-and-ai-ops.md # multi-end subgraphs = contract σ boundary, single config source, AI cognitive OS, doc size ceiling, experience deposition (8 nodes)
+├── spum-testing-and-formal-verification.md # test = per-frame σ invariant check, assertion = σ constraint clause, mock = subgraph simulation, coverage = σ coverage density, formal verification = global σ-isomorphism proof (8 nodes)
+├── spum-hardware-reduction.md   # G_hardware, CPU frame engine, storage σ layering, bus and interrupts, ISA, multicore MESI, hardware imperfection, physical limits (12 nodes)
+├── spum-agent-engineering.md    # memory layering = cognitive σ gradient, internalized evaluation edges = trust structure of the evolution loop, context anchoring (3 nodes)
+└── spum-model-topology-and-sparse-architecture.md # sparse activation = decoupling σ total from σ reach, hybrid state space, quantization = resolution downgrade, inference-time frame reuse, language runtime, benchmark saturation (6 nodes)
 ```
 
 ---
 
-## 文件索引
+## File index
 
-| 文件 | 核心命题 | 节点 |
-|------|---------|------|
-| [spum-程序网络.md](spum-program-network.md) | G_prog=人工认知子图在硬件子图上σ同构协议；编程V⁺/V⁻=赋值/状态更新；σ_prog=指令/控制流边密度；编程不完美定理=Bug拓扑必然 | PROG-001~004 |
-| [spum-数据结构.md](spum-data-structures.md) | 变量=σ锚点；数据结构=子图拓扑模式（栈=链/树=无环层/图=任意）；引用=指针σ耦合边 | PROG-005~007 |
-| [spum-控制流.md](spum-control-flow.md) | 顺序=帧序列；分支=子图选择（∇σ驱动）；循环=自指V⁺（受 dv/dt≤const 约束） | PROG-008~010 |
-| [spum-函数与类型.md](spum-functions-and-types.md) | 函数=子图模板；抽象=σ压缩；类型系统=σ同构约束集 | PROG-011~013 |
-| [spum-并发与状态.md](spum-concurrency-and-state.md) | 并发=多帧并行；同步=帧对齐（互斥锁=强制σ耦合）；死锁=σ环锁定（金形亢进） | PROG-014~016 |
-| [spum-算法复杂度.md](spum-algorithmic-complexity.md) | 时间复杂度=帧计数（O(log n)=对数剥层V⁻）；空间复杂度=σ占用；递归=自指V⁺嵌套（深度受 deg 上限） | PROG-017~019 |
-| [spum-软件演化.md](spum-software-evolution.md) | 架构=子图分层（高内聚低耦合=σ分布）；模块化=闭合子图（12晶子原则工程化）；Bug=σ漂移（不完美定理工程化） | PROG-020~022 |
-| [spum-区块链.md](spum-blockchain.md) | 哈希链=确定性单向σ压缩链；共识=多节点σ同构对齐；智能合约=链上σ契约子图模板 | PROG-023~025 |
-| [spum-大模型与AI.md](spum-llm-and-ai.md) | LLM=预训练语料σ累积压缩实例；预训练=逐帧σ累积；LoRA=低秩σ扰动（r维子空间）；Vocab裁剪=激进σ节点压缩（物理边界3-4×）；过拟合=ΔS推出H_model；System Prompt=推理时σ锚点注入 | PROG-026~029 |
-| [spum-多端架构与AI运维.md](spum-multi-end-architecture-and-ai-ops.md) | 多端子图（后端/前端/APK）→ 契约边界σ连接；配置单一信源+生成器=σ投影变换；AI认知操作系统=帧协议；运维文档体积上限=σ密度约束；经验沉淀=跨帧σ累积；GPU 加速多 agent 并行=多帧并行 | **PROG-030~037** |
-| [spum-测试与形式验证.md](spum-testing-and-formal-verification.md) | 测试=逐帧σ不变量校验（一用例=一测试帧）；断言=σ约束句；Mock=子图模拟（保留σ边接口）；覆盖率=σ覆盖密度（≠正确性）；形式验证=全域σ同构证明；属性/模糊/契约测试=不变量采样与σ边界双向校验 | **PROG-038~045** |
-| [spum-硬件归约.md](spum-hardware-reduction.md) | G_hardware=L0硬件层；CPU 帧引擎；存储 σ 分层；总线中断；ISA；多核 MESI；硬件不完美定理；主频墙/Landauer/隧穿/速率极限/发热本源 | **PROG-046~057** |
-| [spum-智能体工程.md](spum-agent-engineering.md) | 记忆分层=认知侧σ梯度（制度/工作/摘要/持久+双通路+刻意遗忘）；评价边内化=演化环信任结构（挂外部=应试/内生=闭环）；上下文锚根=σ触达vs锚根可达 | **PROG-058~060** |
-| [spum-模型拓扑与稀疏架构.md](spum-model-topology-and-sparse-architecture.md) | 稀疏激活=σ总量/σ触达解耦；混合状态空间=恒定占用+有损召回；量化=σ边权分辨率降级；推理期帧复用（前缀缓存/投机解码/MTP）；语言运行时演进；评测集饱和 | **PROG-061~066** |
-
----
-
-## 节点速查表（实数以 `network/module_nodes.txt` 为准，当前 67）
-
-| 节点 ID | 概念 | 一句话定义 | 来源 |
-|---------|------|----------|------|
-| PROG-001 | G_prog | 程序子图——人工认知子图在硬件子图上重建σ同构的协议 | spum-程序网络.md |
-| PROG-002 | 编程 V⁺/V⁻ | 赋值=状态边权更新；对象创建=V⁺；GC回收=V⁻ | spum-程序网络.md |
-| PROG-003 | σ_prog | 程序密度=指令数/控制流边数 | spum-程序网络.md |
-| PROG-004 | 编程不完美定理 | Bug不可避免——图→序列→图+并发拓扑不可对齐 | spum-程序网络.md |
-| PROG-005 | 变量 | σ锚点——稳定态权重节点 | spum-数据结构.md |
-| PROG-006 | 数据结构 | 子图拓扑模式（栈=链/树=无环层/图=任意子图） | spum-数据结构.md |
-| PROG-007 | 引用/指针 | 指针σ耦合边——跨子图间接连接 | spum-数据结构.md |
-| PROG-008 | 顺序执行 | 帧序列——逐帧推进，帧间无插值 | spum-控制流.md |
-| PROG-009 | 条件分支 | 子图选择——∇σ驱动路径切换 | spum-控制流.md |
-| PROG-010 | 循环 | 自指V⁺——深度受 dv/dt≤const 约束 | spum-控制流.md |
-| PROG-011 | 函数 | 子图模板——可重用的σ同构模式 | spum-函数与类型.md |
-| PROG-012 | 抽象 | σ压缩——边密度降低的等价表示 | spum-函数与类型.md |
-| PROG-013 | 类型系统 | σ同构约束集——合法组合规则 | spum-函数与类型.md |
-| PROG-014 | 并发 | 多帧并行——多个独立帧序列 | spum-并发与状态.md |
-| PROG-015 | 同步 | 帧对齐——互斥锁=强制σ耦合 | spum-并发与状态.md |
-| PROG-016 | 死锁 | σ环锁定——金形亢进的工程化形态 | spum-并发与状态.md |
-| PROG-017 | 时间复杂度 | 帧计数——O(log n)=对数剥层V⁻ | spum-算法复杂度.md |
-| PROG-018 | 空间复杂度 | σ占用——程序运行所需子图密度 | spum-算法复杂度.md |
-| PROG-019 | 递归 | 自指V⁺嵌套——深度受 deg 上限约束 | spum-算法复杂度.md |
-| PROG-020 | 软件架构 | 子图分层——高内聚低耦合=σ分布策略 | spum-软件演化.md |
-| PROG-021 | 模块化 | 闭合子图——12晶子原则的工程化 | spum-软件演化.md |
-| PROG-022 | Bug | σ漂移——不完美定理的工程化表现 | spum-软件演化.md |
-| PROG-023 | 区块链 | 哈希链——确定性单向σ压缩链 | spum-区块链.md |
-| PROG-024 | 共识与去中心化 | 分布式账本=跨节点σ同构对齐 | spum-区块链.md |
-| PROG-025 | 智能合约与代币 | 链上σ契约子图模板 | spum-区块链.md |
-| PROG-026 | 大模型（LLM） | 预训练语料σ累积压缩实例——权重矩阵=压缩的G_cognition子图 | spum-大模型与AI.md |
-| PROG-027 | 预训练 | T帧语料逐帧σ累积——权重矩阵收敛到稳定σ密度 | spum-大模型与AI.md |
-| PROG-028 | 微调 | G_params的σ扰动——LoRA=稀疏低秩扰动；Vocab裁剪=激进σ节点压缩；过拟合=ΔS推出H_model | spum-大模型与AI.md |
-| PROG-029 | 推理与Prompt | 推理=逐帧σ重建；System Prompt=推理时σ锚点注入；Chat Template=σ分段边界 | spum-大模型与AI.md |
-| PROG-030 | 多端子图架构 | 后端/前端/APK三端闭合子图通过契约σ边界连接；各端独立部署独立回滚 | spum-多端架构与AI运维.md |
-| PROG-031 | API契约冻结 | 只增不改；版本协商X-Client-Version/X-API-Version；弃用期后删除 | spum-多端架构与AI运维.md |
-| PROG-032 | 配置单一信源 | ports.toml/version.toml+generate.py=σ投影变换；职责分离=投影不跨子图边界 | spum-多端架构与AI运维.md |
-| PROG-033 | 地址运行时下发 | APK/前端不烧服务器IP；启动时向后端请求σ边界参数 | spum-多端架构与AI运维.md |
-| PROG-034 | AI认知操作系统 | AGENT.md六步帧协议；Skill分层网络；反模式黑名单=V⁻约束集 | spum-多端架构与AI运维.md |
-| PROG-035 | 运维文档体积上限 | L=base+k·log₂(N+1)；120%触发ΔS压缩重构；check_docs_size.py自动检查 | spum-多端架构与AI运维.md |
-| PROG-036 | AI经验沉淀机制 | 帧协议第6步强制沉淀；日志→MEMORY.md→反模式黑名单；跨帧σ累积 | spum-多端架构与AI运维.md |
-| PROG-037 | GPU加速AI运维并行 | Skill子图→多agent→GPU多core并行演化；交叉引用=帧间同步σ边；4-8 agent sweet spot | spum-多端架构与AI运维.md |
-| PROG-038 | 单元测试框架 | 逐帧σ不变量校验器——测试用例=测试帧（构造→执行→断言） | spum-测试与形式验证.md |
-| PROG-039 | 断言语义 | σ约束句——对当前帧σ状态的可判定谓词 | spum-测试与形式验证.md |
-| PROG-040 | Mock | 子图模拟——最小闭合子图替换依赖，保留σ边接口 | spum-测试与形式验证.md |
-| PROG-041 | 覆盖率 | σ覆盖密度=|E_visited|/|E_total|——已观测比例≠正确性 | spum-测试与形式验证.md |
-| PROG-042 | 形式验证 | 全域σ同构证明——∀可达帧满足不变量I | spum-测试与形式验证.md |
-| PROG-043 | 属性测试 | σ不变量随机帧采样——反例最小化=σ压缩 | spum-测试与形式验证.md |
-| PROG-044 | 模糊测试 | 越界帧注入——探测σ耦合断裂与悬挂端爆发 | spum-测试与形式验证.md |
-| PROG-045 | 契约测试 | σ边界双向校验——两侧独立帧校验，单侧通过=未闭环 | spum-测试与形式验证.md |
-| PROG-046 | 硬件子图 G_hardware | 物理元件=节点，总线/走线=边——G_prog 三层栈 L0 硬件层 | spum-硬件归约.md |
-| PROG-047 | CPU 时钟帧引擎 | 时钟=帧钟 τ，指令周期=帧；主频上限=单帧关系变化上界的物理锁定 | spum-硬件归约.md |
-| PROG-048 | 存储层级 | 寄存器/L1/L2/内存/磁盘=deg 递减的 σ 梯度；缓存命中=近邻采样 | spum-硬件归约.md |
-| PROG-049 | 总线与中断 | 总线=共享边带宽竞争；中断=异步 V⁻ 强制插入当前帧 | spum-硬件归约.md |
-| PROG-050 | 指令集架构 ISA | 指令=原子 V⁺/V⁻ 操作符集的固化；CISC/RISC=操作符粒度选择 | spum-硬件归约.md |
-| PROG-051 | 多核并行 | 多帧并行硬件实例；MESI=缓存一致性 σ 同构协议 | spum-硬件归约.md |
-| PROG-052 | 硬件不完美定理 | skew/亚稳态/功耗墙=R5 不完美定理的物理形态 | spum-硬件归约.md |
-| PROG-053 | 主频墙与光速极限 | τ_min=4κ/c（T10 反转）——帧钟物理下限 | spum-硬件归约.md |
-| PROG-054 | Landauer 极限 | V⁻ 擦除=熵产 kT·ln2/位；功耗墙=V⁻ 事件率撞散热边 | spum-硬件归约.md |
-| PROG-055 | 量子隧穿极限 | 栅氧<κ：A2 排他占据失效——摩尔定律公理终点 | spum-硬件归约.md |
-| PROG-056 | 计算速率极限 | 事件率≤min(T0 帧率, N008 能量预算)——双公理来源 | spum-硬件归约.md |
-| PROG-057 | 计算发热=节点冲突耗散 | 发热本源=A2 排他竞争失败耗散；Landauer 账=结算下限 | spum-硬件归约.md |
-| PROG-058 | 智能体记忆分层与遗忘 | 认知侧 σ 分层锚点池（制度/工作/摘要/持久）+ 双通路 + 刻意遗忘；投毒=跨会话 σ 漂移 | spum-智能体工程.md |
-| PROG-059 | 评价边内化与无评测自改进 | 评价边挂外部→锚点变目标（应试）；评价关系内生→沿内生约束推进；整合而非择优 | spum-智能体工程.md |
-| PROG-060 | 上下文锚根可达性 | σ 触达=存在性 vs 锚根=可用性；σ 锚根率=|可回溯 token|/|已读 token| | spum-智能体工程.md |
-| PROG-061 | 稀疏激活与 σ 触达 | σ 总量 |P| 与 σ 触达 |ε_act| 解耦；router=模型内子图选择；共享专家=恒定 deg 底座 | spum-模型拓扑与稀疏架构.md |
-| PROG-062 | 混合状态空间架构 | 递推层（恒定占用 O(1)）+ 少量注意力层；O(1) 占用≠O(1) 召回能力 | spum-模型拓扑与稀疏架构.md |
-| PROG-063 | 量化=σ 边权分辨率降级 | INT4/FP8=档数减少、拓扑不变；拓扑保持 ≪ 拓扑破坏的有损压缩 | spum-模型拓扑与稀疏架构.md |
-| PROG-064 | 推理期帧复用与批量推进 | 前缀缓存=σ 锚点复用；投机解码=候选帧批量创生+批量校验；MTP=单帧建多锚点 | spum-模型拓扑与稀疏架构.md |
-| PROG-065 | 语言运行时特性演进 | never 型=编译期承认"此路径不产生值"；依赖冷却=σ 边建立前的时序闸门 | spum-模型拓扑与稀疏架构.md |
-| PROG-066 | 评测集饱和与判别力失效 | 评测子图被预训练 σ 覆盖→读数退化为记忆复现；饱和时判别力归零 | spum-模型拓扑与稀疏架构.md |
-| PROG-067 | 逆向工程搜索空间约束 | 求 f:A→B 的计算量必须 O(size(B))；搜索空间先简单后复杂（O(n) 变换链→hash→AES）；最小实现原则 | 计算机科学/skill.md §3.16（ITER-043） |
+| File | Central claim | Nodes |
+|------|---------------|-------|
+| [spum-program-network.md](spum-program-network.md) | G_prog = the σ-isomorphism protocol by which an artificial cognitive subgraph is rebuilt on hardware; programming V⁺/V⁻ = assignment / state update; σ_prog = instruction and control-flow edge density; the imperfection theorem = bugs are topologically inevitable | PROG-001~004 |
+| [spum-data-structures.md](spum-data-structures.md) | variable = σ anchor; data structure = subgraph topology pattern (stack = chain / tree = acyclic layers / graph = arbitrary); reference = pointer σ-coupling edge | PROG-005~007 |
+| [spum-control-flow.md](spum-control-flow.md) | sequence = frame sequence; branch = subgraph selection driven by ∇σ; loop = self-referential V⁺ bounded by dv/dt ≤ const | PROG-008~010 |
+| [spum-functions-and-types.md](spum-functions-and-types.md) | function = subgraph template; abstraction = σ compression; type system = the set of σ-isomorphism constraints | PROG-011~013 |
+| [spum-concurrency-and-state.md](spum-concurrency-and-state.md) | concurrency = parallel frames; synchronization = frame alignment (a mutex forcibly σ-couples); deadlock = σ-cycle lock (metal-phase excess) | PROG-014~016 |
+| [spum-algorithmic-complexity.md](spum-algorithmic-complexity.md) | time complexity = frame counting (O(log n) = logarithmic shell peeling by V⁻); space complexity = σ occupancy; recursion = nested self-referential V⁺ bounded by deg | PROG-017~019 |
+| [spum-software-evolution.md](spum-software-evolution.md) | architecture = subgraph layering (high cohesion, low coupling = a σ distribution); modularity = closed subgraph (the 12-crystallite principle, engineered); bug = σ drift | PROG-020~022 |
+| [spum-blockchain.md](spum-blockchain.md) | hash chain = a deterministic one-way σ compression chain; consensus = multi-node σ-isomorphism alignment; smart contract = an on-chain σ-contract subgraph template | PROG-023~025 |
+| [spum-llm-and-ai.md](spum-llm-and-ai.md) | LLM = a σ-accumulated compression instance of pretraining corpora; pretraining = per-frame σ accumulation; LoRA = low-rank σ perturbation (an r-dimensional subspace); vocabulary pruning = aggressive σ node compression (physical boundary 3–4×); overfitting = ΔS pushed outside H_model; system prompt = σ anchor injection at inference time | PROG-026~029 |
+| [spum-multi-end-architecture-and-ai-ops.md](spum-multi-end-architecture-and-ai-ops.md) | multi-end subgraphs (backend / frontend / APK) joined at contract σ boundaries; single config source + generator = a σ projection transform; AI cognitive OS = frame protocol; doc size ceiling = a σ density constraint; experience deposition = cross-frame σ accumulation; GPU-accelerated multi-agent parallelism = parallel frames | **PROG-030~037** |
+| [spum-testing-and-formal-verification.md](spum-testing-and-formal-verification.md) | test = per-frame σ invariant check (one case = one test frame); assertion = a σ constraint clause; mock = subgraph simulation preserving the σ edge interface; coverage = σ coverage density (≠ correctness); formal verification = a global σ-isomorphism proof; property / fuzz / contract testing = invariant sampling and two-sided σ-boundary checks | **PROG-038~045** |
+| [spum-hardware-reduction.md](spum-hardware-reduction.md) | G_hardware = the L0 hardware layer; CPU as frame engine; storage σ layering; bus and interrupts; ISA; multicore MESI; the hardware imperfection theorem; clock wall / Landauer / tunnelling / rate limit / the origin of heat | **PROG-046~057** |
+| [spum-agent-engineering.md](spum-agent-engineering.md) | memory layering = a cognitive-side σ gradient (institutional / working / summary / persistent, dual path, deliberate forgetting); internalized evaluation edges = the trust structure of the evolution loop (external → teaching to the test; internal → closed loop); context anchoring = σ reach vs anchor reachability | **PROG-058~060** |
+| [spum-model-topology-and-sparse-architecture.md](spum-model-topology-and-sparse-architecture.md) | sparse activation = decoupling σ total from σ reach; hybrid state space = constant occupancy with lossy recall; quantization = σ edge-weight resolution downgrade; inference-time frame reuse (prefix cache / speculative decoding / MTP); language-runtime evolution; benchmark saturation | **PROG-061~066** |
 
 ---
 
-## R1-R9 编程学映射
+## Nodes at a glance (67 currently registered)
 
-> **R1-R9 唯一定义来源**：`.trae/rules/spum-root-nodes.md`。以下"编程学映射"列为本模块的应用映射。
-
-| 编号 | 根节点 | 编程学映射 |
-|------|--------|----------|
-| R1 | ⟨P, ε⟩ | G_prog——程序子图。代码节点+控制流边+数据依赖边；子图嵌套 G_prog⊂G_cognition⊂⟨P,ε⟩ |
-| R2 | V⁺/V⁻ | 赋值=状态边权更新；函数调用=子图同构映射；对象创建=V⁺；GC回收=V⁻ |
-| R3 | 离散帧 τ | CPU指令周期/执行步——逐帧推进，帧间无插值（流水线=多帧并行） |
-| R4 | dv/dt≤const | 单指令关系变化上限；栈深度限制；递归嵌套深度天花板 |
-| R5 | 不完美定理 | Bug不可避免：图（设计）→序列（指令）→图（运行态）+并发拓扑不可对齐 |
-| R6 | S 向量 | 程序健康向量——σ_prog分布/控制流稳定性/内存健康/依赖图健康 |
-| R7 | 健康多面体 H | H_prog——bug率/资源占用/响应时间合理范围 |
-| R8 | ΔS | 重构/优化=ΔS——推动程序回到 H 内 |
-| R9 | σ | σ_prog=指令数/控制流边数——程序密度度量 |
+| Node | Concept | One-line definition | File |
+|------|---------|--------------------|------|
+| PROG-001 | G_prog | the program subgraph — the protocol by which an artificial cognitive subgraph is rebuilt σ-isomorphically on hardware | spum-program-network.md |
+| PROG-002 | programming V⁺/V⁻ | assignment = state edge-weight update; object creation = V⁺; GC = V⁻ | spum-program-network.md |
+| PROG-003 | σ_prog | program density = instruction count / control-flow edge count | spum-program-network.md |
+| PROG-004 | programming imperfection theorem | bugs are unavoidable — graph→sequence→graph plus non-alignable concurrency topology | spum-program-network.md |
+| PROG-005 | variable | a σ anchor — a stable-state weight node | spum-data-structures.md |
+| PROG-006 | data structure | a subgraph topology pattern (stack = chain / tree = acyclic layers / graph = arbitrary) | spum-data-structures.md |
+| PROG-007 | reference / pointer | a σ-coupling edge — indirect connection across subgraphs | spum-data-structures.md |
+| PROG-008 | sequential execution | a frame sequence — advancing frame by frame, no interpolation | spum-control-flow.md |
+| PROG-009 | conditional branch | subgraph selection — ∇σ drives the path switch | spum-control-flow.md |
+| PROG-010 | loop | self-referential V⁺ bounded by dv/dt ≤ const | spum-control-flow.md |
+| PROG-011 | function | a subgraph template — a reusable σ-isomorphism pattern | spum-functions-and-types.md |
+| PROG-012 | abstraction | σ compression — an equivalent representation with lower edge density | spum-functions-and-types.md |
+| PROG-013 | type system | the set of σ-isomorphism constraints — the legal combination rules | spum-functions-and-types.md |
+| PROG-014 | concurrency | parallel frames — several independent frame sequences | spum-concurrency-and-state.md |
+| PROG-015 | synchronization | frame alignment — a mutex forcibly σ-couples | spum-concurrency-and-state.md |
+| PROG-016 | deadlock | σ-cycle lock — the engineered form of metal-phase excess | spum-concurrency-and-state.md |
+| PROG-017 | time complexity | frame counting — O(log n) = logarithmic shell peeling by V⁻ | spum-algorithmic-complexity.md |
+| PROG-018 | space complexity | σ occupancy — the subgraph density a program needs to run | spum-algorithmic-complexity.md |
+| PROG-019 | recursion | nested self-referential V⁺ bounded by deg | spum-algorithmic-complexity.md |
+| PROG-020 | software architecture | subgraph layering — high cohesion / low coupling as a σ distribution strategy | spum-software-evolution.md |
+| PROG-021 | modularity | closed subgraph — the 12-crystallite principle engineered | spum-software-evolution.md |
+| PROG-022 | bug | σ drift — the engineered manifestation of the imperfection theorem | spum-software-evolution.md |
+| PROG-023 | blockchain | hash chain — a deterministic one-way σ compression chain | spum-blockchain.md |
+| PROG-024 | consensus and decentralization | a distributed ledger = cross-node σ-isomorphism alignment | spum-blockchain.md |
+| PROG-025 | smart contract and token | an on-chain σ-contract subgraph template | spum-blockchain.md |
+| PROG-026 | large model (LLM) | a σ-accumulated compression instance of pretraining corpora — the weight matrix is a compressed G_cognition subgraph | spum-llm-and-ai.md |
+| PROG-027 | pretraining | per-frame σ accumulation over T frames of corpus — weights converge to a stable σ density | spum-llm-and-ai.md |
+| PROG-028 | fine-tuning | σ perturbation of G_params — LoRA = sparse low-rank perturbation; vocabulary pruning = aggressive σ node compression; overfitting = ΔS pushed outside H_model | spum-llm-and-ai.md |
+| PROG-029 | inference and prompting | inference = per-frame σ rebuild; system prompt = σ anchor injection; chat template = a σ segmentation boundary | spum-llm-and-ai.md |
+| PROG-030 | multi-end subgraph architecture | backend / frontend / APK as three closed subgraphs joined by contract σ boundaries; each deploys and rolls back independently | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-031 | API contract freeze | additive only; version negotiation via X-Client-Version / X-API-Version; removal only after a deprecation window | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-032 | single config source | ports.toml / version.toml + generate.py = a σ projection transform; separation of duties = projection never crosses a subgraph boundary | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-033 | runtime address delivery | APK and frontend never burn in a server IP; they request the σ boundary parameters at startup | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-034 | AI cognitive OS | a six-step frame protocol in AGENT.md; a layered network of skills; the anti-pattern blacklist as a V⁻ constraint set | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-035 | ops-doc size ceiling | L = base + k·log₂(N+1); 120% triggers a ΔS compression refactor; check_docs_size.py enforces it | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-036 | AI experience deposition | step 6 of the frame protocol mandates deposition; log → MEMORY.md → anti-pattern blacklist; cross-frame σ accumulation | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-037 | GPU-accelerated parallel AI ops | skill subgraphs → multiple agents → parallel evolution across GPU cores; cross-references = inter-frame sync σ edges; the 4–8 agent sweet spot | spum-multi-end-architecture-and-ai-ops.md |
+| PROG-038 | unit-test framework | a per-frame σ invariant checker — a test case is a test frame (construct → execute → assert) | spum-testing-and-formal-verification.md |
+| PROG-039 | assertion semantics | a σ constraint clause — a decidable predicate over the current frame's σ state | spum-testing-and-formal-verification.md |
+| PROG-040 | mock | subgraph simulation — a minimal closed subgraph replaces the dependency, keeping the σ edge interface | spum-testing-and-formal-verification.md |
+| PROG-041 | coverage | σ coverage density = \|E_visited\|/\|E_total\| — an observed ratio, not correctness | spum-testing-and-formal-verification.md |
+| PROG-042 | formal verification | a global σ-isomorphism proof — ∀ reachable frames satisfy invariant I | spum-testing-and-formal-verification.md |
+| PROG-043 | property testing | random frame sampling of σ invariants — counterexample minimization = σ compression | spum-testing-and-formal-verification.md |
+| PROG-044 | fuzz testing | out-of-bounds frame injection — probing σ-coupling breakage and dangling-end bursts | spum-testing-and-formal-verification.md |
+| PROG-045 | contract testing | two-sided σ boundary check — each side verifies independently; one side passing is an unclosed loop | spum-testing-and-formal-verification.md |
+| PROG-046 | hardware subgraph G_hardware | physical components = nodes, buses/traces = edges — the L0 hardware layer of the G_prog three-layer stack | spum-hardware-reduction.md |
+| PROG-047 | CPU clock frame engine | the clock is the frame tick τ, an instruction cycle is a frame; the clock ceiling is the physical lock on per-frame relation change | spum-hardware-reduction.md |
+| PROG-048 | storage hierarchy | registers / L1 / L2 / RAM / disk = a σ gradient of decreasing deg; a cache hit = neighbour sampling | spum-hardware-reduction.md |
+| PROG-049 | bus and interrupt | the bus is shared-edge bandwidth contention; an interrupt is an asynchronous V⁻ forced into the current frame | spum-hardware-reduction.md |
+| PROG-050 | instruction set architecture | instructions = a frozen set of atomic V⁺/V⁻ operators; CISC/RISC = operator granularity choice | spum-hardware-reduction.md |
+| PROG-051 | multicore parallelism | a hardware instance of parallel frames; MESI = a cache-coherence σ-isomorphism protocol | spum-hardware-reduction.md |
+| PROG-052 | hardware imperfection theorem | skew / metastability / power wall = the physical form of R5 | spum-hardware-reduction.md |
+| PROG-053 | clock wall and the speed of light | τ_min = 4κ/c — the physical lower bound of the frame tick | spum-hardware-reduction.md |
+| PROG-054 | Landauer limit | V⁻ erasure = kT·ln2 of entropy per bit; the power wall = the V⁻ event rate hitting the heat-dissipation edge | spum-hardware-reduction.md |
+| PROG-055 | quantum tunnelling limit | gate oxide below κ: A2 exclusive occupation fails — the axiomatic endpoint of Moore's law | spum-hardware-reduction.md |
+| PROG-056 | computation rate limit | event rate ≤ min(T0 frame rate, N008 energy budget) — two axiomatic sources | spum-hardware-reduction.md |
+| PROG-057 | computation heat = node-conflict dissipation | heat originates in failed A2 exclusive contention; the Landauer account is the settlement floor | spum-hardware-reduction.md |
+| PROG-058 | agent memory layering and forgetting | a cognitive-side σ-layered anchor pool (institutional / working / summary / persistent) + dual path + deliberate forgetting; poisoning = cross-session σ drift | spum-agent-engineering.md |
+| PROG-059 | internalized evaluation edges | evaluation edges hung outside turn an anchor into a target (teaching to the test); endogenized evaluation advances along internal constraints; integrate rather than rank | spum-agent-engineering.md |
+| PROG-060 | context anchor reachability | σ reach = existence vs anchor = usability; anchor rate = \|traceable tokens\|/\|read tokens\| | spum-agent-engineering.md |
+| PROG-061 | sparse activation and σ reach | σ total \|P\| decoupled from σ reach \|ε_act\|; the router = intra-model subgraph selection; shared experts = a constant-deg base | spum-model-topology-and-sparse-architecture.md |
+| PROG-062 | hybrid state-space architecture | recurrent layers (constant O(1) occupancy) + a few attention layers; O(1) occupancy ≠ O(1) recall | spum-model-topology-and-sparse-architecture.md |
+| PROG-063 | quantization = σ edge-weight resolution downgrade | INT4/FP8 = fewer levels, topology unchanged; topology-preserving ≪ topology-breaking lossy compression | spum-model-topology-and-sparse-architecture.md |
+| PROG-064 | inference-time frame reuse and batched advancement | prefix cache = σ anchor reuse; speculative decoding = batch creation + batch validation of candidate frames; MTP = many anchors per frame | spum-model-topology-and-sparse-architecture.md |
+| PROG-065 | language-runtime evolution | never type = compile-time admission that "this path yields no value"; dependency cooling = a timing gate before a σ edge is established | spum-model-topology-and-sparse-architecture.md |
+| PROG-066 | benchmark saturation and loss of discriminative power | the benchmark subgraph is covered by pretrained σ → the reading degenerates into memory replay; at saturation discriminative power is zero | spum-model-topology-and-sparse-architecture.md |
+| PROG-067 | search-space constraints for reverse engineering | computing f:A→B must cost O(size(B)); search simple before complex (O(n) transform chain → hash → AES); minimal-implementation principle | skill.md §3.16 (ITER-043), source repository only |
 
 ---
 
-## 跨模块连接
+## R1–R9 mapping for programming
 
-| 模块 | 关联 |
-|------|------|
-| 语言学 | 编程=人工语言→机器认知子图协议。句法=图→序列编码规则同构；递归=自指V⁺同源（LING-013 ↔ PROG-019） |
-| 数学 | V⁺/V⁻本原操作（MATH-003）；MATH-010 dS/dC<0=复杂度-稳定性悖论；范畴论函子=API映射（MATH-016） |
-| 图论 | GT-001连接优先属性、GT-003帧快照、GT-005悬挂端密度δ、FrameGraph代码实现（GT-017） |
-| 社会学 | 开源社区=G_social×G_prog；SOC-022技术变迁；版本控制=多帧回退协议 |
-| 物理学 | 硬件子图=物理⟨P,ε⟩实现；半导体=κ网络拓扑工程；能耗=V⁺/V⁻频率 |
-| 五形 | 水形=数据流管道；木形=闭合模块骨架；土形=内存/缓存池；金形=GC/资源回收；火形=负载梯度 |
+> **R1–R9 are defined only in the source edition** (`.trae/rules/spum-root-nodes.md`). The "programming mapping" column below is this module's application mapping.
 
----
-
-## 里程碑
-
-| 版本 | 日期 | 内容 |
-|------|------|------|
-| v1.0 | 2026-09-18 | 25 节点，8 大子领域全部建立：程序网络、数据结构、控制流、函数与类型、并发与状态、算法复杂度、软件演化、区块链 |
-| v1.1 | 2026-09-23 | 与语言学/数学/图论的跨区交叉边绘制 |
-| **v1.2** | **2026-09-27** | **迭代回写（ITER-001~013）——来自青囊 APP 构建+脉诊建模工程经验** |
-| **v1.3** | **2026-09-29** | **大模型与 AI 子领域建立：PROG-026~029（LLM/预训练/微调/推理）+ ITER-014~017（LoRA 训练四维度：Vocab 裁剪边界、LoRA rank 物理边界、过拟合 σ 信号、System Prompt 务实方案）** |
-| **v1.4** | **2026-10-16** | **多端架构与 AI 运维子领域建立：PROG-030~037（多端子图/契约冻结/配置单一信源/地址运行时下发/AI 认知操作系统/文档体积上限/经验沉淀/GPU 加速 AI 运维并行）+ ITER-018~025（来自 qingnang-app-core 迁移工程：systemd WorkingDirectory、nginx .bak、chat_stream 不对称、generate.py 职责分离、硬编码服务器 IP、文档膨胀、AI 幻觉 scripts/、不写日志）** |
-| **v1.5** | **2026-10-21** | **测试与形式验证子领域建立：PROG-038~045（单元测试框架/断言/Mock/覆盖率/形式验证/属性测试/模糊测试/契约测试），预先划清与 PROG-004/013/022 的定义域；同步补登 PROG-026~037 至 network 图谱 + ITER-021** |
-| **v1.6** | **2026-10-25** | **迭代回写（ITER-022~024）——来自 EXP-SPN-001 三轮漂移实验终裁（540 轮长对话对照）+ 用户裁决深化：世界观注入的灵敏度分层（规约层≠世界观、7B 承接规约层/70B 才可能质变、深度微调=两套不可通约 σ 拓扑争夺权重→崩溃）、世界观=闭环后的涌现而非概念累加（修正"推导树"表述：单句公理=孤立节点，意义由全网边确认）、闭环校验>开环注入（A9 信号）、读数设计三陷阱。PROG-026/028/029/039 细化，spum-大模型与AI.md 新增第四节** |
-| **v1.7** | **2026-11-22** | **前沿归约（ITER-025~031）——2026-11 计算机/编程/LLM 进展采集：新增 2 个子领域（智能体工程 PROG-058~060 + 模型拓扑与稀疏架构 PROG-061~066 共 9 节点）+ 边集 40 条（33 跨模块 refines + 5 内部链式 refines + 2 PROG-065 Rust 运行时 refines）。核心归约：σ 总量/σ 触达解耦、量化=边权分辨率降级（拓扑保持 ≪ 拓扑破坏）、评价边内化（演化环信任结构）、上下文锚根（触达≠锚根）、评测集饱和=判别力归零。同步修正 README/速查卡"45 节点"漂移（注册表实为 57）。**子网边图编号修正**：两个研究文件的子网边图原先整体错位 +2（PROG-058→060→062 写成 060→061→062；PROG-061→064 写成 063→066），已回退到正确编号 |
-| v2.0 | 计划中 | AI 编程助手 SPUM 内核——基于 PROG 节点的代码生成/审查/重构工具 |
+| No. | Root node | Programming mapping |
+|-----|-----------|---------------------|
+| R1 | ⟨P, ε⟩ | G_prog — the program subgraph: code nodes + control-flow edges + data-dependency edges; G_prog ⊂ G_cognition ⊂ ⟨P, ε⟩ |
+| R2 | V⁺/V⁻ | assignment = state edge-weight update; function call = subgraph isomorphism; object creation = V⁺; GC = V⁻ |
+| R3 | discrete frame τ | CPU instruction cycle / execution step — advancing frame by frame, no interpolation (pipelining = parallel frames) |
+| R4 | dv/dt ≤ const | the per-instruction relation-change ceiling; stack-depth limit; recursion-depth ceiling |
+| R5 | imperfection theorem | bugs are unavoidable: graph (design) → sequence (instructions) → graph (runtime), plus non-alignable concurrency topology |
+| R6 | S vector | program health vector — σ_prog distribution / control-flow stability / memory health / dependency-graph health |
+| R7 | health polyhedron H | H_prog — the admissible range of bug rate / resource use / response time |
+| R8 | ΔS | refactoring and optimization = ΔS, pushing the program back inside H |
+| R9 | σ | σ_prog = instruction count / control-flow edge count — a measure of program density |
 
 ---
 
-## 迭代接口
+## Cross-module links
 
-> 本模块是"活"的——日后每一次编程任务中产生的经验，都通过 迭代协议.md (source repository only) 回流迭代，使 SPUM 编程学随真实编程实践持续生长，而非一次性写死的静态文档。
-
-- **触发时机**：遇到无法归约到现有 PROG 节点的新概念 / 现有定义与实际经验冲突 / 新"SPUM 直觉→编程动作"启示 / 现有归约落入 anti-pattern 八模式
-- **五步管线**：采集 → 归约 → 节点化 → 注册 → 索引
-- **新增节点**：从 `PROG-068` 起顺序分配（实数以 `network/module_nodes.txt` 为准）；经验条目编号 `ITER-001` 起
-- **验收标准**：可还原性 / 范式合规 / AI 启示双向 / 唯一性 / 无矛盾 / 三处一致
-- **注册落点**：`计算机科学/skill.md` + `计算机科学/README.md` + `计算机科学/programming-quick-reference.md` + `network/module_nodes.txt` + `network/edges.txt`（新增节点时）
+| Module | Relation |
+|--------|----------|
+| Linguistics | programming = an artificial-language → machine-cognition protocol; syntax is the same graph→sequence rule; recursion shares the self-referential V⁺ (LING-013 ↔ PROG-019) |
+| Mathematics | V⁺/V⁻ primitives (MATH-003); MATH-010 dS/dC<0 = the complexity–stability paradox; category-theory functor = API mapping (MATH-016) |
+| Graph theory | GT-001 connection precedes attribute, GT-003 frame snapshot, GT-005 dangling-end density δ, the FrameGraph implementation (GT-017) |
+| Sociology | open-source communities = G_social × G_prog; SOC-022 technological change; version control = a multi-frame rollback protocol |
+| Physics | the hardware subgraph is a physical ⟨P,ε⟩ realization; semiconductors = κ-network topology engineering; energy = V⁺/V⁻ frequency |
+| Five phases | water = data-flow pipes; wood = closed module skeleton; earth = memory and cache pools; metal = GC and resource reclamation; fire = load gradient |
 
 ---
 
-## 引用规范
+## Milestones
 
-- **内部引用**：`PROG-001` 或 `[PROG-001]`
-- **跨模块引用**：`LING-013` → `PROG-019`（语言学递归→编程学递归）
-- **根节点引用**：`R1, R2, R5, R9`（R1-R9 为全局共享根节点）
-- **与传统编程学区分**：引用传统理论时标注 `[经典]`，注明"以下为 [L1] 认知投影层——基底见 §X"
-- **AI 编程启示标注**：每条 SPUM 直觉→编程实践映射前标注涉及节点，如 `[PROG-010] 循环=自指V⁺ → 启示：...`
+| Version | Date | Content |
+|---------|------|---------|
+| v1.0 | 2026-09-18 | 25 nodes across eight subdomains: program network, data structures, control flow, functions and types, concurrency and state, algorithmic complexity, software evolution, blockchain |
+| v1.1 | 2026-09-23 | cross-region edges to linguistics / mathematics / graph theory |
+| **v1.2** | **2026-09-27** | **iteration write-back (ITER-001~013) — from building the Qingnang app and modelling pulse diagnosis** |
+| **v1.3** | **2026-09-29** | **LLM and AI subdomain created: PROG-026~029 (LLM / pretraining / fine-tuning / inference) + ITER-014~017 (four LoRA dimensions: vocabulary-pruning boundary, the physical bound on LoRA rank, overfitting as a σ signal, a pragmatic system-prompt scheme)** |
+| **v1.4** | **2026-10-16** | **multi-end architecture and AI ops subdomain: PROG-030~037 + ITER-018~025 (from the qingnang-app-core migration: systemd WorkingDirectory, nginx .bak, asymmetric chat_stream, generate.py duty separation, hardcoded server IP, doc bloat, hallucinated scripts/, missing logs)** |
+| **v1.5** | **2026-10-21** | **testing and formal verification subdomain: PROG-038~045, with the domain boundaries against PROG-004/013/022 drawn in advance; PROG-026~037 also registered into the network graph + ITER-021** |
+| **v1.6** | **2026-10-25** | **iteration write-back (ITER-022~024) — the final ruling of the EXP-SPN-001 three-round drift experiment (540-turn long-dialogue control) plus user adjudication: sensitivity layering of worldview injection (spec layer ≠ worldview; a 7B model carries the spec layer, only 70B may undergo qualitative change; deep fine-tuning = two incommensurable σ topologies fighting over the weights → collapse); worldview as post-closure emergence rather than concept accumulation (correcting the "derivation tree" phrasing: a one-sentence axiom is an isolated node, meaning is confirmed by network-wide edges); closed-loop checking > open-loop injection (signal A9); three pitfalls of reading design. PROG-026/028/029/039 refined; new §4 added to spum-llm-and-ai.md** |
+| **v1.7** | **2026-11-22** | **frontier reduction (ITER-025~031) — 2026-11 harvest across computing / programming / LLMs: 2 new subdomains (agent engineering PROG-058~060 + model topology and sparse architecture PROG-061~066, 9 nodes) + 40 edges (33 cross-module refines + 5 internal chained refines + 2 PROG-065 Rust-runtime refines). Core reductions: σ total / σ reach decoupling, quantization = edge-weight resolution downgrade, internalized evaluation edges, context anchoring (reach ≠ anchor), benchmark saturation = zero discriminative power. Also fixed the "45 nodes" drift in README and cheat card (registry actually 57). Subnetwork edge numbering corrected: two research files had the whole edge diagram shifted by +2; now reverted to the right node IDs** |
+| v2.0 | planned | an SPUM kernel for AI programming assistants — code generation / review / refactoring built on PROG nodes |
+
+---
+
+## Iteration interface
+
+> This module is alive. Experience from every future programming task flows back through 迭代协议.md (source repository only), so that SPUM programming science grows with real practice instead of being frozen as a static document.
+
+- **Trigger**: a new concept that will not reduce to an existing PROG node / a definition that contradicts practice / a new "SPUM intuition → programming action" insight / a reduction that falls into one of the eight anti-patterns.
+- **Five-step pipeline**: collect → reduce → nodify → register → index.
+- **New nodes**: allocate sequentially from `PROG-068`; experience items from `ITER-001`.
+- **Acceptance**: reducibility / paradigm compliance / two-way AI insight / uniqueness / no contradiction / consistency in three places.
+- **Registration sites**: `computer-science/skill.md` + this README + `programming-quick-reference.md` + the node registry (source repository only).
+
+---
+
+## Citation discipline
+
+- **Internal**: `PROG-001` or `[PROG-001]`.
+- **Cross-module**: `LING-013` → `PROG-019` (linguistic recursion → programming recursion).
+- **Root nodes**: `R1, R2, R5, R9` (globally shared).
+- **Signalling classical theory**: mark it `[classical]` and state "the following is the [L1] cognitive-projection layer — see §X for the substrate".
+- **AI-programming insight tagging**: name the nodes before each intuition→practice mapping, e.g. `[PROG-010] loop = self-referential V⁺ → insight: …`.

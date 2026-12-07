@@ -1,188 +1,188 @@
-# SPUM 社会学
+# SPUM Sociology
 
-> 社会关系网络的拓扑形式化。将社会学的全部研究对象——关系、群体、权力、制度、文化、不平等、变迁——统一还原为 ⟨P, ε⟩ + S 向量 + σ 梯度的图论表达。
+> A topological formalization of the social relation network. Every object of sociology — relations, groups, power, institutions, culture, inequality, change — is reduced to a graph-theoretic expression in terms of ⟨P, ε⟩ + the S vector + the σ gradient.
 >
-> **核心立场**：社会学不是"关于人的学问"——是关于**人作为节点、社会关系作为边、社会结构作为子图拓扑**的精确科学。孔子（论语/大学）是最早的社会子图拓扑工程师。此模块将儒家的社会拓扑直觉扩展为完整的社会学图论框架。
+> **Core stance**: sociology is not "the study of people". It is the precise science of **people as nodes, social relations as edges, and social structure as subgraph topology**. Confucius (Analects, Great Learning) was the earliest engineer of social subgraph topology; this module extends the Confucian intuition about social topology into a complete graph-theoretic framework for sociology.
 >
-> **导航**：skill.md (source repository only) — 研究范式（57 节点 + 模拟引擎 + 四大家归约 + 中层结构九篇）
+> **Navigation**: skill.md (source repository only) — 57 nodes + simulation engine + reduction of the four classical sociologists + nine mid-range structures
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-社会学/
-├── README.md                    # 本文件 — 总索引
-├── skill.md                     # SPUM 社会学子网研究范式 Skill（57 节点 + 引擎 + 四大家 + 中层九篇）
-├── spum-社会网络.md               #   社会关系作为 SPUM 子图的形式化定义（3 节点）
-├── spum-群体形成.md               #   V⁺/V⁻ 在社会尺度的群体动力学（3 节点）
-├── spum-权力与层级.md              #   中心性、层级与权力（3 节点）
-├── spum-不平等.md                 #   σ 梯度与社会不平等（3 节点）
-├── spum-制度.md                  #   制度作为稳定子图模式（3 节点）
-├── spum-文化.md                  #   文化作为共享认知投影（3 节点）
-├── spum-社会变迁.md               #   社会变化、崩溃与重构（3 节点）
-├── spum-淮南子.md                #   宇宙-社会σ耦合的多层治理框架（17 节点，HNZ-001~017）
-├── spum-齐美尔.md                #   经典归约①：形式社会学（二与三/陌生人/秘密/冲突；SOC-044~045）
-├── spum-涂尔干.md                #   经典归约②：机械/有机团结、失范、自杀论（SOC-046）
-├── spum-韦伯.md                  #   经典归约③：权威三类型=Power三参数配置、科层制、理性化（0新节点）
-├── spum-马克思.md                #   经典归约④：阶级/剥削/异化/意识形态（SOC-047，与经济学双向登记）
-├── spum-家庭与亲属.md             #   中层3A：家庭/婚姻/代际/称谓（SOC-023~025）
-├── spum-组织与角色.md             #   中层3A：组织/角色槽位/管理幅度（SOC-026~028）
-├── spum-国家与治理.md             #   中层3A：国家/主权/公民权（SOC-029~031）
-├── spum-宗教.md                  #   中层3B：宗教制度边/仪式/禁忌（SOC-032~034）
-├── spum-越轨与社会控制.md          #   中层3B：越轨/标签/社会控制（SOC-035~037）
-├── spum-社会化与身份.md           #   中层3B：社会化/身份/角色冲突（SOC-038~040）
-├── spum-集体行为与社会运动.md      #   中层3C：集体行为/运动/叙事（SOC-041~043）
-├── spum-城市与人口.md             #   中层3C：城市/社区/迁移（SOC-048~050）
-├── spum-数字社会与AI节点.md       #   中层3C：平台/AI代理/数字邓巴（SOC-051~053）
-├── 纳入计划.md                   #   模块推进路线图（Phase 0~5，2026-10-21 建立，Phase 0~5 已完成）
-├── 分离准入评估.md               #   S1/S2/S3 分离准入书面评估（Phase 5，结论：达标但留母体）
-├── verify_sociology.py           #   社会模拟引擎验证（E1~E7 可证伪实验，硬断言 15/15）
-├── verify_thresholds.py          #   健康向量阈值标定（健康/病态双族对照，方向断言 3/3）
-└── sim/                          #   社会模拟引擎与应用工具（纯标准库，零 core 依赖）
-    ├── metrics.py                #     图论指标（σ/deg/L/C/δ/基尼/BC/模块度/幂律/层级）
-    ├── society_core.py           #     G_social 帧状态机（V⁺/V⁻、容量、马太、内群体）
-    ├── shocks.py                 #     外生冲击（枢纽移除/技术冲击/碎裂拐点扫描）
-    ├── dashboard.py              #     应用① 社会健康仪表盘（CSV→C1~C8+H_social+BC排行）
-    ├── org_diagnose.py           #     应用② 组织诊断（Power三来源/单点/并联通道，含合成演示）
-    ├── policy_sandbox.py         #     应用③ 政策沙盘（现场标 δ 碎裂拐点 + 三级预警）
-    ├── threshold_calibration.txt #     健康阈值扫描结果（[模拟标定]）
-    └── 验证报告-Phase1.md          #     7 实验结果、证伪修正与标定升级表
+sociology/
+├── README.md                    # this file — master index
+├── skill.md                     # sociology subnetwork research-paradigm skill (57 nodes + engine + four classics + nine mid-range papers)
+├── spum-social-network.md       # social relations as a SPUM subgraph (3 nodes)
+├── spum-group-formation.md      # V⁺/V⁻ group dynamics at social scale (3 nodes)
+├── spum-power-and-hierarchy.md  # centrality, hierarchy, power (3 nodes)
+├── spum-inequality.md           # the σ gradient and social inequality (3 nodes)
+├── spum-institutions.md         # institutions as stable subgraph patterns (3 nodes)
+├── spum-culture.md              # culture as a shared cognitive projection (3 nodes)
+├── spum-social-change.md        # social change, collapse, reconstruction (3 nodes)
+├── spum-huainanzi.md            # multi-level governance: cosmos–society σ coupling (17 nodes, HNZ-001~017)
+├── spum-simmel.md               # classical reduction ①: formal sociology (dyad and triad / the stranger / secrecy / conflict; SOC-044~045)
+├── spum-durkheim.md             # classical reduction ②: mechanical/organic solidarity, anomie, suicide (SOC-046)
+├── spum-weber.md                # classical reduction ③: three types of authority = three parameter settings of Power, bureaucracy, rationalization (0 new nodes)
+├── spum-marx.md                 # classical reduction ④: class / exploitation / alienation / ideology (SOC-047, cross-registered with economics)
+├── spum-family-and-kinship.md   # mid-range 3A: family / marriage / generations / kinship terms (SOC-023~025)
+├── spum-organizations-and-roles.md # mid-range 3A: organization / role slot / span of control (SOC-026~028)
+├── spum-state-and-governance.md # mid-range 3A: state / sovereignty / citizenship (SOC-029~031)
+├── spum-religion.md             # mid-range 3B: religious institutional edges / ritual / taboo (SOC-032~034)
+├── spum-deviance-and-social-control.md # mid-range 3B: deviance / labelling / social control (SOC-035~037)
+├── spum-socialization-and-identity.md  # mid-range 3B: socialization / identity / role conflict (SOC-038~040)
+├── spum-collective-behavior-and-social-movements.md # mid-range 3C: collective behaviour / movements / narrative (SOC-041~043)
+├── spum-cities-and-population.md # mid-range 3C: cities / communities / migration (SOC-048~050)
+├── spum-digital-society-and-ai-nodes.md # mid-range 3C: platforms / AI agents / digital Dunbar (SOC-051~053)
+├── inclusion-plan.md            # module roadmap (Phases 0~5, opened 2026-10-21, all complete)
+├── separation-admission-assessment.md # S1/S2/S3 separation assessment (Phase 5; verdict: qualified, but keep in the parent repository)
+├── verify_sociology.py          # social simulation verification (falsifiable experiments E1~E7, 15/15 hard assertions)
+├── verify_thresholds.py         # health-vector threshold calibration (healthy/pathological contrast, 3/3 directional assertions)
+└── sim/                         # social simulation engine and application tools (stdlib only, no core dependency)
+    ├── metrics.py               # graph metrics (σ/deg/L/C/δ/Gini/BC/modularity/power law/hierarchy)
+    ├── society_core.py          # the G_social frame state machine (V⁺/V⁻, capacity, Matthew effect, in-group)
+    ├── shocks.py                # exogenous shocks (hub removal / technology shock / fragmentation tipping-point scan)
+    ├── dashboard.py             # application ① social health dashboard (CSV → C1~C8 + H_social + BC ranking)
+    ├── org_diagnose.py          # application ② organizational diagnosis (three sources of Power / single point / parallel channels)
+    ├── policy_sandbox.py        # application ③ policy sandbox (in-situ δ fragmentation point + three-level warning)
+    ├── threshold_calibration.txt # health-threshold scan results (simulation-calibrated)
+    └── verification-report-Phase1.md # seven experiments, falsification corrections and the calibration-upgrade table
 ```
 
 ---
 
-## 文件索引
+## File index
 
-| 文件 | 核心命题 | 节点 |
-|------|---------|------|
-| [spum-社会网络.md](spum-social-network.md) | G_social ⊂ ⟨P,ε⟩；deg = 社会连接数；社会边 V⁺/V⁻；σ = 社会密度；不完美 = 永远有孤立者 | SOC-001~004 |
-| [spum-群体形成.md](spum-group-formation.md) | 群体 = σ 耦合的高聚类连通子图；边界 = σ 不连续面；内群体偏好 = σ 同构认知经济；邓巴数 = d_max | SOC-005~007 |
-| [spum-权力与层级.md](spum-power-and-hierarchy.md) | 权力 = deg+介数+V⁻能力；层级 = d_max约束的自然涌现；革命 = 高介数节点移除 | SOC-008~010 |
-| [spum-不平等.md](spum-inequality.md) | 不平等 = σ 分布不均匀；马太效应 = V⁺ 正反馈；社会流动 = 沿 ∇σ 迁移 | SOC-011~013 |
-| [spum-制度.md](spum-institutions.md) | 制度 = 跨帧稳定子图构型 + 自指边确认；顽固 = 三重锁定；崩溃 = 替代边建成 | SOC-014~016 |
-| [spum-文化.md](spum-culture.md) | 文化 = σ 同构 → 可互译 [L2] 投影集合；语言 = V⁺ 模式符号化编码；冲突 = σ 差异不可互译 | SOC-017~019 |
-| [spum-社会变迁.md](spum-social-change.md) | 慢变迁 = 逐帧 V⁺ 累积；革命 = δ > δ_crit → 级联 V⁻；技术 = 新型 V⁺ 操作符 | SOC-020~022 |
-| [spum-淮南子.md](spum-huainanzi.md) | 宇宙-社会 σ 耦合；天道-人道映射；四时帧管理；主术（中心节点协议）；齐俗（σ 多样性管理）；泰族（全局收敛） | HNZ-001~017 |
-| [spum-齐美尔.md](spum-simmel.md) | 形式社会学=只看拓扑不看属性；二与三的数量规定性；陌生人=高BC低C桥接；冲突加固边界 | SOC-044~045 |
-| [spum-涂尔干.md](spum-durkheim.md) | 机械团结=高C同构/有机团结=低C互赖（META-T3）；失范=制度边真空；自杀四类型=整合×规制 2×2 | SOC-046 |
-| [spum-韦伯.md](spum-weber.md) | 传统/魅力/法理权威=Power三来源权重α/β/γ三配置；科层=职位化正式边；理性化=F/I转化；铁笼=三重锁定 | （SOC-008 子类型） |
-| [spum-马克思.md](spum-marx.md) | 阶级=σ连续分布经制度边固化的离散区；剥削=边权净流向；异化=META-T8在劳动者的定向投影；意识形态=认知锁定 | SOC-047 |
-| [spum-家庭与亲属.md](spum-family-and-kinship.md) | 家庭=最小高稳定闭合子图；婚姻=仪式化双向边；代际=初始边集导出；称谓=边类型编码 | SOC-023~025 |
-| [spum-组织与角色.md](spum-organizations-and-roles.md) | 组织=目标约束子图嵌套；角色=可替换槽位；管理幅度=d_max组织投影；部门=子图分区 | SOC-026~028 |
-| [spum-国家与治理.md](spum-state-and-governance.md) | 国家=合法V⁻垄断；主权=区域内无更高V⁻；治理=主术协议；公民权=最低度数保证 | SOC-029~031 |
-| [spum-宗教.md](spum-religion.md) | 宗教=制度边锚定超验子图（监督外包）；仪式=σ谐振；禁忌=超量V⁻惩罚边 | SOC-032~034 |
-| [spum-越轨与社会控制.md](spum-deviance-and-social-control.md) | 越轨=偏离制度边；标签=自指边自我实现；控制=正式/非正式修剪；监狱=强制重连 | SOC-035~037 |
-| [spum-社会化与身份.md](spum-socialization-and-identity.md) | 社会化=新节点建边嵌入H；再社会化=强制切断重连；身份=自指位置；角色冲突=互斥模板 | SOC-038~040 |
-| [spum-集体行为与社会运动.md](spum-collective-behavior-and-social-movements.md) | 集体行为=信息V⁺临时链；运动=叙事耦合跨群体子图；运动建边为主、革命V⁻级联为终 | SOC-041~043 |
-| [spum-城市与人口.md](spum-cities-and-population.md) | 城市=σ空间分异极值场；社区=高C孤岛；迁移=边集重连；城市化=大子图吞并 | SOC-048~050 |
-| [spum-数字社会与AI节点.md](spum-digital-society-and-ai-nodes.md) | 平台=非人类高介数；算法=V⁺撮合；AI代理=自主V⁺/V⁻行动者；数字邓巴=表观抬升 | SOC-051~053 |
+| File | Central claim | Nodes |
+|------|---------------|-------|
+| [spum-social-network.md](spum-social-network.md) | G_social ⊂ ⟨P,ε⟩; deg = number of social connections; social edge V⁺/V⁻; σ = social density; imperfection = isolates always exist | SOC-001~004 |
+| [spum-group-formation.md](spum-group-formation.md) | group = a σ-coupled, heavily clustered connected subgraph; boundary = a σ discontinuity surface; in-group preference = σ-isomorphic cognitive economy; Dunbar number = d_max | SOC-005~007 |
+| [spum-power-and-hierarchy.md](spum-power-and-hierarchy.md) | power = deg + betweenness + V⁻ capacity; hierarchy = natural emergence under a d_max constraint; revolution = removal of high-betweenness nodes | SOC-008~010 |
+| [spum-inequality.md](spum-inequality.md) | inequality = uneven σ distribution; Matthew effect = V⁺ positive feedback; mobility = migration along ∇σ | SOC-011~013 |
+| [spum-institutions.md](spum-institutions.md) | institution = a cross-frame stable subgraph configuration + self-referential edge confirmation; entrenchment = triple lock; collapse = replacement edges completed | SOC-014~016 |
+| [spum-culture.md](spum-culture.md) | culture = the set of mutually translatable [L2] projections under σ isomorphism; language = symbolic encoding of V⁺ patterns; conflict = σ difference that cannot be translated | SOC-017~019 |
+| [spum-social-change.md](spum-social-change.md) | slow change = per-frame V⁺ accumulation; revolution = δ > δ_crit → V⁻ cascade; technology = a new class of V⁺ operator | SOC-020~022 |
+| [spum-huainanzi.md](spum-huainanzi.md) | cosmos–society σ coupling; the mapping of heavenly to human way; management of the four seasons as frames; the ruler's technique (central-node protocol); equalizing customs (managing σ diversity); the great convergence | HNZ-001~017 |
+| [spum-simmel.md](spum-simmel.md) | formal sociology = topology only, never attributes; the quantitative determination of dyad and triad; the stranger = high BC, low C bridging; conflict hardens boundaries | SOC-044~045 |
+| [spum-durkheim.md](spum-durkheim.md) | mechanical solidarity = high-C isomorphism / organic solidarity = low-C interdependence (META-T3); anomie = an institutional-edge vacuum; four suicide types = integration × regulation, 2×2 | SOC-046 |
+| [spum-weber.md](spum-weber.md) | traditional / charismatic / legal authority = three weightings α/β/γ of the three Power sources; bureaucracy = officed formal edges; rationalization = the F/I transformation; iron cage = triple lock | (subtypes of SOC-008) |
+| [spum-marx.md](spum-marx.md) | class = a discrete region cut out of a continuous σ distribution and fixed by institutional edges; exploitation = net flow direction of edge weights; alienation = META-T8 projected onto labour; ideology = cognitive lock | SOC-047 |
+| [spum-family-and-kinship.md](spum-family-and-kinship.md) | family = the smallest highly stable closed subgraph; marriage = a ritualized two-way edge; generations = derived from an initial edge set; kinship terms = edge-type encoding | SOC-023~025 |
+| [spum-organizations-and-roles.md](spum-organizations-and-roles.md) | organization = nested subgraphs under a goal constraint; role = a replaceable slot; span of control = d_max projected onto the organization; department = subgraph partition | SOC-026~028 |
+| [spum-state-and-governance.md](spum-state-and-governance.md) | state = monopoly on legitimate V⁻; sovereignty = no higher V⁻ within the territory; governance = the central-node protocol; citizenship = a guaranteed minimum degree | SOC-029~031 |
+| [spum-religion.md](spum-religion.md) | religion = institutional edges anchoring a transcendent subgraph (outsourced surveillance); ritual = σ resonance; taboo = over-quantity V⁻ punishment edges | SOC-032~034 |
+| [spum-deviance-and-social-control.md](spum-deviance-and-social-control.md) | deviance = departing from institutional edges; labelling = a self-referential edge made self-fulfilling; control = formal/informal pruning; prison = forced reconnection | SOC-035~037 |
+| [spum-socialization-and-identity.md](spum-socialization-and-identity.md) | socialization = a new node builds edges into H; resocialization = forced cut and reconnect; identity = a self-referential position; role conflict = mutually exclusive templates | SOC-038~040 |
+| [spum-collective-behavior-and-social-movements.md](spum-collective-behavior-and-social-movements.md) | collective behaviour = a temporary chain of information V⁺; movement = a narrative-coupled cross-group subgraph; movements mostly build edges, revolutions end in V⁻ cascades | SOC-041~043 |
+| [spum-cities-and-population.md](spum-cities-and-population.md) | city = an extreme field of σ spatial differentiation; community = a high-C island; migration = edge-set rewiring; urbanization = a large subgraph swallowing others | SOC-048~050 |
+| [spum-digital-society-and-ai-nodes.md](spum-digital-society-and-ai-nodes.md) | platform = non-human high betweenness; algorithm = V⁺ matchmaking; AI agent = an autonomous V⁺/V⁻ actor; digital Dunbar = apparent lift | SOC-051~053 |
 
 ---
 
-## 节点速查
+## Nodes at a glance
 
 ```
-SOC-001  G_social（社会 = κ 子图）
-SOC-002  V⁺_social / V⁻_social（社会边的创建与衰减）
-SOC-003  σ_social（社会密度 = 人群/关系比）
-SOC-004  社会不完美定理（永远有孤立者）
-SOC-005  群体定义（高内密度、低外密度的连通子图）
-SOC-006  内群体偏好（σ 同构 → 认知经济）
-SOC-007  邓巴数（d_max ≈ 150——认知容量上限）
-SOC-008  权力（度数+介数+V⁻能力的复合函数）
-SOC-009  层级（d_max 约束的自然涌现）
-SOC-010  革命（高介数节点移除 → 级联 V⁻）
-SOC-011  不平等（σ 分布不均匀）
-SOC-012  马太效应（V⁺ 正反馈——高度数吸引更多 V⁺）
-SOC-013  社会流动（节点沿 ∇σ 的迁移）
-SOC-014  制度（跨帧稳定子图 + 自指边确认）
-SOC-015  三重锁定（拓扑 + 认知 + 预期）
-SOC-016  制度崩溃（替代边建成 → 旧边废弃）
-SOC-017  文化（σ 同构 → 可互译 [L2] 投影）
-SOC-018  语言（V⁺/V⁻ 模式的符号化编码）
-SOC-019  文化冲突（σ 差异 → 投影不可互译）
-SOC-020  慢变迁（逐帧 V⁺ 累积）
-SOC-021  快变迁/革命（δ > δ_crit → 级联 V⁻）
-SOC-022  技术变迁（新 V⁺ 操作符 → 度数分布重构）
+SOC-001  G_social (society = a κ subgraph)
+SOC-002  V⁺_social / V⁻_social (creation and decay of social edges)
+SOC-003  σ_social (social density = people / relations ratio)
+SOC-004  social imperfection theorem (isolates always exist)
+SOC-005  group definition (connected subgraph with high internal, low external density)
+SOC-006  in-group preference (σ isomorphism → cognitive economy)
+SOC-007  Dunbar number (d_max ≈ 150 — the cognitive capacity ceiling)
+SOC-008  power (a composite of degree, betweenness and V⁻ capacity)
+SOC-009  hierarchy (natural emergence under the d_max constraint)
+SOC-010  revolution (removal of high-betweenness nodes → V⁻ cascade)
+SOC-011  inequality (uneven σ distribution)
+SOC-012  Matthew effect (V⁺ positive feedback — high degree attracts more V⁺)
+SOC-013  social mobility (nodes migrating along ∇σ)
+SOC-014  institution (cross-frame stable subgraph + self-referential edge confirmation)
+SOC-015  triple lock (topology + cognition + expectation)
+SOC-016  institutional collapse (replacement edges completed → old edges abandoned)
+SOC-017  culture (σ isomorphism → mutually translatable [L2] projections)
+SOC-018  language (symbolic encoding of V⁺/V⁻ patterns)
+SOC-019  cultural conflict (σ difference → projections become untranslatable)
+SOC-020  slow change (per-frame V⁺ accumulation)
+SOC-021  fast change / revolution (δ > δ_crit → V⁻ cascade)
+SOC-022  technological change (a new V⁺ operator → degree distribution rebuilt)
 
-_经典四大家归约节点（v2.0）_
-SOC-044  三元结构/第三者（介数/仲裁/多数规则最小载体，齐美尔）
-SOC-045  冲突的边界功能（外部受控 V⁻ 加固内部 C/Q，齐美尔）
-SOC-046  失范/规范真空（旧制度边已剪、新边未建的窗口，涂尔干）
-SOC-047  异化/功能让渡不可逆锁定（META-T8 在劳动者的定向投影，马克思）
+_classical four, reduction nodes (v2.0)_
+SOC-044  triadic structure / the third party (betweenness / arbitration / minimal carrier of majority rule, Simmel)
+SOC-045  the boundary function of conflict (external controlled V⁻ hardens internal C/Q, Simmel)
+SOC-046  anomie / normative vacuum (old institutional edges cut, new ones not yet built, Durkheim)
+SOC-047  alienation / irreversible lock of functional transfer (META-T8 projected onto labour, Marx)
 
-_中层结构节点（v2.1，3A 组织与家庭）_
-SOC-023  家庭（最小高稳定闭合子图）　SOC-024  代际初始子图（父节点子图导出）　SOC-025  亲属称谓（边类型编码）
-SOC-026  正式组织（目标约束子图嵌套）　SOC-027  角色槽位（可替换拓扑模板）　SOC-028  管理幅度（d_max 组织投影）
-SOC-029  国家（合法 V⁻ 垄断）　SOC-030  主权（区域内无更高 V⁻）　SOC-031  公民权（最低度数保证）
-_中层结构节点（v2.1，3B 制度延伸）_
-SOC-032  宗教制度边（锚定超验）　SOC-033  仪式谐振（集体欢腾）　SOC-034  禁忌（超量 V⁻ 惩罚）
-SOC-035  越轨（偏离制度边）　SOC-036  标签自指边（自我实现）　SOC-037  社会控制（正式/非正式修剪）
-SOC-038  社会化（建边嵌入 H）　SOC-039  身份自指（位置报告）　SOC-040  角色冲突（互斥度数模板）
-_中层结构节点（v2.1，3C 集群/空间/数字）_
-SOC-041  集体行为（信息 V⁺ 临时链）　SOC-042  运动子图（叙事耦合）　SOC-043  叙事耦合（[L2] 耦合边）
-SOC-048  城市（σ 空间分异极值场）　SOC-049  社区孤岛（高 C 孤岛）　SOC-050  迁移重连（边集重写）
-SOC-051  平台节点（非人类高介数）　SOC-052  AI 代理节点（自主 V⁺/V⁻）　SOC-053  数字邓巴（表观抬升 vs d_max）
+_mid-range structure nodes (v2.1, 3A organization and family)_
+SOC-023  family (smallest highly stable closed subgraph)   SOC-024  generational seed subgraph (derived from a parent node)   SOC-025  kinship term (edge-type encoding)
+SOC-026  formal organization (nested subgraphs under a goal constraint)   SOC-027  role slot (replaceable topology template)   SOC-028  span of control (d_max organization projection)
+SOC-029  state (monopoly on legitimate V⁻)   SOC-030  sovereignty (no higher V⁻ in the territory)   SOC-031  citizenship (guaranteed minimum degree)
+_mid-range structure nodes (v2.1, 3B institutional extensions)_
+SOC-032  religious institutional edge (anchors the transcendent)   SOC-033  ritual resonance (collective effervescence)   SOC-034  taboo (over-quantity V⁻ punishment)
+SOC-035  deviance (departing from institutional edges)   SOC-036  labelling self-referential edge (self-fulfilling)   SOC-037  social control (formal/informal pruning)
+SOC-038  socialization (building edges into H)   SOC-039  identity self-reference (position report)   SOC-040  role conflict (mutually exclusive degree templates)
+_mid-range structure nodes (v2.1, 3C cluster / space / digital)_
+SOC-041  collective behaviour (temporary chain of information V⁺)   SOC-042  movement subgraph (narrative coupling)   SOC-043  narrative coupling ([L2] coupling edges)
+SOC-048  city (extreme field of σ spatial differentiation)   SOC-049  community island (high-C island)   SOC-050  migration rewiring (edge-set rewrite)
+SOC-051  platform node (non-human high betweenness)   SOC-052  AI agent node (autonomous V⁺/V⁻)   SOC-053  digital Dunbar (apparent lift vs d_max)
 
-_HNZ 节点（淮南子）_
-HNZ-001  宇宙-社会 σ 耦合（天文训——多层 σ 网络）
-HNZ-002  四时帧管理（时则训——帧规范治理）
-HNZ-003  地理 σ 分异（地形训——地理密度差异）
-HNZ-004  圣人 = 全局 σ 观测者（认知跨尺度追踪）
-HNZ-005  泰族 = 全局收敛（∀ S_i ∈ H_i + 跨区域连通）
-HNZ-006  无为的政治学（不违背 σ 梯度方向的操作）
-HNZ-007  主术 = 中心节点操作协议（权力三重约束）
-HNZ-008  君无为臣有为（层级涌现 + 中心节点减操作）
-HNZ-009  法 = 制度边（带 V⁻ 惩罚的跨帧稳定子图）
-HNZ-010  势 = 介数权力（拓扑位置权力）
-HNZ-011  权 = V⁻ 例外操作（δ > δ_crit 的非常规帧）
-HNZ-012  因材授任 = 度数-能力匹配
-HNZ-013  齐俗 = σ 多样性管理（各区域 S_i ∈ H_i 自治）
-HNZ-014  教化 = [L2] 慢 V⁺ 重构
-HNZ-015  礼乐 = 多子图 σ 谐振协议
-HNZ-016  杂家合成 = 多 σ 协议路由
-HNZ-017  法与时转 = 制度边 σ 适配更新
+_HNZ nodes (Huainanzi)_
+HNZ-001  cosmos–society σ coupling (Treatise on Celestial Patterns — a multi-layer σ network)
+HNZ-002  four-season frame management (Treatise on Seasonal Rules — governing by frame norms)
+HNZ-003  geographic σ differentiation (Treatise on Terrain — differences in geographic density)
+HNZ-004  the sage = a global σ observer (cognitive cross-scale tracking)
+HNZ-005  great convergence (∀ S_i ∈ H_i + cross-region connectivity)
+HNZ-006  the politics of non-action (never operating against the σ gradient)
+HNZ-007  the ruler's technique = the central-node operating protocol (threefold constraint on power)
+HNZ-008  ruler non-acting, ministers acting (hierarchy emergence + central-node subtraction)
+HNZ-009  law = institutional edges (cross-frame stable subgraph with V⁻ punishment)
+HNZ-010  position = betweenness power (power from topological location)
+HNZ-011  expediency = exceptional V⁻ operation (unconventional frames when δ > δ_crit)
+HNZ-012  matching talent to task = degree–capability matching
+HNZ-013  equalizing customs = managing σ diversity (each region autonomously satisfies S_i ∈ H_i)
+HNZ-014  edification = slow [L2] V⁺ reconstruction
+HNZ-015  rites and music = a multi-subgraph σ resonance protocol
+HNZ-016  syncretist composition = multi-σ protocol routing
+HNZ-017  law changes with the times = σ-adaptive update of institutional edges
 ```
 
-### R1-R9 映射
+### R1–R9 mapping
 
-| 根节点 | SOC 节点 | 映射关系 |
-|--------|---------|---------|
-| R1 ⟨P,ε⟩ | SOC-001 | G_social — 社会网络子图 |
-| R2 V⁺/V⁻ | SOC-002 | 社会边的创建/衰减 |
-| R3 离散帧 | SOC-020 | 逐帧变迁累积 |
-| R4 dv/dt | SOC-007 | 邓巴数——认知容量上限 |
-| R5 不完美 | SOC-004 | 社会永有孤立者 / 制度永有漏洞 |
-| R6 S 向量 | SOC-014 | 制度的 S 向量——是否在 H 内 |
-| R7 H | SOC-013 | 社会流动的健康区间 |
-| R8 ΔS | SOC-020 | 逐帧社会变化量 |
-| R9 σ | SOC-003, SOC-011 | σ_social——社会密度的核心指标 |
-
----
-
-## 与儒家模块的连接
-
-社会学模块直接继承儒家模块（`哲学/`）的社会拓扑基础：
-
-| 儒家概念 | 儒家节点 | 社会学扩展 |
-|---------|---------|-----------|
-| 仁 = deg(v) ∈ [d_min, d_max] | RU-001 | → SOC-001（度数社会定义） |
-| 礼 = S ∈ H 社会维护 | RU-002 | → SOC-014（制度的 H 维护机制） |
-| 恕 = σ 耦合对称 | RU-003 | → SOC-005, SOC-006（σ 同构与群体形成） |
-| 平天下 = ∀ S ∈ H | RU-017 | → SOC-011（不平等阈值） |
+| Root node | SOC node | Mapping |
+|-----------|----------|---------|
+| R1 ⟨P,ε⟩ | SOC-001 | G_social — the social network subgraph |
+| R2 V⁺/V⁻ | SOC-002 | creation / decay of social edges |
+| R3 discrete frame | SOC-020 | frame-by-frame accumulation of change |
+| R4 dv/dt | SOC-007 | Dunbar number — the cognitive capacity ceiling |
+| R5 imperfection | SOC-004 | society always has isolates / institutions always have holes |
+| R6 S vector | SOC-014 | the S vector of an institution — inside H or not |
+| R7 H | SOC-013 | the healthy range of social mobility |
+| R8 ΔS | SOC-020 | per-frame social change |
+| R9 σ | SOC-003, SOC-011 | σ_social — the core metric of social density |
 
 ---
 
-## 里程碑
+## Link to the Confucian module
 
-| 里程碑 | 内容 | 状态 |
-|--------|------|------|
-| **v1.0** | 7 子文件 + skill + README（22 节点） | ✅ 2026-06-15 |
-| v1.1 | 图论指标可计算化（聚类系数/介数/σ分布的社会公式） | ✅ 2026-06-16 |
-| Phase 0 | 基线清债：HNZ-001~017 注册、边集双副本合并同步、skill 单一源、导航补全、阈值口径审计 | ✅ 2026-10-21 |
-| v1.2 / Phase 1 | 社会模拟实验（sim/ 引擎 + 7 个可证伪实验 + verify，硬断言 15/15） | ✅ 2026-10-21（见 [sim/验证报告-Phase1.md](sim/verification-report-Phase1.md)） |
-| v2.0 / Phase 2 | 经典四大家归约（齐美尔/涂尔干/韦伯/马克思）：四篇三段式翻译表 + SOC-044~047 注册（4节点12边）+ 经济学双向登记 | ✅ 2026-10-21 |
-| v2.1 / Phase 3 | 中层结构九篇（家庭/组织/国家；宗教/越轨/社会化；集体/城市/数字）：27 节点（SOC-023~043、048~053）+ 55 边；修订"人=节点"为"行动者=节点" | ✅ 2026-10-21 |
-| v2.2 / Phase 4 | 跨模块桥接正式化：SOC 端点边 134 条（GT6/WX5/LING6/ECON10/HNZ22/PROG3）；META-T1~T8 社会投影登记；五形映射；逻辑树重写；RU 边因 D11 保持注释 | ✅ 2026-10-21 |
-| v2.3 / Phase 5 | 应用三件套（dashboard/org_diagnose/policy_sandbox）+ verify_thresholds 阈值标定；修复 BC 归一化偏大 2× 的 bug；S1/S2/S3 分离准入评估（达标但建议留母体） | ✅ 2026-10-21 |
+Sociology directly inherits the social-topology substrate of the Confucian module (`philosophy/`):
+
+| Confucian concept | Confucian node | Sociological extension |
+|-------------------|----------------|------------------------|
+| 仁 (benevolence) = deg(v) ∈ [d_min, d_max] | RU-001 | → SOC-001 (degree-based definition of society) |
+| 礼 (rites) = maintaining S ∈ H socially | RU-002 | → SOC-014 (the H-maintenance mechanism of institutions) |
+| 恕 (reciprocity) = σ coupling symmetry | RU-003 | → SOC-005, SOC-006 (σ isomorphism and group formation) |
+| 平天下 (peace under heaven) = ∀ S ∈ H | RU-017 | → SOC-011 (the inequality threshold) |
+
+---
+
+## Milestones
+
+| Milestone | Content | Status |
+|-----------|---------|--------|
+| **v1.0** | 7 sub-files + skill + README (22 nodes) | ✅ 2026-06-15 |
+| v1.1 | computable graph metrics (social formulas for clustering, betweenness, σ distribution) | ✅ 2026-06-16 |
+| Phase 0 | baseline debt clean-up: HNZ-001~017 registered, duplicate edge lists merged, skill as single source, navigation completed, threshold criteria audited | ✅ 2026-10-21 |
+| v1.2 / Phase 1 | social simulation experiments (sim/ engine + 7 falsifiable experiments + verify, 15/15 hard assertions) | ✅ 2026-10-21 (see [sim/verification-report-Phase1.md](sim/verification-report-Phase1.md)) |
+| v2.0 / Phase 2 | reduction of the four classical sociologists (Simmel / Durkheim / Weber / Marx): four three-part translation tables + SOC-044~047 registered (4 nodes, 12 edges) + bidirectional registration with economics | ✅ 2026-10-21 |
+| v2.1 / Phase 3 | nine mid-range papers (family / organization / state; religion / deviance / socialization; collective / city / digital): 27 nodes (SOC-023~043, 048~053) + 55 edges; "person = node" revised to "actor = node" | ✅ 2026-10-21 |
+| v2.2 / Phase 4 | cross-module bridging formalized: 134 SOC endpoint edges (GT 6 / WX 5 / LING 6 / ECON 10 / HNZ 22 / PROG 3); META-T1~T8 registered as social projections; five-phase mapping; logic tree rewritten; RU edges kept commented out under D11 | ✅ 2026-10-21 |
+| v2.3 / Phase 5 | three application tools (dashboard / org_diagnose / policy_sandbox) + verify_thresholds calibration; fixed a bug where BC normalization was 2× too large; S1/S2/S3 separation assessment (qualified, recommended to stay in the parent repository) | ✅ 2026-10-21 |
