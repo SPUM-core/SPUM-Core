@@ -38,7 +38,7 @@ Not to substitute a fancier phrasing, not rhetorical packaging — but to push "
 
 If you would rather not start with theory, start here. A lump of water, and nothing else.
 
-👉 **[Water and the Star: one lump of water is everything](physics/teaching/water-and-the-star.md)** *(Chinese)*
+👉 **[Water and the Star: one lump of water is everything](physics/teaching/water-and-the-star.md)**
 
 It proves nothing. It does one thing only: it escorts that "space" out of your head.
 
@@ -102,7 +102,7 @@ So when you ask, "Where is the evidence?" or "Can it derive the field equations?
 
 SPUM does produce L1-level equations (sphere, dimension, π, capacity 16π, gravity r⁻²); it simply refuses to treat them as noumenal. It also makes predictions the old ruler recognizes: finite electron size 4κ (~70 GeV), charge discretization, elastic deformation of photons.
 
-See **[SPUM_Epistemic_Projection.md](SPUM_Epistemic_Projection.md)** (Chinese) for the full treatment.
+See **[SPUM_Epistemic_Projection.md](SPUM_Epistemic_Projection.md)** for the full treatment.
 
 ---
 
@@ -152,7 +152,7 @@ Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolut
 
 See [faq/](faq/). The most common objections — "this is just relationalism", "where are the equations", "why no dark matter" — are addressed there.
 
-**Want to contribute?** The ladder is reader → verifier → co-builder. Issues and pull requests are welcome; see [SPUM_Participation_Guide.md](SPUM_Participation_Guide.md) (Chinese).
+**Want to contribute?** The ladder is reader → verifier → co-builder. Issues and pull requests are welcome; see [SPUM_Participation_Guide.md](SPUM_Participation_Guide.md).
 
 ---
 

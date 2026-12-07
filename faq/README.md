@@ -1,14 +1,12 @@
-# SPUM 常见问题
+# SPUM — Frequently Asked Questions
 
-> 本目录收录 SPUM 理论推论的形式化论证，每个文件独立成篇，逻辑闭环。
+> Formal arguments for the theory's consequences. Each entry stands alone and closes its own logic.
 
-## 收录列表
-
-| 编号 | 主题 | 文件 |
-|------|------|------|
-| Q001 | 晶子内部为什么是混沌？ | [`crystallite-interior-chaos.md`](crystallite-interior-chaos.md) |
-| Q002 | 潜态关系→显态节点 P 的相变触发条件 | [`phase-transition-trigger.md`](phase-transition-trigger.md) |
-| Q003 | 球形几何的来源 | [`sphere-origin.md`](sphere-origin.md) |
-| Q004 | 离散→连续时空涌现机制 | [`continuum-emergence.md`](continuum-emergence.md) |
-| Q005 | 自环准孤立物的合法性 | [`self-loop-quasi-isolate.md`](self-loop-quasi-isolate.md) |
-| Q006 | 如果空间是离散的，为什么感受不到"颗粒感"？ | [`why-no-granularity.md`](why-no-granularity.md) |
+| No. | Question | File |
+|-----|----------|------|
+| Q001 | Why is the interior of a crystallite chaotic? | [`crystallite-interior-chaos.md`](crystallite-interior-chaos.md) |
+| Q002 | What triggers the phase transition from latent relation to manifest node P? | [`phase-transition-trigger.md`](phase-transition-trigger.md) |
+| Q003 | Where does spherical geometry come from? | [`sphere-origin.md`](sphere-origin.md) |
+| Q004 | How does discrete spacetime give rise to a continuum? | [`continuum-emergence.md`](continuum-emergence.md) |
+| Q005 | Is a self-loop quasi-isolate admissible? | [`self-loop-quasi-isolate.md`](self-loop-quasi-isolate.md) |
+| Q006 | If space is discrete, why is no "graininess" felt? | [`why-no-granularity.md`](why-no-granularity.md) |

@@ -1,116 +1,116 @@
-# SPUM 几何学归约
+# SPUM — Geometric Reduction
 
-> 几何不是本体——是 ⟨P, ε⟩ 关系网络在认知投影中的涌现产物。L0 无几何（纯组合整数旋转系统），几何自 L1 局部投影起。
+> Geometry is not the noumenon. It is what the ⟨P, ε⟩ relation network produces once it is projected into cognition. L0 has no geometry (a purely combinatorial integer rotation system); geometry begins at the L1 local projection.
 >
-> **核心原则**：关系→节点→点→线→面→体→维度→距离→角度→曲率→π——每个几何概念都有拓扑原型，发生顺序不可跳跃。π 是认知投影因子，不是宇宙常数。12 是欧拉恒等式的强制解，不含 π。
+> **Core principle**: relation → node → point → line → plane → solid → dimension → distance → angle → curvature → π. Every geometric concept has a topological prototype and the order of occurrence cannot be skipped. π is a cognitive projection factor, not a cosmic constant. 12 is the forced solution of Euler's identity and contains no π.
 >
-> **导航 Skill**：skill.md (source repository only) — 38 节点、7 种加载策略、范式总纲。
+> **Navigation skill**: skill.md (source repository only) — 38 nodes, 7 loading strategies, paradigm overview.
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-几何学/
-├── README.md                       # 本文件 — 总索引
-├── skill.md                        # 层级 Skill
-├── spum-几何公理.md                  # GEO-001~008：公理 + L0-L4 五层几何角色
-├── 欧氏几何/
-│   ├── spum-发生学.md               # GEO-009~017：12 个发生（SGG 精炼索引）
-│   └── spum-组合恒等式.md            # GEO-018~020：Σ(6−deg)=12 / 高斯-博内（CGB 精炼索引）
-├── Finsler几何/
-│   ├── spum-Finsler公设.md           # GEO-021~026：F1-F6 公设（新创）
-│   ├── spum-Randers度量.md           # GEO-027~030：σ 场几何化（新创）
-│   └── spum-矛盾二解答.md            # GEO-031~033：嵌入度量定义（新创）
-└── spum-几何应用桥.md                # GEO-034~038：跨模块桥
-```
-
----
-
-## 文件索引
-
-| 文件 | 节点范围 | 核心命题 |
-|------|---------|---------|
-| [spum-几何公理.md](spum-geometric-axioms.md) | GEO-001~008 | 几何投影公理、关系先于几何、离散优先、π 降级、维度发生学、球体必然性、投影不变式三分、五层几何角色 |
-| [欧氏几何/spum-发生学.md](euclidean-geometry/spum-genesis.md) | GEO-009~017 | 12 个发生：关系→节点→点→线→面→体→维度→距离→面积→体积→角度→π |
-| [欧氏几何/spum-组合恒等式.md](euclidean-geometry/spum-combinatorial-identities.md) | GEO-018~020 | 球面欧拉 V−E+F=2 / 角亏 Σ(6−deg)=12 / 高斯-博内投影 4π=12·(π/3) |
-| [Finsler几何/spum-Finsler公设.md](finsler-geometry/spum-finsler-postulates.md) | GEO-021~026 | F1 方向依赖 / F2 不可逆度量（推论 R1 往返盲定理） / F3 σ 场各向异性 / F4 V⁺V⁻ 对偶 / F5 诱导坐标 / F6 Randers 形式 |
-| [Finsler几何/spum-Randers度量.md](finsler-geometry/spum-randers-metric.md) | GEO-027~030 | g_ij 由 σ 诱导、b_i 由 ∇σ 诱导、引力 r⁻² 退化、红移累积读数 |
-| [Finsler几何/spum-矛盾二解答.md](finsler-geometry/spum-paradox-two-solution.md) | GEO-031~033 | AGENT.md §矛盾二「嵌入度量未定义」的 Finsler 解答 |
-| [spum-几何应用桥.md](spum-geometry-application-bridge.md) | GEO-034~038 | 物理学→引力 / 宇宙学→红移 / 化学→球体 / 图论→指标 / L0-L4 统一 |
-
----
-
-## 38 节点速查
-
-```
-公理层 GEO-001~008
-  001 几何投影公理      002 关系先于几何     003 离散优先
-  004 π 降级定理       005 维度发生学       006 球体逻辑必然性
-  007 投影不变式三分    008 五层几何角色
-
-欧氏发生学 GEO-009~017
-  009 关系涌现   010 节点涌现   011 点涌现
-  012 线涌现     013 面涌现     014 体涌现
-  015 维度涌现   016 距离涌现   017 π 涌现
-
-组合恒等式 GEO-018~020
-  018 球面欧拉恒等式    019 角度亏损恒等式   020 高斯-博内投影
-
-Finsler 公设 GEO-021~026
-  021 F1 方向依赖       022 F2 不可逆度量
-  023 F3 σ 场各向异性   024 F4 V⁺V⁻ 对偶
-  025 F5 诱导坐标       026 F6 Randers 形式
-
-Randers 度量 GEO-027~030
-  027 Randers 度量      028 σ 场度量对应
-  029 引力幂次退化      030 红移累积读数
-
-矛盾二解答 GEO-031~033
-  031 嵌入度量定义      032 诱导坐标函数    033 矛盾二结案
-
-应用桥 GEO-034~038
-  034 物理学→几何       035 宇宙学→几何
-  036 化学→几何         037 图论→几何       038 L0-L4 统一
+geometry/
+├── README.md                       # this file — master index
+├── spum-geometric-axioms.md        # GEO-001~008: axioms + the five-layer role of geometry (L0–L4)
+├── euclidean-geometry/
+│   ├── spum-genesis.md             # GEO-009~017: the twelve births (refined SGG index)
+│   └── spum-combinatorial-identities.md  # GEO-018~020: Σ(6−deg)=12 / Gauss–Bonnet (refined CGB index)
+├── finsler-geometry/
+│   ├── spum-finsler-postulates.md  # GEO-021~026: postulates F1–F6 (new)
+│   ├── spum-randers-metric.md      # GEO-027~030: geometrizing the σ field (new)
+│   └── spum-paradox-two-solution.md # GEO-031~033: defining the embedding metric (new)
+└── spum-geometry-application-bridge.md   # GEO-034~038: cross-module bridge
 ```
 
 ---
 
-## 与其他模块的关系
+## File index
+
+| File | Node range | Central claim |
+|------|-----------|---------------|
+| [spum-geometric-axioms.md](spum-geometric-axioms.md) | GEO-001~008 | geometric projection axiom, relation precedes geometry, discreteness first, demotion of π, genesis of dimension, necessity of the sphere, the three-way projection invariant, the five-layer role of geometry |
+| [spum-genesis.md](euclidean-geometry/spum-genesis.md) | GEO-009~017 | the twelve births: relation→node→point→line→plane→solid→dimension→distance→area→volume→angle→π |
+| [spum-combinatorial-identities.md](euclidean-geometry/spum-combinatorial-identities.md) | GEO-018~020 | spherical Euler V−E+F=2 / angle deficit Σ(6−deg)=12 / Gauss–Bonnet projection 4π=12·(π/3) |
+| [spum-finsler-postulates.md](finsler-geometry/spum-finsler-postulates.md) | GEO-021~026 | F1 direction dependence / F2 non-reversible metric (corollary R1: round-trip blindness) / F3 anisotropy of the σ field / F4 V⁺V⁻ duality / F5 induced coordinates / F6 Randers form |
+| [spum-randers-metric.md](finsler-geometry/spum-randers-metric.md) | GEO-027~030 | g_ij induced by σ, b_i induced by ∇σ, r⁻² degeneration of gravity, cumulative redshift reading |
+| [spum-paradox-two-solution.md](finsler-geometry/spum-paradox-two-solution.md) | GEO-031~033 | the Finsler answer to AGENT.md §paradox two ("embedding metric undefined") |
+| [spum-geometry-application-bridge.md](spum-geometry-application-bridge.md) | GEO-034~038 | physics→gravity / cosmology→redshift / chemistry→sphere / graph theory→metrics / L0–L4 unification |
+
+---
+
+## The 38 nodes at a glance
 
 ```
-             ┌── 图论/ GT-001~026（拓扑层：结构合法？）
-             │         GT-027~032（球体几何层：结构怎么动？）
+Axiom layer GEO-001~008
+  001 projection axiom   002 relation first   003 discreteness first
+  004 demotion of π      005 genesis of dimension   006 necessity of the sphere
+  007 projection invariant triad   008 five-layer role of geometry
+
+Euclidean genesis GEO-009~017
+  009 relation   010 node   011 point
+  012 line       013 plane  014 solid
+  015 dimension  016 distance   017 π
+
+Combinatorial identities GEO-018~020
+  018 spherical Euler identity   019 angle-deficit identity   020 Gauss–Bonnet projection
+
+Finsler postulates GEO-021~026
+  021 F1 direction dependence   022 F2 non-reversible metric
+  023 F3 σ-field anisotropy     024 F4 V⁺V⁻ duality
+  025 F5 induced coordinates    026 F6 Randers form
+
+Randers metric GEO-027~030
+  027 Randers metric   028 σ-field metric correspondence
+  029 power degeneration of gravity   030 cumulative redshift reading
+
+Paradox two, resolved GEO-031~033
+  031 embedding metric defined   032 induced coordinate function   033 paradox two closed
+
+Application bridge GEO-034~038
+  034 physics→geometry   035 cosmology→geometry
+  036 chemistry→geometry 037 graph theory→geometry   038 L0–L4 unification
+```
+
+---
+
+## How this module sits among the others
+
+```
+             ┌── graph-theory/  GT-001~026 (topological layer: is the structure legal?)
+             │                  GT-027~032 (sphere-geometry layer: how does it move?)
              │
-             ├── 物理学/（引力=空间流、读数 ∇σ、光=永恒粒子、物质=缺口互锁）
+             ├── physics/  (gravity = space flow, reading ∇σ; light = eternal particle; matter = interlocking gaps)
              │
-⟨P, ε⟩ ──── 几何学/ ──── 宇宙学/（红移、诱导坐标、L0.5 嵌入）
+⟨P, ε⟩ ──── geometry/ ──── relativity-and-cosmology/  (redshift, induced coordinates, L0.5 embedding)
              │
-             ├── 数学/（V⁺/V⁻ 本原、范畴=有向子图、数论）
+             ├── mathematics/  (V⁺/V⁻ primitives, category = directed subgraph, number theory)
              │
-             └── openSPUM/（L0~L4 代码实现）
+             └── OpenSPUM/  (L0–L4 code implementation)
 ```
 
-**分层澄清**：
-- GT-027~032 球体几何是 **L3 物质层直接本体**（原子核/键角/壳层）
-- 本模块 Finsler 几何是 **L2 投影层工件**（嵌入度量/方向依赖）
-- 两者由同一张关系网络锁定，但投影层不同，不可互推
+**Layer clarification**
+
+- GT-027~032 (sphere geometry) is **direct noumenon at L3**, the matter layer (nucleus / bond angle / shell).
+- The Finsler geometry here is an **L2 projection-layer artifact** (embedding metric / direction dependence).
+- Both are pinned by the same relation network, but they live on different projection layers and cannot be derived from one another.
 
 ---
 
-## 里程碑
+## Milestones
 
-| 版本 | 内容 | 状态 |
-|------|------|------|
-| v1.0 | 公理层 + 欧氏发生学 + 组合恒等式 | ✅ 本次 |
-| v1.1 | Finsler 公设 F1~F6 | ✅ 本次 |
-| v1.2 | Randers 度量 + σ 场几何化 | ✅ 本次 |
-| v1.3 | 矛盾二结案 + 应用桥 | ✅ 本次 |
+| Version | Content | Status |
+|---------|---------|--------|
+| v1.0 | axiom layer + Euclidean genesis + combinatorial identities | ✅ |
+| v1.1 | Finsler postulates F1–F6 | ✅ |
+| v1.2 | Randers metric + σ-field geometrization | ✅ |
+| v1.3 | paradox two closed + application bridge | ✅ |
 
 ---
 
-## 参考资料（非节点，归约实例）
+## Reference material (not nodes, reduction examples)
 
-| 文件 | 对应节点 | 内容 |
-|------|---------|------|
-| [知乎_12顶点5正则分量分离_归约.md](zhihu-12-vertex-5-regular-component-separation.md) | GEO-018~020 | 知乎讨论「12 顶点 5-正则分量能否被局部重写分离」的外部实例归约 |
+| File | Nodes | Content |
+|------|-------|---------|
+| [zhihu-12-vertex-5-regular-component-separation.md](zhihu-12-vertex-5-regular-component-separation.md) | GEO-018~020 | reduction of an external Zhihu discussion: can the 12-vertex 5-regular component be separated by local rewriting? |

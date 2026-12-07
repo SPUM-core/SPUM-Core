@@ -1,117 +1,141 @@
-# SPUM 物理学概念释义
+# SPUM — Physics, Concept by Concept
 
-> 以 SPUM 关系网络本体论重新定义经典物理学概念。每个概念一个 MD 文件，按领域归类到子目录。
+> Classical physics redefined inside SPUM's relation-network ontology. One concept per file, grouped by subdomain.
 >
-> **核心原则**：宇宙中不存在"力"，只有空间网络在拓扑约束下的动态响应。所有物理现象皆可还原为 ⟨P, ε⟩ 的离散演化。
+> **Core principle**: there is no "force" in the universe — only the dynamic response of the space network under topological constraint. Every physical phenomenon reduces to the discrete evolution of ⟨P, ε⟩.
 >
-> **导航 Skill**：skill.md (source repository only) — 9 子域 25 节点、R1-R9 物理学映射、全域连接图、消歧规则、加载策略。
+> **Navigation skill**: skill.md (source repository only) — 9 subdomains, 25 nodes, the R1–R9 physics mapping, global connection map, disambiguation rules, loading strategy.
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-物理学/
-├── README.md                        # 本文件 — 总索引
-├── 草稿                             # 早期研究草稿（17章，~1400行），涵盖从基本力到终极统一
-├── 基本相互作用/                     # 强力、电磁力、弱力、引力
-├── 光学/                            # 反射、折射、色散、衍射、光
-├── 热力学/                          # 温度、热传导、绝对零度、热力学定律
-├── 电磁学/                          # 电、磁
-├── 量子与原子/                      # 量子现象、原子结构
-├── 相对论与宇宙学/                   # 已迁移至 ../宇宙学/相对论与宇宙学/
-├── 凝聚态物理/                      # 超导、超流、材料相变
-├── 波动与声学/                      # 波、声、干涉
-├── 统一理论/                        # 四力统一、SPUM 终极框架
-└── 挠场/                            # 嘉当挠率、螺旋自旋场、手性信息传播模
+physics/
+├── README.md                 # this file — master index
+├── drafts                    # early research draft (17 chapters, ~1400 lines), fundamental forces → ultimate unification
+├── fundamental-interactions/ # strong, electromagnetic, weak, gravity, inertia
+├── optics/                   # light, reflection, refraction, dispersion, diffraction
+├── thermodynamics/           # temperature, heat conduction, absolute zero, laws
+├── electromagnetism/         # electricity, magnetism
+├── quantum-and-atomic/       # quantum phenomena, atomic structure, vacuum, wave–particle duality
+├── relativity-and-cosmology/ # relativistic effects, Lorentz invariance, Tolman relation, cosmic evolution, sim/
+├── condensed-matter/         # superconductivity, superfluidity, phase transitions
+├── waves-and-acoustics/      # waves, sound, interference
+├── unified-theory/           # four-force unification, the SPUM end frame
+├── torsion-field/            # Cartan torsion, helical spin field, chiral information modes
+└── teaching/                 # teaching layer (water-and-the-star, assets)
 ```
 
 ---
 
-## 各子目录文件索引
+## Index by subdomain
 
-### 基本相互作用
+### Fundamental interactions
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [强力.md](fundamental-interactions/strong-force.md) | 拓扑闭合→空间禁锢、夸克禁闭、死力主导 | 第十六章 |
-| [电磁力.md](fundamental-interactions/electromagnetic-force.md) | 空间层级存在性差异→拓扑应力梯度、库仑力 | 第十六章 |
-| [弱力.md](fundamental-interactions/weak-force.md) | 拓扑缺陷类型转换→守恒律松弛、β衰变 | 第十六章 |
-| [引力.md](fundamental-interactions/gravity.md) | 物质湮灭空间→全局邻接密度梯度、∇σ | 第十六章 |
-| [四力统一.md](fundamental-interactions/unification-of-four-forces.md) | 同一底层机制在不同尺度的投影 | 第十六章+第三十一章 |
+| File | Content | Draft source |
+|------|---------|--------------|
+| [strong-force.md](fundamental-interactions/strong-force.md) | topological closure → spatial confinement, quark confinement, dead-force dominance | Ch. 16 |
+| [electromagnetic-force.md](fundamental-interactions/electromagnetic-force.md) | hierarchy-level existence difference → topological stress gradient, Coulomb force | Ch. 16 |
+| [weak-force.md](fundamental-interactions/weak-force.md) | defect-type conversion → conserved-quantity relaxation, β decay | Ch. 16 |
+| [gravity.md](fundamental-interactions/gravity.md) | matter annihilates space → global adjacency-density gradient, ∇σ | Ch. 16 |
+| [inertia.md](fundamental-interactions/inertia.md) | inertia as the network's resistance to re-indexing, not an intrinsic property | — |
+| [spum-nevbd-boundary-gravity.md](fundamental-interactions/spum-nevbd-boundary-gravity.md) | boundary-term gravity in the NEVBD construction | — |
+| [unification-of-four-forces.md](fundamental-interactions/unification-of-four-forces.md) | one underlying mechanism, projected at different scales | Ch. 16 + Ch. 31 |
 
-### 光学
+### Optics
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [光.md](optics/light.md) | 永恒粒子、空间层级导航、光速不变 | 第十七章 |
-| [反射.md](optics/reflection.md) | 碗状层级弹道效应、镜面/漫反射、全反射 | 第十七章 |
-| [折射.md](optics/refraction.md) | 层级梯度中路径偏折、折射率 | 第十七章 |
-| [色散.md](optics/dispersion.md) | 层级选择性路径分离、拓扑筛分 | 第十七章 |
-| [衍射.md](optics/diffraction.md) | 边界层级重构、多通道引导 | 第十七章 |
+| File | Content | Draft source |
+|------|---------|--------------|
+| [light.md](optics/light.md) | eternal particle, hierarchy navigation, constancy of c | Ch. 17 |
+| [reflection.md](optics/reflection.md) | bowl-hierarchy ballistic effect, specular/diffuse reflection, total internal reflection | Ch. 17 |
+| [refraction.md](optics/refraction.md) | path deflection in a hierarchy gradient, refractive index | Ch. 17 |
+| [dispersion.md](optics/dispersion.md) | hierarchy-selective path splitting, topological sieving | Ch. 17 |
+| [diffraction.md](optics/diffraction.md) | boundary hierarchy reconstruction, multi-channel guidance | Ch. 17 |
 
-### 热力学
+### Thermodynamics
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [温度.md](thermodynamics/temperature.md) | 局部邻接密度宏观回响、η系数、T公式 | 第十八章 |
-| [热传导.md](thermodynamics/heat-conduction.md) | 密度梯度驱动拓扑流、傅里叶定律 | 第十八章 |
-| [绝对零度.md](thermodynamics/absolute-zero.md) | η=1、拓扑冻结、第三定律 | 第十八章 |
-| [热力学定律.md](thermodynamics/laws-of-thermodynamics.md) | 四大定律还原为拓扑守恒推论 | 第二十五章 |
-| [温差力矩.md](thermodynamics/thermodiffusive-torque.md) | 热不对称→空间抽运→定向运动 | 第二十二章 |
+| File | Content | Draft source |
+|------|---------|--------------|
+| [temperature.md](thermodynamics/temperature.md) | macroscopic echo of local adjacency density, η coefficient, T formula | Ch. 18 |
+| [heat-conduction.md](thermodynamics/heat-conduction.md) | density gradient drives topological flow, Fourier law | Ch. 18 |
+| [absolute-zero.md](thermodynamics/absolute-zero.md) | η = 1, topological freeze-out, third law | Ch. 18 |
+| [laws-of-thermodynamics.md](thermodynamics/laws-of-thermodynamics.md) | the four laws as corollaries of topological conservation | Ch. 25 |
+| [thermodiffusive-torque.md](thermodynamics/thermodiffusive-torque.md) | thermal asymmetry → space pumping → directed motion | Ch. 22 |
 
-### 电磁学
+### Electromagnetism
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [电.md](electromagnetism/electricity.md) | 虚面塌缩链式传递、导体/绝缘体/半导体 | 第十九章 |
-| [磁.md](electromagnetism/magnetism.md) | 虚面方向场有序排列、洛伦兹力、磁矩 | 第二十章 |
+| File | Content | Draft source |
+|------|---------|--------------|
+| [electricity.md](electromagnetism/electricity.md) | chained virtual-face collapse, conductor / insulator / semiconductor | Ch. 19 |
+| [magnetism.md](electromagnetism/magnetism.md) | ordered virtual-face direction field, Lorentz force, magnetic moment | Ch. 20 |
 
-### 量子与原子
+### Quantum and atomic
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [量子现象.md](quantum-and-atomic/quantum-phenomena.md) | 虚面塌缩之律、不确定性、纠缠 | 第二十七章 |
-| [原子结构.md](quantum-and-atomic/atomic-structure.md) | 空间层级嵌套、电子轨道 | 第二十七章 |
+| File | Content | Draft source |
+|------|---------|--------------|
+| [quantum-phenomena.md](quantum-and-atomic/quantum-phenomena.md) | law of virtual-face collapse, uncertainty, entanglement | Ch. 27 |
+| [atomic-structure.md](quantum-and-atomic/atomic-structure.md) | nested space hierarchies, electron orbits | Ch. 27 |
+| [vacuum_fluctuation.md](quantum-and-atomic/vacuum_fluctuation.md) | vacuum fluctuation as gap-level flux on the network | — |
+| [wave-particle-duality.md](quantum-and-atomic/wave-particle-duality.md) | duality as two readings of one defect trajectory | — |
 
-### 相对论与宇宙学（已迁移）
+### Relativity and cosmology
 
-> 此文件夹内容已迁移至 `../宇宙学/relativity-and-cosmology/`。旧物理学框架下的"κ 网络松弛""虚面树"等术语已按 SPUM 宇宙学新框架重新归约。
->
-> - `宇宙学/relativity-and-cosmology/relativistic-effects.md` — σ 场差异的认知投影，时间膨胀 = 帧率差
-> - `宇宙学/relativity-and-cosmology/cosmic-evolution.md` — 多中心收缩，非膨胀
+> The former `physics/relativity-and-cosmology/` material is now reduced under the SPUM cosmology frame; terms from the earlier physics frame ("κ-network relaxation", "virtual-face tree") have been re-reduced.
 
-### 凝聚态物理
+| File | Content |
+|------|---------|
+| [relativistic-effects.md](relativity-and-cosmology/relativistic-effects.md) | cognitive projection of the σ-field difference; time dilation = frame-rate difference |
+| [lorentz-invariance.md](relativity-and-cosmology/lorentz-invariance.md) | why Lorentz invariance is a projection-layer symmetry while the network keeps a preferred frame |
+| [cosmic-evolution.md](relativity-and-cosmology/cosmic-evolution.md) | multi-centre contraction, not expansion |
+| [gravity-field-temperature-and-tolman-relation.md](relativity-and-cosmology/gravity-field-temperature-and-tolman-relation.md) | gravitational field, temperature and the Tolman relation |
+| [space-network-connection-fiber-bundle.md](relativity-and-cosmology/space-network-connection-fiber-bundle.md) | connection and fibre-bundle language for the space network |
+| [mass-term-and-planetary-geometry-lightfield-coupling-proposal_20261205.md](relativity-and-cosmology/mass-term-and-planetary-geometry-lightfield-coupling-proposal_20261205.md) | working proposal: mass term and planetary geometry–light-field coupling (2026-12-05) |
+| [sim/README-42-cluster-generation-block-to-ring.md](relativity-and-cosmology/sim/README-42-cluster-generation-block-to-ring.md) | simulation note: 42-cluster generation, block to ring |
+| [sim/README-earth-moon-two-component.md](relativity-and-cosmology/sim/README-earth-moon-two-component.md) / [v06](relativity-and-cosmology/sim/README-earth-moon-two-component-v06.md) | Earth–Moon two-component simulation |
+| [sim/README-solar-system-L05-minimal-setup.md](relativity-and-cosmology/sim/README-solar-system-L05-minimal-setup.md) | solar system L0.5 minimal setup |
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [凝聚态.md](condensed-matter/condensed-matter.md) | 虚面之织、相变、超导、超流 | 第二十九章 |
+### Condensed matter
 
-### 波动与声学
+| File | Content | Draft source |
+|------|---------|--------------|
+| [condensed-matter.md](condensed-matter/condensed-matter.md) | weave of virtual faces, phase transitions, superconductivity, superfluidity | Ch. 29 |
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [波.md](waves-and-acoustics/waves.md) | κ网之涟、虚面之纹、干涉 | 第二十一章 |
-| [声.md](waves-and-acoustics/sound.md) | 密波—压缩波沿空间链传播 | 第二十八章 |
+### Waves and acoustics
 
-### 统一理论
+| File | Content | Draft source |
+|------|---------|--------------|
+| [waves.md](waves-and-acoustics/waves.md) | ripples on the κ network, patterns of virtual faces, interference | Ch. 21 |
+| [sound.md](waves-and-acoustics/sound.md) | density–compression waves along space chains | Ch. 28 |
 
-| 文件 | 内容 | 草稿来源 |
-|------|------|---------|
-| [终极统一.md](unified-theory/ultimate-unification.md) | 一网含万有——从⟨P,ε⟩出发的全部物理学 | 第三十一章 |
+### Unified theory
 
-### 挠场
+| File | Content | Draft source |
+|------|---------|--------------|
+| [ultimate-unification.md](unified-theory/ultimate-unification.md) | one network holds all — the whole of physics from ⟨P, ε⟩ | Ch. 31 |
 
-| 文件 | 内容 | 状态 |
-|------|------|------|
-| [README.md](torsion-field/README.md) | 嘉当挠率/科济列夫/阿基莫夫/希波夫的完整综述 + SPUM-VSPT 手性模解读 | 新建 |
+### Torsion field
+
+| File | Content | Status |
+|------|---------|--------|
+| [README.md](torsion-field/README.md) | full survey of Cartan torsion / Kozyrev / Akimov / Shipov + the SPUM-VSPT chiral-mode reading | new |
+| [spum-torsion-field-reduction.md](torsion-field/spum-torsion-field-reduction.md) | node-level reduction of the torsion field | new |
+
+### Reference material (not nodes)
+
+| File | Content |
+|------|---------|
+| [SPUM-mainstream-physics-glossary_v0.1.md](SPUM-mainstream-physics-glossary_v0.1.md) | mainstream-physics ↔ SPUM term glossary (v0.1) |
+| [VSPT-micro-model-and-photon-fiber-bundle-gap-diagnosis_20261205.md](VSPT-micro-model-and-photon-fiber-bundle-gap-diagnosis_20261205.md) | VSPT micro-model and photon fibre-bundle gap diagnosis (2026-12-05) |
+| [teaching/README.md](teaching/README.md) | teaching layer index; start with [water-and-the-star.md](teaching/water-and-the-star.md) |
 
 ---
 
-## 引用规范
+## Citation discipline
 
-所有物理学概念释义必须：
-1. 不引入"力"作为独立实体——所有现象还原为 ⟨P, ε⟩ 的拓扑响应
-2. 标注对应的 SPUM 根节点（R1-R9）
-3. 可在草稿中追溯原始推导
-4. 区分 [L0] 本体论描述与 [L1]/[L2] 认知投影语言
+Every physics reduction must:
+
+1. introduce no "force" as an independent entity — all phenomena reduce to topological responses of ⟨P, ε⟩;
+2. label the corresponding SPUM root node (R1–R9);
+3. remain traceable to the original derivation in the draft;
+4. keep [L0] ontological description separate from [L1]/[L2] cognitive-projection language.
