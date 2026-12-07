@@ -1,99 +1,99 @@
-# SPUM 数学
+# SPUM Mathematics
 
-> 离散关系本体数学。从"存在即关系"一颗种子出发，将全部算术归约为加边/删边两种本原操作。抛弃连续统假设，用离散拓扑语言重写数学根基。
+> Mathematics of a discrete-relational ontology. From one seed — "to exist is to be a relation" — all of arithmetic reduces to two primitive operations: add an edge, delete an edge. The continuum hypothesis is dropped, and the foundations are rewritten in a discrete topological language.
 >
-> **核心立场**：传统数学摹写离散关系的有效性不是"不合理"的——因为宇宙本体就是一张离散关系网络。数学不是因为逻辑自洽而有效，是因为它无意中复刻了 ⟨P, ε⟩ 的结构。
+> **Core stance**: the effectiveness of classical mathematics in describing discrete relations is not "unreasonable" — because the universe itself is a discrete relation network. Mathematics works not because it is logically self-consistent, but because it inadvertently reproduces the structure of ⟨P, ε⟩.
 >
-> **导航**：skill.md (source repository only) — 研究范式（25 节点） | 原始草稿：spum-数学_草稿.md (source repository only)
+> **Navigation**: skill.md (source repository only) — 25 nodes | original draft: spum-数学_草稿.md (source repository only)
 
 ---
 
-## 目录结构
+## Directory layout
 
 ```
-数学/
-├── README.md                    # 本文件 — 总索引
-├── skill.md                     # SPUM 数学子网研究范式 Skill（25 节点）
-├── spum-数学_草稿.md              # 原始草稿——体系蓝图
-├── spum-数学公理.md               #   公理种子 + 运算还原 + 体系闭环（8 节点）
-├── spum-数学定理.md               #   结构重构能量不等式 + 复杂度-稳定性负相关（2 节点）
-├── spum-数学分界.md               #   与传统数学的七大分界（2 节点）
-├── spum-数学应用.md               #   离散推理内核 + 数字生命自指拓扑闭环
-├── spum-数学范畴论.md             #   范畴论规约——范畴=带组合的有向子图（4 节点）
-├── spum-数论.md                   #   数的投影还原——Π_c + 整除强制定理（7 节点）
-└── 知乎_数学究竟是逻辑优先还是事实优先.md  #   知乎问答——逻辑优先 vs 事实优先的终极裁决
+mathematics/
+├── README.md                    # this file — master index
+├── skill.md                     # SPUM mathematics subnetwork research-paradigm skill (25 nodes)
+├── spum-数学_草稿.md             # original draft — the blueprint
+├── spum-mathematical-axioms.md  # axiom seed + operation reduction + system closure (8 nodes)
+├── spum-mathematical-theorems.md# structural-reconstruction energy inequality + complexity–stability anti-correlation (2 nodes)
+├── spum-mathematical-boundaries.md # seven demarcations from classical mathematics (2 nodes)
+├── spum-mathematical-applications.md # discrete reasoning kernel + self-referential topological closure = digital life
+├── spum-category-theory.md      # category-theory reduction — a category = a directed subgraph with composition (4 nodes)
+├── spum-number-theory.md        # reduction of number as projection — Π_c + the divisibility forcing theorem (7 nodes)
+└── zhihu-logic-first-or-fact-first.md # Zhihu Q&A — the final ruling: logic first or fact first
 ```
 
 ---
 
-## 文件索引
+## File index
 
-| 文件 | 核心命题 | 节点 |
-|------|---------|------|
-| [spum-数学公理.md](spum-mathematical-axioms.md) | 存在即关系、零度公理、加减本原、全部运算归约、反连续公理、体系闭环 | MATH-001~008, MATH-014 |
-| [spum-数学定理.md](spum-mathematical-theorems.md) | 结构重构能量不等式 V⁺<V⁻ → 复杂度单向递增；复杂度-稳定性负相关 dS/dC<0 | MATH-009~010 |
-| [spum-数学分界.md](spum-mathematical-boundaries.md) | 逻辑优先 vs 事实优先、连续统批判、维度批判、极限/无穷/概率的 SPUM 替代 | MATH-011~012 |
-| [spum-数学应用.md](spum-mathematical-applications.md) | 五条替换规则替代 softmax、双层架构、自指拓扑闭环 = 数字生命 | MATH-013 |
-| [spum-数学范畴论.md](spum-category-theory.md) | 范畴=带组合的有向⟨P,ε⟩子图、对象=关系束（Yoneda）、函子=跨子图映射、自然变换=帧级一致变换 | MATH-015~018 |
-| [spum-数论.md](spum-number-theory.md) | 计数投影算子 Π_c（预设不成立⇒undefined）、层三分规范、整除强制定理 `(6−C)\|12` ⇒ C∈{3,4,5} | MATH-019~025 |
-
----
-
-## 节点速查
-
-```
-MATH-001  SPUM_seed（存在即关系）
-MATH-002  零度公理（deg=0 ≡ ∅）
-MATH-003  加减本原（V⁺/V⁻——唯一底层操作）
-MATH-004  反连续公理（无天然连续）
-MATH-005  乘法归约（重复 V⁺）
-MATH-006  除法归约（批量 V⁻）
-MATH-007  幂次/对数归约（嵌套 V⁺/V⁻）
-MATH-008  微积分批判（非原生语言）
-MATH-009  结构重构能量不等式（V⁺<V⁻）
-MATH-010  复杂度-稳定性负相关（dS/dC<0）
-MATH-011  事实优先原则（逻辑自洽≠真）
-MATH-012  维度批判（无先天空间维度）
-MATH-013  离散推理内核（AI 应用）
-MATH-014  体系闭环声明
-MATH-015  范畴还原（范畴=带组合的有向子图）
-MATH-016  函子还原（结构保持的子图映射）
-MATH-017  自然变换还原（帧级一致变换）
-MATH-018  Yoneda 还原（对象=关系束——关系定义存在的镜像）
-MATH-019  计数投影算子 Π_c（预设不成立 ⇒ undefined）
-MATH-020  层三分规范（预设 / 读数 / 越界）
-MATH-021  整除强制定理（(6−C)|12 ⇒ C∈{3,4,5}）
-MATH-022  边束可等分性（数论入口 = 整除）
-MATH-023  素数归约（待证：同构判据 NT-T1）
-MATH-024  同余归约（C_n 环上同余类）
-MATH-025  丢番图归约（生成元半群的有限可达性）
-```
-
-### R1-R9 映射
-
-| 根节点 | MATH 节点 | 映射关系 |
-|--------|----------|---------|
-| R1 ⟨P,ε⟩ | MATH-001 | G=(V,E) — 数学唯一基础对象 |
-| R2 V⁺/V⁻ | MATH-003 | 加减 = 本原操作 |
-| R3 离散帧 | MATH-004 | 帧间无插值 |
-| R4 dv/dt | MATH-010 | 关系饱和 |
-| R5 不完美 | MATH-010 | 悬挂端必然残留 |
-| R6 S 向量 | MATH-010 | 稳定度 S |
-| R7 H | MATH-010 | 闭环密度阈值 |
-| R9 σ | MATH-009 | 空间密度驱动 |
+| File | Central claim | Nodes |
+|------|---------------|-------|
+| [spum-mathematical-axioms.md](spum-mathematical-axioms.md) | existence is relation; the zero-degree axiom; add/subtract primitives; all operations reduced; the anti-continuum axiom; system closure | MATH-001~008, MATH-014 |
+| [spum-mathematical-theorems.md](spum-mathematical-theorems.md) | structural-reconstruction energy inequality V⁺<V⁻ → complexity increases one way; complexity–stability anti-correlation dS/dC<0 | MATH-009~010 |
+| [spum-mathematical-boundaries.md](spum-mathematical-boundaries.md) | logic-first vs fact-first; critique of the continuum; critique of dimension; SPUM replacements for limit / infinity / probability | MATH-011~012 |
+| [spum-mathematical-applications.md](spum-mathematical-applications.md) | five replacement rules instead of softmax; two-layer architecture; self-referential topological closure = digital life | MATH-013 |
+| [spum-category-theory.md](spum-category-theory.md) | category = directed ⟨P,ε⟩ subgraph with composition; object = a bundle of relations (Yoneda); functor = mapping across subgraphs; natural transformation = frame-level consistent transformation | MATH-015~018 |
+| [spum-number-theory.md](spum-number-theory.md) | counting projection operator Π_c (premise fails ⇒ undefined); three-layer norm; divisibility forcing theorem `(6−C)\|12` ⇒ C∈{3,4,5} | MATH-019~025 |
 
 ---
 
-## 里程碑
+## Nodes at a glance
 
-| 里程碑 | 内容 | 状态 |
-|--------|------|------|
-| **v1.0** | 草稿蓝图 + 4 子文件 + skill + README（14 节点） | ✅ 2026-06-15 |
-| v1.0.1 | 范畴论规约分支：范畴=带组合的有向子图（MATH-015~018） | ✅ 2026-08-22 |
-| v1.0.2 | 数论分支：计数投影算子 Π_c + 整除强制定理（MATH-019~025），落地件 `openSPUM/src/l0/l0_count.py` | ✅ 2026-09-14 |
-| v1.0.3 | T\|12 整除锁实验（K1 单点排除 / K2 读数类型可判定性 / φ 恒等式=拍频分桶守恒律 / E-3 盲盒扫描），MATH-021 收口 + EPC P-12 三方案落地，落地件 `openSPUM/src/l0/l0_t12_lock.py` | ✅ 2026-10-20 |
-| v1.0.4 | NT-T1 素数同构判据实验（C2 等大同构剖分判据：E1 全枚举域 11/11 零失配 / E2 构造域 199/199 零失配 / E3 P_6 非连续匹配见证+素数穷尽搜索 / E4 负控制双塌缩），MATH-022/023 收口，落地件 `openSPUM/src/l0/l0_nt1_prime.py` | ✅ 2026-10-20 |
-| v1.0.5 | NT-T2 丢番图归约实验（图侧拼接树 BFS vs 算术侧 bitset DP：E1 二元 7 对 1321 格逐 N 零失配 + 退化对 (6,9) 半群退化读数 / E2 Frobenius ab−a−b 逐对实测 6/6、非互素双窗口 109→217 无 Frobenius 数 / E3 genus (a−1)(b−1)/2 逐对 6/6 / E4 k=3 三组 603 格零失配 / E5 负控制——V⁻ 回撤 25/25 塌缩 + 构造轨迹 1642 条回放全有效），MATH-025 收口 + 数论分支 ⚠ 清零，落地件 `openSPUM/src/l0/l0_nt2_diophantine.py` | ✅ 2026-10-21 |
-| v1.1 | 定理形式化证明（组合推导链）：MATH-T1/T2 追加「§形式化证明与可执行验证」——T1 成本函数 c(V⁻)=1+k(e) 确定性级联 + 引理 1/2 + π₂>0 条件域（趋势律非无条件恒等式，T1 沉默域实测）；T2 增量恒等式 S′<S ⟺ x/n<S（x=x_new+x_old 形式化增量）+ 桥主导成立域 + S_min 下界闭式 + 反控制；跨仓反哺登记表（qingnang T8/V1/V2 读数，S 直测缺口 ⏳）；A1–A5 全通过，落地件 `openSPUM/src/l0/l0_math_t12.py` | ✅ 2026-10-21（T3 元定理另册待批） |
-| v1.2 | 离散推理内核落地：五条替换规则 Python 实现 + 概念图（30 节点 38 边）+ softmax 对照 + pick_focus（优先悬挂端）+ 类型 B 弦闭合候选；MATH-013 收口；A1-T10 全绿；SPUM vs softmax：ρ=1 vs 3/13、δ=0 vs 2/13；落地件 `openSPUM/src/l0/l0_discrete_reasoning.py` | ✅ 2026-10-21 |
-| v2.0 | 与传统数学的完整翻译表（所有核心定理的 SPUM 对应） | 📋 |
+```
+MATH-001  SPUM_seed (to exist is to be a relation)
+MATH-002  zero-degree axiom (deg=0 ≡ ∅)
+MATH-003  add/subtract primitives (V⁺/V⁻ — the only low-level operations)
+MATH-004  anti-continuum axiom (nothing is continuous natively)
+MATH-005  multiplication reduced (repeated V⁺)
+MATH-006  division reduced (batched V⁻)
+MATH-007  power/logarithm reduced (nested V⁺/V⁻)
+MATH-008  critique of the calculus (not a native language)
+MATH-009  structural-reconstruction energy inequality (V⁺<V⁻)
+MATH-010  complexity–stability anti-correlation (dS/dC<0)
+MATH-011  fact-first principle (logical consistency ≠ truth)
+MATH-012  critique of dimension (no innate spatial dimension)
+MATH-013  discrete reasoning kernel (AI application)
+MATH-014  system-closure declaration
+MATH-015  category reduced (category = directed subgraph with composition)
+MATH-016  functor reduced (structure-preserving subgraph map)
+MATH-017  natural transformation reduced (frame-level consistent transformation)
+MATH-018  Yoneda reduced (object = bundle of relations — the mirror of "relation defines existence")
+MATH-019  counting projection operator Π_c (premise fails ⇒ undefined)
+MATH-020  three-layer norm (premise / reading / out of bounds)
+MATH-021  divisibility forcing theorem ((6−C)|12 ⇒ C∈{3,4,5})
+MATH-022  equal partition of an edge bundle (the entry to number theory = divisibility)
+MATH-023  prime reduction (to prove: isomorphism criterion NT-T1)
+MATH-024  congruence reduction (congruence classes on the C_n ring)
+MATH-025  Diophantine reduction (finite reachability of the generator semigroup)
+```
+
+### R1–R9 mapping
+
+| Root node | MATH node | Mapping |
+|-----------|-----------|---------|
+| R1 ⟨P,ε⟩ | MATH-001 | G=(V,E) — the single base object of mathematics |
+| R2 V⁺/V⁻ | MATH-003 | add/subtract = the primitive operations |
+| R3 discrete frames | MATH-004 | no interpolation between frames |
+| R4 dv/dt | MATH-010 | relation saturation |
+| R5 imperfection | MATH-010 | dangling ends necessarily remain |
+| R6 S vector | MATH-010 | stability S |
+| R7 H | MATH-010 | cycle-density threshold |
+| R9 σ | MATH-009 | driven by spatial density |
+
+---
+
+## Milestones
+
+| Milestone | Content | Status |
+|-----------|---------|--------|
+| **v1.0** | draft blueprint + 4 sub-files + skill + README (14 nodes) | ✅ 2026-06-15 |
+| v1.0.1 | category-theory branch: category = directed subgraph with composition (MATH-015~018) | ✅ 2026-08-22 |
+| v1.0.2 | number-theory branch: counting projection operator Π_c + divisibility forcing theorem (MATH-019~025); code landing (source repository only) | ✅ 2026-09-14 |
+| v1.0.3 | T\|12 divisibility-lock experiment (K1 single-point exclusion / K2 decidability of reading type / φ identity = beat-frequency bucket conservation / E-3 blind-box scan); MATH-021 closed + EPC P-12 three-scheme landing | ✅ 2026-10-20 |
+| v1.0.4 | NT-T1 prime isomorphism criterion experiment (equal-size isomorphic partition criterion: E1 full enumeration 11/11 zero mismatch / E2 construction domain 199/199 zero mismatch / E3 non-continuous match witness on P_6 + exhaustive prime search / E4 negative control double collapse); MATH-022/023 closed | ✅ 2026-10-20 |
+| v1.0.5 | NT-T2 Diophantine reduction experiment (graph-side splice-tree BFS vs arithmetic-side bitset DP: E1 two-element 7 pairs × 1321 cells, zero mismatch per N + degenerate pair (6,9) semigroup reading / E2 Frobenius ab−a−b measured 6/6, non-coprime double window 109→217 with no Frobenius number / E3 genus (a−1)(b−1)/2 6/6 / E4 k=3 three groups × 603 cells zero mismatch / E5 negative control — V⁻ retraction 25/25 collapse + 1642 construction trajectories replay valid); MATH-025 closed and the number-theory branch ⚠ cleared | ✅ 2026-10-21 |
+| v1.1 | formal proofs (combinatorial derivation chains): MATH-T1/T2 gain a "§formal proof and executable verification" section — T1 cost function c(V⁻)=1+k(e) deterministic cascade + lemmas 1/2 + π₂>0 domain (trend law, not an unconditional identity; T1 silence domain measured); T2 incremental identity S′<S ⟺ x/n<S + bridge-dominance domain + closed form of the S_min lower bound + counter-control; cross-repo feedback registry (qingnang T8/V1/V2 readings; S direct measurement gap ⏳); A1–A5 all pass | ✅ 2026-10-21 (T3 meta-theorem in a separate volume, pending) |
+| v1.2 | discrete reasoning kernel landed: five replacement rules in Python + concept graph (30 nodes, 38 edges) + softmax comparison + pick_focus (dangling ends first) + type-B chord-closure candidate; MATH-013 closed; A1–T10 all green; SPUM vs softmax: ρ = 1 vs 3/13, δ = 0 vs 2/13 | ✅ 2026-10-21 |
+| v2.0 | a complete translation table to classical mathematics (SPUM counterpart of every core theorem) | 📋 |

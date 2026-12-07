@@ -1,38 +1,35 @@
-# SPUM 控制学 · 模块地图
+# SPUM Cybernetics · module map
 
-> **模块定位**：控制论是 ⟨P,ε⟩ 帧序列上的定向干预科学——SPUM 体系下 Agent 治理、MCP 信道、政策设计的统一理论。
-> **唯一定义源**：`控制学/skill.md`（CTL-001~014 注册表）
-> **当前版本**：M3（2026-10-22，14 节点）
+> **Position**: cybernetics is the science of directed intervention on ⟨P, ε⟩ frame sequences — within the SPUM system it is the unified theory of agent governance, MCP channels and policy design.
+>
+> **Single source of definition**: `cybernetics/skill.md` (registry of CTL-001~014), source repository only
+>
+> **Current version**: M3 (2026-10-22, 14 nodes)
 
 ---
 
-## 文件索引
+## File index
 
-| 文件 | 内容 | 节点范围 |
-|------|------|---------|
-| `skill.md` | 模块注册表 | CTL-001~014 |
-| `spum-control-loops.md` | ✅ 唯一定义源：反馈/控制器/三问决策/PID/最优控制/Agent 治理回路活体映射 | CTL-001~008 |
-| `spum-modern-control.md` | ✅ 深度归约 M2：状态估计（卡尔曼）/自适应/鲁棒 | CTL-009~011 |
-| `spum-multi-agent-control.md` | ✅ 深度归约 M3：一致性/博弈/群体涌现 | CTL-012~014 |
-| `归约计划.md` | M1→M3 路线图（全部完成） | — |
+| File | Content | Nodes |
+|------|---------|-------|
+| `skill.md` | module registry — source repository only | CTL-001~014 |
+| `spum-control-loops.md` | ✅ the working definition source: feedback / controller / three-question decision / PID / optimal control / live mapping onto agent-governance loops | CTL-001~008 |
+| `spum-modern-control.md` | ✅ deep reduction M2: state estimation (Kalman) / adaptive / robust control | CTL-009~011 |
+| `spum-multi-agent-control.md` | ✅ deep reduction M3: consensus / games / collective emergence | CTL-012~014 |
+| `归约计划.md` | the M1→M3 roadmap (all complete) — source repository only | — |
 
-## 速查：三大判定问任何干预
+## Three questions to ask of any intervention
 
-| 问题 | 节点 | 判据 |
-|------|------|------|
-| 能不能改？ | CTL-003 可控性 | 控制路径存在（LOG-003） |
-| 能不能看见？ | CTL-004 可观测性 | 目标态在采样邻域内（ECON-032） |
-| 改完稳不稳？ | CTL-005 稳定性 | 阻尼（ECON-018）而非发散（ECON-020） |
+| Question | Node | Criterion |
+|----------|------|-----------|
+| Can it be changed? | CTL-003 controllability | a control path exists (LOG-003) |
+| Can it be seen? | CTL-004 observability | the target state lies inside the sampled neighbourhood (ECON-032) |
+| Will it stay stable after the change? | CTL-005 stability | damping (ECON-018) rather than divergence (ECON-020) |
 
-## 速查：不完美信息三问（M2/M3）
+## Three questions of imperfect information (M2/M3)
 
-| 问题 | 节点 | 判据 |
-|------|------|------|
-| 看不见的怎么补？ | CTL-009 状态估计 | 预测-校正两阶段（LOG-008 采样补盲） |
-| 对象在漂移怎么办？ | CTL-010 自适应 | 控制器边权随帧演化（BIO-006 同构） |
-| 多个控制器怎么协同？ | CTL-012/013/014 | σ 对齐 / 均衡锁定 / 局部涌现 |
-
-## 注册状态
-
-- 节点：`network/module_nodes.txt`（双侧）；边：`network/edges.txt` v1.11 段 + M2/M3 扩展段
-- 导航：`MODULES.md` §三 L1 表（控制学行）
+| Question | Node | Criterion |
+|----------|------|-----------|
+| How to fill what cannot be seen? | CTL-009 state estimation | predict–correct in two stages (LOG-008 sampling fills the blind spot) |
+| What if the plant drifts? | CTL-010 adaptivity | controller edge weights evolve with the frames (isomorphic to BIO-006) |
+| How do several controllers cooperate? | CTL-012/013/014 | σ alignment / equilibrium locking / local emergence |

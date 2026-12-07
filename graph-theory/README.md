@@ -1,123 +1,125 @@
-# SPUM × 图论 — 应用模块统一基底
+# SPUM × Graph Theory — the shared substrate of every applied module
 
-> 定位：L0.5 工具层 — SPUM 本体论 (L0) 的图论投影 = 关系张力的几何投影理论，所有应用模块的共享形式基底。**认识论诚实声明**：L0.5 不是"无认知"，而是"认知的最小可操作单元"——差异（N002）、边界（N003）、节点（N004）本已是认知行为/产物/抽象，L0.5 将其压至不可进一步还原的硬核。
-> 与经典图论的关系：**不是分支，是重建** — 不同本体论预设下的独立图论体系。v2.0：消除"球体相切"隐喻，代以"关系张力场生成空间"。
-
----
-
-## 文件地图
-
-| 文件 | 节点 | 内容 |
-|------|------|------|
-| `spum-graph-axioms.md` | GT-001~004 | 5 公理 v2.0 张力场完整展开 + 12 项系统分野 + 范式转换表 |
-| `spum-graph-metrics.md` | GT-005~008 | 可计算化指标：δ(张力未配平率), Δμ, d_topo, σ(球体压缩度) |
-| `spum-graph-mappings.md` | GT-009~012 | L2 经典概念 → SPUM-图论完整词典（15 条） |
-| `spum-graph-applications.md` | GT-013~016 | 四领域桥接：社会学/经济学/语言学/物理学 |
-| `spum-graph-code-bridge.md` | GT-017~020 | `src/spum_graph/` 文档化接口 + 张力场演化循环示例 |
-| `spum-graph-five-phases-bridge.md` | GT-021~026 | **五形桥**：五种结构相位（水链/木环/土池/金剪/火梯）的可计算定义 + S_五形↔S_graph 统一映射 |
-| `spum-geometric-graph-theory.md` | GT-027~032 | **几何图论层**：球体几何投影——五公设 G1~G5（球体存在/不可相入/相切即边/缺口方向/角度自由度）+ 五定理 T1~T5 + 键角推导（甲烷 109.47° + 水 104.5° 同一方程判决，数值验证） |
-| `spum-counting-relations.md` | C1~C9 | **可审计计数关系层**：几何发生学推导链的可执行审计形式——「对象→计数操作→数值→约束」四元组，12/42/50/60° 全部携带验证路径，LLM 生成从统计回响转向可审计推导 |
-| `spum-graph-nodes.md` | GT-027~032 | 节点注册表：几何层完整定义 |
-| `README.md` | — | 本文 |
-| `skill.md` | — | AI 研究范式加载入口（v2.0 张力场重述） |
+> **Position**: the L0.5 tool layer — the graph-theoretic projection of the SPUM ontology (L0), i.e. a geometry of relational tension, and the formal substrate shared by all applied modules.
+>
+> **Epistemic honesty**: L0.5 is not "cognition-free". It is the *smallest operable unit of cognition* — difference (N002), boundary (N003) and node (N004) are already cognitive acts, products or abstractions; L0.5 presses them down to a hard core that cannot be reduced further.
+>
+> **Relation to classical graph theory**: not a branch, a rebuild — an independent graph theory under a different ontological premise. v2.0 removes the "spheres touching" metaphor and replaces it with "the tension field of relations generates space".
 
 ---
 
-## 32 节点速查表
+## File map
 
-| 节点 ID | 名称 | 所属文件 | 一句话（v2.0 张力场） |
-|---------|------|---------|--------|
-| GT-001 | 连接优先属性 | 公理 | 边=排他性确认→占用方向→撑开空间。无边=无张力场=虚无 |
-| GT-002 | 悬挂端不可消除 | 公理 | 单侧张力未配平→球体泄压→删除必破配平→膨胀波传播 |
-| GT-003 | 帧快照 | 公理 | 空间每帧重建：边集→张力场→球体形状→空间涌现 |
-| GT-004 | 完美极限不达 | 公理 | 全局张力同时配平=涨落锁死——热力学第二定律图论版 |
-| GT-005 | 悬挂端密度 δ | 指标 | 单侧张力未配平比例=球体各向异性率——演化燃料水平 |
-| GT-006 | 锚点漂移率 Δμ | 指标 | 张力场重分布引发认知分类体系漂移——闭合第二判据 |
-| GT-007 | 帧间拓扑距离 d_topo | 指标 | 边集对称差=两帧间张力场重新分布幅度 |
-| GT-008 | σ 图论定义 | 指标 | σ=2/⟨deg⟩——球体被排他性压缩程度的全局均值 |
-| GT-009 | 经典节点 → SPUM | 映射 | 孤立节点=无张力场→消除；节点=各方向排他性张力向量集 |
-| GT-010 | 经典同构 → SPUM | 映射 | 同构=邻接+帧历史——张力场演化路径不可约简 |
-| GT-011 | 有向/加权 → SPUM | 映射 | 2→1合并：有向=∇σ方向；加权=σ差 |
-| GT-012 | 经典谱 → Δμ 谱 | 映射 | 拉普拉斯→锚点漂移矩阵谱分解——全局图假设不成立 |
-| GT-013 | 社会学→图论桥 | 应用 | δ_social,G_deg,BC_norm=张力场指标的社会语义 |
-| GT-014 | 经济学→图论桥 | 应用 | V⁻级联=张力场崩塌；d_topo_econ=经济张力重分布 |
-| GT-015 | 语言学→图论桥 | 应用 | I_σ同构度=张力匹配度；δ_ling=未固化锚点比例 |
-| GT-016 | 物理学→图论桥 | 应用 | 引力=空间流（读数 ∇σ=球体压缩梯度）；12=方向上界 |
-| GT-017 | FrameGraph | 代码桥 | 公理1-5 Python实装——add_edge=排他性确认事件唯一入口 |
-| GT-018 | DanglingDetector | 代码桥 | [L1]锚点空间δ检测——距离差<ε=认知张力未配平 |
-| GT-019 | HandshakingVerifier | 代码桥 | Σdeg=2|E|+χ=2——排他性方向总数与确认事件数一致性 |
-| GT-020 | SPUM 演化循环 | 代码桥 | 张力重分布驱动→五步帧→不完美永存 |
-| GT-021 | 五形水（链式传输） | 五形桥 | 度≤2极大无分支路径——L, E_glob, 边介数；异常：水断 |
-| GT-022 | 五形木（环路骨架） | 五形桥 | 闭合环 μ=M−N+C——μ, C_Δ, λ₂；异常：木僵/木虚 |
-| GT-023 | 五形土（松散储备） | 五形桥 | 低度节点集合——δ(同GT-005), F；异常：土虚 |
-| GT-024 | 五形金（修剪拆解） | 五形桥 | 桥边/低环边——桥边数, 割集, f_gold；异常：金亢/金弱 |
-| GT-025 | 五形火（密度梯度） | 五形桥 | σ梯度≠0——⟨∇k⟩, Φ；异常：火衰/火亢 |
-| GT-026 | 五形耦合↔S_graph | 五形桥 | 组装/拆解两操作方向 + 耦合链A1-A7 + 两套健康向量统一映射 |
-| GT-027 | 几何量子（摆动角 Δθ） | 几何图论 | 正二十面体内禀摆动角 28.7185°——拓扑合法性与角度自由度不可互推（T1） |
-| GT-028 | 球体存在（G1） | 几何图论 | 节点=球体，半径 r∝deg——体积是关系数的投影，不是预设容量 |
-| GT-029 | 不可相入（G2） | 几何图论 | 球体只相切或分离，不重叠——一切角度自由度的唯一约束来源 |
-| GT-030 | 相切即确认（G3） | 几何图论 | 中心距=r₁+r₂ ⇔ 确认边——图论边=几何接触 |
-| GT-031 | 缺口方向（G4） | 几何图论 | 虚面缺口方向向量 n̂——决定 VSPT/电荷/键轴；质子=10内2外排列 |
-| GT-032 | 角度自由度（G5） | 几何图论 | 拓扑合法⇒角度由不可穿透唯一确定——拓扑给可行域，几何给唯一解 |
-
-### 计数关系层速查（C1~C10，`spum-counting-relations.md`）
-
-| 节点 ID | 名称 | 一句话 |
-|---------|------|--------|
-| C1 | 闭合骨架守恒 | Σ(6−deg)=12——闭合三角剖分子图的计数强制（欧拉计数重言） |
-| C2 | 均匀饱和解 | N=12/(6−C)——共同度数 C 决定节点数：C=5→N=12 |
-| C3 | 二十面体图计数 | V=12, E=30, F=20——纯组合计数；图≠多面体（L3 断点） |
-| C4 | 中心实面 | =V=12——排他性占据的接触位 |
-| C5 | 边虚面 | =E=30——可容纳小球的边隙位（42 构造实证 r_e=0.187） |
-| C6 | 面虚面 | =F=20——未占用面心位，截断发生处 |
-| C7 | 组合容量 | C_max=E+F=50（候选定理，待证 T1；16π≈50.27，差 0.5%） |
-| C8 | 分层截断 | 42 ≤ C_max < 62——12/42 同一条截断链上的两级 |
-| C9 | 张角判据 | 60°=K₃ 等边内角——等大世界接吻数封顶 12 |
-| C10 | 位置/面位区分 | 位置 62=V+E+F，面位 50=E+F，差 12=V——T3 显形为**搬运定理**（图单元凭什么成为容量位，L2→L3 断点核心） |
+| File | Nodes | Content |
+|------|-------|---------|
+| `spum-graph-axioms.md` | GT-001~004 | the five axioms, v2.0 tension-field formulation in full + 12 systematic demarcations + paradigm-shift table |
+| `spum-graph-metrics.md` | GT-005~008 | computable metrics: δ (unbalanced-tension ratio), Δμ, d_topo, σ (sphere compression) |
+| `spum-graph-mappings.md` | GT-009~012 | L2 classical concept → SPUM graph theory dictionary (15 entries) |
+| `spum-graph-applications.md` | GT-013~016 | bridges to four domains: sociology / economics / linguistics / physics |
+| `spum-graph-code-bridge.md` | GT-017~020 | documented interface of the graph library (source repository only) + tension-field evolution loop example |
+| `spum-graph-five-phases-bridge.md` | GT-021~026 | **five-phase bridge**: computable definitions of the five structural phases (water chain / wood ring / earth pool / metal shears / fire ladder) + the S_five-phase ↔ S_graph unified mapping |
+| `spum-geometric-graph-theory.md` | GT-027~032 | **geometric graph layer**: spherical geometry projection — postulates G1~G5 (spheres exist / cannot interpenetrate / tangency is an edge / gap direction / angular degrees of freedom) + theorems T1~T5 + bond-angle derivation (methane 109.47° and water 104.5° decided by one equation, numerically verified) |
+| `spum-counting-relations.md` | C1~C9 | **auditable counting layer**: the genesis-of-geometry derivation in executable audit form — the quadruple "object → counting operation → value → constraint"; 12/42/50/60° all carry a verification path, so LLM output shifts from statistical echo to auditable derivation |
+| `spum-graph-nodes.md` | GT-027~032 | node registry: full geometric-layer definitions |
+| `README.md` | — | this file |
+| `skill.md` | — | AI research-paradigm loading entry (v2.0 tension-field restatement) |
 
 ---
 
-## R1-R9 还原映射
+## The 32 nodes at a glance
 
-| 还原 | 经典术语 | SPUM-图论对应（v2.0 张力场） |
-|------|---------|-------------|
-| R1 | 图 (graph) | 当前帧的张力场几何快照 — 不存在"全局图" (GT-003) |
-| R2 | 节点 (vertex) | 各方向排他性张力向量的集合 — add_edge 是唯一创建入口 (GT-001) |
-| R3 | 边 (edge) | 排他性确认事件 — 在两个节点间建立不可共享的方向占用 (GT-001) |
-| R4 | 悬挂端 (leaf) | 单侧张力未配平 → 球体泄压 → 各向异性起点 — 不可消除 (GT-002) |
-| R5 | 连通 (connected) | 帧局部张力配平 — 跨帧张力场已不同 (GT-003) |
-| R6 | 同构 (isomorphism) | 邻接+帧历史 — 张力场演化路径不可约简 (GT-010) |
-| R7 | 谱 (spectrum) | Δμ 谱（锚点漂移矩阵谱分解）— 非拉普拉斯特征值 (GT-012) |
-| R8 | 完全图 (complete) | 不可达理想 — 全局张力同时配平 = 热力学第二定律违背 (GT-004) |
-| R9 | 演化 (evolution) | 张力重分布自驱动 — 五步帧 → 不完美永存 (GT-020) |
+| Node | Name | File | One line (v2.0 tension field) |
+|------|------|------|-------------------------------|
+| GT-001 | Connection precedes attribute | axioms | An edge = an exclusivity confirmation → occupies a direction → props space open. No edge = no tension field = nothing |
+| GT-002 | Dangling ends cannot be eliminated | axioms | One-sided tension unbalanced → sphere vents → deleting an edge must break a balance → an expansion wave propagates |
+| GT-003 | Frame snapshot | axioms | Space rebuilds each frame: edge set → tension field → sphere shape → space emerges |
+| GT-004 | The perfect limit is unreachable | axioms | Simultaneous global balance = fluctuation lock-up — the graph-theoretic second law of thermodynamics |
+| GT-005 | Dangling-end density δ | metric | Proportion of unbalanced one-sided tension = sphere anisotropy rate — the evolution fuel level |
+| GT-006 | Anchor drift rate Δμ | metric | Tension-field redistribution drags the cognitive taxonomy — the second closure criterion |
+| GT-007 | Inter-frame topological distance d_topo | metric | Symmetric difference of edge sets = how much the tension field redistributed between two frames |
+| GT-008 | Graph-theoretic σ | metric | σ = 2/⟨deg⟩ — global mean of how strongly spheres are compressed by exclusivity |
+| GT-009 | Classical node → SPUM | mapping | Isolated node = no tension field → eliminated; node = the set of directional exclusivity tension vectors |
+| GT-010 | Classical isomorphism → SPUM | mapping | Isomorphism = adjacency + frame history — the tension-field evolution path cannot be quotiented away |
+| GT-011 | Directed/weighted → SPUM | mapping | 2→1 merge: directed = the ∇σ direction; weighted = the σ difference |
+| GT-012 | Classical spectrum → Δμ spectrum | mapping | Laplacian → eigen-decomposition of the anchor-drift matrix — the global-graph assumption fails |
+| GT-013 | Sociology → graph theory | application | δ_social, G_deg, BC_norm = social semantics of tension-field metrics |
+| GT-014 | Economics → graph theory | application | V⁻ cascade = tension-field collapse; d_topo_econ = economic tension redistribution |
+| GT-015 | Linguistics → graph theory | application | I_σ isomorphism degree = tension match; δ_ling = ratio of unfixed anchors |
+| GT-016 | Physics → graph theory | application | gravity = space flow (reading ∇σ = sphere compression gradient); 12 = the upper bound on directions |
+| GT-017 | FrameGraph | code bridge | axioms 1–5 in Python — add_edge is the single entry point for an exclusivity-confirmation event |
+| GT-018 | DanglingDetector | code bridge | [L1] anchor-space δ detection — distance difference < ε means cognitive tension unbalanced |
+| GT-019 | HandshakingVerifier | code bridge | Σdeg = 2\|E\| + χ = 2 — consistency between exclusivity directions and confirmation events |
+| GT-020 | SPUM evolution loop | code bridge | tension redistribution drives → five-step frame → imperfection persists |
+| GT-021 | Water phase (chain transport) | five-phase bridge | maximal branch-free paths with deg ≤ 2 — L, E_glob, edge betweenness; anomaly: water breaks |
+| GT-022 | Wood phase (ring skeleton) | five-phase bridge | closed cycles μ = M−N+C — μ, C_Δ, λ₂; anomalies: wood rigidity / wood deficiency |
+| GT-023 | Earth phase (loose reserve) | five-phase bridge | the set of low-degree nodes — δ (as GT-005), F; anomaly: earth deficiency |
+| GT-024 | Metal phase (pruning, disassembly) | five-phase bridge | bridge edges / low-cycle edges — bridge count, cut sets, f_gold; anomalies: metal excess / metal weakness |
+| GT-025 | Fire phase (density gradient) | five-phase bridge | σ gradient ≠ 0 — ⟨∇k⟩, Φ; anomalies: fire decay / fire excess |
+| GT-026 | Five-phase coupling ↔ S_graph | five-phase bridge | the two operation directions (assemble / disassemble) + coupling chains A1–A7 + the two health vectors unified |
+| GT-027 | Geometric quantum (wobble angle Δθ) | geometric graph | the icosahedron's intrinsic wobble angle 28.7185° — topological legality and angular freedom cannot be derived from one another (T1) |
+| GT-028 | Spheres exist (G1) | geometric graph | a node is a sphere, radius r ∝ deg — volume is a projection of relation count, not a preset capacity |
+| GT-029 | No interpenetration (G2) | geometric graph | spheres touch or separate, never overlap — the sole source of all angular constraint |
+| GT-030 | Tangency is confirmation (G3) | geometric graph | centre distance = r₁+r₂ ⇔ a confirming edge — a graph edge *is* geometric contact |
+| GT-031 | Gap direction (G4) | geometric graph | the gap-direction vector n̂ of a virtual face — decides VSPT / charge / bond axis; a proton is 10-in-2-out |
+| GT-032 | Angular freedom (G5) | geometric graph | topological legality ⇒ angle uniquely fixed by impenetrability — topology gives the feasible region, geometry gives the unique solution |
+
+### Counting layer at a glance (C1~C10, `spum-counting-relations.md`)
+
+| Node | Name | One line |
+|------|------|----------|
+| C1 | Closed-skeleton conservation | Σ(6−deg)=12 — a counting constraint of any closed triangulated subgraph (Euler counting tautology) |
+| C2 | Uniform saturation solution | N = 12/(6−C) — common degree C fixes the node count: C=5 → N=12 |
+| C3 | Icosahedral graph count | V=12, E=30, F=20 — pure combinatorial counting; the graph is not the polyhedron (L3 break) |
+| C4 | Centre real faces | = V = 12 — contact sites of exclusive occupation |
+| C5 | Edge virtual faces | = E = 30 — edge gaps that can host a small sphere (42-construction: r_e = 0.187) |
+| C6 | Face virtual faces | = F = 20 — unoccupied face centres, where truncation occurs |
+| C7 | Combinatorial capacity | C_max = E+F = 50 (candidate theorem, T1 pending proof; 16π ≈ 50.27, a 0.5% gap) |
+| C8 | Layered truncation | 42 ≤ C_max < 62 — 12 and 42 are two rungs of one truncation chain |
+| C9 | Subtended-angle criterion | 60° = interior angle of equilateral K₃ — the kissing-number ceiling of 12 in an equal-size world |
+| C10 | Position vs face site | positions 62 = V+E+F, face sites 50 = E+F, difference 12 = V — T3 becomes the **transport theorem** (why a graph unit can serve as a capacity site; the core of the L2→L3 break) |
 
 ---
 
-## 与其他模块的依赖关系
+## The R1–R9 reduction map
+
+| Reduction | Classical term | SPUM graph-theoretic counterpart (v2.0 tension field) |
+|-----------|----------------|--------------------------------------------------------|
+| R1 | graph | the tension-field geometry snapshot of the current frame — no "global graph" exists (GT-003) |
+| R2 | vertex | the set of directional exclusivity tension vectors — add_edge is the only creation entry (GT-001) |
+| R3 | edge | an exclusivity-confirmation event — establishes a non-shareable directional occupation between two nodes (GT-001) |
+| R4 | leaf | one-sided tension unbalanced → sphere vents → onset of anisotropy — cannot be eliminated (GT-002) |
+| R5 | connected | tension balanced locally within a frame — the tension field across frames has already changed (GT-003) |
+| R6 | isomorphism | adjacency + frame history — the evolution path cannot be quotiented away (GT-010) |
+| R7 | spectrum | the Δμ spectrum (eigen-decomposition of the anchor-drift matrix) — not Laplacian eigenvalues (GT-012) |
+| R8 | complete graph | an unreachable ideal — simultaneous global balance would violate the second law (GT-004) |
+| R9 | evolution | self-driven tension redistribution — five-step frames → imperfection persists (GT-020) |
+
+---
+
+## Dependencies on other modules
 
 ```
-               ⟨P, ε⟩ (L0 本体)
+               ⟨P, ε⟩  (L0 noumenon)
                     |
-              SPUM-图论 (L0.5)
-              ┌────────┼────────┬────────┐──────┐
-              ↓        ↓         ↓        ↓      ↓
-           社会学    经济学     语言学    物理学   五形
-           ┌──┐      ┌──┐      ┌──┐      ┌──┐   ┌──┐
-          7文件      7文件      7文件      (已有) 东方象数/目录
-          22节点      22节点      22节点           4子网 L1.5
+              SPUM graph theory (L0.5)
+              ┌────────┼────────┬────────┬────────┐
+              ↓        ↓        ↓        ↓        ↓
+          sociology economics linguistics physics five-phase
+            7 files   7 files    7 files   (existing) eastern-image-numerology/
+            22 nodes  22 nodes   22 nodes             4 subnetworks, L1.5
 ```
 
-所有应用模块的 `deg`, `σ`, `δ`, `V⁺`, `V⁻` 均在 SPUM-图论中统一定义。五形（GT-021~026）是图论指标在结构相位语义下的诊断层——东方象数/中医等 L1.5 子网的指标基底（见 `spum-graph-five-phases-bridge.md`）。
+`deg`, `σ`, `δ`, `V⁺`, `V⁻` are defined once, here, for every applied module. The five phases (GT-021~026) are a diagnostic layer over these metrics under structural-phase semantics — the metric substrate for L1.5 subnetworks such as eastern image-numerology and Chinese medicine (see `spum-graph-five-phases-bridge.md`).
 
 ---
 
-## 里程碑
+## Milestones
 
-| 里程碑 | 内容 | 状态 |
-|--------|------|------|
-| **v1.0** | 5 核心文件 + skill + README（20 节点） | ✅ 2026-06-16 |
-| v2.2 | **几何图论层**：注册 GT-027~032（球体几何投影层——五公设 G1~G5 + 五定理 T1~T5 + 甲烷 109.47° 判决性推导），26 节点 | ✅ 2026-08-10 |
-| v2.3 | **可审计计数关系层**：注册 C1~C9（「对象→计数操作→数值→约束」四元组规范，12/42/50/60° 全部携带验证路径），含候选定理 C_max=E+F=50 与待证项 T1~T4 | ✅ 2026-08-30 |
-| v1.1 | 完整图论运算库文档化（对 `src/spum_graph/` 的 exhaustive API 文档） | 📋 |
-| v1.2 | 跨模块图论指标归一化——定义统一的 S_graph 计分函数 | 📋 |
-| v2.0 | 经典图论教材的完整"SPUM 翻译版"——将《图论导引》中所有定理逐条映射 | 📋 |
+| Milestone | Content | Status |
+|-----------|---------|--------|
+| **v1.0** | 5 core files + skill + README (20 nodes) | ✅ 2026-06-16 |
+| v2.2 | **geometric graph layer**: GT-027~032 registered (spherical projection layer — postulates G1~G5 + theorems T1~T5 + the decisive methane 109.47° derivation), 26 nodes | ✅ 2026-08-10 |
+| v2.3 | **auditable counting layer**: C1~C9 registered (the "object → counting operation → value → constraint" quadruple; 12/42/50/60° all carry verification paths), including candidate theorem C_max = E+F = 50 and pending items T1~T4 | ✅ 2026-08-30 |
+| v1.1 | full documentation of the graph operations library (exhaustive API docs for the code layer) | 📋 |
+| v1.2 | cross-module metric normalization — a single S_graph scoring function | 📋 |
+| v2.0 | a complete "SPUM translation" of a classical graph-theory textbook, theorem by theorem | 📋 |

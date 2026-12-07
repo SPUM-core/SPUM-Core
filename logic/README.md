@@ -1,42 +1,38 @@
-# SPUM 逻辑学 · 模块地图
+# SPUM Logic · module map
 
-> **模块定位**：逻辑是 ⟨P,ε⟩ 关系网络的自描述能力——仓库的概念架构（根目录 `逻辑树.md`）本身就是从 N 空间出发的可达闭包树，即 LOG-009/010 的直接应用实例。
-> **唯一定义源**：`逻辑学/skill.md`（LOG-001~021 注册表）
-> **当前版本**：M4（2026-10-22）——经典逻辑 + 证明论 + 模态时态认知 + 非经典 + 语义学完整归约
+> **Position**: logic is the self-descriptive capacity of the ⟨P, ε⟩ relation network — the repository's own concept architecture (the logic tree at the root of the source edition) *is* a reachability closure tree grown from N-space, i.e. a direct application instance of LOG-009/010.
+>
+> **Single source of definition**: `logic/skill.md` (registry of LOG-001~021), source repository only
+>
+> **Current version**: M4 (2026-10-22) — classical logic + proof theory + modal/temporal/epistemic + non-classical + semantics, fully reduced
 
 ---
 
-## 文件索引
+## File index
 
-| 文件 | 内容 | 节点范围 |
-|------|------|---------|
-| `skill.md` | 模块注册表（节点/边/场景/加载策略） | LOG-001~021 |
-| `spum-classical-logic.md` | ✅ 命题/联结词/三大律的图论归约 | LOG-001~007 |
-| `spum-predicates-and-proofs.md` | ✅ 量词/证明/公理系统 | LOG-008~010 |
-| `spum-forms-of-inference.md` | ✅ 归纳/演绎/溯因 + 哥德尔不完备 | LOG-011~012 |
-| `spum-modal-temporal-epistemic.md` | ✅ 深度归约 M2：模态/时态/认知逻辑 | LOG-013~015 |
-| `spum-non-classical-logic.md` | ✅ 深度归约 M3：直觉主义/次协调/相干 | LOG-016~018 |
-| `spum-semantics-and-pragmatics.md` | ✅ 深度归约 M4：语法语义/真值层次/模型论 | LOG-019~021 |
-| `归约计划.md` | M1→M4 归约路线图（全部完成） | — |
+| File | Content | Nodes |
+|------|---------|-------|
+| `skill.md` | module registry (nodes / edges / scenarios / loading strategy) — source repository only | LOG-001~021 |
+| `spum-classical-logic.md` | ✅ graph-theoretic reduction of propositions, connectives and the three laws | LOG-001~007 |
+| `spum-predicates-and-proofs.md` | ✅ quantifiers / proofs / axiom systems | LOG-008~010 |
+| `spum-forms-of-inference.md` | ✅ induction / deduction / abduction + Gödel incompleteness | LOG-011~012 |
+| `spum-modal-temporal-epistemic.md` | ✅ deep reduction M2: modal, temporal and epistemic logic | LOG-013~015 |
+| `spum-non-classical-logic.md` | ✅ deep reduction M3: intuitionistic, paraconsistent, relevance | LOG-016~018 |
+| `spum-semantics-and-pragmatics.md` | ✅ deep reduction M4: syntax and semantics / truth-value hierarchy / model theory | LOG-019~021 |
+| `归约计划.md` | the M1→M4 reduction roadmap (all complete) — source repository only | — |
 
-## 三大律的公理投影（速查）
+## The three laws as axiom projections
 
-| 逻辑律 | SPUM 源 | 一句话 |
-|--------|---------|--------|
-| 矛盾律 | A2 排他占据 | 互斥 σ 约束不可同帧满足 |
-| 排中律 | A1 关系二值 | 帧内 ε∈{0,1}，无第三态 |
-| 同一律 | N005 边确认 | σ 锚点跨帧稳定=拓扑位置保持 |
+| Law | SPUM source | One line |
+|-----|-------------|----------|
+| Law of non-contradiction | A2 exclusive occupation | mutually exclusive σ constraints cannot be satisfied in the same frame |
+| Law of excluded middle | A1 relation bivalence | within a frame ε ∈ {0,1}; there is no third state |
+| Law of identity | N005 edge confirmation | a σ anchor stable across frames = topological position preserved |
 
-## 深度归约三问（速查）
+## Three questions of deep reduction
 
-| 问题 | 节点 | 判据 |
-|------|------|------|
-| 跨帧怎么说？ | LOG-013/014/015 | 模态=帧态量化、时态=路径量化、认知=邻域量化 |
-| 放宽公理会怎样？ | LOG-016/017/018 | 可回放性/矛盾隔离/级联阻断 |
-| 真值从哪来？ | LOG-019/020/021 | 语法=边路径、语义=σ 同构、层次=自指标签 |
-
-## 注册状态
-
-- 节点：`network/module_nodes.txt` 哲学模块段之后（LOG-001~021）
-- 边：`network/edges.txt` v1.10 段 + v1.17 扩展段
-- 导航：`MODULES.md` §三 L1 表
+| Question | Nodes | Criterion |
+|----------|-------|-----------|
+| How to speak across frames | LOG-013/014/015 | modal = quantification over frame states; temporal = over paths; epistemic = over neighbourhoods |
+| What if axioms are relaxed | LOG-016/017/018 | replayability / contradiction isolation / cascade blocking |
+| Where does truth come from | LOG-019/020/021 | syntax = edge paths; semantics = σ isomorphism; hierarchy = self-referential labels |
