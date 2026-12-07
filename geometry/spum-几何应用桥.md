@@ -14,7 +14,7 @@
 
 - SPUM 预言：a = −2kc²m/r³（r⁻³，区别于牛顿 r⁻²）
 - Finsler 补充：非均匀场中，径向和切向的引力分量不同——Riemannian 无法给出这个差异
-- 对接：[物理学/基本相互作用/引力.md](../物理学/基本相互作用/引力.md)
+- 对接：[物理学/基本相互作用/引力.md](../physics/fundamental-interactions/gravity.md)
 
 ---
 

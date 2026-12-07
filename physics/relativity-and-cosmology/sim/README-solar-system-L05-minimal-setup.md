@@ -1,8 +1,8 @@
 # 太阳系 L0.5 最小起点内核（2026-12-05）
 
 > **定位**：这是**起点**，不是拟合。目标只有一条——让行星**仅通过空间密度差（σ）与光场（光子尾迹）**在纯图论网络上动起来。结果目前与实际太阳系不符，这是预期的：先有可跑的机制，才有与观测比对的对象。
-> **不修改任何公理层文件**（`.trae/rules/`、`SPUM2610.md`、`引力.md` 等原样保留）。代码与本文均为总控层工程产物。
-> **依据**：`.trae/rules/spum-fiber-bundle-axioms.md` P1-2 / P1-4 / P2-1~3 / P3-2~3；`SPUM2610.md` §3.1（净湮灭源）、§3.3（σ 不对称→定向位移）；`质量项立场与行星几何-光场耦合模型提案_20261205.md` v0.3 的纪律（无 a / F / 质量分母）。
+> **不修改任何公理层文件**（`.trae/rules/`、`SPUM2610.md`、`gravity.md` 等原样保留）。代码与本文均为总控层工程产物。
+> **依据**：`.trae/rules/spum-fiber-bundle-axioms.md` P1-2 / P1-4 / P2-1~3 / P3-2~3；`SPUM2610.md` §3.1（净湮灭源）、§3.3（σ 不对称→定向位移）；`mass-term-and-planetary-geometry-lightfield-coupling-proposal_20261205.md` v0.3 的纪律（无 a / F / 质量分母）。
 
 ---
 
@@ -102,7 +102,7 @@
 ## 七、文件清单
 
 - `solar_l05.py` — 可执行内核（纯 Python 标准库，Windows/Linux 可跑）
-- `README-太阳系L05最小起点.md` — 本文
+- `README-solar-system-L05-minimal-setup.md` — 本文
 - 运行命令：`python solar_l05.py selftest=1`（自检）、`python solar_l05.py run=1`（v0.1 轨迹）、`python solar_l05.py redirect=1`（v0.2 对照）
 
 ---

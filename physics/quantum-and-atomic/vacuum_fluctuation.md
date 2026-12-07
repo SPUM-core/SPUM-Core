@@ -138,7 +138,7 @@
 | 离散帧五步 | `.trae/rules/spum-evolution.md` §2 | 演示的演化骨架 |
 | 净湮灭效应 | `.trae/rules/spum-evolution.md` §4 | 卡西米尔力/引力统一机制 |
 | 反模式 4（概率本体化） | `.trae/rules/spum-anti-pattern.md` | 涨落必须是认知投影的校准 |
-| 量子现象 | `量子现象.md` | 本文件补全其缺失条目（原六现象无真空涨落） |
+| 量子现象 | `quantum-phenomena.md` | 本文件补全其缺失条目（原六现象无真空涨落） |
 
 ---
 

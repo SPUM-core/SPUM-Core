@@ -218,8 +218,8 @@ You are not outside the universe looking at it. You are a small stretch of relat
 | hand-in-hand ring | T4 spatial emergence / closed subgraph | `SPUM2611.md` (theorem chain) |
 | ring = matter | 12-cell icosahedral closure | `SPUM_System_Outline.md` §4 |
 | crowd flow = gravity | space flow driven by net annihilation | `SPUM_System_Outline.md` §4 |
-| ring with a gap = photon | 13+ cell moving topological defect | `physics/光学/光.md` |
-| refill bound = light speed | c = 4κ/τ (rope-wave bound) | `physics/光学/光.md` |
+| ring with a gap = photon | 13+ cell moving topological defect | `physics/optics/light.md` |
+| refill bound = light speed | c = 4κ/τ (rope-wave bound) | `physics/optics/light.md` |
 | never heat death | imperfection theorem (global unreachability) | `SPUM2611.md` |
 
 **Convention**: this is an L1 projection and may omit in-layer detail. The three easily misplaced notions — fluctuation, light speed, expansion — are annotated in place, without breaking the reading rhythm.
