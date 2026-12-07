@@ -1,2 +1,0 @@
-FROM spum-coder:latest
-PARAMETER num_ctx 32768

@@ -1,0 +1,5 @@
+.trae/
+.workbuddy/
+.vscode/
+__pycache__/
+*.bak
