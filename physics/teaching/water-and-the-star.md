@@ -1,227 +1,225 @@
-# 水与明星：一团水就是一切
+# Water and the Star: One Lump of Water Is Everything
 
-> **工件类型**：教学层 · 第一层投影（L1 认知投影）
-> **唯一定义源**：本文是 SPUM 理论面向大众的第一层投影，**不新增本体内容**。
-> 严格定义见 `SPUM_系统总纲.md`、`SPUM2611.md`（A0–A5 / T0–T11）、`physics/skill.md`。
-> 如有不一致，以正式文档为准。
-> **目标读者**：被"物质悬浮在空间容器里"刻进本能的人。
-> **写作日期**：2026-11-18
-> **发布实例**：[知乎图文版（2026-11-18）](https://www.zhihu.com/question/2082177382455288345/answer/2104917560001041512)——本文为唯一信源，知乎版是发布实例；插图 6 幅存于 `assets/`（源：知乎图床，已入库）
+> **Artifact type**: teaching layer · first projection (L1 cognitive projection)
+> **Single source of definition**: this text is SPUM's first projection for a general audience and **adds no noumenal content**. For strict definitions see `SPUM_System_Outline.md` and `SPUM2611.md` (A0–A5 / T0–T11). Where they disagree, the formal documents govern.
+> **Intended reader**: anyone in whom "matter floating inside a spatial container" has been wired into instinct.
+> **Written**: 2026-11-18
+> **Publication instance**: first released in Chinese (2026-11-18); the six illustrations live in `assets/`.
 
 ---
 
-## 这篇文章要做什么
+## What this text is for
 
-它不证明任何东西。它只做一件事：**让你看见一个不同的图景**。
+It proves nothing. It does one thing only: **lets you see a different picture**.
 
-你从小被教导世界是"一堆东西"装在"一个空间"里。你站在这个空间外面，看着它。这套图景刻得太深，深到你以为那是世界的出厂设置。
+From childhood you were taught that the world is "a pile of things" inside "a space", and that you stand outside that space, watching. The picture is carved so deep that you take it for the factory setting of reality.
 
-接下来这篇文字，试着把那个空间撤掉。
-
----
-
-## 一、这团水就是一切
-
-想象宇宙空间就是一团水。
-
-![一团水，别无他物](assets/01-water.jpg)
-
-除了这团水，别无他物。没有容器，没有背景，没有空间，没有维度，水中更没有"异物"。
-
-**这团水就是一切存在的全部。**
-
-这一句就已经和你的本能冲突了。你的本能会问：水的外面是什么？容器在哪？水怎么知道自己在水里？
-
-答案是：**没有水的外面。** 问"宇宙之外是什么"，等于问"所有连接的集合之外有什么"——那个集合之外没有东西，不是空，是**不存在**。
-
-不是"那里什么都没有"，是"那里"这个词本身就没有对应的对象。就像问"这串数字的第一位之前是什么"——没有第一位之前。
+What follows tries to take that space away.
 
 ---
 
-## 二、小球的大小，由邻居定义
+## 1. This lump of water is everything
 
-这团水不是静止的。
+Imagine the universe is a lump of water.
 
-想象每一个水分子都是一个小球，每一个小球都与周围的小球相切。**小球的大小，由周围的小球定义。**
+![A lump of water, and nothing else](assets/01-water.jpg)
 
-这一点很怪，值得多停一下。就像坐标轴上的"3"——它之所以是 3，前提是前面有 1 和 2，后面有 4 和 5。抽掉邻居，"3"就不成其为 3，只是随手写在纸上的一个墨点。
+Apart from this water there is nothing. No container, no background, no space, no dimensions — and no "foreign objects" inside the water either.
 
-同样，一个粒子之所以是"这个粒子"，是因为它周围有这些连接。**它的尺度是它的关系给的。**
+**This lump of water is the entirety of everything that exists.**
 
-这也意味着：你问"这个粒子本来有多大"，这个问题本身是坏的。因为"本来"没有位置——粒子的大小就是它所在的关系位置决定的。
+That single sentence already collides with your instinct. The instinct asks: what is outside the water? Where is the container? How does the water know it is in water?
 
----
+The answer: **there is no outside of the water.** Asking "what lies outside the universe" is asking "what lies outside the set of all connections" — and outside that set there is nothing, not emptiness: **non-existence**.
 
-## 三、水一直沸腾，这就是"真空量子涨落"
-
-水分子小球密密堆积。可麻烦来了。
-
-无论这些小球如何排列，都无法达成每个小球大小相同、周围邻居也相同。于是矛盾产生：
-
-- 总有小球被**挤爆**消失；
-- 也会有新的小球因为需求被**创造**出来。
-
-于是这团水如同沸腾一样，每一处都在莫名"涨落"。
-
-人们研究了这个现象数百年，把它命名为**"真空量子涨落"**。
-
-> 【层级标注】严格说，涨落是观察者读数：每一帧的创生与湮灭都确定发生，没有随机性。"涨落"这个词是观察者把帧间残留的活动量投影出来的读数。机制在本体层（拓扑上无法全局均衡），读数在认知层。这个区分不影响你在这里得到的图景，但影响日后讨论"证据"时的用法。
+It is not that "there is nothing there"; it is that the word "there" has no object to refer to. Like asking what comes before the first digit of a number string — there is no before-the-first.
 
 ---
 
-## 四、每个小球都想变得更大
+## 2. The size of a ball is defined by its neighbours
 
-每一个水分子都在追求更大的体积。
+This water is not still.
 
-变大意味着它可以拥有更多的邻居，更大的地盘。有了足够大的体积量，就能在涨落中有更大的存续概率。
+Imagine each water molecule is a small ball, and each ball touches the balls around it. **A ball's size is defined by its neighbours.**
 
-正是因为每个水分子都想变大，所以每个水分子都在争取与更多的邻居**握手**。可握手需要自身有"手"，"手"的多少又决定于自己的地盘。
+This is strange, and worth pausing on. Think of "3" on a number line: it is 3 only because 1 and 2 precede it and 4 and 5 follow. Remove the neighbours and "3" is no longer 3 — merely an ink dot someone left on paper.
 
-于是逻辑闭环了：
+Likewise, a particle is "this particle" because these particular connections surround it. **Its scale is granted by its relations.**
+
+Which also means: ask "how big was this particle originally?" and the question is malformed. "Originally" has no position — a particle's size is decided by the relational position it occupies.
+
+---
+
+## 3. The water boils forever — this is "vacuum quantum fluctuation"
+
+The balls pack densely. Then trouble arrives.
+
+However you arrange them, you cannot make every ball the same size with identical neighbours. A contradiction appears:
+
+- some balls are **crushed out of existence**;
+- new balls are **created** because the structure demands them.
+
+So the water behaves as if boiling: every region "fluctuating" for no apparent reason.
+
+People studied this phenomenon for centuries and named it **"vacuum quantum fluctuation"**.
+
+> [Layer note] Strictly, fluctuation is an observer reading: creation and annihilation in each frame occur deterministically, with no randomness. "Fluctuation" is the reading an observer projects from the residual activity between frames. The mechanism is noumenal (no global equilibrium is topologically reachable); the reading is cognitive. The distinction does not affect the picture you get here, but it matters later when we discuss "evidence".
+
+---
+
+## 4. Every ball wants to grow
+
+Every water molecule seeks greater volume.
+
+Growth means more neighbours, a larger territory — and with enough volume, a higher probability of persisting through the fluctuations.
+
+Because every molecule wants to grow, every molecule competes to **shake hands** with more neighbours. But shaking hands requires having hands, and the number of hands is set by how much territory one holds.
+
+So the logic closes into a loop:
 
 ```
-握手数 → 地盘 → 手数 → 握手数
+handshakes → territory → hands → handshakes
 ```
 
-这个环会一直转，直到撞上极限。
+The loop keeps turning until it hits a limit.
 
 ---
 
-## 五、总会有一个极限
+## 5. There is always a limit
 
-这就像吹泡泡：给泡泡液吹气 → 泡泡增大 → 需要更多泡泡液，泡泡液又来自泡泡的大小。总会存在一个极限，泡泡液的供给量无法满足泡泡增大的需求，于是增长停止了。
+Like blowing a bubble: blow air into the film → the bubble grows → it needs more film, and the film comes from the bubble's own size. A limit always exists; the supply of film cannot keep up with the demand of growth, so growth stops.
 
-又像明星进入粉丝群：周围有很多手伸出来，可明星只有两只手，根本握不过来。
+Or like a star entering a crowd of fans: many hands reach out, but the star has only two hands and cannot possibly shake them all.
 
-**增长的天花板不是外力压下来的，是它自己的关系结构决定的。**
-
----
-
-## 六、手拉手的圈，围出"内"和"外"
-
-一群明星手拉手围成一个圈，闭环出现了。
-
-每个明星的手都被相邻明星的手握住。圈内围着一群粉丝——不过圈内地盘有限，圈内的粉丝无论多少都可以数出来。而圈外还有很多粉丝，但圈外的粉丝无法数出来，太多了，只能定义为无穷。
-
-**这就是"内"、"外"概念。没有这个手拉手的闭环，就无所谓内外。**
-
-![手拉手的明星圈围出内外](assets/02-circle-inside-outside.jpg)
-
-值得留意：你平时觉得"内外"是天生的、是空间的属性。在这里它不是——**内外是关系围出来的**。手一松开，圈散了，"里面"也就没了。
+**The ceiling on growth is not pressed down from outside. It is determined by the structure of its own relations.**
 
 ---
 
-## 七、粉丝的流动，就是引力
+## 6. A hand-in-hand ring draws an "inside" and an "outside"
 
-内部的粉丝想与明星握手，可手拉手的明星们根本没有手与他们握。
+A group of stars join hands in a ring, and a closed loop appears.
 
-于是内部的粉丝伤心地离开了。一个粉丝离开，留下了空位，外部的粉丝就像进入内部看看能否与明星们握手——又一个持续的多米诺现象产生了。内部粉丝不断离开，外部粉丝持续挤进来，粉丝群就像水流一样，不断地向明星圈流动起来。
+Each star's hand is held by a neighbouring star. Inside the ring stands a crowd of fans — the territory inside is finite, so however many there are, they can be counted. Outside the ring there are many more fans, but they cannot be counted; there are too many, so they can only be defined as infinite.
 
-现在可以给这团图景命名了：
+**This is the concept of "inside" and "outside". Without the closed ring of joined hands, there is no inside or outside at all.**
 
-![粉丝群向明星圈流动——引力](assets/03-gravity-flow.jpg)
+![A ring of stars holding hands draws inside and outside](assets/02-circle-inside-outside.jpg)
 
-| 图景 | 是什么 |
+Note this: you normally take inside/outside to be innate, a property of space. Here it is not — **inside and outside are enclosed by relations**. Let the hands go and the ring scatters; the "inside" is gone with it.
+
+---
+
+## 7. The flow of fans is gravity
+
+The fans inside want to shake hands with the stars, but the hand-in-hand stars have no hands left to offer.
+
+So the fans inside drift away sadly. One fan leaves, leaving a gap; a fan outside pushes in to see whether the stars will shake hands — and another continuous domino effect begins. Fans inside keep leaving, fans outside keep pressing in, and the crowd begins to flow toward the ring of stars like water.
+
+Now we can name this picture:
+
+![The crowd flowing toward the ring — gravity](assets/03-gravity-flow.jpg)
+
+| The picture | What it is |
 |---|---|
-| 手拉手的闭合明星圈 | **物质** |
-| 不断向明星圈挤的粉丝群 | **万有引力** |
-| 越靠近明星圈挤得越紧的排列 | **引力场** |
-| 疏密差异本身 | **能量** |
-| 明星圈的规模（明星越多） | **质量** |
+| the closed ring of hand-in-hand stars | **matter** |
+| the crowd endlessly pressing toward the ring | **universal gravitation** |
+| the packing that tightens as it nears the ring | **the gravitational field** |
+| the difference in density itself | **energy** |
+| the scale of the ring (more stars) | **mass** |
 
-明星圈越大，明星越多，它们的粉丝也越多，圈内的粉丝流失量也越多，周围粉丝向它们靠拢的速率也越快。
-
----
-
-## 八、为什么宇宙一直在变，会不会热寂
-
-因为每一颗水粒子的尺度、邻居数量，都由周围的连接定义。
-
-只要是密堆相切的结构，就不可能达成全局均衡：不可能所有节点握手数相同、地盘均等。
-
-这是**拓扑层面的先天矛盾**。永远无法消解，永远无法全域均匀。
-
-所以——**永远不会热寂。**
-
-不是"热寂很难发生"，是"热寂在结构上不存在"。你没法通过冷却到达一个没有差异的状态，因为那个状态建不出来。
+The larger the ring and the more stars it holds, the more fans it has, the more fans it loses from inside, and the faster the surrounding crowd converges on it.
 
 ---
 
-## 九、宇宙的起源是什么
+## 8. Why the universe keeps changing — and whether it will die of heat
 
-你会问第一个海浪的起源吗？
+Because every water particle's scale and neighbour count are defined by the connections around it.
 
-![海浪、冰、漩涡——都是海水的形态](assets/04-wave-forms.jpg)
+Any densely packed, mutually tangent structure cannot reach global equilibrium: it is impossible for all nodes to have equal handshake counts and equal territory.
 
-海水是海浪发生的前提，海水是存在的基底。而可观测宇宙只是海浪（波）、冰（物质）、漩涡（能量）——这些都是海水的不同形态，**不是海水中的异物**。
+This is an **innate topological contradiction**. It can never be dissolved, never made globally uniform.
 
-宇宙没有起源。没有一个名为奇点的爆竹"彭"的一声炸开。**存在先于时间、空间、物质。**
+Therefore — **heat death will never happen.**
 
----
-
-## 十、光是什么，为什么能一直移动，为什么光速恒定
-
-还是那个明星圈。
-
-闭环没有闭拢，**留了一个缺口**。于是人流就会从缺口持续地挤进来。人流也会推着这个明星圈移动起来。
-
-![带缺口的明星圈——光子](assets/05-photon-gap.jpg)
-
-这个带缺口的明星圈就是**光子**，明星圈引发的人群扰动就是**光波**。
-
-而这个明星圈引发的效应是**自持**的——根本不需要外部能量供给。只要这个圈的结构不解体，人流就会持续推着它移动。
-
-### 光速为什么恒定
-
-物体在水中移动，当移动得足够快，后方的水流无法回流到位，就会产生空泡效应。
-
-同样，人流推着明星圈移动，需要人流持续补位，而这个补位动作存在**速率上限**。
-
-**这就是光速。**
-
-光速只与补位速率相关——补位速率由结构定，结构不变，速率就不变。所以光速恒定不变。
-
-> 【层级标注】严格说，这个上限约束的是"缺陷/扰动在网络上传播"（绳波），不是"介质本身被收动"（空间流）。空间流的速率不受此限。明星圈被推着走是绳波；整团水被推开是空间流。
+Not "heat death is unlikely", but "heat death does not exist structurally". You cannot cool your way to a state without differences, because that state cannot be built.
 
 ---
 
-## 十一、宇宙为什么会膨胀
+## 9. What is the origin of the universe
 
-明星圈内走的粉丝脱粉了，跑到了人流（引力场）外部，这里的人越来越多。两个明星圈就自然地远离了。
+Would you ask about the origin of the first ocean wave?
 
-![粉丝外流——两个明星圈远离](assets/06-expansion.jpg)
+![Waves, ice, whirlpools — all forms of seawater](assets/04-wave-forms.jpg)
 
-> 【层级标注】仓库当前主立场是另一套机制：多中心收缩（物质持续向各聚集中心收敛）在大尺度上投影为"膨胀"表象。二者在物理观测上难分伯仲，但本体机制不同——收缩是空间流向物质，离散是物质彼此远离。此处保留隐喻的说法，同时登记为待裁定项（见 `网络/` 待裁定登记）。
+Seawater is the precondition for waves; seawater is the substrate of existence. The observable universe is only waves (light), ice (matter), whirlpools (energy) — different forms of seawater, **not foreign objects inside it**.
 
----
-
-## 十二、最后
-
-这不是一个新理论，是一次换看世界的方式。
-
-原来世界还可以如此：
-
-- 没有容器，关系就是空间；
-- 没有异物，节点只是关系收敛出来的虚影；
-- 没有旁观者，**你也在水里**。
-
-你不是在宇宙外面看宇宙。你是这团水里，正在读自己的一小段关系。
+The universe has no origin. There was no firecracker called a singularity that went "bang". **Existence precedes time, space and matter.**
 
 ---
 
-## 附：这份文字与 SPUM 正式文档的关系
+## 10. What is light; why does it keep moving; why is its speed constant
 
-| 本文层 | 对应正式层 | 文档 |
+Back to the ring of stars.
+
+The loop is not fully closed — **a gap is left**. So the crowd keeps pressing in through the gap. And the crowd pushes the ring itself into motion.
+
+![A ring with a gap — the photon](assets/05-photon-gap.jpg)
+
+The ring with a gap is the **photon**; the crowd disturbance it drags along is the **light wave**.
+
+And the effect the ring produces is **self-sustaining** — no external energy supply is needed at all. As long as the ring's structure does not disintegrate, the crowd keeps pushing it forward.
+
+### Why the speed of light is constant
+
+An object moving through water, once fast enough, cannot have the water behind it refill in time, and cavitation appears.
+
+Likewise, the crowd pushing the ring must continuously refill the vacated positions, and this refilling has a **maximum rate**.
+
+**That is the speed of light.**
+
+The speed of light depends only on the refill rate — the refill rate is fixed by structure, structure does not change, so the rate does not change. Hence light speed is constant.
+
+> [Layer note] Strictly, this bound constrains the propagation of defects/disturbances on the network (rope waves), not the transport of the medium itself (space flow). The rate of space flow is not subject to it. A ring being pushed along is a rope wave; the whole lump of water being pushed aside is space flow.
+
+---
+
+## 11. Why the universe expands
+
+Fans travelling inside the ring defect and leave, ending up outside the crowd (the gravitational field); the crowd outside grows denser, and two rings naturally drift apart.
+
+![Fans flowing out — two rings receding](assets/06-expansion.jpg)
+
+> [Layer note] The repository's current main position is a different mechanism: multi-centre contraction (matter converging toward many aggregation centres) projects at large scales as an apparent "expansion". The two are hard to separate observationally but differ noumenally — contraction is space flowing toward matter, dispersal is matter moving apart. The metaphor is kept here and registered as pending adjudication in the source repository.
+
+---
+
+## 12. Finally
+
+This is not a new theory. It is a change in how the world is seen.
+
+So the world can also be like this:
+
+- no container — relation is space;
+- no foreign objects — nodes are only shadows condensed out of relations;
+- no spectators — **you too are in the water**.
+
+You are not outside the universe looking at it. You are a small stretch of relation inside this lump of water, currently reading itself.
+
+---
+
+## Appendix: how this text relates to the formal SPUM documents
+
+| This layer | Corresponding formal layer | Document |
 |---|---|---|
-| 一团水 | ⟨P, ε⟩ 关系定义存在 | `SPUM2611.md` A0 |
-| 小球大小由邻居定义 | deg(v) → 体积投影 | `spum-core.md` §一.2 / N010 |
-| 沸腾 | 帧内 V⁺/V⁻ + 不完美定理 | `spum-evolution.md` §二/§六 |
-| 想变大 / 逻辑闭环 | 关系饱和 D_max = 4κ | `spum-core.md` §四 |
-| 手拉手围圈 | T4 空间涌现 / 闭合子图 | `SPUM2611.md` 定理链 |
-| 明星圈 = 物质 | 12 晶子正二十面体锁闭 | `spum-core.md` §七 |
-| 粉丝流动 = 引力 | 净湮灭驱动的空间流 | `spum-evolution.md` §四 |
-| 缺口圈 = 光子 | 13+ 晶子移动拓扑缺陷 | `物理学/光学/光.md` |
-| 补位上限 = 光速 | c = 4κ/τ（绳波上限） | `物理学/光学/光.md` |
-| 永不远热寂 | 不完美定理（全局不可达） | `spum-evolution.md` §六 |
+| one lump of water | ⟨P, ε⟩: relation defines existence | `SPUM2611.md` A0 |
+| ball size defined by neighbours | deg(v) → volume projection | `graph-theory/` · `SPUM_System_Outline.md` §2 |
+| boiling | in-frame V⁺/V⁻ + imperfection theorem | `SPUM2611.md` (theorem chain) |
+| wanting to grow / the loop | relational saturation D_max = 4κ | `SPUM_System_Outline.md` |
+| hand-in-hand ring | T4 spatial emergence / closed subgraph | `SPUM2611.md` (theorem chain) |
+| ring = matter | 12-cell icosahedral closure | `SPUM_System_Outline.md` §4 |
+| crowd flow = gravity | space flow driven by net annihilation | `SPUM_System_Outline.md` §4 |
+| ring with a gap = photon | 13+ cell moving topological defect | `physics/光学/光.md` |
+| refill bound = light speed | c = 4κ/τ (rope-wave bound) | `physics/光学/光.md` |
+| never heat death | imperfection theorem (global unreachability) | `SPUM2611.md` |
 
-**写法约定**：本文是 L1 投影，允许省略层内细节；凡涉及"涨落/光速/膨胀"三处易误置的概念，均就地标注层级，不打断阅读节奏。
+**Convention**: this is an L1 projection and may omit in-layer detail. The three easily misplaced notions — fluctuation, light speed, expansion — are annotated in place, without breaking the reading rhythm.
