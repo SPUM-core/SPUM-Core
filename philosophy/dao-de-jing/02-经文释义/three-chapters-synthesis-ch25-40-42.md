@@ -197,7 +197,7 @@ ch42: "三生万物"
 
 ## 五、与 SPUM 晶子层级体系的完整对接
 
-三章联合推演的输出对应 [spum-永恒粒子.md](../01-本体公理/spum-永恒粒子.md) 中定义的全部层级：
+三章联合推演的输出对应 [spum-永恒粒子.md](../01-ontology-axioms/spum-eternal-particles.md) 中定义的全部层级：
 
 ```
 spum-永恒粒子.md 层级          三章联合推演中的位置

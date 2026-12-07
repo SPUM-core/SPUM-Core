@@ -393,7 +393,7 @@ Finally, the pledge. SPUM's axiomatic position sets no "theoretical boundary": e
 | economics | money = a standardized V⁺/V⁻ dual token; price = an exchange ratio of σ. See `economics/` (ECON-001~037) | ✅ reduced |
 | linguistics | syntax = graph → sequence linearization; the imperfection theorem = graph → sequence → graph necessarily loses information. See `linguistics/` (LING-001~022, Phase 0 debt cleared) | ✅ reduced |
 | Eastern image-numerology (Chinese medicine / feng shui / Yijing / Go) | all rendered as five-phase graph theory — five-phase vector S, healthy convex polytope 𝓗, generation–restraint loops. See `eastern-image-numerology/` | ✅ reduced |
-| Confucian, Buddhist and Daoist classics | the constant Dao = ε (the full edge set, unnamable at once, DJ-003); the expressible Dao = ε′ (a local edge subset, artificially cut); dependent origination = the primacy of relation; benevolence = the optimal interval of edge connectivity. See `philosophy/道德经/` | ✅ reduced |
+| Confucian, Buddhist and Daoist classics | the constant Dao = ε (the full edge set, unnamable at once, DJ-003); the expressible Dao = ε′ (a local edge subset, artificially cut); dependent origination = the primacy of relation; benevolence = the optimal interval of edge connectivity. See `philosophy/dao-de-jing/` | ✅ reduced |
 | consciousness / qualia | topological emergence of self-referential closure (the topological criterion is in place) | 🔶 in progress |
 | laws of logic | double projection + meta-grammatical bootstrap | 🔶 in progress |
 | modality (possible / necessary) | the space of possible configurations of the relation network | 📋 pending |
