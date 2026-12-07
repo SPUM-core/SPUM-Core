@@ -30,12 +30,12 @@
 
 | 文件 | 核心命题 | 节点 |
 |------|---------|------|
-| [spum-数学公理.md](spum-数学公理.md) | 存在即关系、零度公理、加减本原、全部运算归约、反连续公理、体系闭环 | MATH-001~008, MATH-014 |
-| [spum-数学定理.md](spum-数学定理.md) | 结构重构能量不等式 V⁺<V⁻ → 复杂度单向递增；复杂度-稳定性负相关 dS/dC<0 | MATH-009~010 |
-| [spum-数学分界.md](spum-数学分界.md) | 逻辑优先 vs 事实优先、连续统批判、维度批判、极限/无穷/概率的 SPUM 替代 | MATH-011~012 |
-| [spum-数学应用.md](spum-数学应用.md) | 五条替换规则替代 softmax、双层架构、自指拓扑闭环 = 数字生命 | MATH-013 |
-| [spum-数学范畴论.md](spum-数学范畴论.md) | 范畴=带组合的有向⟨P,ε⟩子图、对象=关系束（Yoneda）、函子=跨子图映射、自然变换=帧级一致变换 | MATH-015~018 |
-| [spum-数论.md](spum-数论.md) | 计数投影算子 Π_c（预设不成立⇒undefined）、层三分规范、整除强制定理 `(6−C)\|12` ⇒ C∈{3,4,5} | MATH-019~025 |
+| [spum-数学公理.md](spum-mathematical-axioms.md) | 存在即关系、零度公理、加减本原、全部运算归约、反连续公理、体系闭环 | MATH-001~008, MATH-014 |
+| [spum-数学定理.md](spum-mathematical-theorems.md) | 结构重构能量不等式 V⁺<V⁻ → 复杂度单向递增；复杂度-稳定性负相关 dS/dC<0 | MATH-009~010 |
+| [spum-数学分界.md](spum-mathematical-boundaries.md) | 逻辑优先 vs 事实优先、连续统批判、维度批判、极限/无穷/概率的 SPUM 替代 | MATH-011~012 |
+| [spum-数学应用.md](spum-mathematical-applications.md) | 五条替换规则替代 softmax、双层架构、自指拓扑闭环 = 数字生命 | MATH-013 |
+| [spum-数学范畴论.md](spum-category-theory.md) | 范畴=带组合的有向⟨P,ε⟩子图、对象=关系束（Yoneda）、函子=跨子图映射、自然变换=帧级一致变换 | MATH-015~018 |
+| [spum-数论.md](spum-number-theory.md) | 计数投影算子 Π_c（预设不成立⇒undefined）、层三分规范、整除强制定理 `(6−C)\|12` ⇒ C∈{3,4,5} | MATH-019~025 |
 
 ---
 

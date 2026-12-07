@@ -4,7 +4,7 @@
 >
 > 定位声明：本文为**确认型/归约型**文档——均匀极限（∇σ = 0）下不声称与 SR 有任何可判别分歧。全部判别性收缩到破缺项 b_i = ∇σ（非均匀真空），而该项对一切往返读数精确盲（Randers 推论 R1）。
 >
-> 前置：[相对论效应.md](relativistic-effects.md) · [spum-Randers度量.md](../../几何学/Finsler几何/spum-Randers度量.md) · [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md) · [光.md](../optics/light.md)
+> 前置：[相对论效应.md](relativistic-effects.md) · [spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) · [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md) · [光.md](../optics/light.md)
 
 ---
 
@@ -88,7 +88,7 @@ $$t_{\text{local}} \propto \frac{1}{\text{每全局帧完成的闭合事件数}}
 
 $$F(x, dx) = \sqrt{g_{ij}dx^i dx^j} + b_i dx^i \quad\xrightarrow{\ \nabla\sigma = 0\ }\quad F = f(\sigma_0)\sqrt{\delta_{ij}dx^i dx^j}$$
 
-Randers 奇部 b_i ∝ ∇σ 精确为零 ⇒ 度量退化为各向同性 Riemannian ⇒ **无优先方向**（[spum-Randers度量.md](../../几何学/Finsler几何/spum-Randers度量.md) §二）。
+Randers 奇部 b_i ∝ ∇σ 精确为零 ⇒ 度量退化为各向同性 Riemannian ⇒ **无优先方向**（[spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) §二）。
 
 ### 2.4 合成
 
@@ -256,7 +256,7 @@ $$\frac{|b|}{|g|} \sim \frac{|\nabla\sigma|}{\sigma_0}$$
 
 ### 6.2 为什么一百年没测到破缺
 
-不是破缺太小，而是**测量判据本身不含 b**（[spum-Randers度量.md](../../几何学/Finsler几何/spum-Randers度量.md) §1.4 推论 R1）：
+不是破缺太小，而是**测量判据本身不含 b**（[spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md) §1.4 推论 R1）：
 
 $$F(x, v) + F(x, -v) = 2\sqrt{g_{ij}v^i v^j}$$
 
@@ -335,4 +335,4 @@ SPUM 的优势：只有 1 个自由度、零自由参数，且 n(σ) = σ/σ₀ 
 ---
 
 > **文件版本**：v1.1（并入 T8/T10 的 4κ 推导与 T5.1/T11 的 β 分类；O-λ、O-β 收敛）
-> **关联文档**：[相对论效应.md](relativistic-effects.md)（Lorentz 变换 = 帧同步修正）· [宇宙演化.md](cosmic-evolution.md) · [引力场温度与Tolman关系.md](gravity-field-temperature-and-tolman-relation.md) · [SPUM2611.md](../../SPUM2611.md)（T8 表面容量 · T10 传播 · T11 质量）· [SPUM2610.md](../../SPUM2610.md)（§5.1 开口驱动自持位移 · §5.3 质量-锁闭 · §6.3 第二层级常数）· [spum-Randers度量.md](../../几何学/Finsler几何/spum-Randers度量.md)（b_i 与往返盲定理）· [spum-Finsler公设.md](../../几何学/Finsler几何/spum-Finsler公设.md)（F2/F3/F6）· [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md)（子图协动、以太方案对照）· [光.md](../optics/light.md)（c = 4κ/τ）· [惯性.md](../fundamental-interactions/inertia.md)（锁闭-加速阻力）· [spum-evolution.md](../../.trae/rules/spum-evolution.md)（永恒粒子与物质粒子）
+> **关联文档**：[相对论效应.md](relativistic-effects.md)（Lorentz 变换 = 帧同步修正）· [宇宙演化.md](cosmic-evolution.md) · [引力场温度与Tolman关系.md](gravity-field-temperature-and-tolman-relation.md) · [SPUM2611.md](../../SPUM2611.md)（T8 表面容量 · T10 传播 · T11 质量）· [SPUM2610.md](../../SPUM2610.md)（§5.1 开口驱动自持位移 · §5.3 质量-锁闭 · §6.3 第二层级常数）· [spum-Randers度量.md](../../几何学/finsler-geometry/spum-randers-metric.md)（b_i 与往返盲定理）· [spum-Finsler公设.md](../../几何学/finsler-geometry/spum-finsler-postulates.md)（F2/F3/F6）· [SPUM-以太映射.md](../../宇宙学/地基/SPUM-以太映射.md)（子图协动、以太方案对照）· [光.md](../optics/light.md)（c = 4κ/τ）· [惯性.md](../fundamental-interactions/inertia.md)（锁闭-加速阻力）· [spum-evolution.md](../../.trae/rules/spum-evolution.md)（永恒粒子与物质粒子）

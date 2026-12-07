@@ -199,7 +199,7 @@ financial data → industry_mapping.py → phase detection → coupling chain �
 
 ## 里程碑
 
-> **执行总纲**：[模块推进计划.md](模块推进计划.md)（2026-10-21 立，Phase E0~E5）。下表版本状态随计划执行滚动更新。
+> **执行总纲**：[模块推进计划.md](module-roadmap.md)（2026-10-21 立，Phase E0~E5）。下表版本状态随计划执行滚动更新。
 
 | 版本 | 日期 | 内容 |
 |------|------|------|

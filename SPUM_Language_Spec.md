@@ -3,7 +3,7 @@
 > **Working name**: the SPUM-specific language (unnamed; to be named once the design is fixed)
 > **Version**: v0.2 (draft; adds crystallite density ρ_κ: lexical layer §3.2, semantic layer §5.2)
 > **Layer**: L0 meta-layer — the unified reference manual for translating and judging consistency across all domain documents (physics / sociology / economics / linguistics / mathematics / Eastern image-numerology / Confucian-Buddhist-Daoist studies)
-> **Authoritative baselines**: the first axiom / frames / topological conservation in the source repository's core rules (`spum-core`); the graph-theory axioms GT-001~005 in `graph-theory/spum-图论公理.md`; the indicators δ/Δμ/d_topo/σ in `graph-theory/spum-图论指标.md`; the S-vector semantic basis in `eastern-image-numerology/spum-五形完备性.md`; addition and subtraction as V⁺/V⁻ in `mathematics/spum-数学公理.md`
+> **Authoritative baselines**: the first axiom / frames / topological conservation in the source repository's core rules (`spum-core`); the graph-theory axioms GT-001~005 in `graph-theory/spum-graph-axioms.md`; the indicators δ/Δμ/d_topo/σ in `graph-theory/spum-graph-metrics.md`; the S-vector semantic basis in `eastern-image-numerology/spum-五形完备性.md`; addition and subtraction as V⁺/V⁻ in `mathematics/spum-mathematical-axioms.md`
 > **This file is a language specification, not theoretical text** — for the derivations see the authoritative files above; what is defined here is only the language's lexis, syntax, semantics and pragmatics.
 
 ---
@@ -281,9 +281,9 @@ Implementations live in the independent `OpenSPUM` repository (the code layer mo
 
 | Specification section | Authoritative source |
 |---------|---------|
-| 2. the noumenal layer | the source repository's core rules §1; `graph-theory/spum-图论公理.md` axiom 1 |
-| 3. the lexical layer | the source repository's root-node rules (R1–R9); `graph-theory/spum-图论指标.md` |
-| 4. the syntactic layer | `graph-theory/spum-图论公理.md` axioms 1–5; the source repository's frame-evolution rules §2 |
+| 2. the noumenal layer | the source repository's core rules §1; `graph-theory/spum-graph-axioms.md` axiom 1 |
+| 3. the lexical layer | the source repository's root-node rules (R1–R9); `graph-theory/spum-graph-metrics.md` |
+| 4. the syntactic layer | `graph-theory/spum-graph-axioms.md` axioms 1–5; the source repository's frame-evolution rules §2 |
 | 5. the semantic layer | the source repository's core rules §3; `eastern-image-numerology/spum-五形完备性.md` |
 | 6. the pragmatic layer | the source repository's domain skill notes §1.3 and the per-domain skill notes |
 | 7. the limits of power | `eastern-image-numerology/spum-五形完备性.md` §1.1 and §6 |

@@ -2,7 +2,7 @@
 
 > 节点 GEO-034~038 | 跨模块几何接口
 >
-> 前置：[spum-几何公理.md](spum-几何公理.md) GEO-008（五层几何角色）
+> 前置：[spum-几何公理.md](spum-geometric-axioms.md) GEO-008（五层几何角色）
 
 ---
 
@@ -52,7 +52,7 @@ $$z \propto \int_{\gamma}\frac{\sigma - \sigma_0}{\sigma_0}\,dl\quad\Longleftrig
 
 **与本模块的关系**：GT-027~032 是 L3 球体几何（直接本体），本模块 Finsler 是 L2 投影工件。两者由同一张关系网络锁定，但投影层不同。
 
-- 对接：[图论/spum-几何图论.md](../图论/spum-几何图论.md) GT-027~032
+- 对接：[图论/spum-几何图论.md](../图论/spum-geometric-graph-theory.md) GT-027~032
 
 ---
 
@@ -67,7 +67,7 @@ $$z \propto \int_{\gamma}\frac{\sigma - \sigma_0}{\sigma_0}\,dl\quad\Longleftrig
 | δ | 悬挂端密度 | 嵌入不稳定度——f(σ) 在 δ>0 区域不一致 |
 | Δμ | 锚点漂移率 | 度量帧间重分布——F(x,dx) 在 Δμ 大的区域帧间变化大 |
 
-- 对接：[图论/spum-图论指标.md](../图论/spum-图论指标.md) GT-005~008
+- 对接：[图论/spum-图论指标.md](../图论/spum-graph-metrics.md) GT-005~008
 
 ---
 

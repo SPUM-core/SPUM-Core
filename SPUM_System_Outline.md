@@ -125,7 +125,7 @@ The equivalent diameter of a crystallite reaches the critical value D_max = 4κ 
 At the L0 noumenal layer 12 is the forced solution of closure conservation (a **count reading under presuppositions**); at the L1 projection layer it **co-occurs** with three-dimensional dense packing / kissing number / the regular icosahedron. The projection operator for the step "combinatorial 12 → geometric 12" is not yet in place (registered as NT-T6, open) — "the true origin of three-dimensional space and the icosahedron" should be read as "this combinatorial reading **co-occurs** with 3D dense packing / kissing number in the macroscopic projection", not as a derivation inside L0.
 
 > **Note to §2.3** (adjudicated 2026-09-14): the three sources of 12 must not be conflated —
-> (a) **combinatorial 12 = L0 noumenal-layer count reading**: obtained by a counting operation under presuppositions (closed `χ=2` + triangulation without holes + uniform saturation); see the divisibility forcing theorem in `mathematics/spum-数论.md` §4 (`(6−C) | 12 ⇒ C∈{3,4,5} ⇒ N∈{4,6,12}`, pure arithmetic, touching no π/angle/radius);
+> (a) **combinatorial 12 = L0 noumenal-layer count reading**: obtained by a counting operation under presuppositions (closed `χ=2` + triangulation without holes + uniform saturation); see the divisibility forcing theorem in `mathematics/spum-number-theory.md` §4 (`(6−C) | 12 ⇒ C∈{3,4,5} ⇒ N∈{4,6,12}`, pure arithmetic, touching no π/angle/radius);
 > (b) **kissing number 12 = L1 geometric projection reading**: it is the geometric capacity of equal spheres in three dimensions; the projection operator for "combinatorial 12 → geometric 12" is not yet in place (registered as NT-T6, open);
 > (c) **"the origin of three dimensions" = overreach**: the L0 noumenon contains only "each edge belongs to exactly two faces" + `χ=2`, and contains neither dimension nor geometric constants — the word "origin" should be read as "co-occurrence".
 
@@ -175,7 +175,7 @@ Deleting a dangling edge necessarily creates a new dangling edge — the neighbo
 
 Imperfection is two-tiered: **peripheral imperfection** — every frame leaves dangling ends, and nodes of degree < 2 cannot all be removed within one frame; **central imperfection** — the anchors (the gravitational centres of each class) oscillate perpetually and never "lock".
 
-Complete topological closure requires two conditions simultaneously: dangling-end density falls below threshold, and the anchor-drift rate stays persistently below threshold (the criterion is formalized in `graph-theory/spum-图论指标.md`). A drop in δ alone cannot decide closure — δ is entirely insensitive to anchor drift (falsified by N013). Under standard evolutionary dynamics the second condition is never satisfied — the universe itself is a perpetual motion machine, needing no external "first push".
+Complete topological closure requires two conditions simultaneously: dangling-end density falls below threshold, and the anchor-drift rate stays persistently below threshold (the criterion is formalized in `graph-theory/spum-graph-metrics.md`). A drop in δ alone cannot decide closure — δ is entirely insensitive to anchor drift (falsified by N013). Under standard evolutionary dynamics the second condition is never satisfied — the universe itself is a perpetual motion machine, needing no external "first push".
 
 ---
 
@@ -402,7 +402,7 @@ Finally, the pledge. SPUM's axiomatic position sets no "theoretical boundary": e
 
 Status labels: ✅ reduced (the derivation chain closes completely; see Layer 4 or the corresponding submodule); 🔶 candidate · in progress (structure/criterion proposed, reduction advancing); 📋 pending (direction registered, reduction path not yet established).
 
-Adjudication note: ✅ reduced = the reduction path is fully developed in the corresponding subfile — e.g. mathematical objects in `mathematics/spum-数学公理.md` (existence is relation, addition/subtraction as primitive, anti-continuity axiom), the reduction chain of light/gravity/matter in Layer 4, programming in `computer-science/` (PROG-001~067).
+Adjudication note: ✅ reduced = the reduction path is fully developed in the corresponding subfile — e.g. mathematical objects in `mathematics/spum-mathematical-axioms.md` (existence is relation, addition/subtraction as primitive, anti-continuity axiom), the reduction chain of light/gravity/matter in Layer 4, programming in `computer-science/` (PROG-001~067).
 
 ### 7.2 Core verification results
 

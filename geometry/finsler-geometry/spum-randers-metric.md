@@ -2,7 +2,7 @@
 
 > 节点 GEO-027~030 | Randers 度量具体形式 + σ 场对应 + 引力退化 + 红移累积读数
 >
-> 前置：[spum-Finsler公设.md](spum-Finsler公设.md) F1~F6
+> 前置：[spum-Finsler公设.md](spum-finsler-postulates.md) F1~F6
 > 升级对象：[宇宙学/L0.5_induced_metric.md](../../宇宙学/L0.5_induced_metric.md) §2.2.1
 > 代码关联：[openSPUM/src/l2/l2_projection.py](../../openSPUM/src/l2/l2_projection.py)
 

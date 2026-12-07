@@ -3,7 +3,7 @@
 > 节点 GEO-001~008 | 形式化几何公理 + L0→L4 五层几何角色
 >
 > 前置：[spum-core.md](../.trae/rules/spum-core.md) 核心公理 | [spum-structure.md](../.trae/rules/spum-structure.md) 空间结构
-> 交叉：[图论/spum-几何图论.md](../图论/spum-几何图论.md) GT-027~032 球体几何层
+> 交叉：[图论/spum-几何图论.md](../图论/spum-geometric-graph-theory.md) GT-027~032 球体几何层
 
 ---
 
@@ -116,7 +116,7 @@ L2 把局部标架拼接成**全局坐标工件**——通过 BFS 平行移动 +
 - `holonomy`：环路闭合残差（曲率的离散度量）
 - `redshift_proxy`：σ 路径积分代理
 
-**本模块核心贡献**：L2 的嵌入度量应采用 **Finsler/Randers 度量**（GEO-021~033），而非 Riemannian。理由见 [Finsler几何/](Finsler几何/)。
+**本模块核心贡献**：L2 的嵌入度量应采用 **Finsler/Randers 度量**（GEO-021~033），而非 Riemannian。理由见 [Finsler几何/](finsler-geometry/)。
 
 几何角色：**全局工件**。L2 回答"整个网络的坐标嵌入是什么样"。坐标是工件——只用于显示和计算投影读数，永不回写 L0。
 

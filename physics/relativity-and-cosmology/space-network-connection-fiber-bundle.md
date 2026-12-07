@@ -2,7 +2,7 @@
 
 > **定位**：L0.5 纯图论规范化草案 + L2 读数器伪代码。**不是公理层裁定**——本文不修改 `.trae/rules/`、`SPUM_系统总纲.md`、`SPUM2610.md` 的任何主张，只登记待裁定项。
 > **上承**：`physics/VSPT-micro-model-and-photon-fiber-bundle-gap-diagnosis_20261205.md` §2（母体已有机制 3.1–3.4，缺纯图论规范化/代码/仿真三层）。
-> **旁接**：`阻塞项诊断_20261205.md` B1/B2 · `几何学/Finsler几何/spum-Randers度量.md` GEO-027~030 · `physics/torsion-field/spum-torsion-field-reduction.md` TOR-001~004 · `relativity-and-cosmology/lorentz-invariance.md` §三/§六 · **`.trae/rules/spum-fiber-bundle-axioms.md` P1-1~P4-3**（规则层纯图论定义，v0.2 修订的直接依据）。
+> **旁接**：`阻塞项诊断_20261205.md` B1/B2 · `几何学/finsler-geometry/spum-randers-metric.md` GEO-027~030 · `physics/torsion-field/spum-torsion-field-reduction.md` TOR-001~004 · `relativity-and-cosmology/lorentz-invariance.md` §三/§六 · **`.trae/rules/spum-fiber-bundle-axioms.md` P1-1~P4-3**（规则层纯图论定义，v0.2 修订的直接依据）。
 > **纪律**：先写局域规则再谈投影读数；代码即论证本体，公式是运行结果的压缩；纤维丛是 **L2 投影语言**，不本体化。本文用"σ 分布""散度结构"替代既有文档的"σ 场""引力场"记法，避免把读数说成本体。
 >
 > **v0.2 修订说明（2026-12-05，用户指出）**：v0.1 把"闭合环和乐"当成轨道判据，属**范畴错误**——混淆了「联络沿闭合路径的线积分」与「底空间标量场 W 的闭合等高线」。SPUM 的空间联络是**发散型（有源散度）读数**，闭合线积分恒 0 是保守读数的**预期性质**，不是缺陷；轨道闭合由规则层 P3-3 定义（`Δσ_avg≈0` 低密度节点 + 实边成环），与和乐正交。据此撤销 v0.1 的「命题 1 缺口论」「命题 2 手性补项即轨道判据」与判据 K2，重列为命题 1′/2′；其余实测读数（开放链红移、ΔN/1-r²、四跳节拍）不受影响。
@@ -373,7 +373,7 @@ def selftest():
 
 | ID | 张力 | 性质 | 处置 |
 |---|---|---|---|
-| **H-FB-01** | `几何学/Finsler几何/spum-Randers度量.md` §3.1 写 `a = −2kc²m/r³` 并称"SPUM 区别于牛顿 r⁻² 的定量预言"，与 `阻塞项诊断_20261205.md` B2 废弃标记及 `gravity.md` 推论 3a 的 `a=c²∇ΔN ∝1/r²` 直接冲突 | 文档层悬挂（非公理裁定） | 登记待母体裁定；本文按 r⁻² 口径推演，**不擅自改几何文件** |
+| **H-FB-01** | `几何学/finsler-geometry/spum-randers-metric.md` §3.1 写 `a = −2kc²m/r³` 并称"SPUM 区别于牛顿 r⁻² 的定量预言"，与 `阻塞项诊断_20261205.md` B2 废弃标记及 `gravity.md` 推论 3a 的 `a=c²∇ΔN ∝1/r²` 直接冲突 | 文档层悬挂（非公理裁定） | 登记待母体裁定；本文按 r⁻² 口径推演，**不擅自改几何文件** |
 | **H-FB-02（v0.2 改写）** | 诊断 §2.2 主张"指数衰减与 r⁻² 都是 W(ρ) 等高线的尺度读数"。v0.1 曾以"闭合和乐=0"论证该统一失败——该论证基于范畴错误已撤销。**剩余张力**：W(v) 的衰减行为（近场指数 vs 远场 r⁻²）仍未经模拟实测 | 理论张力（收窄） | 改为跑 `W(v)` 在不同 hop 尺度上的实测衰减行为（规则层 P3-4）；不再以和乐为前提；待仿真裁定 |
 | **H-FB-03** | 多份文档引用 `宇宙学/...` 路径，但母体中 `宇宙学/` 独立入口已删除（MODULES.md §三注，本文实测目录不存在） | 路径悬挂 | 登记，不编造路径、不改引用 |
 | **O-χ** | χ 的取值：L0.5 离散 {−1,0,+1} vs L2 连续 | 待锚 | 伪代码按离散实现，连续化待推 |
@@ -407,6 +407,6 @@ def selftest():
 | v0.1 | 2026-12-05 | 起始草案。完成四部件纯图论定义、五命题推演、分层伪代码；实测 A–E 五组断言；登记 H-FB-01~03 与 O-χ/O-DEG_CAP/O-G/O-SELF |
 | **v0.2** | **2026-12-05** | **用户指出范畴错误后修订**：分离「联络闭合和乐」与「W 闭合等高线（P3-3）」；撤销命题 1 缺口论、命题 2 轨道判据论与 K2；新增命题 1′正交性实测 F、命题 2′发散型三读数（含通量实测 G）；`orbit_candidates` 改为 P3-3 判据（低密度 + 实边环，不查和乐）；H-FB-02 收窄改写；新增 K1′/K6、O-W |
 
-**关联文档**：`VSPT-micro-model-and-photon-fiber-bundle-gap-diagnosis_20261205.md` §2 · `阻塞项诊断_20261205.md` · `relativistic-effects.md` · `cosmic-evolution.md` · `lorentz-invariance.md` · `gravity.md` · `spum-Randers度量.md` · `spum-torsion-field-reduction.md` · `几何学/skill.md` GEO-021~030 · `.trae/rules/spum-core.md` A0–A5 · **`.trae/rules/spum-fiber-bundle-axioms.md` P1-1~P4-3**
+**关联文档**：`VSPT-micro-model-and-photon-fiber-bundle-gap-diagnosis_20261205.md` §2 · `阻塞项诊断_20261205.md` · `relativistic-effects.md` · `cosmic-evolution.md` · `lorentz-invariance.md` · `gravity.md` · `spum-randers-metric.md` · `spum-torsion-field-reduction.md` · `几何学/skill.md` GEO-021~030 · `.trae/rules/spum-core.md` A0–A5 · **`.trae/rules/spum-fiber-bundle-axioms.md` P1-1~P4-3**
 
 > **状态声明**：本文是**推演草案 + 可执行伪代码**，不声称任何新可判别预言已被观测证实。判别出口 K1/K1′/K3–K6 全部是待跑判据；拟合纪律见 §五。v0.1 的 K2 已撤销，不再作为判别出口。

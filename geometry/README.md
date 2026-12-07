@@ -31,13 +31,13 @@
 
 | 文件 | 节点范围 | 核心命题 |
 |------|---------|---------|
-| [spum-几何公理.md](spum-几何公理.md) | GEO-001~008 | 几何投影公理、关系先于几何、离散优先、π 降级、维度发生学、球体必然性、投影不变式三分、五层几何角色 |
-| [欧氏几何/spum-发生学.md](欧氏几何/spum-发生学.md) | GEO-009~017 | 12 个发生：关系→节点→点→线→面→体→维度→距离→面积→体积→角度→π |
-| [欧氏几何/spum-组合恒等式.md](欧氏几何/spum-组合恒等式.md) | GEO-018~020 | 球面欧拉 V−E+F=2 / 角亏 Σ(6−deg)=12 / 高斯-博内投影 4π=12·(π/3) |
-| [Finsler几何/spum-Finsler公设.md](Finsler几何/spum-Finsler公设.md) | GEO-021~026 | F1 方向依赖 / F2 不可逆度量（推论 R1 往返盲定理） / F3 σ 场各向异性 / F4 V⁺V⁻ 对偶 / F5 诱导坐标 / F6 Randers 形式 |
-| [Finsler几何/spum-Randers度量.md](Finsler几何/spum-Randers度量.md) | GEO-027~030 | g_ij 由 σ 诱导、b_i 由 ∇σ 诱导、引力 r⁻² 退化、红移累积读数 |
-| [Finsler几何/spum-矛盾二解答.md](Finsler几何/spum-矛盾二解答.md) | GEO-031~033 | AGENT.md §矛盾二「嵌入度量未定义」的 Finsler 解答 |
-| [spum-几何应用桥.md](spum-几何应用桥.md) | GEO-034~038 | 物理学→引力 / 宇宙学→红移 / 化学→球体 / 图论→指标 / L0-L4 统一 |
+| [spum-几何公理.md](spum-geometric-axioms.md) | GEO-001~008 | 几何投影公理、关系先于几何、离散优先、π 降级、维度发生学、球体必然性、投影不变式三分、五层几何角色 |
+| [欧氏几何/spum-发生学.md](euclidean-geometry/spum-genesis.md) | GEO-009~017 | 12 个发生：关系→节点→点→线→面→体→维度→距离→面积→体积→角度→π |
+| [欧氏几何/spum-组合恒等式.md](euclidean-geometry/spum-combinatorial-identities.md) | GEO-018~020 | 球面欧拉 V−E+F=2 / 角亏 Σ(6−deg)=12 / 高斯-博内投影 4π=12·(π/3) |
+| [Finsler几何/spum-Finsler公设.md](finsler-geometry/spum-finsler-postulates.md) | GEO-021~026 | F1 方向依赖 / F2 不可逆度量（推论 R1 往返盲定理） / F3 σ 场各向异性 / F4 V⁺V⁻ 对偶 / F5 诱导坐标 / F6 Randers 形式 |
+| [Finsler几何/spum-Randers度量.md](finsler-geometry/spum-randers-metric.md) | GEO-027~030 | g_ij 由 σ 诱导、b_i 由 ∇σ 诱导、引力 r⁻² 退化、红移累积读数 |
+| [Finsler几何/spum-矛盾二解答.md](finsler-geometry/spum-paradox-two-solution.md) | GEO-031~033 | AGENT.md §矛盾二「嵌入度量未定义」的 Finsler 解答 |
+| [spum-几何应用桥.md](spum-geometry-application-bridge.md) | GEO-034~038 | 物理学→引力 / 宇宙学→红移 / 化学→球体 / 图论→指标 / L0-L4 统一 |
 
 ---
 
@@ -113,4 +113,4 @@ Randers 度量 GEO-027~030
 
 | 文件 | 对应节点 | 内容 |
 |------|---------|------|
-| [知乎_12顶点5正则分量分离_归约.md](知乎_12顶点5正则分量分离_归约.md) | GEO-018~020 | 知乎讨论「12 顶点 5-正则分量能否被局部重写分离」的外部实例归约 |
+| [知乎_12顶点5正则分量分离_归约.md](zhihu-12-vertex-5-regular-component-separation.md) | GEO-018~020 | 知乎讨论「12 顶点 5-正则分量能否被局部重写分离」的外部实例归约 |

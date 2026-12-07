@@ -2,7 +2,7 @@
 
 > 节点 GEO-031~033 | AGENT.md §矛盾二「嵌入度量未定义」的 Finsler 解答
 >
-> 前置：[spum-Finsler公设.md](spum-Finsler公设.md) F1~F6 | [spum-Randers度量.md](spum-Randers度量.md)
+> 前置：[spum-Finsler公设.md](spum-finsler-postulates.md) F1~F6 | [spum-Randers度量.md](spum-randers-metric.md)
 > 原文：[AGENT.md](../../AGENT.md) §认知层级审查规则 §矛盾二
 
 ---

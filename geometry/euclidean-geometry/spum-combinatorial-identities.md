@@ -4,8 +4,8 @@
 >
 > **本文是 CGB 的精炼索引**——完整推导见 [docs/Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md](../../docs/Combinatorial_Gauss_Bonnet/SPUM_Combinatorial_Gauss_Bonnet.md)
 >
-> 前置：[spum-几何公理.md](../spum-几何公理.md) GEO-004（π 降级）
-> 交叉：[图论/spum-计数关系.md](../../图论/spum-计数关系.md) C1~C9
+> 前置：[spum-几何公理.md](../spum-geometric-axioms.md) GEO-004（π 降级）
+> 交叉：[图论/spum-计数关系.md](../../图论/spum-counting-relations.md) C1~C9
 
 ---
 
@@ -98,4 +98,4 @@ $$\sum \delta_v = 2\pi V - \frac{2\pi E}{3} = 2\pi\left(V - \frac{E}{3}\right) =
 | GEO-019 Σ(6−deg)=12 | C2 Σ(6−deg)=12 | 同一恒等式 |
 | GEO-020 4π=12·(π/3) | C3 V=12/E=30/F=20 | 计数实例 |
 
-完整计数审计见 [图论/spum-计数关系.md](../../图论/spum-计数关系.md)。
+完整计数审计见 [图论/spum-计数关系.md](../../图论/spum-counting-relations.md)。

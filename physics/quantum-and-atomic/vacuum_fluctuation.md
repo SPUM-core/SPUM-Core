@@ -134,7 +134,7 @@
 | 节点/概念 | 位置 | 关系 |
 |-----------|------|------|
 | R5 不完美定理 | `.trae/rules/spum-core.md` §2.3 | 本文的本体基础 |
-| GT-002 悬挂端不可消除 | `图论/spum-图论公理.md` | 演示验证的对象 |
+| GT-002 悬挂端不可消除 | `图论/spum-graph-axioms.md` | 演示验证的对象 |
 | 离散帧五步 | `.trae/rules/spum-evolution.md` §2 | 演示的演化骨架 |
 | 净湮灭效应 | `.trae/rules/spum-evolution.md` §4 | 卡西米尔力/引力统一机制 |
 | 反模式 4（概率本体化） | `.trae/rules/spum-anti-pattern.md` | 涨落必须是认知投影的校准 |

@@ -2,8 +2,8 @@
 
 > 节点 GEO-021~026 | F1~F6 公设——L2 投影层的正确几何语言
 >
-> 前置：[spum-几何公理.md](../spum-几何公理.md) GEO-001~008
-> 分层互补：[图论/spum-几何图论.md](../../图论/spum-几何图论.md) GT-027~032 球体几何（L3 层）
+> 前置：[spum-几何公理.md](../spum-geometric-axioms.md) GEO-001~008
+> 分层互补：[图论/spum-几何图论.md](../../图论/spum-geometric-graph-theory.md) GT-027~032 球体几何（L3 层）
 > 升级对象：[宇宙学/L0.5_induced_metric.md](../../宇宙学/L0.5_induced_metric.md) Riemannian 诱导度量
 
 ---
@@ -40,7 +40,7 @@ Randers 形式 F = √(g_ij dx^i dx^j) + b_i dx^i 的 b_i 项破时间反演对�
 
 **Riemannian 失败点**：g_ij 对称 ⇒ F(x,v) = F(x,−v)，强制双向等价。
 
-**实验学后果（推论 R1）**：$F(x,v) + F(x,-v) = 2\sqrt{g_{ij}v^i v^j}$ ⇒ $b_i$ 在一切"配对累加"的观测量中**精确相消**。故 Michelson-Morley 族往返实验对方向依赖**完全盲**，且与 $|\nabla\sigma|$ 大小无关；方向依赖只能在"不配对"的观测量上暴露（非光探针、非对称路径的几何读数、非光学通道）。完整表述见 [spum-Randers度量.md §1.4](spum-Randers度量.md)。
+**实验学后果（推论 R1）**：$F(x,v) + F(x,-v) = 2\sqrt{g_{ij}v^i v^j}$ ⇒ $b_i$ 在一切"配对累加"的观测量中**精确相消**。故 Michelson-Morley 族往返实验对方向依赖**完全盲**，且与 $|\nabla\sigma|$ 大小无关；方向依赖只能在"不配对"的观测量上暴露（非光探针、非对称路径的几何读数、非光学通道）。完整表述见 [spum-Randers度量.md §1.4](spum-randers-metric.md)。
 
 ### F3 σ 场各向异性（GEO-023）
 
@@ -78,7 +78,7 @@ $$F = \sqrt{g_{ij} \, dx^i \, dx^j} + b_i \, dx^i$$
 | 层 | 公设 | 回答的问题 | 语言 |
 |----|------|-----------|------|
 | L2 Finsler | **F1~F6**（本文件） | 嵌入度量是什么？（方向依赖） | Finsler |
-| L3 球体 | G1~G5（[GT-028~032](../../图论/spum-几何图论.md)） | 结构怎么动？（角度自由度） | 球体 |
+| L3 球体 | G1~G5（[GT-028~032](../../图论/spum-geometric-graph-theory.md)） | 结构怎么动？（角度自由度） | 球体 |
 
 **不可互推**：
 - F1~F6 回答"全局嵌入的方向依赖度量"——投影工件
