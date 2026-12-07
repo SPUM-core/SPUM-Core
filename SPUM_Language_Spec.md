@@ -1,303 +1,305 @@
-# SPUM 语言规范 —— 反转几何化图论
+# SPUM Language Specification — Inverted Geometric Graph Theory
 
-> **工作名**：SPUM 专属语言（未定名，设计定型后命名）
-> **版本**：v0.2（草案；新增晶子密度 ρ_κ：词法层 §3.2、语义层 §5.2）
-> **层级定位**：L0 元层——所有领域文档（物理学/社会学/经济学/语言学/数学/东方象数/儒释道）翻译与一致性判断的统一参考手册
-> **权威基准**：[spum-core.md](.trae/rules/spum-core.md)（第一公理/帧/拓扑守恒）、[spum-图论公理.md](图论/spum-图论公理.md)（GT-001~005）、[spum-图论指标.md](图论/spum-图论指标.md)（δ/Δμ/d_topo/σ）、[spum-五形完备性.md](东方象数/spum-五形完备性.md)（S 向量语义基）、[spum-数学公理.md](数学/spum-数学公理.md)（加减=V⁺/V⁻）
-> **本文件是语言规范，不是理论正文**——理论推导见上述权威文件；此处只定义语言的词法、句法、语义、语用。
+> **Working name**: the SPUM-specific language (unnamed; to be named once the design is fixed)
+> **Version**: v0.2 (draft; adds crystallite density ρ_κ: lexical layer §3.2, semantic layer §5.2)
+> **Layer**: L0 meta-layer — the unified reference manual for translating and judging consistency across all domain documents (physics / sociology / economics / linguistics / mathematics / Eastern image-numerology / Confucian-Buddhist-Daoist studies)
+> **Authoritative baselines**: the first axiom / frames / topological conservation in the source repository's core rules (`spum-core`); the graph-theory axioms GT-001~005 in `graph-theory/spum-图论公理.md`; the indicators δ/Δμ/d_topo/σ in `graph-theory/spum-图论指标.md`; the S-vector semantic basis in `eastern-image-numerology/spum-五形完备性.md`; addition and subtraction as V⁺/V⁻ in `mathematics/spum-数学公理.md`
+> **This file is a language specification, not theoretical text** — for the derivations see the authoritative files above; what is defined here is only the language's lexis, syntax, semantics and pragmatics.
 
 ---
 
-## 〇、为什么需要专属语言
+## 0. Why a dedicated language is needed
 
-现有表达工具全部携带旧范式污染：
+Every existing expressive tool carries contamination from the old paradigm:
 
-| 语言 | 污染 | 后果 |
+| Language | Contamination | Consequence |
 |------|------|------|
-| 数学语言 | π、连续统、微积分、极限 | 认知投影被当成本体（π 的降级，spum-core §3.2） |
-| 自然语言 | 容器思维、力驱动、时间之流、实体优先 | 七大认知牢笼（spum-core §五） |
-| 经典图论 | V 先行、E 从属，V 的来源被外包 | 实体优先于关系（反模式 7） |
+| mathematical language | π, the continuum, calculus, limits | the cognitive projection is mistaken for the noumenon (the demotion of π, Outline §3.2) |
+| natural language | container thinking, force as driver, the flow of time, primacy of entities | the seven cognitive cages (Outline §5) |
+| classical graph theory | V comes first and E is subordinate; the origin of V is outsourced | entities take priority over relations (anti-pattern 7) |
 
-SPUM 专属语言的目标：**每个词都能回溯到 ⟨P, ε⟩，每个句子都是一帧合法网络状态，每个句子组合都是帧演化。** 无污染、无悬空概念、无不可还原术语。
+The goal of the SPUM language: **every word traces back to ⟨P, ε⟩; every sentence is a legal network state at one frame; every combination of sentences is frame evolution.** No contamination, no dangling concepts, no irreducible terms.
 
 ---
 
-## 一、语言全景：五层结构
+## 1. The whole picture: a five-layer structure
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│ L0 本体层     ⟨P, ε⟩ 第一公理 + Φ 生成序（存在论）   │
-│ L0.5 关系层   边 = 排他性确认事件，空间 = 张力拉开   │
-│ L1 帧快照层   G_τ = 当前帧的图状态（名词/实体）       │
-│ L1.5 投影层   S 向量 = 语义投影基（形容词/诊断）      │
-│ L2 认知层     连续空间 = 帧间插值的认知投影           │
+│ L0   noumenal layer     ⟨P, ε⟩ first axiom + the generative order of Φ (ontology) │
+│ L0.5 relational layer   edge = exclusive confirmation event; space = tension pulled apart │
+│ L1   frame-snapshot layer  G_τ = the graph state of the current frame (nouns/entities) │
+│ L1.5 projection layer   S vector = the semantic projection basis (adjectives/diagnosis) │
+│ L2   cognitive layer    continuous space = the cognitive projection of inter-frame interpolation │
 └─────────────────────────────────────────────────────┘
 ```
 
-五层不是并列的五种事物——是**同一条生成序的五个截面**：
+The five layers are not five co-ordinate kinds of thing — they are **five cross-sections of one generative order**:
 
 ```
-Φ（关系活动）→ ε（边）→ P（节点沉淀）→ 几何（投影）→ 连续（再投影）
-   L0              L0.5         L1              L1.5         L2
+Φ (relational activity) → ε (edges) → P (node precipitation) → geometry (projection) → continuum (re-projection)
+        L0                    L0.5            L1                        L1.5                  L2
 ```
 
-语言的全部表达力来自这一生成序：任何合法表达都可以沿此链回溯到 Φ 的关系活动。
+The language's entire expressive power comes from this generative order: any legal expression can be traced along this chain back to Φ's relational activity.
 
 ---
 
-## 二、本体层（存在论基础）
+## 2. The noumenal layer (the ontological ground)
 
-### 2.1 第一公理（反转图论）
+### 2.1 The first axiom (inverted graph theory)
 
-> 纯粹的关系活动是唯一本原。当关系从潜态转为显态，它"撑出"一个独立的球形空间单元——此即空间粒子（节点）。
+> Pure relational activity is the sole primitive. When a relation changes from latent to manifest, it "pushes out" an independent spherical unit of space — that is a space particle (a node).
 
-- 边 = 排他性确认事件（不可共享的方向占用）
-- 空间 = 排他性张力无法被容纳时的"拉开距离"现象——**不是先有空间再放入关系，是关系本身的排他性产生空间**
-- 球体 = 各向同性张力平衡下的最小能量等势面——**球体是空间被占据后的形状，不是物质在空间中的形状**
+- edge = an exclusive confirmation event (an unshareable directional occupancy)
+- space = the phenomenon of "pulling distance apart" when exclusive tension cannot be accommodated — **it is not that space exists first and relations are placed in it; the exclusivity of relations itself produces space**
+- sphere = the minimum-energy equipotential surface under isotropic tension balance — **the sphere is the shape space takes once occupied, not the shape of matter inside space**
 
-### 2.2 关系定义存在
+### 2.2 Relations define existence
 
-- 孤立节点无法被确认存在——连接是对存在的确认
-- 体量由度数决定：能维持更多连接的节点在认知投影中呈现更大体积（ρ(v) = φ(deg(v))）
-- **注意区分两个 ρ 系量**：ρ(v) = φ(deg(v)) 是**节点体量**（节点级度量，单调增）；ρ_κ = |P_κ|/|P| 是**晶子密度**（网络级集中度，见 §3.2）。符号相近，归约链不同——前者归约到单个节点的度数，后者归约到饱和节点的占比。
+- an isolated node cannot be confirmed to exist — connection is the confirmation of existence
+- volume is determined by degree: a node able to sustain more connections presents a larger volume in the cognitive projection (ρ(v) = φ(deg(v)))
+- **distinguish carefully between the two ρ quantities**: ρ(v) = φ(deg(v)) is **node volume** (a node-level measure, monotonically increasing); ρ_κ = |P_κ|/|P| is **crystallite density** (a network-level concentration, see §3.2). The symbols are close, the reduction chains are not — the former reduces to a single node's degree, the latter to the proportion of saturated nodes.
 
-### 2.3 根节点（R1-R9，词法的存在论来源）
+### 2.3 Root nodes (R1–R9, the ontological source of the lexis)
 
-| 根节点 | 定义 | 词类 |
+| Root node | Definition | Word class |
 |--------|------|------|
-| R1 ⟨P, ε⟩ | 节点集 + 边集 | 名词（一切表达的底板） |
-| R2 V⁺/V⁻ | 创生/湮灭事件 | 动词（唯一的操作对偶） |
-| R3 帧 τ | 网络演化步数 | 时间算子 |
-| R4 dv/dt ≤ const | 单帧关系变化上限 | 语法约束 |
-| R5 不完美定理 | 每帧必残留悬挂端 | 语义开放性来源 |
-| R6 S 向量 | 五维结构健康向量 | 形容词/诊断 |
-| R7 健康凸多面体 H | S 的合理区间 | 判定谓词 |
-| R8 ΔS | 干预 = 五维位移向量 | 操作词 |
-| R9 σ | 空间密度 | 度量词 |
+| R1 ⟨P, ε⟩ | node set + edge set | noun (the substrate of every expression) |
+| R2 V⁺/V⁻ | creation / annihilation events | verb (the only operational dual) |
+| R3 frame τ | the number of network evolution steps | temporal operator |
+| R4 dv/dt ≤ const | the per-frame ceiling on relation change | syntactic constraint |
+| R5 imperfection theorem | every frame necessarily retains dangling ends | the source of semantic openness |
+| R6 S vector | the five-dimensional structural-health vector | adjective / diagnosis |
+| R7 healthy convex polytope H | the admissible range of S | judgement predicate |
+| R8 ΔS | intervention = a five-dimensional displacement vector | operational word |
+| R9 σ | space density | measure word |
 
 ---
 
-## 三、词法层（词汇表）
+## 3. The lexical layer (vocabulary)
 
-### 3.1 原子词（不可再分解）
+### 3.1 Atomic words (not further decomposable)
 
-| 词 | 符号 | 词类 | 定义 | 来源 |
+| Word | Symbol | Word class | Definition | Source |
 |----|------|------|------|------|
-| 粒子 | P | 名词 | 关系撑出的球形空间单元；度=0 即不存在 | GT-001 |
-| 边 | ε | 名词 | 排他性确认事件 | GT-001 |
-| 创生 | V⁺ | 动词 | 帧步骤 1 的新边事件 | spum-evolution |
-| 湮灭 | V⁻ | 动词 | 帧步骤 5 的删边事件 | spum-evolution |
-| 帧 | τ | 时间算子 | 网络演化到第几步 | GT-003 |
+| particle | P | noun | the spherical unit of space pushed out by relations; degree 0 means non-existence | GT-001 |
+| edge | ε | noun | an exclusive confirmation event | GT-001 |
+| creation | V⁺ | verb | a new-edge event at frame step 1 | frame protocol |
+| annihilation | V⁻ | verb | an edge-deletion event at frame step 5 | frame protocol |
+| frame | τ | temporal operator | how many steps the network has evolved | GT-003 |
 
-**语法规则（词法）**：
-- 名词必须有度数（孤立节点是语法错误）
-- 动词只有两个：V⁺ 和 V⁻（无第三种本原操作）
-- 时间只有一种表达：帧计数 τ（无"时间之流"）
+**Grammatical rules (lexis)**:
+- a noun must have a degree (an isolated node is a grammatical error)
+- there are only two verbs: V⁺ and V⁻ (no third primitive operation)
+- there is only one expression of time: the frame count τ (no "flow of time")
 
-### 3.2 派生词（复合词，全部可归约到原子词）
+### 3.2 Derived words (compounds, all reducible to atomic words)
 
-| 词 | 定义 | 归约链 |
+| Word | Definition | Reduction chain |
 |----|------|--------|
-| deg(v) | 节点 v 的度数 | 当前帧中 v 的出边数（排他性方向总数） |
-| σ | 空间密度 = \|P\|/\|ε\| = 2/⟨deg⟩ | 由 deg 分布确定 |
-| ρ(v) | 节点体量 = φ(deg(v)) | 由 deg 确定（单调增） |
-| ρ_κ | 晶子密度 = \|P_κ\|/\|P\|（晶子数量/节点数量） | 由 deg ≥ deg_sat = 50 的节点占比确定；局域版 ρ_κ(v) = \|P_κ ∩ B(v,r)\|/\|B(v,r)\|（r 跳球） |
-| ∇σ | σ 的梯度 | 沿边比较邻居度差（火形） |
-| μ | 环基数 = M − N + C | 由边/节点/分量计数确定（木形） |
-| δ(τ) | 悬挂端密度 = \|D_τ\|/\|V_τ\| | deg < 2 节点占比（土形） |
-| Δμ(τ) | 锚点漂移率 | 帧间锚点位移范数均值 |
-| d_topo | 帧间拓扑距离 | 两帧边集对称差 |
-| S = (S_水,S_木,S_土,S_金,S_火) | 五维结构健康向量 | 各分量为归一化图论指标 |
-| ΔS | 干预位移向量 | 五维向量差 |
+| deg(v) | the degree of node v | the number of out-edges of v in the current frame (total exclusive directions) |
+| σ | space density = \|P\|/\|ε\| = 2/⟨deg⟩ | determined by the deg distribution |
+| ρ(v) | node volume = φ(deg(v)) | determined by deg (monotonically increasing) |
+| ρ_κ | crystallite density = \|P_κ\|/\|P\| (crystallites / nodes) | determined by the proportion of nodes with deg ≥ deg_sat = 50; the local version ρ_κ(v) = \|P_κ ∩ B(v,r)\|/\|B(v,r)\| (an r-hop ball) |
+| ∇σ | the gradient of σ | compare neighbour degree differences along edges (the fire phase) |
+| μ | cycle rank = M − N + C | determined by counting edges / nodes / components (the wood phase) |
+| δ(τ) | dangling-end density = \|D_τ\|/\|V_τ\| | the proportion of nodes with deg < 2 (the earth phase) |
+| Δμ(τ) | anchor drift rate | the mean displacement norm of anchors between frames |
+| d_topo | inter-frame topological distance | the symmetric difference of the two frames' edge sets |
+| S = (S_water, S_wood, S_earth, S_metal, S_fire) | five-dimensional structural-health vector | each component a normalized graph-theoretic indicator |
+| ΔS | intervention displacement vector | the difference of two five-dimensional vectors |
 
-**归约链示例**：`S_火 = f(∇σ)` → `∇σ = 沿边度差均值` → `deg = 出边计数` → `边 = 排他性确认事件`。任何派生词都可以这样递归回溯到原子词，中间没有不可还原的步骤。
+**Example of a reduction chain**: `S_fire = f(∇σ)` → `∇σ = the mean degree difference along edges` → `deg = out-edge count` → `edge = an exclusive confirmation event`. Any derived word can be traced back recursively to atomic words this way, with no irreducible step in between.
 
-`ρ_κ` 的归约链：`ρ_κ = |P_κ|/|P|` → `P_κ = {v : deg(v) ≥ 50}`（饱和节点集，deg_sat = 50 = D_max = 4κ 对应表面积容量 16π ≈ 50.3 的整数化）→ `deg = 出边计数` → `边 = 排他性确认事件`。与 σ 互补：σ 度量整体稀疏度，ρ_κ 度量饱和子集占比（集中度）。
+The reduction chain of `ρ_κ`: `ρ_κ = |P_κ|/|P|` → `P_κ = {v : deg(v) ≥ 50}` (the saturated node set, deg_sat = 50 = D_max = 4κ corresponding to a surface capacity of 16π ≈ 50.3, taken as an integer) → `deg = out-edge count` → `edge = an exclusive confirmation event`. It is complementary to σ: σ measures overall sparsity, ρ_κ measures the proportion of the saturated subset (concentration).
 
-ρ_κ 的**可截取性**（v0.2 补充）：ρ_κ 是纯节点计数比率——分子 |P_κ ∩ B| 与分母 |B| 皆为节点计数，饱和判定用全局 deg（压缩为节点属性），任意区域截取封闭（cut-invariant），支持跨区域对比；σ 依赖边计数，截取切断跨边界边、数值依赖边界约定，仅定义于自然划分（全局/连通分量）——不可任意截取。故 ρ_κ 是可采样检验的量，σ 不是。
+The **cut invariance of ρ_κ** (added in v0.2): ρ_κ is a pure node-count ratio — both numerator |P_κ ∩ B| and denominator |B| are node counts, saturation is decided by the global deg (compressed into a node attribute), and taking any region is closed under cutting (cut-invariant), so cross-region comparison is supported; σ depends on edge counts, cutting severs boundary-crossing edges and the value depends on the boundary convention, so σ is defined only on natural partitions (the whole graph / connected components) and **cannot** be cut arbitrarily. Hence ρ_κ is a quantity open to sampling tests and σ is not.
 
-### 3.3 术语规范
+### 3.3 Terminology discipline
 
-- **五形**（形式化语境）用于 L1.5 内部推理与跨模块引用；**五行**（传统语境）仅作历史锚点，用于与传统经典对话
-- 禁用词黑名单（连续统残留）：逐渐、趋近、平衡态、连续流、力驱动、背景空间、概率云、叠加态、时间推移、显然、自然出现
+- **five phases** (formal context) is used for L1.5 internal inference and cross-module reference; **the five elements** (traditional context) serves only as a historical anchor, for dialogue with the classical texts
+- blacklist of forbidden words (continuum residue): gradually, approaching, equilibrium state, continuous flow, force-driven, background space, probability cloud, superposition state, the passage of time, obviously, naturally emerges
 
 ---
 
-## 四、句法层（合法表达式 = 合法网络状态）
+## 4. The syntactic layer (a legal expression = a legal network state)
 
-### 4.1 语法规则（GT-001~005）
+### 4.1 Grammatical rules (GT-001~005)
 
-| 规则 | 内容 | 语法角色 |
+| Rule | Content | Grammatical role |
 |------|------|---------|
-| GT-001 连接优先于属性 | 孤立节点不存在；边是节点创建的唯一入口 | 名词合法性 |
-| GT-002 悬挂端不可消除 | 删除悬挂边必然产生新悬挂边 | 动词的永续性 |
-| GT-003 帧快照 | 只存在当前帧 G_τ，空间本身每帧重建 | 表达的时间结构 |
-| GT-004 完美是极限 | 全局张力完全配平不可达 | 禁止声明完美状态 |
-| GT-005 局部闭合充分 | 局部可配平，全局暂态矛盾允许 | 允许暂态矛盾 |
+| GT-001 connection precedes property | isolated nodes do not exist; an edge is the only entrance to node creation | legitimacy of nouns |
+| GT-002 dangling ends cannot be eliminated | deleting a dangling edge necessarily creates a new dangling edge | the perpetuity of verbs |
+| GT-003 frame snapshot | only the current frame G_τ exists; space itself is rebuilt every frame | the temporal structure of expression |
+| GT-004 perfection is a limit | a complete global tension balance is unreachable | forbids declaring a perfect state |
+| GT-005 local closure suffices | local balance is possible; global transient contradiction is permitted | permits transient contradiction |
 
-### 4.2 帧语法（合法的"时间"表达）
+### 4.2 Frame grammar (legal expressions of "time")
 
-一个合法的时间表达式是一个五步帧序列：
+A legal temporal expression is a five-step frame sequence:
 
 ```
-帧 τ：创生 V⁺ → 连接（度数重算）→ 变化体积（σ 波动）→ 判断（查悬挂）→ 删除 V⁻
+frame τ: create V⁺ → connect (recompute degrees) → change volume (σ fluctuates) → judge (check for dangling ends) → delete V⁻
 ```
 
-- 一帧内没有循环，没有级联消解——一帧只做一次删除
-- 帧与帧之间没有中间状态——节点要么连接，要么不连接
-- 删除后新产生的悬挂边是下一帧的起点（GT-002）
-- 连续运动的错觉来自帧间插值——这是 [L2] 认知投影，不是本体语法
+- within one frame there is no loop and no cascading resolution — a frame performs exactly one deletion
+- between frames there is no intermediate state — a node is either connected or not
+- the new dangling edges produced by a deletion are the starting point of the next frame (GT-002)
+- the illusion of continuous motion comes from inter-frame interpolation — an [L2] cognitive projection, not noumenal syntax
 
-### 4.3 语法不变量（守恒律，任何合法表达式必须满足）
+### 4.3 Syntactic invariants (conservation laws every legal expression must satisfy)
 
-| 不变量 | 内容 | 可检验性 |
+| Invariant | Content | Checkability |
 |--------|------|---------|
-| 角度亏损总和 | Σ(6−deg(v)) = 12（闭合子图 χ=2） | 帧内可检验 |
-| 最小度数 | deg ≥ 2（deg < 2 = 悬挂，标注为暂态语法错误） | 帧内可检验 |
-| 拓扑常数 | 0 层级节点恰好 12 个 | 帧内可检验 |
-| 开口占比 | ≤ 1/3（带边界离散高斯-博内导出） | 帧内可检验 |
-| 变化上限 | dv/dt ≤ const（单帧单节点关系变化上限） | 帧内可检验 |
-| 握手引理 | Σdeg(v) = 2\|ε\|（每帧独立验证） | 帧内可检验 |
+| total angle deficit | Σ(6−deg(v)) = 12 (closed subgraph, χ=2) | checkable within a frame |
+| minimum degree | deg ≥ 2 (deg < 2 = dangling, marked as a transient grammatical error) | checkable within a frame |
+| topological constant | exactly 12 nodes at level 0 | checkable within a frame |
+| opening fraction | ≤ 1/3 (derived from the discrete Gauss–Bonnet theorem with boundary) | checkable within a frame |
+| change ceiling | dv/dt ≤ const (per-frame per-node ceiling on relation change) | checkable within a frame |
+| handshake lemma | Σdeg(v) = 2\|ε\| (verified independently each frame) | checkable within a frame |
 
-### 4.4 语法错误（非法表达式）
+### 4.4 Grammatical errors (illegal expressions)
 
-以下表达在 SPUM 语言中是语法错误，必须退回 L0 本体重新表述：
+The following expressions are grammatical errors in the SPUM language and must be re-expressed from the L0 noumenon:
 
-- 声明孤立节点存在
-- 使用全局坐标系或背景度量
-- 跨帧累加图的统计量
-- 声称可达完美状态（如"最小生成树""完全图实例"）
-- 使用经典图论谱性质（拉普拉斯特征值直接作为本体量）
-- 把"图"当作独立于关系网络本体的抽象对象
+- declaring an isolated node to exist
+- using a global coordinate system or a background metric
+- accumulating graph statistics across frames
+- claiming a perfect state is reachable (e.g. "a minimum spanning tree", "an instance of a complete graph")
+- using spectral properties of classical graph theory (Laplacian eigenvalues taken directly as noumenal quantities)
+- treating "the graph" as an abstract object independent of the relational-network noumenon
 
 ---
 
-## 五、语义层（投影规则）
+## 5. The semantic layer (projection rules)
 
-### 5.1 投影规则（认知论支柱）
+### 5.1 Projection rules (the epistemological pillars)
 
-| 规则 | 内容 |
+| Rule | Content |
 |------|------|
-| 连续是投影 | 连续 = 离散关系网络在认知投影中的有效近似（模拟不是模仿，是还原） |
-| π 的降级 | π 是以六方向直角坐标认知各向同性球体的认知压缩因子——宇宙本体只记录整数 12 和拓扑约束 |
-| 几何是投影 | 欧氏几何是关系网络在宏观尺度上的统计投影；维度只是坐标语法 |
-| 微积分是离散统原生语言 | dt = 离散帧 τ，dv = 一帧内关系容量增量；d 是"一个确定步长的增量"，不是"趋近于零" |
+| the continuum is a projection | the continuum = an effective approximation of the discrete relational network in the cognitive projection (simulation is not imitation but restoration) |
+| the demotion of π | π is the cognitive compression factor by which a six-direction Cartesian coordinate system cognizes an isotropic sphere — the cosmic noumenon records only the integer 12 and the topological constraints |
+| geometry is a projection | Euclidean geometry is the statistical projection of the relational network at macroscopic scale; dimension is only coordinate grammar |
+| calculus is the native language of the discrete-unified account | dt = the discrete frame τ; dv = the increment of relational capacity within one frame; d is "an increment of one determinate step", not "tending to zero" |
 
-### 5.2 方向语义（两种不可互相归约的方向）
+### 5.2 Directional semantics (two directions not reducible to each other)
 
-| 方向 | 定义 | 层级 |
+| Direction | Definition | Layer |
 |------|------|------|
-| 操作方向 | V⁺/V⁻ 净差（阴阳）：局域净创生/净湮灭的符号与幅度 | L0 句法方向 |
-| 场方向 | ∇σ（火形）：高 σ（热区）→ 低 σ（冷区）的定向输送 | L1.5 语义方向 |
+| operational direction | the net V⁺/V⁻ difference (yin-yang): the sign and magnitude of local net creation / net annihilation | L0 syntactic direction |
+| field direction | ∇σ (the fire phase): directed transport from high σ (hot region) to low σ (cold region) | L1.5 semantic direction |
 
-操作方向是"发生了什么"，场方向是"往哪里流"——前者是句法的，后者是语义的。五形完备性的无火证人证明：四形统计量相同、仅 ∇σ 不同的两图，同规则演化轨迹分岔（[spum-五形完备性.md](东方象数/spum-五形完备性.md) §5.1）——场方向不可由结构推出。
+The operational direction is "what happened"; the field direction is "where it flows" — the former is syntactic, the latter semantic. The fire-free-witness proof of five-phase completeness: two graphs with identical four-phase statistics and differing only in ∇σ diverge under identical evolution rules (`eastern-image-numerology/spum-五形完备性.md` §5.1) — the field direction cannot be derived from structure.
 
-> **v0.2 补充**：∇ρ_κ（晶子密度梯度，§3.2）是与 ∇σ 同构的离散梯度，同为**场方向**语义的载体，但方向语义不同：∇σ 规定密度流向（高 σ → 低 σ），∇ρ_κ 定位集中源（指向晶子富集区）。二者不可互相归约（源集合不同：σ 的源是整体边分布，ρ_κ 的源是饱和节点子集）。
+> **v0.2 addition**: ∇ρ_κ (the crystallite-density gradient, §3.2) is a discrete gradient isomorphic to ∇σ and likewise a carrier of the **field-direction** semantics, but the directional semantics differ: ∇σ prescribes where density flows (high σ → low σ), while ∇ρ_κ locates the sources of concentration (pointing to crystallite-rich regions). The two cannot be reduced to one another (different source sets: σ's source is the overall edge distribution, ρ_κ's source is the saturated-node subset).
 
-### 5.3 完备语义投影基（五形）
+### 5.3 A complete semantic projection basis (the five phases)
 
-> **五形 = 帧演化状态的唯一最小完备语义投影基**（覆盖性 + 语义独立性合取，恰好五个）。
+> **The five phases = the unique minimal complete semantic projection basis of the frame evolution state** (coverage ⊓ semantic independence, exactly five).
 
-- S = (S_水, S_木, S_土, S_金, S_火) 是 L1.5 对 L1 帧快照的投影基
-- 语义独立证明的是一分量不可由其余四维推出；**不声称**线性独立或函数独立（后者为未来工作）
-- 表示完备性：任何帧状态的演化相关语义都能投影为 S——**不承诺**区分全部非构图的帧状态（那是更强的区分完备性，超出诊断层职责）
+- S = (S_water, S_wood, S_earth, S_metal, S_fire) is the L1.5 projection basis of the L1 frame snapshot
+- semantic independence proves that no component can be derived from the other four; it **does not claim** linear or functional independence (that is future work)
+- representational completeness: any evolution-relevant semantics of a frame state can be projected into S — it **does not promise** to distinguish all non-isomorphic frame states (that is the stronger discriminative completeness, beyond the duty of the diagnostic layer)
 
-### 5.4 开放性语义（不完美定理）
+### 5.4 Open semantics (the imperfection theorem)
 
-语言的意义不封闭：一帧结束时的悬挂残留（旧帧未解决的问题）是下一帧表达的起点。闭合判据是双层的——`闭合 = (δ < θ_δ) 且 (Δμ < θ_μ) 持续 N 帧`，其中 Δμ 条件在标准演化中不可满足。**语言永不完结**——这不是缺陷，是表达力恒在的保证。
+The meaning of the language is not closed: the dangling residue at the end of a frame (problems left unsolved by the previous frame) is the starting point of the next frame's expression. The closure criterion is two-level — `closure = (δ < θ_δ) and (Δμ < θ_μ) sustained for N frames`, where the Δμ condition cannot be satisfied in standard evolution. **The language never ends** — not a defect but the guarantee that expressive power is perpetual.
 
 ---
 
-## 六、语用层（翻译协议）
+## 6. The pragmatic layer (the translation protocol)
 
-### 6.1 三级归约（任何领域概念进入语言的必经路径）
+### 6.1 Three-tier reduction (the mandatory path for any domain concept entering the language)
 
 ```
-[领域概念] ──Tier 1──▶ [SPUM 定性定义]
-    "肝气郁结" ─────▶ "肝区木形环 μ 超健康区间，环边收缩"
+[domain concept] ──Tier 1──▶ [SPUM qualitative definition]
+    "liver-qi stagnation" ─────▶ "the wood-phase cycle μ of the liver region exceeds the healthy range; cycle edges contract"
 
-[定性定义] ──Tier 2──▶ [SPUM 形式化]
-    S_木(肝区) > H_木_max，S_火(肝区) ↓
+[qualitative definition] ──Tier 2──▶ [SPUM formalization]
+    S_wood(liver region) > H_wood_max, S_fire(liver region) ↓
 
-[形式化] ──Tier 3──▶ [可计算指标]
-    μ_肝区 = 环基数(肝区子图)，λ2_肝区 = 代数连通性
+[formalization] ──Tier 3──▶ [computable indicator]
+    μ_liver = cycle rank of the liver-region subgraph, λ2_liver = algebraic connectivity
 ```
 
-禁止直接用领域术语在 SPUM 语境中做推理——必须先完成 Tier 1 归约。
+It is forbidden to reason directly with domain terminology in a SPUM context — the Tier 1 reduction must be completed first.
 
-### 6.2 领域翻译示例（同一语法，多域展开）
+### 6.2 Examples of domain translation (one grammar, many domains)
 
-| 领域 | 翻译实例 | 词法落点 |
+| Domain | Translation instance | Lexical landing point |
 |------|---------|---------|
-| 物理学 | 引力 = 空间流（净湮灭驱动的介质本地移动；读数 ∇σ） | σ、∇σ |
-| 数学 | 加减 = V⁺/V⁻ 两种本原操作 | V⁺、V⁻ |
-| 社会学 | 权力 = α·deg + β·介数 + γ·V⁻ 能力 | deg、V⁻ |
-| 经济学 | 货币 = 标准化 V⁺/V⁻ 对偶令牌 | V⁺、V⁻ |
-| 语言学 | 句法 = 图→序列线性化规则 | 序列 = 认知投影 |
-| 五行 | 阴阳 = V⁺/V⁻ 对偶；五形 = S 向量 | V⁺/V⁻、S |
-| 儒释道 | 道 = ε（边集），字面即定义 | ε |
+| physics | gravity = space flow (local movement of the medium driven by net annihilation; the reading ∇σ) | σ, ∇σ |
+| mathematics | addition and subtraction = the two primitive operations V⁺/V⁻ | V⁺, V⁻ |
+| sociology | power = α·deg + β·betweenness + γ·V⁻ capacity | deg, V⁻ |
+| economics | money = a standardized V⁺/V⁻ dual token | V⁺, V⁻ |
+| linguistics | syntax = the rules linearizing a graph into a sequence | sequence = cognitive projection |
+| five elements | yin and yang = the V⁺/V⁻ dual; the five phases = the S vector | V⁺/V⁻, S |
+| Confucian-Buddhist-Daoist | the Dao = ε (the edge set), literally the definition | ε |
 
-### 6.3 翻译正确性判据
+### 6.3 Criteria of translational correctness
 
-一个翻译是正确的，当且仅当：
-1. **可还原**——每个引入的术语都能沿归约链回溯到 ⟨P, ε⟩
-2. **无污染**——不含禁用词黑名单中的任何表达
-3. **帧内可判定**——翻译后的命题在单帧内可检验
-4. **跨模块一致**——同一概念在不同领域的翻译使用同一词法（如"火"在物理/东方象数/中医中都是 ∇σ 方向语义）
-
----
-
-## 七、语言的能力边界（诚实声明）
-
-**本语言表达**：一切可由 ⟨P, ε⟩ 帧演化承载的语义——结构、变化、方向、健康状态、干预效应。
-
-**本语言不表达**：
-- 连续统对象（实数、极限、无穷——它们只是认知投影，不是本体表达）
-- 概率本体（不确定性 = 信息不完备的认知投影，不是事物本身的模糊状态）
-- 区分全部非构图的帧状态（区分完备性超出 L1.5 语义诊断层职责）
-
-**假设边界**：本语言的句法基于五步帧规则。若未来操作集扩充（如新增第六类本原操作），形数需重新检验覆盖性与语义独立性——五形的"五"与帧步骤数的一致是规则自洽性的体现，不是独立于规则的事实。
+A translation is correct if and only if:
+1. **reducible** — every introduced term can be traced along a reduction chain back to ⟨P, ε⟩;
+2. **uncontaminated** — it contains no expression on the forbidden-word blacklist;
+3. **decidable within a frame** — the translated proposition is checkable within a single frame;
+4. **cross-module consistent** — the same concept uses the same lexis in different domains (e.g. "fire" carries the ∇σ directional semantics in physics, in Eastern image-numerology and in Chinese medicine alike).
 
 ---
 
-## 八、实现状态
+## 7. The limits of the language's power (an honest declaration)
 
-| 组件 | 状态 | 位置 |
+**What this language expresses**: all semantics that can be carried by ⟨P, ε⟩ frame evolution — structure, change, direction, state of health, the effect of interventions.
+
+**What this language does not express**:
+- continuum objects (real numbers, limits, infinity — they are only cognitive projections, not noumenal expressions)
+- probabilistic noumena (uncertainty = the cognitive projection of informational incompleteness, not a fuzzy state of the thing itself)
+- distinguishing all non-isomorphic frame states (discriminative completeness lies beyond the duty of the L1.5 semantic diagnostic layer)
+
+**The assumption boundary**: the syntax of this language rests on the five-step frame rules. If the operation set is later extended (e.g. a sixth primitive operation is added), the coverage and semantic independence of the phase count must be re-examined — the agreement between the "five" of the five phases and the number of frame steps is a manifestation of the rules' self-consistency, not a fact independent of the rules.
+
+---
+
+## 8. Implementation status
+
+Implementations live in the independent `OpenSPUM` repository (the code layer moved out of the source repository on 2026-11-22); the scripts below are the corresponding modules there.
+
+| Component | Status | Location |
 |------|------|------|
-| FrameGraph（帧内图结构） | ✅ 已实现 | [src/spum_graph/graph.py](src/spum_graph/graph.py) |
-| DanglingDetector（悬挂端检测） | ✅ 已实现 | [src/spum_graph/dangling.py](src/spum_graph/dangling.py) |
-| HandshakingVerifier（握手引理验证） | ✅ 已实现 | [src/spum_graph/handshaking.py](src/spum_graph/handshaking.py) |
-| FrameProtocol（帧序列管理） | ✅ 已实现 | [src/core/frame.py](src/core/frame.py) |
-| 五形完备性验证 | ✅ 已实现 | [东方象数/verify_wuxing_completeness.py](东方象数/verify_wuxing_completeness.py) |
-| 无火证人轨迹分岔验证 | ✅ 已实现 | [东方象数/verify_fire_witness.py](东方象数/verify_fire_witness.py) |
-| OpenSPUM（晶子/永恒粒子/壳层） | ✅ 已实现 | [openSPUM/](openSPUM/) |
-| 形式文法（BNF/EBNF 生成规则） | ⬜ 未实现 | 未来工作 |
+| FrameGraph (in-frame graph structure) | ✅ implemented | `OpenSPUM` `spum_graph/graph.py` |
+| DanglingDetector (dangling-end detection) | ✅ implemented | `OpenSPUM` `spum_graph/dangling.py` |
+| HandshakingVerifier (handshake-lemma check) | ✅ implemented | `OpenSPUM` `spum_graph/handshaking.py` |
+| FrameProtocol (frame-sequence management) | ✅ implemented | `OpenSPUM` `core/frame.py` |
+| five-phase completeness verification | ✅ implemented | `OpenSPUM` `verify_wuxing_completeness.py` |
+| fire-free-witness trajectory divergence check | ✅ implemented | `OpenSPUM` `verify_fire_witness.py` |
+| OpenSPUM (crystallites / eternal particles / shells) | ✅ implemented | `OpenSPUM` |
+| formal grammar (BNF/EBNF production rules) | ⬜ not implemented | future work |
 
 ---
 
-## 九、参考文献索引（碎片 → 规范章节映射）
+## 9. Reference index (fragments → specification sections)
 
-| 规范章节 | 权威来源 |
+| Specification section | Authoritative source |
 |---------|---------|
-| 二、本体层 | [spum-core.md](.trae/rules/spum-core.md) §1、[spum-图论公理.md](图论/spum-图论公理.md) 公理 1 |
-| 三、词法层 | [spum-root-nodes.md](.trae/rules/spum-root-nodes.md)（R1-R9）、[spum-图论指标.md](图论/spum-图论指标.md) |
-| 四、句法层 | [spum-图论公理.md](图论/spum-图论公理.md) 公理 1-5、[spum-evolution.md](.trae/rules/spum-evolution.md) §2 |
-| 五、语义层 | [spum-core.md](.trae/rules/spum-core.md) §3、[spum-五形完备性.md](东方象数/spum-五形完备性.md) |
-| 六、语用层 | [东方象数/skill.md](东方象数/skill.md) §1.3、各领域 skill |
-| 七、能力边界 | [spum-五形完备性.md](东方象数/spum-五形完备性.md) §1.1、§六 |
+| 2. the noumenal layer | the source repository's core rules §1; `graph-theory/spum-图论公理.md` axiom 1 |
+| 3. the lexical layer | the source repository's root-node rules (R1–R9); `graph-theory/spum-图论指标.md` |
+| 4. the syntactic layer | `graph-theory/spum-图论公理.md` axioms 1–5; the source repository's frame-evolution rules §2 |
+| 5. the semantic layer | the source repository's core rules §3; `eastern-image-numerology/spum-五形完备性.md` |
+| 6. the pragmatic layer | the source repository's domain skill notes §1.3 and the per-domain skill notes |
+| 7. the limits of power | `eastern-image-numerology/spum-五形完备性.md` §1.1 and §6 |
 
 ---
 
-## 附录 A：本语言的最短合法文本
+## Appendix A: the shortest legal text in this language
 
-用九个词说完整套本体：
+The whole ontology in nine clauses:
 
-> **Φ 活动，ε 显化，P 沉淀，帧演化，σ 分布，∇σ 定向，五形投影，不完美恒在。**
+> **Φ acts, ε manifests, P precipitates, frames evolve, σ distributes, ∇σ directs, the five phases project, imperfection persists.**
 
-## 附录 B：自检协议
+## Appendix B: self-check protocol
 
-每轮使用本语言表达后，执行：
-1. 是否所有词都可归约到 ⟨P, ε⟩？（可还原性）
-2. 是否出现禁用词？（无污染）
-3. 命题是否在单帧内可检验？（帧内判定）
-4. 是否把投影当本体（π、连续、概率）？（本体/投影分离）
+After each round of expression in this language, check:
+1. Can every word be reduced to ⟨P, ε⟩? (reducibility)
+2. Has any forbidden word appeared? (uncontaminated)
+3. Is the proposition checkable within a single frame? (in-frame decidability)
+4. Has a projection been mistaken for the noumenon (π, the continuum, probability)? (separation of noumenon and projection)
