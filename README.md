@@ -4,6 +4,8 @@
 
 This is the English-language portal of SPUM. The Chinese authoritative edition, including the full research apparatus, lives in the source repository (Gitee, see the bottom of this page).
 
+> **Don't only read it — query it.** The ontology runs as a live MCP service: 511 nodes, 631 typed edges, 15 tools, and every answer carries a registry hash so it can be re-checked. Endpoint: `https://mcp.spum.cn/mcp-public` · contract: **[mcp/](mcp/)**
+
 ---
 
 ## The picture you are already standing in
@@ -85,6 +87,35 @@ This is not a metaphor but a falsifiable quantitative prediction — and it runs
 
 ---
 
+## Check it without trusting me
+
+Reading a paper about a graph and inspecting the graph are different acts. The whole ontology is served live, so the second one is available to you:
+
+| Node | Endpoint |
+|------|----------|
+| primary (TLS) | `https://mcp.spum.cn/mcp` — anonymous, 12 tools |
+| public (no token) | `https://mcp.spum.cn/mcp-public` |
+| read-only cross-check | `http://14.103.53.136:8800/mcp` |
+| liveness | `https://mcp.spum.cn/health` |
+
+```bash
+curl -s -X POST https://mcp.spum.cn/mcp-public \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"spum_ontology_query","arguments":{"kind":"stats"}}}'
+```
+
+Three things you can do to it that you cannot do to a PDF:
+
+- **Ask for a definition and get a hash with it.** `spum_ontology_query` and `spum_reduce` return `spum_hash` and `response_hash`; the same question, asked twice, in two different models, can be compared for having produced the same reading.
+- **Make it trace your argument back to the axioms.** `spum_trace` returns `anchored` only if the chain genuinely reaches R1–R9; otherwise it says `keyword_only` / `provisional`. It is built to admit when there is no basis.
+- **Make it judge its own cross-domain claims.** `spum_isomorph_check` returns `true`, `false` or **`null`** — and `false` only with a real counterexample. At the current registry only 4 domain pairs out of 210 are positively established (COG↔HNZ, COG↔SOC, COG↔WX, WS↔SOC), which is a fair statement of where the theory actually stands.
+
+The interface contract — all 15 tools, envelope and hash semantics, error codes, version differences — is in **[mcp/README.md](mcp/README.md)**; the machine-readable agent brief is **[mcp/llms.txt](mcp/llms.txt)**.
+
+---
+
 ## A harder line
 
 This section is for those still asking whether any of this counts as science.
@@ -141,6 +172,7 @@ Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolut
 ├── sociology/  economics/  linguistics/  mathematics/
 ├── computer-science/  logic/  cybernetics/  biology/
 ├── faq/                    # frequently asked questions
+├── mcp/                    # live MCP service: interface contract + agent brief (llms.txt)
 ├── participate/                    # participation & feedback
 ├── SPUM_Participation_Guide.md         # participation guide
 └── LICENSE
@@ -169,4 +201,4 @@ The Chinese edition, with the full research apparatus (AI protocol layer, module
 
 https://gitee.com/space-particle-universe-model/spum-core
 
-This repository is the outward-facing English edition: it carries the theory, not the internal tooling.
+This repository is the outward-facing English edition: it carries the theory and the live service contract, not the internal tooling.
