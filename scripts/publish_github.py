@@ -46,6 +46,7 @@
 """
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -60,6 +61,24 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # 惰性创建：--dry 模式不建目录，避免留下未清理的临时目录。
 import tempfile
 _tmp_dir: Path | None = None
+
+
+
+def _force_rmtree(path: Path) -> None:
+    """强制删除目录树（Windows 下 git objects 为只读，需先 chmod）。"""
+    import stat
+
+    def _onerror(func, p, _exc):
+        try:
+            os.chmod(p, stat.S_IWRITE)
+            func(p)
+        except OSError:
+            pass
+
+    try:
+        shutil.rmtree(path, onerror=_onerror)
+    except OSError as e:
+        print(f"[warn] 临时目录清理失败（可手动删除 {path}）：{e}")
 
 
 def tmp_dir() -> Path:
@@ -178,8 +197,13 @@ def main():
     # 4. clone Gitee 到临时目录
     print("=== 步骤 2: clone Gitee 到临时目录 ===")
     work_dir = tmp_dir()
+    # 2026-12-07 实勘修正：不可用 --depth 1。
+    # 浅克隆缺少父对象，force push 时 GitHub 拒收：
+    #   "remote: fatal: did not receive expected object <sha>"
+    #   "error: remote unpack failed: index-pack failed"
+    # 发布仓是完整历史镜像，必须全量克隆。
     subprocess.run(
-        ["git", "clone", "--depth", "1", "--branch", "master",
+        ["git", "clone", "--branch", "master",
          "https://gitee.com/space-particle-universe-model/spum-core.git",
          str(work_dir)],
         check=True,
@@ -227,10 +251,7 @@ def main():
     )
 
     # 7. 清理临时目录（容错：失败不掩盖推送结果）
-    try:
-        shutil.rmtree(work_dir)
-    except OSError as e:
-        print(f"[warn] 临时目录清理失败（可手动删除 {work_dir}）：{e}")
+    _force_rmtree(work_dir)
 
     if r.returncode == 0:
         print("✅ GitHub 发布推送成功！")
