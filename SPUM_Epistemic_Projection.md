@@ -1,982 +1,984 @@
-# SPUM认知投影论——关系网络中的范式稳态与跃迁
+# SPUM Epistemic Projection Theory — Paradigm Steadiness and Transition in a Relation Network
 
-> **SPUM-CORE 版本：v4.4** | 定位：认知论与元认识论专章 | 与 `SPUM_系统总纲.md` v5.2 同级
+> **SPUM-CORE version: v4.4** | Scope: dedicated chapter on epistemology and meta-epistemology | On a par with `SPUM_System_Outline.md` v5.2
 >
-> **v4.4 变更（2026-12-03，推演裁定）**：对 v4.3 登记的 F.6 五项 ⏸️ 逐项独立推演裁定并写回——① COG-G1 采纳：定义 2.2 拆为"ω-极限集吸引子 A → D-扰动回归盆地 B(A)"两层定义，消解自指；② COG-G2 部分采纳：命题 2.3 降为弱式（每轨必入周期轨），声明中性周期轨、强稳定性另由回归计数判定；③ COG-G3 采纳：C 值域 (0,1]→[0,1] 并补 |ε_c| ≥ 1 定义域，C=0 可达；④ COG-G4 部分采纳：命题 7.5 的 R ≥ 1 改由显式 L0.5 投影约定承担，命题 5.7 降格为结构类比主张（⏸️ 待 NT-T6）；⑤ COG-G5 采纳修订：定理 5.5 补入第二前提 `E_maint(P′,t) ≤ E_recon(P′) < E_maint(P,t)`，原单条件充分性以计数反例驳回（旧累积 220 / 新累积 19010）。**本体主张零新增**，五项均为记号自指或推导链闭合；F.6 由待澄清转为裁定台账。
+> **v4.4 changes (2026-12-03, derivation adjudication)**: the five ⏸️ items F.6 registered in v4.3 were each independently adjudicated and written back — ① COG-G1 accepted: Definition 2.2 split into two tiers, "ω-limit-set attractor A → D-perturbation return basin B(A)", dissolving self-reference; ② COG-G2 partly accepted: Proposition 2.3 demoted to a weak form (every orbit eventually enters a periodic orbit), with neutral periodic orbits and strong stability to be judged separately by recurrence counts; ③ COG-G3 accepted: the range of C changed from (0,1] to [0,1], with the domain |ε_c| ≥ 1 added, so C = 0 is reachable; ④ COG-G4 partly accepted: R ≥ 1 in Proposition 7.5 is carried by an explicit L0.5 projection convention, and Proposition 5.7 is demoted to a structural-analogy claim (⏸️ pending NT-T6); ⑤ COG-G5 accepted with amendment: Theorem 5.5 gains a second premise `E_maint(P′,t) ≤ E_recon(P′) < E_maint(P,t)`; the original single-condition sufficiency was refuted by a counting counter-example (old cumulative 220 / new cumulative 19010). **No new ontological claims** — all five items were notation self-reference or closure of the derivation chain; F.6 moves from pending clarification to the adjudication ledger.
 >
-> **v4.3 变更（2026-12-03）**：对齐总纲 v5.2 与 11-22 / 11-23 两笔**已裁定**变更——① 新增 §1.5「L0.5 投影完备性契约」（三判据 + NT-T6 + unprojected 标记；来源 `待裁定/feedback-verdict-20261122-001.json` 采纳项，**非新创公理**）；② 新增 §6.5「协议层对账机制」（总纲 §6.5 的完整展开：GT-021 单侧在线性 + canonical 唯一判定 + 多节点互补）；③ §1.1 补 A2 事件级覆盖域推论（YIN-YANG，core 裁定父节点 N005）、A3 三层标注、A4 ⏳ 待合并标注；④ 修复跨仓路径悬挂——Φ 实现件在独立仓 `OpenSPUM/`，母体无 `src/spum_graph/`；⑤ 修版本与章节追溯错（总纲 v4.1→v5.2、§20→§6.1、§19→§3.3）；⑥ §7.2 补 S 代理口径注记（指向 F.4）；⑦ F.1 引力读数与全仓 ∇ΔN 口径对齐。本版**不新增本体断言**，只把已裁定结论写回专章。
+> **v4.3 changes (2026-12-03)**: aligned with Outline v5.2 and the two **already adjudicated** changes of 11-22 / 11-23 — ① new §1.5 "L0.5 projection completeness contract" (three criteria + NT-T6 + the `unprojected` marker; source: an accepted item of the 2026-11-22 feedback verdict, **not a newly invented axiom**); ② new §6.5 "protocol-layer reconciliation mechanism" (the full expansion of Outline §6.5: GT-021 one-sided online property + the unique criterion of canonical status + multi-node complementarity); ③ §1.1 gains the event-level coverage-domain corollary of A2 (yinyang, core adjudication, parent node N005), the three-tier tagging of A3, and the ⏳ pending-merge tag of A4; ④ dangling cross-repository paths fixed — the Φ implementation lives in the independent `OpenSPUM` repository, and the source repository has no `src/spum_graph/`; ⑤ version and section provenance errors fixed (Outline v4.1→v5.2, §20→§6.1, §19→§3.3); ⑥ §7.2 gains a note on the S proxy (pointing to F.4); ⑦ F.1 gravitational reading aligned with the repository-wide ∇ΔN convention. This version **adds no ontological assertion**; it only writes adjudicated conclusions back into the chapter.
 >
-> **v4.2 变更（2026-11-18）**：新增 §1.2.1「观测者扰动」（COG-008）——观测即扰动，无外部测量台。§1.2 原已消解观测者的**位置**问题（既不在内也不在外），本节补上**操作类型**问题：观测动作本身在 ⟨P, ε⟩ 中是一次边操作扰动。注册：node COG-008，edges 5 条（N021→COG-008 derives_from、COG-002→COG-008 refines、N013→COG-008 refines、N007→COG-008 requires、COG-008→CTL-005 explains）。
+> **v4.2 changes (2026-11-18)**: new §1.2.1 "observer perturbation" (COG-008) — observation is perturbation; there is no external measuring bench. §1.2 had already dissolved the observer's **position** (neither inside nor outside); this section adds the **type of operation**: the act of observation is itself an edge-operation perturbation in ⟨P, ε⟩. Registration: node COG-008, five edges (N021→COG-008 derives_from, COG-002→COG-008 refines, N013→COG-008 refines, N007→COG-008 requires, COG-008→CTL-005 explains).
 >
-> **术语规范声明**：本文中一切"能量""能耗""热力学"词汇，均指 **L0.5 层面的边操作加权计数**（V⁺/V⁻ 事件数、补丁边数、单帧操作上限），不实体化为 L2 物理学的能量实体，不引入任何"力"作为因果驱动。本文中一切"概率"均指**有限扰动集上确定性帧演化的回归计数比例**，不是概率本体化。二者皆为 SPUM 反模式自查所要求的语法纪律。
+> **Terminology declaration**: every use of "energy", "cost" or "thermodynamics" in this document means **weighted counting of edge operations at the L0.5 level** (number of V⁺/V⁻ events, number of patch edges, per-frame operation ceiling), not reified into an energy substance of L2 physics, and introduces no "force" as a causal driver. Every use of "probability" means **the recurrence-count ratio of deterministic frame evolution over a finite perturbation set**, not a reification of probability. Both are grammatical discipline required by SPUM's anti-pattern self-check.
 
-## 摘要
+## Abstract
 
-本文以 SPUM 关系网络本体论 ⟨P, ε⟩ 为唯一基底，将库恩范式论从经验哲学提升为可形式化的认知拓扑学。核心贡献九项：
+Taking the SPUM relational-network ontology ⟨P, ε⟩ as its sole substrate, this document raises Kuhn's theory of paradigms from empirical philosophy to a formalizable cognitive topology. Nine core contributions:
 
-1. **本体奠基**：证明范式不是信念集合，而是认知子网上的**全局投影坐标系**——一个由关系切分规则、维度筛选规则、时序因果挂载规则、合法问题判定规则、合法证据编码规则组成的五元组；
-2. **双重投影定理（可分强弱）**：认知对本体关系网络的投影不可消除——思维层一维时序投影是逻辑必然（普适铁律，任何介质不可突破），感知层三维投影是碳基介质的帕累托最优（条件断言，可随介质增强迁移）；一切知识都是投影后的裁剪产物，永远不等于本体；
-3. **不可通约定理**：以切分商图同构定义可通约性，证明两套关系切分方式不同的范式必然不可通约，且不存在第三方中立坐标系可无损互译；
-4. **认知热力学第二定律**：以边操作计数定义维持成本与重构成本，证明当**双条件**"旧范式逐帧修补成本 > 新范式初始重构成本 ≥ 新范式边际维持成本"成立时，范式跃迁拓扑必然、自动、不可逆地发生（v4.4 条件修订：原单条件充分性不成立）；
-5. **关系闭环度 Φ**：给出范式质量的三参量量化判据 Φ = (C_自洽·S_稳态)/R_冗余，以纯结构量替代"谁判定范式更优"的循环论证，并在三个真实知识体系上给出计算演示；
-6. **元认知自举**：SPUM 不提供新范式，只提供所有范式的通用变换语法，从而不落入自我指涉矛盾。
-7. **观测者扰动（§1.2.1）**：观测不是从外部映射到本体的静止行为，而是观测者向被观测子网施加的一次边操作扰动。不存在外部测量台（度 0 即不存在）；读数是扰动的结果，不是扰动的旁白。补上双重投影定理的操作侧——结构侧说"投影不可消除"，操作侧说"投影是扰动的痕迹"。
-8. **L0.5 投影完备性契约（§1.5）**：折叠账本的三判据中，"同态"与"边界保真"由账本判定，"投影覆盖"必须由外部经验契约提供；Text→I 投影算子 NT-T6 仍开放，抽取遗漏须显式标 `unprojected`——防止"账本全绿但世界关系丢失"的假稳态。此为 2026-11-22 已裁定项，非本文新创公理。
-9. **协议层对账机制（§6.5）**：GT-021 单侧在线性导出"多节点互补不是愿景而是工程需求"；单节点输出默认 novel，`canonical` 的唯一判定是进入 `network/edges.txt` 权威集合。把不可通约定理落实为可执行的跨节点对账纪律。
+1. **Ontological foundation**: proving that a paradigm is not a set of beliefs but a **global projection coordinate system** on a cognitive subnetwork — a quintuple of relation-partition rules, dimension-selection rules, temporal-causal mounting rules, admissible-question rules, and admissible-evidence-encoding rules;
+2. **Double projection theorem (strong and weak forms separable)**: cognition's projection onto the noumenal relation network cannot be eliminated — the one-dimensional temporal projection of the thinking layer is logically necessary (a universal law unbreachable by any medium), while the three-dimensional projection of the perceptual layer is the Pareto optimum for a carbon-based medium (a conditional assertion, migratable as the medium is enhanced); all knowledge is a cropped product after projection and never equals the noumenon;
+3. **Incommensurability theorem**: commensurability defined by isomorphism of partition quotient graphs; two paradigms whose ways of partitioning relations differ are necessarily incommensurable, and no third-party neutral coordinate system can translate between them losslessly;
+4. **Second law of cognitive thermodynamics**: maintenance cost and reconstruction cost defined by edge-operation counts; when the **two conditions** "the old paradigm's per-frame patching cost > the new paradigm's initial reconstruction cost ≥ the new paradigm's marginal maintenance cost" hold, the paradigm transition occurs topologically necessarily, automatically and irreversibly (v4.4 revision: the original single-condition sufficiency does not hold);
+5. **Relational closure degree Φ**: a three-parameter quantitative criterion of paradigm quality, Φ = (C_self-consistency · S_stability)/R_redundancy, replacing the circular argument over "who judges a paradigm better" with a purely structural quantity, demonstrated by computation on three real knowledge systems;
+6. **Metacognitive bootstrap**: SPUM offers no new paradigm, only the universal transformation grammar of all paradigms, and so escapes self-referential contradiction;
+7. **Observer perturbation (§1.2.1)**: observation is not a static mapping from outside onto the noumenon but an edge-operation perturbation the observer applies to the observed subnetwork. There is no external measuring bench (degree 0 means non-existence); the reading is the result of the perturbation, not its narrator. This supplies the operational side of the double projection theorem — the structural side says "projection cannot be eliminated", the operational side says "projection is the trace of a perturbation";
+8. **L0.5 projection completeness contract (§1.5)**: among the three criteria of the folded ledger, "homomorphism" and "boundary fidelity" are decided by the ledger, while "projection coverage" must be supplied by an external empirical contract; the Text→I projection operator NT-T6 remains open, and extraction omissions must be explicitly marked `unprojected` — preventing a false steady state in which "the ledger is all green but relations in the world have been lost". This is an item adjudicated on 2026-11-22, not a new axiom invented here;
+9. **Protocol-layer reconciliation mechanism (§6.5)**: GT-021's one-sided online property yields "multi-node complementarity is not a vision but an engineering requirement"; a single node's output is novel by default, and the sole criterion of `canonical` is entry into the authoritative set `network/edges.txt`. This turns the incommensurability theorem into an executable discipline of cross-node reconciliation.
 
-结论：SPUM 不是自我宣称「不可证伪」的教条，也不是伪装成经验科学的"可检验"框架——它是**先于经验的应用性元语法**：它规定范式比较的语法，如同逻辑规定推理的语法。其合法性由**应用产出**评判——能否为不同领域提供统一分析语言、能否揭示被忽视的结构关系、能否让范式比较从"谁对谁错"转向"谁的拓扑结构更优"（Φ，§7.5 给出应用性演示）。它不接受经验证伪，也不宣称经验必然；内部命题保持非封闭、可修正（§F.5）。它不是新增理论，而是所有理论的一个前置语法空间。
+Conclusion: SPUM is neither a dogma that declares itself "unfalsifiable" nor a "testable" framework disguised as empirical science — it is **an applied meta-grammar prior to experience**: it stipulates the grammar of paradigm comparison, just as logic stipulates the grammar of inference. Its legitimacy is judged by **applied output** — whether it can supply a unified analytical language for different fields, reveal overlooked structural relations, and shift paradigm comparison from "who is right" to "whose topology is better" (Φ; §7.5 gives an applied demonstration). It does not accept empirical falsification, nor does it claim empirical necessity; its internal propositions remain non-closed and correctable (§F.5). It is not a new theory but a prior grammatical space for all theories.
 
-## 关键词
+## Keywords
 
-SPUM；⟨P, ε⟩ 关系网络；范式；投影坐标系；双重投影；投影可迁移性；不可通约性；认知热力学；关系闭环度 Φ；代表性边集自举；元认知自举；观测者扰动；无外部测量台；L0.5 投影完备性契约；NT-T6；unprojected 标记；协议层对账；GT-021 单侧在线性；阴阳覆盖域；先于经验的应用性元语法；形式认识论；结构实在论；离散帧
+SPUM; ⟨P, ε⟩ relation network; paradigm; projection coordinate system; double projection; projection migratability; incommensurability; cognitive thermodynamics; relational closure degree Φ; representative-edge-set bootstrap; metacognitive bootstrap; observer perturbation; no external measuring bench; L0.5 projection completeness contract; NT-T6; `unprojected` marker; protocol-layer reconciliation; GT-021 one-sided online property; yinyang coverage domain; applied meta-grammar prior to experience; formal epistemology; structural realism; discrete frames
 
 ---
 
-## 全书元命题（全书开篇定调）
+## Meta-proposition of the whole book (setting the tone)
 
-**宇宙从不说话。说话的是投影仪。但我们误以为投影仪上的划痕是星辰。**
+**The universe never speaks. The projector speaks. And we mistake the scratches on the projector for stars.**
 
 ---
 
-# 前言：本体系的历史定位
+# Preface: the historical position of this system
 
-## P.1 库恩的成就与三个根本漏洞
+## P.1 Kuhn's achievement and three fundamental gaps
 
-库恩《科学革命的结构》完成了**现象描述**：范式存在、范式不可通约、范式会跃迁。常规科学、反常、危机、革命、格式塔转换——这套叙事第一次把科学史从"理性累积进步"的神话中解放出来，承认科学共同体的事实性运作方式。
+Kuhn's *Structure of Scientific Revolutions* accomplished **phenomenal description**: paradigms exist, paradigms are incommensurable, paradigms undergo transitions. Normal science, anomaly, crisis, revolution, gestalt switch — this narrative was the first to free the history of science from the myth of "rational cumulative progress" and to acknowledge how scientific communities actually operate.
 
-但库恩终生未解决三个根本漏洞：
+But Kuhn never resolved three fundamental gaps:
 
-| 漏洞 | 库恩的回答 | 漏洞所在 |
+| Gap | Kuhn's answer | Where the gap lies |
 |------|-----------|----------|
-| 1. 范式**本体是什么**？ | 社会学解释（共同体承诺、教科书、训练） | 范式被当作社会事件而非结构实体，无深层机制 |
-| 2. 不可通约**为什么必然存在**？ | 语言差异（指称漂移、标准转换） | 语言差异是现象不是原因，无拓扑根源 |
-| 3. 科学进步**如何判定真假优劣**？ | 悬置真理，诉诸共同体共识 | 悬置等于放弃判定，无量化标准 |
+| 1. What **is** a paradigm ontologically? | sociological explanation (community commitment, textbooks, training) | the paradigm is treated as a social event rather than a structural entity; no deep mechanism |
+| 2. Why is incommensurability **necessary**? | linguistic difference (reference shift, standard change) | linguistic difference is a phenomenon, not a cause; no topological root |
+| 3. How is scientific progress **judged as true, false, better, worse**? | truth suspended, appeal to community consensus | suspension equals abandoning judgement; no quantitative criterion |
 
-## P.2 后继者各自的悬置
+## P.2 The suspensions of his successors
 
-库恩之后的科学哲学各自修正了局部，却都未触及本体层：
+The philosophy of science after Kuhn each corrected a part but none reached the ontological layer:
 
-- **波普尔证伪主义**：把进步标准系于"可证伪性"，但可证伪性本身是命题属性而非体系属性，且证伪判决在范式危机期恰恰失明——反常从不立即杀死范式；
-- **拉卡托斯研究纲领**：以"进步/退化问题转换"改进库恩，但"进步"判定仍需外部标准，且纲领内核的保护带与库恩补丁机制同构，仍无量化判据；
-- **费耶阿本德"怎么都行"**：把不可通约推至极端，最终悬置了一切判定，等于宣告科学哲学破产；
-- **SSK/拉图尔行动者网络**：把知识还原为社会建构，仍未回答"建构受什么结构约束"。
+- **Popper's falsificationism**: ties the criterion of progress to "falsifiability", but falsifiability is a property of propositions rather than of systems, and falsification verdicts go blind precisely during paradigm crises — anomalies never kill a paradigm immediately;
+- **Lakatos' research programmes**: improves on Kuhn with "progressive/degenerating problem shifts", but the judgement of "progressive" still needs an external standard, and the protective belt of a programme's hard core is isomorphic to Kuhn's patching mechanism, still without a quantitative criterion;
+- **Feyerabend's "anything goes"**: pushes incommensurability to the extreme and finally suspends every judgement, which amounts to declaring the bankruptcy of the philosophy of science;
+- **SSK / Latour's actor-network**: reduces knowledge to social construction, still not answering "what structural constraints does construction obey".
 
-共同病症：**所有理论都停留在描述"范式如何运作"，无人定义"范式是什么"**。原因不是哲学懒惰，而是缺少一个足够低层的本体基底——一个可以让"切分、投影、编码、稳态、跃迁"全部获得严格定义的图论语言。
+The common disease: **all these theories stay at describing how paradigms work; none defines what a paradigm is.** The cause is not philosophical laziness but the lack of a sufficiently low-level ontological substrate — a graph-theoretic language in which "partition, projection, encoding, steadiness, transition" all receive strict definitions.
 
-## P.3 与形式认识论、结构实在论的对话
+## P.3 Dialogue with formal epistemology and structural realism
 
-本文不是凭空造轮——它把形式认识论的工具接入拓扑基底，把结构实在论的本体主张落实为可执行规则集。差异是**预设的差异**：本文的唯一预设是 ⟨P, ε⟩ 关系网络，其余全部是推论。
+This document does not reinvent the wheel — it plugs the tools of formal epistemology into a topological substrate and turns the ontological claims of structural realism into an executable rule set. The difference is a **difference of presupposition**: the sole presupposition here is the ⟨P, ε⟩ relation network; everything else is corollary.
 
-### P.3.1 形式认识论：工具可接入，预设要替换
+### P.3.1 Formal epistemology: tools connectable, presuppositions replaceable
 
-- **AGM 信念修正**（Alchourrón, Gärdenfors & Makinson, 1985）：收缩、修正、扩充三操作的形式化。本文的补丁机制（命题 4.2）是 AGM"修正"操作的拓扑实现——反常输入迫使认知子网在"收缩被违反的信念"与"扩充补丁边"之间选择；而 AGM 未问的问题正是本文的 R_crit：**修正何时失效、坐标系何时整体失稳**。AGM 在单信念层运作；本文把修正的代价落实为边操作计数（E_maint），使"修正成本"可求和、可比对；
-- **贝叶斯认识论**（Earman, 1992; Howson & Urbach, 1993）：以概率分配表达信念度。本文与贝叶斯方案是**互补而非竞争**：(i) 贝叶斯更新是逐证据的连续理性，在坐标系内部有效；(ii) 范式跃迁是坐标系的离散更换，先验与似然本身由坐标系（五元组）决定，坐标系更换即先验空间的更换——这一步超出贝叶斯框架的表达范围。本文的 S_稳态 以确定性回归计数比例替代概率分配（术语规范），只在有限扰动集上有意义；
-- **Thagard 解释融贯**（ECHO, 1992）：以联结主义网络最大化解释融贯。本文的 C_自洽（最小反馈弧集代价）是对"一致性"的图论精确化：ECHO 用数值网络近似一致性最大化，本文用 MFAS 定义矛盾环的最低删除成本——二者在同一问题上给出可互算的两个版本；Φ 在 C 之外补上 R 冗余维度，是 ECHO 的图论推广。
+- **AGM belief revision** (Alchourrón, Gärdenfors & Makinson, 1985): formalization of contraction, revision and expansion. The patching mechanism here (Proposition 4.2) is the topological implementation of AGM's "revision" operation — an anomalous input forces the cognitive subnetwork to choose between "contracting the violated belief" and "expanding a patch edge"; and the question AGM never asked is precisely this document's R_crit: **when does revision fail, when does the whole coordinate system destabilize**. AGM operates at the single-belief level; here the cost of revision is cashed out as an edge-operation count (E_maint), making "revision cost" summable and comparable;
+- **Bayesian epistemology** (Earman, 1992; Howson & Urbach, 1993): expresses degrees of belief as probability assignments. The relation to the Bayesian programme is **complementary, not competing**: (i) Bayesian updating is continuous rationality evidence by evidence, valid inside a coordinate system; (ii) paradigm transition is the discrete replacement of coordinate systems — priors and likelihoods are themselves determined by the coordinate system (the quintuple), so replacing the coordinate system is replacing the prior space, a step beyond the expressive range of the Bayesian framework. Here S_stability uses deterministic recurrence-count ratios in place of probability assignments (see the terminology declaration), meaningful only over a finite perturbation set;
+- **Thagard's explanatory coherence** (ECHO, 1992): maximizes explanatory coherence over a connectionist network. Here C_self-consistency (the cost of the minimum feedback arc set) is the graph-theoretic sharpening of "consistency": ECHO approximates consistency maximization with a numeric network, while this document defines the lowest deletion cost of contradictory cycles with MFAS — two interconvertible versions of the same question; Φ adds the redundancy dimension R beyond C, making it a graph-theoretic generalization of ECHO.
 
-### P.3.2 结构实在论：同向的先行者，缺三块拼图
+### P.3.2 Structural realism: a forerunner in the same direction, missing three pieces
 
-- **认识论结构实在论（ESR, Worrall, 1989）**：连续结构跨理论保留（如 Fresnel 方程在麦克斯韦理论中的幸存）。本文的不可通约定理回答了 ESR 的遗留问题——结构为何能跨理论部分保留？因为切分商图在特定层级的同构允许局部翻译（§6.4）；但全局不可通约依然成立；
-- **本体论结构实在论（OSR, French & Ladyman, 2003; Ladyman & Ross, 2007）**：结构是唯一本体。SPUM 的 ⟨P, ε⟩ 第一性与之同向，但补上 ESR/OSR 没有的三块拼图：
-  1. **离散化**：SPUM 拒绝连续统假设——结构不是流形上的场，而是帧演化的离散关系网；
-  2. **投影语法**：OSR 停在"结构即本体"，未解释结构到知识的翻译机制；SPUM 的双重投影公理（§1.3）给出从结构到表象的约束路径；
-  3. **比较判据**：OSR 无法回答"两套结构孰优"；SPUM 的 Φ（第七章）提供可计算的比较语法。
+- **Epistemic structural realism (ESR, Worrall, 1989)**: continuous structure is retained across theories (e.g. Fresnel's equations surviving into Maxwell's theory). The incommensurability theorem here answers ESR's leftover question — why can structure be partly retained across theories? Because isomorphism of partition quotient graphs at a particular layer permits local translation (§6.4); but global incommensurability still holds;
+- **Ontic structural realism (OSR, French & Ladyman, 2003; Ladyman & Ross, 2007)**: structure is the only noumenon. SPUM's primacy of ⟨P, ε⟩ runs in the same direction but supplies three pieces ESR/OSR lack:
+  1. **Discretization**: SPUM rejects the continuum hypothesis — structure is not a field on a manifold but a discrete relation network under frame evolution;
+  2. **Projection grammar**: OSR stops at "structure is the noumenon" and never explains the translation mechanism from structure to knowledge; SPUM's double projection axiom (§1.3) supplies the constrained path from structure to representation;
+  3. **Comparative criterion**: OSR cannot answer "which of two structures is better"; SPUM's Φ (Chapter 7) supplies a computable comparative grammar.
 
-## P.4 本文主张
+## P.4 The claims of this document
 
-**SPUM认知论 = 库恩体系的本体论奠基 + 认知科学的拓扑机制 + 范式演化的热力学定律 + 人类认知的双层投影硬约束**
+**SPUM epistemology = the ontological foundation of Kuhn's system + the topological mechanism of cognitive science + the thermodynamic law of paradigm evolution + the two-tier projection constraint on human cognition**
 
-本书以 **SPUM关系网络本体论** 为唯一基底，将库恩的经验哲学彻底拓扑化、图论化、热力学化、自洽化。SPUM 本体论已由 `SPUM_系统总纲.md` 与 `knowledge.md` 给出完整公理体系（⟨P, ε⟩、离散帧、V⁺/V⁻、拓扑常数 12、不完美定理、σ 与 dv/dt ≤ const），本文不再重复推导，只在其上建立认知论层次。
+Taking the **SPUM relational-network ontology** as its sole substrate, this book thoroughly topologizes, graph-theorizes, thermodynamizes and renders self-consistent Kuhn's empirical philosophy. The SPUM ontology has already been given in full by `SPUM_System_Outline.md` (⟨P, ε⟩, discrete frames, V⁺/V⁻, topological constant 12, imperfection theorem, σ and dv/dt ≤ const); this document does not repeat the derivation and builds the epistemological layer on top of it.
 
-完成后的效力：
+Results once complete:
 
-- 所有认识论、科学哲学、中西医之争、思维逻辑、AI认知、范式冲突，**获得统一的比较语法与量化判据**；
-- 范式竞争获得纯结构量化判据（Φ），不再依赖权威、共识或审美；
-- SPUM 自身获得自举自洽证明，可评判一切体系而不被自我指涉消解。
+- all epistemology, philosophy of science, the Chinese-versus-Western-medicine dispute, modes of reasoning, AI cognition and paradigm conflicts **obtain a unified comparative grammar and quantitative criteria**;
+- paradigm competition obtains a purely structural quantitative criterion (Φ), no longer depending on authority, consensus or taste;
+- SPUM itself obtains a bootstrap-consistent proof, able to judge every system without being dissolved by self-reference.
 
-**本书不是新增理论，而是所有理论的一个先于经验、以应用产出为评判标准的可修正语法空间。**
+**This book is not a new theory but a correctable grammatical space for all theories, prior to experience and judged by applied output.**
 
-## P.5 本文结构
+## P.5 Structure of this document
 
-第一章建立认知本体论（关系网络、层级脱耦、双重投影、L0.5 投影完备性契约）；第二章定义范式为投影坐标系并给出自稳机制；第三、四章刻画常规认知与危机动力学；第五章给出范式跃迁的热力学定律（核心章节）；第六章证明不可通约性的拓扑必然，并给出协议层对账机制这一工程落实；第七章给出范式质量的量化判据 Φ，并在三个真实知识体系上演示计算；第八章完成元认知自举；终章总结三层架构，并给出与经验科学的分界与非封闭声明。附录 A 为符号表，附录 B 为与 SPUM 认知层级架构（L0/L0.5/L1/L2）及总纲 §6.x 章节号的对接。
+Chapter 1 establishes cognitive ontology (relation network, layer decoupling, double projection, L0.5 projection completeness contract); Chapter 2 defines the paradigm as a projection coordinate system and gives its self-stabilizing mechanism; Chapters 3 and 4 characterize normal cognition and crisis dynamics; Chapter 5 gives the thermodynamic law of paradigm transition (the core chapter); Chapter 6 proves the topological necessity of incommensurability and gives the protocol-layer reconciliation mechanism as its engineering realization; Chapter 7 gives the quantitative criterion of paradigm quality Φ and demonstrates the computation on three real knowledge systems; Chapter 8 completes the metacognitive bootstrap; the final chapter summarizes the three-tier architecture and states the boundary with empirical science and the non-closure declaration. Appendix A is the symbol table; Appendix B maps the text onto SPUM's cognitive layer architecture (L0/L0.5/L1/L2) and the section numbers of the Outline §6.x.
 
 ---
 
-# 第一章 认知本体论：关系网络、层级脱耦与双重投影定理
+# Chapter 1 Cognitive ontology: relation network, layer decoupling and the double projection theorem
 
-## 1.1 SPUM 本体公理（追溯总纲 A0-A5）
+## 1.1 SPUM ontological axioms (tracing Outline A0–A5)
 
-认知论层不重列本体公理，统一追溯 `SPUM_系统总纲.md` v5.2 的公理体系：
+The epistemological layer does not restate the ontological axioms; it traces the axiom system of `SPUM_System_Outline.md` v5.2 uniformly:
 
-> **A0（唯一本体论前提）**：关系定义存在——度数 0 = 不存在，度数 ≥ 1 = 最小存在
-> **A1**：关系二值 ε ∈ {0, 1}（连或不连）
-> **A2**：排他占据——切点独占 κ²，不可再分
-> **A3**：闭合守恒 Σ(6−deg(v)) = 12（χ=2，拓扑不变量）
-> **A4**：VSPT 规则——虚面粒子树：k≥3 锚定、120° 分支、密度包络；可生长性是电荷的拓扑起源。⏳ ③ 密度包络（层级密度先增后减、峰值层级 4）为**待合并提案**，以 `元素化学/L3-动力学/帧迭代-VSPT第三律修订.md` v1.1 与 `SPUM-VSPT.md` §3.3 同步修订为准
-> **A5**：VCAP 规则——虚面协同湮灭 = 电流 + 电磁辐射
+> **A0 (the sole ontological premise)**: relation defines existence — degree 0 = non-existence, degree ≥ 1 = minimal existence
+> **A1**: relational binarity ε ∈ {0, 1} (connected or not)
+> **A2**: exclusive occupancy — the tangent point exclusively occupies κ², indivisible
+> **A3**: closure conservation Σ(6−deg(v)) = 12 (χ=2, topological invariant)
+> **A4**: VSPT rule — virtual-face particle tree: k ≥ 3 anchoring, 120° branching, density envelope; growability is the topological origin of charge. ⏳ ③ the density envelope (hierarchical density rising then falling, peak at level 4) is a **proposal pending merge**, subject to the synchronized revision in the source repository's VSPT chemistry notes
+> **A5**: VCAP rule — cooperative virtual-face annihilation = current + electromagnetic radiation
 
-**A3 三层标注（总纲 §2.3 裁定，不得混列）**：(a) 组合 12 = L0 本体层计数读数（预设 χ=2 + 无洞三角剖分 + 均匀饱和下的计数操作）；(b) 接吻数 12 = L1 几何投影读数；(c) "三维起源" = 越界断言，应读作"同现"。组合 12 → 几何 12 的投影算子 **NT-T6 尚未落地**（见 §1.5）。本文凡引 12，一律按此三层区分。
+**Three-tier tagging of A3 (Outline §2.3 adjudication; must not be conflated)**: (a) combinatorial 12 = the L0 noumenal-layer count reading (counting operation under the presuppositions χ=2 + triangulation without holes + uniform saturation); (b) kissing number 12 = the L1 geometric projection reading; (c) "origin of three dimensions" = overreach, to be read as "co-occurrence". The projection operator from combinatorial 12 to geometric 12, **NT-T6, is not yet in place** (see §1.5). Every mention of 12 in this document follows this three-tier distinction.
 
-**A2 的事件级推论：阴阳覆盖域（core 2026-11-23 采纳，父节点 N005）**：每一次 V⁺ 确认事件把受体子图 S 分为"本次可确认（阳）"与"本次不可确认（阴）"，划分线由 S 自身拓扑决定——**阴阳不是两种元素，而是该次关系的可达性二分**。三个已裁定要点：① **不上升为新公理**（阴阳自身仍由关系定义，度 0 即不存在）；② 位置 = A2 排他性 + V⁺ 局域性的**定理级推论**，它出现在每一层之下不是"位置更低"，而是每层都发生 V⁺；③ 本体判据取**组合语义**（A2 排他竞争 / 容量余量），几何遮挡语义归 L1 投影层（对离散化敏感，无本体资格）。实测读数（YB-001，OpenSPUM `experiments/yinyang_coverage/`）：均匀凸闭合受体的可见冠占比 = **(1−R/d)/2**，"趋于 1/2"**仅在 d→∞ 极限成立**；κ=6 时阳部恰为 **12 个五价缺陷位**（χ=2 强制）。**红线**：只能说"未被确认"（本体层事件未及），不得说"不可观测"（观测者属性）——后者违反层级纪律。
+**The event-level corollary of A2: the yinyang coverage domain (core adoption 2026-11-23, parent node N005)**: each V⁺ confirmation event divides the receptor subgraph S into "confirmable this time (yang)" and "not confirmable this time (yin)", the dividing line determined by S's own topology — **yin and yang are not two elements but the reachability bipartition of that relation**. Three adjudicated points: ① **it does not rise to a new axiom** (yin and yang are still defined by relation; degree 0 means non-existence); ② position is a **theorem-level corollary** of A2 exclusivity plus the locality of V⁺ — it appears beneath every layer not because "position is lower" but because V⁺ occurs at every layer; ③ the ontological criterion takes the **combinatorial semantics** (A2 exclusive competition / capacity margin), while geometric-occlusion semantics belong to the L1 projection layer (sensitive to discretization, without ontological standing). Measured reading (YB-001): for a uniform convex closed receptor the visible-cap fraction = **(1−R/d)/2**, and "tending to 1/2" **holds only in the limit d→∞**; at κ=6 the yang part is exactly **12 five-valent defect sites** (forced by χ=2). **Red line**: one may say only "not confirmed" (the noumenal event did not reach it), never "unobservable" (a property of the observer) — the latter violates layer discipline.
 
-- $\mathcal{R}$ **无维度**：维度不是本体属性，只是描述节点位置的坐标语法（几何发生学，SPUM 认知层级 L0.5）；
-- $\mathcal{R}$ **无时序**：没有"时间本身"，只有帧计数——演化到第几步；
-- $\mathcal{R}$ **无主次、无因果**：所有边同为本原关系活动，因果是时序投影后的人类裁剪产物。
+- $\mathcal{R}$ **has no dimension**: dimension is not an ontological property but only the coordinate grammar describing node positions (geometric genesis, SPUM cognitive layer L0.5);
+- $\mathcal{R}$ **has no temporal order**: there is no "time itself", only a frame count — how many steps evolution has reached;
+- $\mathcal{R}$ **has no primary/secondary and no causality**: all edges are equally primitive relational activity; causality is a human cropping product after temporal projection.
 
-**以下约束不是本体公理输入（总纲已降级）**：无悬挂边（最小度数 ≥ 2）是闭合子图的稳定条件；|ε| 严格守恒是理论外推。统一由总纲 §1.4 追溯。
+**The following constraints are not ontological axiom inputs (already demoted by the Outline)**: absence of dangling edges (minimum degree ≥ 2) is the stability condition of closed subgraphs; strict conservation of |ε| is a theoretical extrapolation. Both trace back to Outline §1.4.
 
-一切存在，都是关系网络的**约束性投影涌现**。
+Everything that exists is a **constrained projective emergence** of the relation network.
 
-## 1.2 层级脱耦公理（封堵二元论/自指悖论核心补丁）
+## 1.2 The layer-decoupling axiom (the core patch sealing dualism and self-reference paradox)
 
-**定义 1.2（认知子网）**：认知子网 $\mathcal{R}_{cog} = (P_c, \varepsilon_c, w)$，其中 $\varepsilon_c \subseteq \varepsilon$，$w: \varepsilon_c \to \mathbb{R}^+$ 为边权重（激活强度）。$\mathcal{R}_{cog}$ 是 $\mathcal{R}$ 的**自指闭包子集**：子网的一切切分、编码、重组操作只作用于 $\varepsilon_c$ 内部的表象关系，不直接操作 $\varepsilon \setminus \varepsilon_c$。
+**Definition 1.2 (cognitive subnetwork)**: the cognitive subnetwork $\mathcal{R}_{cog} = (P_c, \varepsilon_c, w)$, where $\varepsilon_c \subseteq \varepsilon$ and $w: \varepsilon_c \to \mathbb{R}^+$ is the edge weight (activation strength). $\mathcal{R}_{cog}$ is a **self-referentially closed subset** of $\mathcal{R}$: every partition, encoding and recombination operation of the subnetwork acts only on representational relations inside $\varepsilon_c$, never directly on $\varepsilon \setminus \varepsilon_c$.
 
-**公理 1.3（层级脱耦）**：
+**Axiom 1.3 (layer decoupling)**:
 
-> 认知子网**不直接操作本体基底关系**，只操作「投影二次表象关系」。
+> The cognitive subnetwork **does not directly operate on substrate relations of the noumenon**, only on "projected second-order representational relations".
 
-**命题 1.4（脱耦引理）**：任何认知操作对本体基底关系的改变恒为间接改变。
+**Proposition 1.4 (decoupling lemma)**: any change a cognitive operation makes to substrate relations of the noumenon is always indirect.
 
-**证明**：设认知操作 φ 的定义域为 $\varepsilon_c$ 的表象层（已编码关系）。由自指闭包性质，φ 不直接作用于 $\varepsilon \setminus \varepsilon_c$。若存在 φ 直接作用于 $\varepsilon \setminus \varepsilon_c$，则 φ 的作用域等于 ε 全域，认知子网退化为本体本身，与"真子集"假设矛盾。∎
+**Proof**: let the domain of cognitive operation φ be the representational layer of $\varepsilon_c$ (already-encoded relations). By the self-referential closure property, φ does not act directly on $\varepsilon \setminus \varepsilon_c$. If some φ did act directly on $\varepsilon \setminus \varepsilon_c$, then φ's domain would equal all of ε and the cognitive subnetwork would degenerate into the noumenon itself, contradicting the "proper subset" assumption. ∎
 
-**类比**：地图可以绘制"地图本身"，但这是**对地图投影的再投影**，而非对真实领土的复刻。
+**Analogy**: a map can draw "the map itself", but that is **a re-projection of the map's projection**, not a replication of the real territory.
 
-由此彻底解决两大千古悖论：
+This dissolves two ancient paradoxes once and for all:
 
-- **不落入「认知在世界内/外」的二元论**：认知子网在本体内部，其操作却限定于自身表象——"内/外"问题被层级脱耦消解，认知既不"在内"也不"在外"，它是本体中一个自指封闭的操作区域；
-- **不落入「系统描述自身」的自指坍塌**：系统描述的永远是自身**表象的表象**，不是自身——描述与被描述之间永远隔着一层投影。
+- **It does not fall into the dualism of "cognition inside or outside the world"**: the cognitive subnetwork is inside the noumenon, yet its operations are confined to its own representation — the inside/outside question is dissolved by layer decoupling; cognition is neither "inside" nor "outside" but a self-referentially closed region of operation within the noumenon;
+- **It does not fall into the self-referential collapse of "the system describes itself"**: what the system describes is always the **representation of its representation**, not itself — between description and described there is always one layer of projection.
 
-### 1.2.1 观测者扰动（COG-008）：观测即扰动，无外部测量台
+### 1.2.1 Observer perturbation (COG-008): observation is perturbation; no external measuring bench
 
-> 本节补上 §1.2 未处理的一侧。§1.2 消解了观测者的**位置**问题（既不"在内"也不"在外"），但留下一个**操作类型**问题：观测这个动作本身，在 ⟨P, ε⟩ 中是什么？本文的回答是：**观测 = 扰动**。
+> This section supplies the side §1.2 left unhandled. §1.2 dissolved the observer's **position** (neither "inside" nor "outside") but left the question of the **type of operation**: what is the act of observation itself in ⟨P, ε⟩? The answer here: **observation = perturbation**.
 
-**定义 1.2.1（观测者扰动）**：设观测者子网 $\mathcal{R}_{obs} \subseteq \mathcal{R}$ 为自指闭包子网。一次观测是一次边操作 $\phi_{obs}: \varepsilon_{obs} \to \varepsilon_{target}$，即观测者向被观测子图施加一次 V⁺/V⁻ 事件，并在自身 $\varepsilon_{obs}$ 上留下对应读数。
+**Definition 1.2.1 (observer perturbation)**: let the observer subnetwork $\mathcal{R}_{obs} \subseteq \mathcal{R}$ be a self-referentially closed subnetwork. One observation is an edge operation $\phi_{obs}: \varepsilon_{obs} \to \varepsilon_{target}$, i.e. the observer applies one V⁺/V⁻ event to the observed subgraph and leaves a corresponding reading on its own $\varepsilon_{obs}$.
 
-由此得到三条不可回避的推论：
+Three unavoidable corollaries follow:
 
-1. **无外部测量台**：不存在站在 $\mathcal{R}$ 之外观测 $\mathcal{R}$ 的位置。任何"观测者"若不与被观测子图有边（度 0），按 A0 即不存在——不是"隐蔽"，是不存在。因此"客观中立观测台"是范畴错误：它要求一个无度数的外部主体。
-2. **观测不可被观测排除**：观测者对自身的读数同样经由一次扰动取得。§1.2 的层级脱耦保证描述与被描述之间隔着一层投影；**观测者扰动**进一步保证这层投影永远无法被穿透到"零扰动读数"的状态。
-3. **扰动不必来自外部**：控制学（CTL-005）的扰动默认取外部注入源。观测者扰动指出，**观测行为本身即扰动源**——被观测对象的读数变化，一部分来自世界，一部分来自"看"这个动作。区分不开这两者，就无法解释认知热力学（§5）中的重构能耗从何而来。
+1. **No external measuring bench**: there is no position outside $\mathcal{R}$ from which to observe $\mathcal{R}$. Any "observer" with no edge to the observed subgraph (degree 0) does not exist by A0 — not "hidden" but non-existent. Hence the "objective neutral bench" is a category error: it demands an external subject with no degree.
+2. **Observation cannot be excluded by observation**: the observer's reading of itself is likewise obtained through a perturbation. Layer decoupling (§1.2) guarantees one layer of projection between description and described; **observer perturbation** further guarantees that this layer can never be penetrated to a "zero-perturbation reading".
+3. **Perturbation need not come from outside**: cybernetics (CTL-005) assumes perturbation has an external injection source. Observer perturbation points out that **the act of observation is itself a perturbation source** — part of the change in the observed object's readings comes from the world and part from the act of "looking". Without separating the two, one cannot explain where the reconstruction cost in cognitive thermodynamics (§5) comes from.
 
-**与 N021/N015/N016 实验的对应**（非类比，是同一现象的两个读数）：
+**Correspondence with the N021/N015/N016 experiments** (not analogy but two readings of one phenomenon):
 
-| 实验读数 | 观测者扰动读数 |
+| Experimental reading | Observer-perturbation reading |
 |-----------|--------------|
-| 悬挂端梯度范数为非悬挂端 2.5 倍（p≈0） | 观测在自身留下悬挂端——观测者不是干净的观察窗 |
-| 锚点漂移率 Δμ 最小 6.16（DeepCNN 97.1% 正确率） | 中心不完美：观测者的锚点持续震荡，永不"锁定" |
-| 悬挂端聚集于语义边界，90.5% 分类正确 | 扰动落在关系网络的边界处——歧义位置正是观测代价最高处 |
+| dangling-end gradient norm is 2.5× the non-dangling end (p≈0) | observation leaves dangling ends in itself — the observer is not a clean window |
+| anchor drift rate Δμ bottoms out at 6.16 (DeepCNN, 97.1% accuracy) | central imperfection: the observer's anchors oscillate perpetually and never "lock" |
+| dangling ends cluster at semantic boundaries, 90.5% classification accuracy | the perturbation falls at the boundaries of the relation network — ambiguity is exactly where observation is most costly |
 
-**与 COG-002（双重投影定理）的分工**：双重投影定理是**结构侧**命题——认知对本体的投影不可消除；观测者扰动是**操作侧**命题——投影不是从外部映射到本体的，而是一次内部扰动留下的痕迹。两者合起来消解 COG-003（不可通约定理）的疑问来源：不存在第三方中立坐标系，因为**连"看"这个动作本身都发生在被看的网络里**。
+**Division of labour with COG-002 (double projection theorem)**: the double projection theorem is a **structural** proposition — cognition's projection onto the noumenon cannot be eliminated; observer perturbation is an **operational** proposition — the projection is not mapped from outside onto the noumenon but is the trace left by an internal perturbation. Together they dissolve the source of COG-003's (incommensurability) question: no third-party neutral coordinate system exists, because **even the act of "looking" happens inside the network being looked at**.
 
-**边界声明**：本节不主张"观测者不可知"这类不可知论。观测有读数、有精度、有误差结构（N015/N016 已给出可审计指标）。它主张的是更精确的一件事：**读数是扰动的结果，不是扰动的旁白**。凡把观测当作对"本来如此之物"的被动复制，皆为第一重投影谬误（推论 1.8）的变体。
+**Boundary declaration**: this section does not claim "the observer is unknowable" or any such agnosticism. Observation has readings, precision and error structure (N015/N016 give auditable metrics). It claims something more precise: **the reading is the result of the perturbation, not its narrator**. Any treatment of observation as the passive copying of "what is already so" is a variant of the first-projection fallacy (Corollary 1.8).
 
-**术语规范**：本节的"扰动"指边操作事件（V⁺/V⁻），不实体化为物理扰动或能量。观测与扰动是同一动作的两个面，不构成因果链。
+**Terminology**: "perturbation" here means an edge-operation event (V⁺/V⁻), not reified into physical disturbance or energy. Observation and perturbation are two faces of one act, forming no causal chain.
 
-## 1.3 人类认知的双重投影：普适铁律与介质约束（全书硬约束地基）
+## 1.3 The double projection of human cognition: universal law and medium constraint (the hard-constraint ground of the whole book)
 
-**公理 1.5（双重投影公理）**：认知系统对 $\mathcal{R}$ 施加投影——**投影不可消除（一维时序是下界），投影维度随介质参数迁移**。碳基认知系统的当前实现是两级投影：
+**Axiom 1.5 (double projection)**: a cognitive system applies projection to $\mathcal{R}$ — **projection cannot be eliminated (one-dimensional temporal order is the lower bound), and the dimension of projection migrates with medium parameters**. The current implementation in carbon-based cognitive systems is a two-stage projection:
 
 $$\mathcal{R} \xrightarrow{\ \pi_1\ } M_3 \xrightarrow{\ \pi_2\ } \Sigma$$
 
-### 第一重投影（感知层：介质拓扑约束）
+### First projection (perceptual layer: medium topological constraint)
 
-$$\pi_1: \mathcal{R} \longrightarrow M_3 \quad \text{（三维空间表象）}$$
+$$\pi_1: \mathcal{R} \longrightarrow M_3 \quad \text{(three-dimensional spatial representation)}$$
 
-三维不是宇宙真理，是碳基神经系统的介质约束下的**帕累托最优稳态**：
+Three dimensions are not a cosmic truth but the **Pareto-optimal steady state** under the medium constraint of carbon-based neural systems:
 
-- **二维歧义地狱**：信息遮挡、多对一映射崩溃——两个不同的关系构型投影到同一平面表象，认知无法区分；
-- **四维拓扑过载**：神经布线爆炸、能耗击穿生理极限——保持四维坐标所需的连接量超出碳基介质的单帧重组上限（dv/dt ≤ const）。
+- **the hell of two-dimensional ambiguity**: occlusion and many-to-one mapping collapse — two different relation configurations project onto the same planar representation, and cognition cannot distinguish them;
+- **four-dimensional topological overload**: neural wiring explodes and energy consumption breaches physiological limits — the connectivity required to maintain 4D coordinates exceeds the per-frame reconfiguration ceiling of a carbon-based medium (dv/dt ≤ const).
 
-**命题 1.6（三维帕累托最优）**：在投影维度 d ∈ {2, 3, 4} 中，以"误判率 × 布线能耗"为代价函数，三维使该代价最小。
+**Proposition 1.6 (three-dimensional Pareto optimality)**: among projection dimensions d ∈ {2, 3, 4}, with "misjudgement rate × wiring cost" as the cost function, three dimensions minimize that cost.
 
-**证明**（概要）：定义歧义度 A(d) = 不可分辨关系构型对数（d=2 时因遮挡而显著增大），布线成本 B(d) = 维持 d 维坐标的每帧边操作数（d=4 时超出生理容量上限，违反 dv/dt ≤ const）。代价函数 F(d) = A(d)·B(d)。A 在 d=2 处陡增，B 在 d=4 处击穿，故 F(3) 为唯一可行最小值。∎
+**Proof** (sketch): define ambiguity A(d) = the number of indistinguishable relation-configuration pairs (rising sharply at d=2 because of occlusion), and wiring cost B(d) = the number of edge operations per frame needed to maintain d-dimensional coordinates (exceeding the physiological capacity ceiling at d=4, violating dv/dt ≤ const). The cost function is F(d) = A(d)·B(d). A rises steeply at d=2 and B breaks down at d=4, so F(3) is the unique feasible minimum. ∎
 
-**定位（条件断言）**：命题 1.6 是**介质参数依赖的条件断言**——代价函数 F(d) 中布线成本 B(4) 的上限由碳基介质的 dv/dt ≤ const 决定。脑机接口、AI 直读通道等介质增强可提高该上限，使更高维投影可行或更优。**三维不是永恒铁律，是当前介质下的帕累托最优**（可演化性见 §1.3 末）。
+**Position (conditional assertion)**: Proposition 1.6 is a **conditional assertion dependent on medium parameters** — the ceiling on wiring cost B(4) in F(d) is set by the dv/dt ≤ const of a carbon-based medium. Medium enhancements such as brain-computer interfaces or AI direct-reading channels can raise that ceiling, making higher-dimensional projection feasible or preferable. **Three dimensions are not an eternal law but the Pareto optimum under the current medium** (evolvability discussed at the end of §1.3).
 
-**注意**：三维是**投影的维度**，不是本体的维度。维度只是坐标语法——宇宙本体不包含任何"容器"。
+**Note**: three dimensions are the **dimension of the projection**, not of the noumenon. Dimension is only coordinate grammar — the noumenon of the universe contains no "container".
 
-### 第二重投影（思维层：逻辑时序约束）
+### Second projection (thinking layer: logical-temporal constraint)
 
-$$\pi_2: M_3 \longrightarrow \Sigma \quad \text{（一维时序符号链）}$$
+$$\pi_2: M_3 \longrightarrow \Sigma \quad \text{(one-dimensional temporal symbol chain)}$$
 
-物理底层是**全并行耦合场**；逻辑认知必须**串行降频、时序裁剪、因果排序**。一帧内并行发生的关系事件，在符号层被强制排成一条链：先/后、因/果、前提/结论。
 
-核心铁律：
+The physical substrate is a **fully parallel coupled field**; logical cognition must **serialize, down-sample, crop temporally and order causally**. Relation events happening in parallel within one frame are forced at the symbol layer into a single chain: before/after, cause/effect, premise/conclusion.
 
-> **本体是并行无时间的；认知是串行有时间的。**
+The core iron law:
 
-**命题 1.7（解释鸿沟不可弥合）**：不存在结构保持映射 h: $\mathcal{R} \to \Sigma$。
+> **The noumenon is parallel and timeless; cognition is serial and temporal.**
 
-**证明**：$\mathcal{R}$ 无时序（无全序结构），Σ 有全序（串行链）。若存在结构保持映射 h，则 $\mathcal{R}$ 上的关系结构必须被保序映到 Σ 的全序结构中，这要求 $\mathcal{R}$ 本身携带全序——与 §1.1 " $\mathcal{R}$ 无时序"矛盾。故二者存在**永恒不可弥合的解释鸿沟**。∎
+**Proposition 1.7 (the explanatory gap cannot be closed)**: no structure-preserving map h: $\mathcal{R} \to \Sigma$ exists.
 
-**定位（普适断言）**：命题 1.7 是**无条件逻辑断言**——证明只依赖"本体无全序"与"认知必须保序处理"，与介质无关。任何认知代理（碳基、硅基、脑机接口增强体）只要处理关系信息，就必须把并行关系串行化为有全序的符号链。
+**Proof**: $\mathcal{R}$ has no temporal order (no total order), while Σ has one (a serial chain). If a structure-preserving h existed, the relational structure on $\mathcal{R}$ would have to map order-preservingly into the total order of Σ, which requires $\mathcal{R}$ itself to carry a total order — contradicting §1.1's "$\mathcal{R}$ has no temporal order". Hence an **eternally unbridgeable explanatory gap** exists between them. ∎
 
-### 双重投影的可演化性：突破的是维度，逃不掉的是时序
+**Position (universal assertion)**: Proposition 1.7 is an **unconditional logical assertion** — the proof depends only on "the noumenon has no total order" and "cognition must process order-preservingly", independent of medium. Any cognitive agent (carbon-based, silicon-based, BCI-augmented) that processes relational information must serialize parallel relations into a symbol chain with a total order.
 
-技术增强（脑机接口、AI 直读通道、认知外骨骼）对双重投影的影响是**不对称的**：
+### The evolvability of double projection: dimension can be broken through, temporal order cannot be escaped
 
-| 投影 | 论证 | 强度 | 技术增强的效应 |
+Technological enhancement (brain-computer interfaces, AI direct-reading channels, cognitive exoskeletons) affects the two projections **asymmetrically**:
+
+| Projection | Argument | Strength | Effect of technological enhancement |
 |------|------|------|--------------|
-| π₂ 一维时序 | 命题 1.7（无全序 vs 全序） | **普适铁律** | **不可突破**——加并行通道只是增加轨迹数，每条轨迹仍是帧序列 |
-| π₁ 三维空间 | 命题 1.6（帕累托最优） | **条件断言** | **可迁移**——提高 dv/dt 上限使更高维投影可行；AI 直读通道绕过 M₃，图以符号编码直接进入（π₁ 退化） |
+| π₂ one-dimensional temporal order | Proposition 1.7 (no total order vs total order) | **universal law** | **unbreachable** — adding parallel channels only adds trajectories; each remains a frame sequence |
+| π₁ three-dimensional space | Proposition 1.6 (Pareto optimality) | **conditional assertion** | **migratable** — raising the dv/dt ceiling makes higher-dimensional projection feasible; an AI direct-reading channel bypasses M₃ and the graph enters directly as symbol encoding (π₁ degenerates) |
 
-**关键推论：绕过 π₁ 后投影并未消除**——图必须线性化为符号链，剩下的正是 π₂ 独立承担全部投影（图→符号→图必有损失，语言学不完美定理）。故：
+**Key corollary: bypassing π₁ does not eliminate projection** — the graph must still be linearized into a symbol chain, and what remains is π₂ carrying the entire projection alone (graph → symbol → graph necessarily loses information: the linguistic imperfection theorem). Hence:
 
-> **投影不可消除（π₂ 是下界），投影维度可迁移（π₁ 可替换）。**
+> **Projection cannot be eliminated (π₂ is the lower bound); the dimension of projection can migrate (π₁ is replaceable).**
 
-双重投影公理的真正内核不是"两级"，而是"**至少一级（时序）+ 投影必有损失**"。技术增强无法制造"无投影认知"——直读通道仍然串行读图。公理 1.5 由此既非"永恒铁律"（π₁ 可迁移），亦非"历史性描述"（π₂ 是逻辑必然）：两级投影的二分被分解为普适断言（命题 1.7）与条件断言（命题 1.6）两个不同强度的命题。
+The real core of the double projection axiom is not "two stages" but "**at least one stage (temporal) + projection necessarily loses information**". Technological enhancement cannot manufacture "projection-free cognition" — a direct-reading channel still reads the graph serially. Axiom 1.5 is therefore neither an "eternal law" (π₁ migrates) nor a "historical description" (π₂ is logically necessary): the dichotomy of two-stage projection is decomposed into a universal assertion (Proposition 1.7) and a conditional assertion (Proposition 1.6), propositions of two different strengths.
 
-## 1.4 第一章推论
+## 1.4 Corollaries of Chapter 1
 
-**推论 1.8（知识的不等性）**：人类所有知识、科学、哲学、医学、逻辑、真理，**全部是两次投影后的裁剪产物，永远不等于本体**。
+**Corollary 1.8 (the non-identity of knowledge)**: all human knowledge, science, philosophy, medicine, logic and truth are **cropped products after two projections and never equal the noumenon**.
 
-- 不等于本体 ≠ 无用：投影是约束下的最优编码；
-- 不等于本体 = 不可僭越：任何范式若宣称"我的知识就是本体"，即犯了把投影误认为领土的**第一重投影谬误**。
+- not equal to the noumenon ≠ useless: projection is the optimal encoding under constraint;
+- not equal to the noumenon = no usurpation: any paradigm claiming "my knowledge is the noumenon" commits the **first-projection fallacy** of mistaking the projection for the territory.
 
-## 1.5 L0.5 投影完备性契约（账本可审计的必要条件）
+## 1.5 The L0.5 projection completeness contract (the necessary condition for an auditable ledger)
 
-> **来源与层级声明**：本节是 2026-11-22 总控裁定（`待裁定/feedback-verdict-20261122-001.json`）的**采纳项**在本文的完整展开。裁定明确：投影覆盖**不上升为公理**——公理不可经验证伪（总纲 §1.6），而覆盖是**观测者 / 投影算子的属性**，不是 ⟨P, ε⟩ 的属性；上升属层级跃迁 + 数学审判官。其正式身份是 **L0.5 层的经验审计契约**，与 §1.3（结构侧：投影不可消除）和 §1.2.1（操作侧：投影即扰动）构成三重互补。
+> **Source and layer declaration**: this section is the full expansion, in this document, of an **accepted item** of the 2026-11-22 central adjudication. The adjudication states explicitly that projection coverage **does not rise to an axiom** — axioms cannot be empirically falsified (Outline §1.6), whereas coverage is a **property of the observer / projection operator**, not of ⟨P, ε⟩; elevating it would be a layer jump plus the mathematical-judge error. Its formal status is an **empirical audit contract at the L0.5 layer**, complementary in three ways with §1.3 (structural side: projection cannot be eliminated) and §1.2.1 (operational side: projection is perturbation).
 
-**问题**：折叠账本可以"映本全绿但世界关系丢失"。同态性与边界保真都通过时，抽取阶段漏掉的一条真实关系不会被任何账本字段暴露——因此**账本干净 ≠ 关系完整**。
+**Problem**: the folded ledger can be "all green in the mapping while relations in the world are lost". When homomorphism and boundary fidelity both pass, a real relation dropped during extraction is not exposed by any ledger field — hence **a clean ledger ≠ complete relations**.
 
-**折叠三判据**（实例图 I → 商图 Q，事件集 F = {V⁺, V⁻, prune}）：
+**The three criteria of folding** (instance graph I → quotient graph Q, event set F = {V⁺, V⁻, prune}):
 
-| 判据 | 内容 | 可否由账本判定 |
+| Criterion | Content | Decidable by the ledger? |
 |------|------|--------------|
-| 1 同态 | φ∘F ≈ F_Q∘φ，由账本 μ 与商图同步性判定 | ✅ 可 |
-| 2 边界保真 | `n_deg1_internal` 一级可见，无隐藏悬挂 | ✅ 可 |
-| 3 投影覆盖 | P: Text → I 有声明域 + 召回审计 + `unprojected` 标记 | ❌ **不可**，必须由外部经验契约提供 |
+| 1 homomorphism | φ∘F ≈ F_Q∘φ, decided by ledger μ and quotient-graph synchronization | ✅ yes |
+| 2 boundary fidelity | `n_deg1_internal` visible at first level, no hidden dangling ends | ✅ yes |
+| 3 projection coverage | P: Text → I has a declared domain + recall audit + `unprojected` marking | ❌ **no** — must be supplied by an external empirical contract |
 
-**γ 反例（判据 3 的必要性）**：原文 A→B、B→D、D→E、E→A，但 C 阻断 A→B。前四条进入 I，阻断关系被丢弃。帧内加弦 A→D 后：同态 ✅（账本 μ 1→2，商图同步）、边界保真 ✅（`n_deg1_internal=0`）、投影覆盖 ❌（缺失 `("C","blocks","A->B")` 且未标 `unprojected`）。三判据中只有第 3 条捕获了这个假稳态。
+**The γ counter-example (why criterion 3 is necessary)**: the source text has A→B, B→D, D→E, E→A, but C blocks A→B. The first four enter I and the blocking relation is dropped. After adding the chord A→D within the frame: homomorphism ✅ (ledger μ 1→2, quotient graph synchronized), boundary fidelity ✅ (`n_deg1_internal=0`), projection coverage ❌ (the relation `("C","blocks","A->B")` is missing and not marked `unprojected`). Of the three criteria only the third catches this false steady state.
 
-**契约条款**：
-1. 抽取遗漏的世界关系**必须显式标记 `unprojected`**——沉默的遗漏比错误的边更危险，因为它不产生任何错误信号；
-2. 覆盖域声明（哪些关系类型属于投影域、召回如何审计）是经验契约内容，暂**留待 core 裁定**；
-3. **NT-T6**：投影算子 P: Text → I 仍未定义（开放项）。本契约只冻结 I **之后**的记账，不覆盖从文本/现象抽取实例图这一步——不得把"契约已立"误读为"投影已定义"。
+**Contract clauses**:
+1. World relations omitted during extraction **must be explicitly marked `unprojected`** — silent omission is more dangerous than a wrong edge, because it produces no error signal;
+2. the declaration of the coverage domain (which relation types fall in the projection domain, how recall is audited) is empirical-contract content, **left to central adjudication** for now;
+3. **NT-T6**: the projection operator P: Text → I is still undefined (an open item). This contract freezes only the bookkeeping **after** I and does not cover the step of extracting an instance graph from text/phenomena — "the contract is in place" must not be misread as "the projection is defined".
 
-**符号约定（文档层，非本体）**：`χ_g = V − E`（1-骨架，链数口径）与 `χ_c = V − E + F`（2-复形）为两个不同口径，桥接恒等式 `χ_c − χ_g = F`；`μ + χ_g = C`，故 `χ_g` 是派生量，**不得作为独立字段存储**。总纲 §2.3 与 `SPUM2610.md` §3.1 中未改写的 `χ_c` 在闭合三角剖分子图的适用条件下成立，二者不矛盾。
+**Notation convention (document level, not noumenal)**: `χ_g = V − E` (1-skeleton, chain-count convention) and `χ_c = V − E + F` (2-complex) are two different conventions, bridged by the identity `χ_c − χ_g = F`; and `μ + χ_g = C`, so `χ_g` is a derived quantity and **must not be stored as an independent field**. The unchanged `χ_c` in Outline §2.3 and `SPUM2610.md` §3.1 holds under the applicable conditions of closed triangulated subgraphs; the two do not conflict.
 
-**与认知论主线的关系**：§1.3 证明投影**不可消除**，本节要求投影**必须可审计**——"不可消除"不等于"可以沉默"。推论 1.8 说知识永远不等于本体；本契约给出防止"把裁剪误当成完整"的可执行纪律：`unprojected` 标记就是知识不等性的账本痕迹。
+**Relation to the main epistemological line**: §1.3 proves projection **cannot be eliminated**; this section requires projection **to be auditable** — "cannot be eliminated" does not mean "may stay silent". Corollary 1.8 says knowledge never equals the noumenon; this contract supplies the executable discipline that prevents mistaking a crop for completeness: the `unprojected` marker is the ledger trace of the non-identity of knowledge.
 
 ---
 
-# 第二章 认知子网：边集权重、吸引子与范式的诞生
+# Chapter 2 The cognitive subnetwork: edge-set weights, attractors and the birth of the paradigm
 
-## 2.1 认知即网络权重演化
+## 2.1 Cognition as the evolution of network weights
 
-**定义 2.1（认知状态空间与演化）**：设认知子网的状态空间为权重构型空间 W = { w: ε_c → ℝ⁺ }，认知演化为一映射 F: W → W。基本操作全部可还原为 V⁺/V⁻ 边事件：
+**Definition 2.1 (cognitive state space and evolution)**: let the state space of the cognitive subnetwork be the weight-configuration space W = { w: ε_c → ℝ⁺ }, with cognitive evolution a map F: W → W. All basic operations reduce to V⁺/V⁻ edge events:
 
-- **学习** = 边权重强化与压抑（V⁺ 累积）；
-- **遗忘** = 弱边集剥离（V⁻ 事件）；
-- **固化** = 子网收敛至不动点（权重分布不再变化）。
+- **learning** = strengthening and suppressing edge weights (V⁺ accumulation);
+- **forgetting** = stripping weak edge sets (V⁻ events);
+- **consolidation** = the subnetwork converging to a fixed point (weights no longer change).
 
-大脑/意识/理论体系，皆为动态关系子网——**同一形式，不同实例**。
+Brain, consciousness and theoretical systems are all dynamic relation subnetworks — **one form, different instances**.
 
-## 2.2 概念：认知网络的稳态吸引子
+## 2.2 Concepts: steady-state attractors of the cognitive network
 
-**定义 2.2（概念，两层定义）**：所谓"概念、实体、属性、规律"，**不是客观存在，是权重空间 W 中由吸引子 A 及其反复激活形成的拓扑盆地** B(A) ⊂ W。定义分两层，禁止盆地自身出现在定义右侧：
+**Definition 2.2 (concept, two-tier definition)**: so-called "concepts, entities, properties, laws" are **not objective existents but topological basins** B(A) ⊂ W in weight space W, formed by an attractor A and its repeated activation. The definition has two tiers, and the basin must not appear on the right-hand side of its own definition:
 
-1. **吸引子（先定义）**：A = ω(w₀) = ⋂_{t≥0} cl{F^s(w₀) : s ≥ t}。在有限 W 上，ω(w₀) 即该轨道终入的周期轨（不动点为周期 1 特例）；cl 为有限集上的闭包。
-2. **盆地（后定义）**：B(A) = { w ∈ W : ∀d ∈ D, dist(F^t(w+d), A) → 0 (t→∞) }，D 为有限扰动集，dist 为有限集上的边计数距离，不是概率本体。
+1. **attractor (defined first)**: A = ω(w₀) = ⋂_{t≥0} cl{F^s(w₀) : s ≥ t}. On finite W, ω(w₀) is the periodic orbit the trajectory eventually enters (a fixed point being the period-1 special case); cl is closure on a finite set.
+2. **basin (defined second)**: B(A) = { w ∈ W : ∀d ∈ D, dist(F^t(w+d), A) → 0 (t→∞) }, where D is a finite perturbation set and dist is an edge-count distance on a finite set, not a reification of probability.
 
-**输入扰动不改变核心结构（经有限帧回归 A），即为稳定认知单元。** 概念的存在由 B(A) 的体积（可达权重构型的计数）定义——与 SPUM"关系定义存在"一致：度 0 的概念不存在。
+**An input perturbation that does not change the core structure (returns to A within a finite number of frames) marks a stable cognitive unit.** The existence of a concept is defined by the volume of B(A) (the count of reachable weight configurations) — consistent with SPUM's "relation defines existence": a concept of degree 0 does not exist.
 
-> **裁定注记（COG-G1，2026-12-03）**：原式 `F^t(w+d)→B` 把 B 写在定义右侧，构成循环定义。推演裁定**采纳两层定义**：先以轨道 ω-极限集定义 A，再以"回归 A"定义 B(A)。原主张（概念 = 拓扑盆地）不变，仅消解记号自指。
+> **Adjudication note (COG-G1, 2026-12-03)**: the original form `F^t(w+d)→B` put B on the right-hand side, a circular definition. The derivation adjudication **accepts the two-tier definition**: first define A as the ω-limit set of the trajectory, then define B(A) by "return to A". The original claim (concept = topological basin) is unchanged; only the notational self-reference is dissolved.
 
-**命题 2.3（吸引子存在性，弱式）**：任何有限认知子网上的确定性演化 F，其每条轨道必终入一个周期轨（不动点为周期 1 特例）；该周期轨是轨道的 ω-极限集。
+**Proposition 2.3 (existence of attractors, weak form)**: for any deterministic evolution F on a finite cognitive subnetwork, every trajectory eventually enters a periodic orbit (a fixed point being the period-1 special case); that periodic orbit is the ω-limit set of the trajectory.
 
-**证明**：W 有限（权重取有限精度的计数编码）⟹ 轨道状态序列必有重复状态 ⟹ 重复段构成周期轨。∎
+**Proof**: W is finite (weights take finitely-encoded counts) ⟹ the sequence of trajectory states must repeat ⟹ the repeating segment forms a periodic orbit. ∎
 
-**稳定性边界（COG-G2 裁定，部分采纳）**：ω-极限集的存在性是**弱吸引**——只保证轨道自身收敛到该周期轨，不保证它吸引非平凡的扰动邻域。恒等映射 F = id 下每点都是不动点，dist(F^t(1), {0}) = 1 恒定，周期轨 {0} 对 {1} 中性、无衰减。故**强稳定性须另由定义 2.2 的 D-扰动回归计数判定**，不可由本命题推出。"周期轨即吸引子"仅在"吸引子 = ω-极限集"的弱意义下成立。原命题的存在性结论保留，不动本体主张。
+**Stability boundary (COG-G2 adjudication, partly accepted)**: the existence of the ω-limit set is **weak attraction** — it guarantees only that the trajectory itself converges to that periodic orbit, not that the orbit attracts a non-trivial perturbation neighbourhood. Under the identity map F = id every point is a fixed point, dist(F^t(1), {0}) = 1 constantly, and the periodic orbit {0} is neutral to {1} with no decay. Hence **strong stability must be judged separately by the D-perturbation return counts of Definition 2.2** and cannot be derived from this proposition. "Periodic orbit = attractor" holds only in the weak sense "attractor = ω-limit set". The existence conclusion of the original proposition is retained and no ontological claim is revoked.
 
-**意义**：概念不是被"发现"的实体，而是权重空间的结构事实——这与 SPUM"关系定义存在"一致：概念的存在由它在认知网络中的可维持关系（盆地体积）来定义。
+**Significance**: a concept is not an entity that gets "discovered" but a structural fact of weight space — consistent with SPUM's "relation defines existence": a concept's existence is defined by the relations it can sustain in the cognitive network (the basin volume).
 
-## 2.3 范式的SPUM拓扑定义（超越库恩）
+## 2.3 The SPUM topological definition of the paradigm (beyond Kuhn)
 
-**定义 2.4（范式）**：**范式 = 整套全局投影坐标系**，形式化为五元组：
+**Definition 2.4 (paradigm)**: **a paradigm = a complete global projection coordinate system**, formalized as a quintuple:
 
 $$\mathcal{P} = (\, \gamma,\ \Delta,\ \tau,\ Q,\ E_0 \,)$$
 
-| 分量 | 名称 | 作用 |
+| Component | Name | Function |
 |------|------|------|
-| γ | 关系切分规则 | 将边集聚类为"实体/属性/规律"的商结构 |
-| Δ | 维度筛选规则 | 决定哪些维度进入表象、哪些被裁剪 |
-| τ | 时序因果挂载规则 | 决定串行链上先/后、因/果的挂载方式 |
-| Q | 合法问题判定规则 | 决定哪些问题"可以问" |
-| E₀ | 合法证据编码规则 | 决定哪些输入可编码为"证据" |
+| γ | relation-partition rule | clusters the edge set into the quotient structure of "entities / properties / laws" |
+| Δ | dimension-selection rule | decides which dimensions enter the representation and which are cropped |
+| τ | temporal-causal mounting rule | decides how before/after and cause/effect are mounted on the serial chain |
+| Q | admissible-question rule | decides which questions "may be asked" |
+| E₀ | admissible-evidence-encoding rule | decides which inputs may be encoded as "evidence" |
 
-范式不是观点、不是理论、不是学派，是**让所有认知得以成立的底层坐标系**：
+A paradigm is not an opinion, a theory or a school but **the underlying coordinate system that makes all cognition possible**:
 
-- 观点 = 坐标系内的坐标值；
-- 理论 = 坐标系内的高权重关系簇；
-- 学派 = 共享同一坐标系的认知子网群体。
+- an opinion = a coordinate value inside the system;
+- a theory = a high-weight relation cluster inside the system;
+- a school = a population of cognitive subnetworks sharing one coordinate system.
 
-库恩的"范式"是社会学的黑箱；本文的范式是**可枚举的五元组**——库恩现象描述的全部要素（承诺、标准、训练）都是这个五元组的涌现表现。
+Kuhn's "paradigm" is a sociological black box; the paradigm here is an **enumerable quintuple** — every element of Kuhn's phenomenal description (commitment, standards, training) is an emergent manifestation of this quintuple.
 
-## 2.4 范式自稳机制（拓扑惯性）
+## 2.4 The paradigm's self-stabilizing mechanism (topological inertia)
 
-**命题 2.5（范式自稳 / 拓扑惯性）**：范式 P 通过三个机制维持自身，其拓扑代价逐级递增：
+**Proposition 2.5 (paradigm self-stabilization / topological inertia)**: a paradigm P maintains itself through three mechanisms, whose topological cost rises by level:
 
-1. **弱边压抑**：权重 w(e) < θ 的不兼容关系直接判定为噪声，从 ε_c 中剥离——零成本防御；
-2. **局部补丁**：反常出现优先修补局部边集（新增补丁边 p(e)），不动摇全局切分 γ——低成本防御；
-3. **坐标系锁死**：全局重排（替换 γ）需要超阈值 V⁺/V⁻ 操作数，而单帧变化受 dv/dt ≤ const 约束，跨帧累积又受惯性路径依赖——高成本防御，默认不发生。
+1. **weak-edge suppression**: incompatible relations with weight w(e) < θ are simply judged noise and stripped from ε_c — zero-cost defence;
+2. **local patching**: when an anomaly appears, local edge sets are patched first (adding patch edge p(e)), without disturbing the global partition γ — low-cost defence;
+3. **coordinate-system lock-in**: a global rearrangement (replacing γ) requires a super-threshold number of V⁺/V⁻ operations, while per-frame change is bounded by dv/dt ≤ const and cross-frame accumulation is subject to inertial path dependence — high-cost defence, which by default does not happen.
 
-**推论 2.6**：范式自稳的三个机制构成一个"代价阶梯"，其后果是：**反常永远先被压制，而非被正视**。这正是库恩"常规科学时期反常积累"的拓扑机制。
-
----
-
-# 第三章 常规认知：范式内的解谜动力学
-
-## 3.1 常规认知本质
-
-**命题 3.1（常规认知 = 同化）**：常规认知是在固定投影坐标系下的**边集同化**：
-
-- 同化边集：把新输入边集 ε_new 编码进 γ 的既有聚类结构；
-- 填补空缺：对 ε_c 中低权重空洞补 V⁺；
-- 消除局部矛盾：对矛盾环做最小局部修改（优先走机制 1、2）。
-
-库恩"常规科学"只是本章节的**人类科学特例**。本理论覆盖：日常思维、哲学、艺术、医学、宗教、AI推理——一切在固定坐标系内进行的认知活动，都是同一套解谜动力学。
-
-**解谜动力学的不变量**：常规认知不改变 γ、Δ、τ、Q、E₀ 五元组本身——坐标系不变，则一切"进步"都是坐标系内的坐标更新。
-
-## 3.2 范式的内生局限性
-
-**命题 3.2（系统性盲区定理）**：任何范式，为了自洽必须**主动裁剪海量本体关系**。
-
-**证明**：由 Q（合法问题判定规则）与 E₀（合法证据编码规则），范式对每个输入必须给出确定编码。若某边集无法在 E₀ 中编码，则该输入被判定为"无意义"而丢弃——这是裁剪。γ 的切分越锐利（聚类越精细），可编码的边比例越低，裁剪量越大。故**自洽的代价 = 系统性盲区**。∎
-
-**推论 3.3（危机宿命）**：所有范式天生带残差、天生带遗漏、天生带边界失效区。
-
-- 残差：无法编码而被丢弃的边集；
-- 遗漏：坐标系内不可问的问题（Q 的结构盲区）；
-- 边界失效区：γ 聚类块边缘的重叠/歧义区域。
-
-这是所有认知体系必然走向危机的**先验宿命**——不是缺陷，是范式的存在代价。填补一个空隙，必然产生更多新空隙（几何矛盾在认知层的对应）。
+**Corollary 2.6**: the three self-stabilizing mechanisms form a "cost ladder", with the consequence that **an anomaly is always suppressed first rather than faced**. This is precisely the topological mechanism of Kuhn's "accumulation of anomalies during normal science".
 
 ---
 
-# 第四章 反常与危机：边集溢出与编码崩溃
+# Chapter 3 Normal cognition: puzzle-solving dynamics inside a paradigm
 
-## 4.1 反常的拓扑定义
+## 3.1 The essence of normal cognition
 
-**定义 4.1（反常）**：**反常 = 新输入关系边集 ε_anom ⊆ ε_new，无法被当前坐标系编码**：
+**Proposition 3.1 (normal cognition = assimilation)**: normal cognition is **edge-set assimilation** under a fixed projection coordinate system:
 
-$$\gamma(\varepsilon_{anom}) \ \text{未定义，或产生矛盾环}$$
+- assimilating edge sets: encoding the new input edge set ε_new into the existing clustering structure of γ;
+- filling gaps: adding V⁺ to low-weight holes in ε_c;
+- removing local contradictions: making minimal local modifications to contradictory cycles (preferring mechanisms 1 and 2).
 
-反常不是事实错误，是**坐标系容量不足**。同一个输入，在坐标系 A 中是无意义噪声，在坐标系 B 中可能是核心证据——反常的相对性是范式相对性的直接后果。
+Kuhn's "normal science" is only the **human-scientific special case** of this chapter. The theory covers everyday thinking, philosophy, art, medicine, religion and AI reasoning — every cognitive activity conducted inside a fixed coordinate system follows the same puzzle-solving dynamics.
 
-## 4.2 危机的形成机制
+**Invariant of puzzle-solving dynamics**: normal cognition does not change the quintuple γ, Δ, τ, Q, E₀ itself — the coordinate system is unchanged, so all "progress" is coordinate updating inside the system.
 
-**命题 4.2（补丁冗余积累）**：每个反常触发局部补丁 p: ε_anom → ε_patch，补丁边不参与 γ 的核心聚类结构，是**孤立边**。当反常输入速率 λ_a 恒定，补丁数 |P_patch(t)| 关于帧数 t 单调不减。
+## 3.2 The endogenous limits of a paradigm
 
-**证明**：补丁 p(e) 只是封装反常（将其从"不可编码"转为"可归档的例外"），并不消除反常的输入源。因此每个新反常产生新补丁；而旧补丁只在被更强反常覆盖时才会移除（罕见事件）。故补丁数单调不减。∎
+**Proposition 3.2 (systematic blind-spot theorem)**: every paradigm, in order to be self-consistent, must **actively crop vast numbers of noumenal relations**.
 
-**定义 4.3（承载阈值）**：范式 P 的补丁承载阈值为
+**Proof**: by Q (admissible-question rule) and E₀ (admissible-evidence-encoding rule), a paradigm must give a determinate encoding for every input. If some edge set cannot be encoded in E₀, that input is judged "meaningless" and discarded — that is cropping. The sharper the partition of γ (the finer the clustering), the lower the proportion of encodable edges and the greater the crop. Hence **the price of self-consistency = systematic blind spots**. ∎
+
+**Corollary 3.3 (the doom of crisis)**: every paradigm is born with residuals, omissions and boundary-failure zones.
+
+- residual: the edge sets discarded because they cannot be encoded;
+- omission: questions unaskable inside the coordinate system (the structural blind spot of Q);
+- boundary-failure zone: the overlapping/ambiguous region at the edges of γ's clustering blocks.
+
+This is the **a priori doom** by which every cognitive system necessarily moves toward crisis — not a defect but the price of a paradigm's existence. Filling one gap necessarily creates more new gaps (the cognitive-layer counterpart of a geometric contradiction).
+
+---
+
+# Chapter 4 Anomaly and crisis: edge-set overflow and encoding collapse
+
+## 4.1 The topological definition of anomaly
+
+**Definition 4.1 (anomaly)**: **an anomaly = a new input relation edge set ε_anom ⊆ ε_new that cannot be encoded by the current coordinate system**:
+
+$$\gamma(\varepsilon_{anom}) \ \text{is undefined, or yields a contradictory cycle}$$
+
+An anomaly is not a factual error but an **insufficiency of coordinate-system capacity**. The same input may be meaningless noise in coordinate system A and core evidence in coordinate system B — the relativity of anomaly follows directly from the relativity of paradigms.
+
+## 4.2 The mechanism by which crisis forms
+
+**Proposition 4.2 (accumulation of patch redundancy)**: each anomaly triggers a local patch p: ε_anom → ε_patch; patch edges take no part in the core clustering structure of γ and are **isolated edges**. If the anomaly input rate λ_a is constant, the number of patches |P_patch(t)| is monotonically non-decreasing in the frame count t.
+
+**Proof**: the patch p(e) only encapsulates the anomaly (converting it from "unencodable" to "archivable exception") and does not remove the input source of anomalies. Hence each new anomaly produces a new patch, while an old patch is removed only when overwritten by a stronger anomaly (a rare event). Therefore the patch count is monotonically non-decreasing. ∎
+
+**Definition 4.3 (carrying threshold)**: the patch carrying threshold of paradigm P is
 
 $$R_{crit} = c \cdot |\varepsilon_c|$$
 
-其中 c 为范式容量常数（由 γ 的聚类粒度决定）。补丁冗余 R(t) = |P_patch(t)| 超过 R_crit 时，范式进入危机态。
+where c is the paradigm capacity constant (determined by the clustering granularity of γ). When patch redundancy R(t) = |P_patch(t)| exceeds R_crit, the paradigm enters the crisis state.
 
-**危机形成机制（完整链）**：
+**Mechanism of crisis formation (complete chain)**:
+
 
 ```
-零星反常 → 局部补丁压制（机制 2）
+sporadic anomalies → local patch suppression (mechanism 2)
     ↓
-累积反常 → 补丁冗余单调上升（命题 4.2）
+accumulating anomalies → patch redundancy rises monotonically (Proposition 4.2)
     ↓
-补丁冗余超过承载阈值 R_crit → 全局坐标系失稳
+patch redundancy exceeds the carrying threshold R_crit → global coordinate system destabilizes
 ```
 
-## 4.3 危机的本质
+## 4.3 The essence of crisis
 
-**命题 4.4（危机 = 投影规则歧义化）**：当 R(t) > R_crit，范式不再能稳定区分：什么是真实、什么是误差、什么是噪声。
+**Proposition 4.4 (crisis = the projection rules becoming ambiguous)**: when R(t) > R_crit, the paradigm can no longer stably distinguish what is real, what is error and what is noise.
 
-**证明**：区分"真实/误差/噪声"依赖 E₀ 的编码一致性。补丁边是与 E₀ 不一致的例外编码；补丁数超过阈值后，例外的数量级逼近常规编码，例外与常规的边界消失——投影规则彻底歧义化。此时同一输入可以被 E₀ 与补丁给出冲突编码，范式内部出现不可消解的矛盾环。∎
+**Proof**: distinguishing "real / error / noise" depends on the encoding consistency of E₀. Patch edges are exception encodings inconsistent with E₀; once the number of patches exceeds the threshold, the order of magnitude of exceptions approaches that of regular encodings and the boundary between exception and rule disappears — the projection rules become thoroughly ambiguous. The same input can then be given conflicting encodings by E₀ and by the patches, and unresolvable contradictory cycles appear inside the paradigm. ∎
 
-**危机的实证对应**：SPUM 拓扑认知实验（N013/N016）观测到认知系统的"中心不完美"——锚点（各类别引力中心）持续震荡，永不锁定（DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，0/18 次检查通过阈值 0.01）。危机态即锚点震荡失控、悬挂端（无法编码的语义关系）在语义空间中聚集的宏观表现。
+**Empirical correlate of crisis**: SPUM's topological-cognition experiments (N013/N016) observed the "central imperfection" of cognitive systems — the anchors (the gravitational centres of each class) oscillate perpetually and never lock (under a DeepCNN at 97.1% accuracy the anchor-drift rate Δμ bottoms out at 6.16, with 0 of 18 checks passing the 0.01 threshold). The crisis state is the macroscopic manifestation of anchors oscillating out of control and dangling ends (semantically unencodable relations) clustering in semantic space.
 
 ---
 
-# 第五章 范式跃迁：认知热力学与最小能量原理（核心硬核章节）
+# Chapter 5 Paradigm transition: cognitive thermodynamics and the principle of least energy (the core chapter)
 
-> **术语重申**：本章"能量"一律指 L0.5 层面的边操作加权计数（每帧 V⁺ 事件数），可审计、可计算，不实体化。
+> **Terminology restated**: "energy" in this chapter always means weighted counting of edge operations at the L0.5 level (number of V⁺ events per frame), auditable and computable, not reified.
 
-## 5.1 范式跃迁不是渐进更新，是拓扑突变
+## 5.1 A paradigm transition is not a gradual update but a topological mutation
 
-**引理 5.1（无中间态）**：范式跃迁在单帧内完成，不存在过渡范式、无平滑修正。
+**Lemma 5.1 (no intermediate state)**: a paradigm transition completes within one frame; there is no transitional paradigm and no smooth correction.
 
-**证明**：坐标系是全局对象——切分规则 γ 的商图结构要么是 A 的聚类、要么是 B 的聚类，不存在"半个 A 半个 B"的第三聚类（中间态意味着同一输入同时被两套 E₀ 编码，违反编码唯一性）。故跃迁属于**相空间全局跳变**，即格式塔转换的本体机制。∎
+**Proof**: the coordinate system is a global object — the quotient-graph structure of the partition rule γ is either A's clustering or B's clustering, and there is no third clustering that is "half A, half B" (an intermediate state would mean the same input is encoded simultaneously by two E₀'s, violating encoding uniqueness). Hence the transition is a **global jump in phase space**, i.e. the noumenal mechanism of the gestalt switch. ∎
 
-## 5.2 认知能量函数
+## 5.2 The cognitive energy function
 
-**定义 5.2（维持能耗）**：范式 P 在帧 t 的维持能耗
+**Definition 5.2 (maintenance cost)**: the maintenance cost of paradigm P at frame t is
 
 $$E_{maint}(\mathcal{P}, t) = \sum_{e \in \varepsilon_{patch}(t)} c(e)$$
 
-即每帧为压制反常而投入的补丁边 V⁺ 操作数。累积维持能耗为逐帧求和。
+i.e. the number of patch-edge V⁺ operations invested per frame to suppress anomalies. The accumulated maintenance cost is the frame-by-frame sum.
 
-**定义 5.3（重构能耗）**：候选范式 P′ 的初始重构能耗
+**Definition 5.3 (reconstruction cost)**: the initial reconstruction cost of candidate paradigm P′ is
 
 $$E_{recon}(\mathcal{P}') = \sum_{e \in \varepsilon_c} \mathbb{1}[\gamma(e) \neq \gamma'(e)] \cdot c_{switch}(e) + C_{build}$$
 
-其中第一项为切分变更代价（该边从旧聚类切到新聚类的操作数），$C_{build}$ 为建立新坐标系的一次性建造成本。
+where the first term is the partition-change cost (the number of operations moving that edge from the old clustering to the new one) and $C_{build}$ is the one-off construction cost of establishing the new coordinate system.
 
-**公理 5.4（认知能量最短路径原理）**：认知子网在每一帧沿**关系容量重分配的最短路径**选择当前坐标系——其效应等价于对累积成本
+**Axiom 5.4 (principle of the least cognitive-energy path)**: at each frame the cognitive subnetwork selects the current coordinate system along the **least path of relational-capacity redistribution** — an effect equivalent to minimizing frame by frame the accumulated cost
 
-$$C_{tot}(t) = \underbrace{\sum_{s \le t} E_{maint}(\mathcal{P}_{now}, s)}_{\text{已付维持能耗}} + \underbrace{E_{recon}(\text{已切换坐标系})}_{\text{已付重构能耗}}$$
+$$C_{tot}(t) = \underbrace{\sum_{s \le t} E_{maint}(\mathcal{P}_{now}, s)}_{\text{maintenance cost already paid}} + \underbrace{E_{recon}(\text{coordinate systems already switched})}_{\text{reconstruction cost already paid}}$$
 
-**记账量**做逐帧最小化选择。这是 SPUM 帧演化（每帧局部规则、关系容量重分配）在认知层的投影：**坐标系的选择本身就是关系容量重分配的最短路径选择**。
+This is the projection onto the cognitive layer of SPUM frame evolution (local rules per frame, redistribution of relational capacity): **choosing a coordinate system is itself choosing the least path of relational-capacity redistribution**.
 
-**重要说明（非全局目标函数）**：
-- $C_{tot}$ 是认知层的**跨帧记账量**（已付成本累积），不是认知子网**趋达的全局目标**；
-- 每帧选择是**局部规则**（沿最短路径），但记账量 $C_{tot}$ 自然跨帧累积——二者的关系需要逐帧局部操作如何产生跨帧总量比较的桥接；
-- 这与 SPUM 物理帧演化同构：物理帧也是每帧局部规则（边操作受 dv/dt ≤ const 约束），不趋达全局能量最低。
+**Important clarifications (not a global objective function)**:
+- $C_{tot}$ is a **cross-frame bookkeeping quantity** at the cognitive layer (accumulated paid cost), not a **global target the subnetwork converges to**;
+- each frame's choice is a **local rule** (along the least path), yet the bookkeeping quantity accumulates across frames — the relationship between the two requires bridging how per-frame local operations produce a cross-frame total comparison;
+- this is isomorphic to SPUM physical frame evolution: physical frames are also local rules per frame (edge operations bounded by dv/dt ≤ const) and do not converge to a global energy minimum.
 
-## 5.3 范式跃迁触发法则（热力学铁律）
+## 5.3 The trigger law of paradigm transition (a thermodynamic iron law)
 
-**定理 5.5（范式跃迁定理 / 认知热力学第二定律，条件修订）**：
+**Theorem 5.5 (paradigm transition theorem / second law of cognitive thermodynamics, conditions revised)**:
 
-> 必要条件：旧范式维持稳态的「局部修补成本、特设冗余成本」超过新范式的「初始重构成本」；
-> **充分条件（本次补入）**：新范式的边际维持成本不超过该一次性重构成本。
-> 两者同时成立、且 P′ 为当时累积成本最小候选时，**范式跃迁拓扑必然发生**。
+> Necessary condition: the old paradigm's local-patching and ad-hoc-redundancy costs of maintaining its steady state exceed the new paradigm's initial reconstruction cost;
+> **Sufficient condition (added in this revision)**: the new paradigm's marginal maintenance cost does not exceed that one-off reconstruction cost.
+> When both hold **and** P′ is the candidate with the least accumulated cost at that time, **the paradigm transition occurs topologically necessarily**.
 
-形式化：设当前范式 P 与候选范式 P′，记 K = E_recon(P′)。若存在帧 t₀，使对所有帧 t ≥ t₀ 有
+Formally: let the current paradigm be P and a candidate be P′, and write K = E_recon(P′). If a frame t₀ exists such that for all frames t ≥ t₀
 
-$$E_{maint}(\mathcal{P}, t) \;>\; E_{recon}(\mathcal{P}') \;\ge\; E_{maint}(\mathcal{P}', t) \qquad \text{(双条件)}$$
+$$E_{maint}(\mathcal{P}, t) \;>\; E_{recon}(\mathcal{P}') \;\ge\; E_{maint}(\mathcal{P}', t) \qquad \text{(two conditions)}$$
 
-则 P 在有限帧内必然跃迁至 P′，且不可逆。
+then P necessarily transitions to P′ within finitely many frames, irreversibly.
 
-**证明（修订）**：设 t₀ 后仍维持 P。由命题 4.2，E_maint(P,t) 单调不减，故对任意 n ≥ 1，维持路径的累积增量 Σ_{i=1}^{n} E_maint(P,t₀+i) > n·K。若在 t₀ 切换，切换路径的累积增量 = K + Σ_{i=1}^{n−1} E_maint(P′,t₀+i) ≤ K + (n−1)·K = n·K。两式相减得 C_tot(P′,t₀+n) < C_tot(P,t₀+n) 对所有 n ≥ 1 成立。由公理 5.4（每帧选最小累积成本），t₀+1 帧起跃迁必然发生。不可逆由引理 5.1（无中间态）与命题 4.2（旧范式补丁不因切换而消失，反向切换仍需超额成本）保证。∎
+**Proof (revised)**: suppose P is still maintained after t₀. By Proposition 4.2, E_maint(P,t) is monotonically non-decreasing, so for any n ≥ 1 the accumulated increment of the maintenance path is Σ_{i=1}^{n} E_maint(P,t₀+i) > n·K. If the switch happens at t₀, the accumulated increment of the switching path is K + Σ_{i=1}^{n−1} E_maint(P′,t₀+i) ≤ K + (n−1)·K = n·K. Subtracting, C_tot(P′,t₀+n) < C_tot(P,t₀+n) holds for all n ≥ 1. By Axiom 5.4 (least accumulated cost each frame), the transition necessarily occurs from frame t₀+1. Irreversibility is guaranteed by Lemma 5.1 (no intermediate state) and Proposition 4.2 (the old paradigm's patches do not vanish with the switch, and switching back still costs an excess). ∎
 
-> **裁定注记（COG-G5，2026-12-03，采纳修订）**：原证明把 `E_maint(P′,t) ≤ E_maint(P,t₀)` 直接当前提，但该式**不足以**推出累积成本反转。反例（计数实测，K = 10）：E_maint(P,t) = 11 > K、E_maint(P′,t) = 100，n = 20 时旧累积 220、新累积 19010，切换反而更差——原"触发条件满足即必然跃迁"的充分性不成立。修订把条件收紧为 `E_maint(P′,t) ≤ E_recon(P′) < E_maint(P,t)`，证明闭合。若新范式边际同样失控，即使触发条件成立也不跃迁；这与多候选规则②（预吸引子权重门槛）及命题 7.8（退化跃迁可能）一致。本项是**适用域收窄，不是结论被证伪**。
+> **Adjudication note (COG-G5, 2026-12-03, amendment accepted)**: the original proof took `E_maint(P′,t) ≤ E_maint(P,t₀)` directly as a premise, but that inequality is **insufficient** to yield a reversal of accumulated cost. Counter-example (measured counts, K = 10): E_maint(P,t) = 11 > K and E_maint(P′,t) = 100; at n = 20 the old accumulation is 220 and the new is 19010 — switching is worse. The sufficiency of "trigger conditions met implies necessary transition" does not hold. The revision tightens the condition to `E_maint(P′,t) ≤ E_recon(P′) < E_maint(P,t)`, which closes the proof. If the new paradigm's marginal cost is equally out of control, no transition occurs even when the trigger condition holds — consistent with multi-candidate rule ② (pre-attractor weight threshold) and Proposition 7.8 (degenerate transitions possible). This item is a **narrowing of the domain of applicability, not a refutation of the conclusion**.
 
-**多候选选择规则**：当存在多个候选范式 P′₁、P′₂… 时：
-- 触发条件（v4.4 起为**双条件**）对每个候选独立计算（定理 5.5 形式化）；
-- 真正发生跃迁的候选由**两个时序因素**决定：① 该候选最早同时满足双条件（E_recon 低于旧范式边际，且自身边际 ≤ E_recon）；② 该候选在认知子网中已形成足够权重的预吸引子（否则即使条件满足也因权重过低无法跃迁）；
-- Φ 不参与跃迁触发——它只在跃迁发生后提供**事后结构评价**（Φ(P′) > Φ(P) 意味着跃迁到了更优结构；反之则为退化跃迁，命题 7.8 明列）。这维持了 Φ 与热力学的独立性（二者判据不同、判定时机不同）。
+**Multi-candidate selection rules**: when several candidate paradigms P′₁, P′₂… exist:
+- the trigger condition (a **two-condition** test from v4.4 onward) is computed independently for each candidate (as formalized in Theorem 5.5);
+- which candidate actually transitions is decided by **two temporal factors**: ① that candidate is the earliest to satisfy both conditions simultaneously (E_recon below the old paradigm's marginal cost, and its own marginal cost ≤ E_recon); ② that candidate has already formed a pre-attractor of sufficient weight in the cognitive subnetwork (otherwise the transition cannot occur even if the conditions hold, because the weight is too low);
+- Φ takes no part in triggering — it provides only **ex post structural evaluation** after a transition (Φ(P′) > Φ(P) means the transition went to a better structure; otherwise it is a degenerate transition, explicitly listed in Proposition 7.8). This preserves the independence of Φ and thermodynamics (different criteria, different times of judgement).
 
-**推论 5.6（跃迁结果）**：
+**Corollary 5.6 (the outcome of transition)**:
 
-- 旧吸引子盆地塌陷（旧坐标系的稳态吸引子失去输入维持，权重结构失稳）；
-- 新全局投影坐标系接管所有边集（γ′ 重新聚类 ε_c）；
-- 旧范式大量"真理"直接变成伪问题、伪关联、伪实体（其在 E₀ 中的编码在新坐标系 E₀′ 下不可译）。
+- the old attractor's basin collapses (the old coordinate system's steady-state attractor loses its input maintenance and its weight structure destabilizes);
+- the new global projection coordinate system takes over all edge sets (γ′ re-clusters ε_c);
+- many of the old paradigm's "truths" become pseudo-problems, pseudo-relations and pseudo-entities outright (their encoding in E₀ is untranslatable under the new coordinate system E₀′).
 
-**命题 5.7（与 SPUM 帧演化的同构，主张 / ⏸️ 待 NT-T6 验证）**：认知跃迁与 SPUM 物理演化共享同一结构——悬挂边删除必然产生新悬挂边（不完美定理），补丁压制必然产生新补丁（命题 4.2）。**认知危机的不可消除，是宇宙不完美定理在认知层的必然投影**。认知系统与物理系统是同一张 ⟨P, ε⟩ 网络在不同层级上的演化。
+**Proposition 5.7 (isomorphism with SPUM frame evolution — a claim, ⏸️ pending NT-T6)**: cognitive transition and SPUM physical evolution share one structure — deleting a dangling edge necessarily creates a new dangling edge (imperfection theorem), and patch suppression necessarily produces new patches (Proposition 4.2). **The irremovability of cognitive crisis is the necessary projection onto the cognitive layer of the universe's imperfection theorem.** The cognitive system and the physical system are one ⟨P, ε⟩ network evolving at different layers.
 
-> **状态降格（COG-G4 裁定）**：本条是**结构类比主张**，不是已证同构——本文未给出认知层到物理层的双射与边标签保持映射，NT-T6 投影算子尚未落地。故命题 7.5 的 R ≥ 1 不再从本条推导，改由 §7.2 的 L0.5 投影约定承担。本条保持 ⏸️：不得当作证明使用，也不得记为被证伪。
+> **Status demotion (COG-G4 adjudication)**: this is a **structural-analogy claim**, not a proven isomorphism — the document gives no bijection or edge-label-preserving map from the cognitive layer to the physical layer, and the NT-T6 projection operator is not yet in place. Hence R ≥ 1 in Proposition 7.5 is no longer derived from this proposition but carried by the L0.5 projection convention of §7.2. The item stays ⏸️: it may not be used as a proof, nor recorded as refuted.
 
-## 5.4 本章价值
+## 5.4 The value of this chapter
 
-给出"谁判定范式更优"循环论证的量化解法：
+It gives a quantitative resolution of the circular argument over "who judges a paradigm better":
 
-- 旧解法：共识（社会循环）→ 权威（权力循环）→ 审美（主观循环）；
-- 本文解法：**用拓扑能量替代人类判断、科学共识、主观审美**——跃迁是认知子网的最小化计算，不需要任何外部裁判，也不以任何裁判的意志为转移。
+- the old solutions: consensus (a social circle) → authority (a power circle) → aesthetics (a subjective circle);
+- the solution here: **topological energy replaces human judgement, scientific consensus and subjective taste** — a transition is the minimization computation of the cognitive subnetwork, requiring no external judge and not turning on any judge's will.
 
 ---
 
-# 第六章 不可通约性：关系切分的拓扑壁垒（与西方科学哲学的关键分野）
+# Chapter 6 Incommensurability: the topological barrier of relational partitioning (the key parting from Western philosophy of science)
 
-## 6.1 SPUM 拓扑证明：不可通约性是结构必然，不是偶然现象
+## 6.1 The SPUM topological proof: incommensurability is structurally necessary, not accidental
 
-库恩：不可通约 = 语言不通、信念不同。
-SPUM：不可通约 = **关系聚类切分方式完全不同**。
+Kuhn: incommensurability = languages do not connect, beliefs differ.
+SPUM: incommensurability = **the ways of clustering relations are entirely different**.
 
-**定义 6.1（切分商图）**：范式 P 的切分规则 γ 将 ε_c 聚类为超节点集，块间关系为超边，得**切分商图**：
+**Definition 6.1 (partition quotient graph)**: the partition rule γ of paradigm P clusters ε_c into a set of supernodes, with inter-block relations as superedges, yielding the **partition quotient graph**:
 
 $$\hat{G}_{\mathcal{P}} = (V_{\gamma}, \hat{\varepsilon}_\gamma)$$
 
-范式的一切"实体/属性/规律"都是商图中的超节点；范式的"世界图景"就是它的商图结构。
+Every "entity / property / law" of a paradigm is a supernode in the quotient graph; a paradigm's "world picture" is the structure of its quotient graph.
 
-## 6.2 拓扑不可通约机制
+## 6.2 The mechanism of topological incommensurability
 
-**定义 6.2（可通约性）**：范式 A、B 可通约 ⟺ 存在保序双射 h: Ĝ_A → Ĝ_B，保持全部关系包含序。
+**Definition 6.2 (commensurability)**: paradigms A and B are commensurable ⟺ an order-preserving bijection h: Ĝ_A → Ĝ_B exists that preserves the whole order of relation inclusion.
 
-**定理 6.3（不可通约定理）**：若范式 A 与 B 的切分商图不同构（Ĝ_A ≇ Ĝ_B），则 A、B 彻底不可通约，且**不存在第三方中立坐标系可以无损互译两套切分**。
+**Theorem 6.3 (incommensurability)**: if the partition quotient graphs of paradigms A and B are non-isomorphic (Ĝ_A ≇ Ĝ_B), then A and B are thoroughly incommensurable, **and no third-party neutral coordinate system can translate the two partitions losslessly**.
 
-**证明**：设存在中立坐标系 T 可无损互译 A 与 B。无损互译要求 T 同时保持 A 的聚类结构（块内关系合并后语义不变）与 B 的切分结构（块间关系拆分后语义不变），即 T 诱导 Ĝ_A 与 Ĝ_B 之间的保序双射。但 Ĝ_A ≇ Ĝ_B，该双射不存在，矛盾。故不可通约。∎
+**Proof**: suppose a neutral coordinate system T translates A and B losslessly. Lossless translation requires T to preserve both A's clustering structure (semantics unchanged after intra-block relations are merged) and B's partition structure (semantics unchanged after inter-block relations are split) — that is, T induces an order-preserving bijection between Ĝ_A and Ĝ_B. But Ĝ_A ≇ Ĝ_B, so no such bijection exists; contradiction. Hence incommensurable. ∎
 
-**不可通约机制（三步）**：
+**The mechanism in three steps**:
 
-1. 范式A将一组分散关系**聚类为一个实体**（γ_A 合并块）；
-2. 范式B将同一个整体**拆分为多组独立关系**（γ_B 拆分块）；
-3. 不存在第三方中立坐标系可无损互译两套切分（定理 6.3）。
+1. paradigm A **clusters** a set of scattered relations **into one entity** (the γ_A merge block);
+2. paradigm B **splits** the same whole **into several independent relations** (the γ_B split block);
+3. no third-party neutral coordinate system can translate the two partitions losslessly (Theorem 6.3).
 
-**结构不同 → 映射不存在 → 彻底不可通约**。
+**Different structure → no mapping → thorough incommensurability.**
 
-**定理 6.4（切分多样性）**：同一关系集 ε 上存在多组互不同构的切分商图。
+**Theorem 6.4 (diversity of partitions)**: over the same relation set ε there exist several mutually non-isomorphic partition quotient graphs.
 
-**证明**：对同一 ε，聚类粒度（块数）、块内关系密度、块间连接模式均可不同，商图随之不同构。由范式五元组定义，γ 的选取不受 ε 结构唯一决定——同一关系集可被解剖学切分、功能学切分、拓扑学切分，所得商图互不同构。∎
+**Proof**: for the same ε, clustering granularity (number of blocks), intra-block relation density and inter-block connection patterns may all differ, and the quotient graphs are correspondingly non-isomorphic. By the paradigm quintuple, the choice of γ is not uniquely determined by the structure of ε — the same relation set can be partitioned anatomically, functionally or topologically, yielding mutually non-isomorphic quotient graphs. ∎
 
-**推论**：范式空间是开放的——新切分（新范式）在逻辑上无穷多，新范式不是"更好的旧范式"，而是"另一张图"。
+**Corollary**: the paradigm space is open — new partitions (new paradigms) are logically infinite in number; a new paradigm is not a "better old paradigm" but "another map".
 
-## 6.3 示范案例：中西医范式互斥的本体论证明
+## 6.3 Demonstration: an ontological proof of the mutual exclusion of Chinese and Western medical paradigms
 
-- **西医**：解剖实体子网——切分规则 γ_W 按**空间位置、物质结构**聚类：同一器官的分子边聚合为一个超节点，世界图景是"实体-空间-层级树"；
-- **中医**：五行功能子网——切分规则 γ_T 按**动态关系、耦合流转**聚类：同一功能链路（五形拓扑相位：水=链式传输、木=闭合环骨架、土=松散储备池、金=修剪与更新、火=密度梯度驱动）的边聚合为一个超节点，世界图景是"功能-耦合-循环网"。
+- **Western medicine**: a subnetwork of anatomical entities — the partition rule γ_W clusters by **spatial location and material structure**: molecular edges of the same organ aggregate into one supernode, and the world picture is a "entity–space–hierarchy tree";
+- **Chinese medicine**: a subnetwork of five-phase functions — the partition rule γ_T clusters by **dynamic relation and coupling flow**: edges of the same functional chain (five-phase topological phases: water = chain transport, wood = closed-loop skeleton, earth = loose reserve pool, metal = pruning and renewal, fire = density-gradient drive) aggregate into one supernode, and the world picture is a "function–coupling–cycle network".
 
-商图 Ĝ_W 与 Ĝ_T 不同构（实体树 vs 功能网：一个按"是什么"聚类，一个按"怎么流转"聚类）。由定理 6.3：
+The quotient graphs Ĝ_W and Ĝ_T are non-isomorphic (a tree of entities versus a functional network: one clusters by "what it is", the other by "how it flows"). By Theorem 6.3:
 
-二者编码的**边集切片完全不同**，永远无法统一、永远无法互相还原。
+the **edge-set slices they encode are entirely different**, and they can never be unified or reduced to one another.
 
-**中西医之争的元层判定：**
+**Meta-level verdict on the Chinese-versus-Western-medicine dispute:**
 
-> **不是谁对谁错，是两套不可通约的投影坐标系。**
+> **It is not that one is right and the other wrong; they are two incommensurable projection coordinate systems.**
 
-"同一症状"在西医坐标中是解剖异常的证据，在中医坐标中是五行失衡的证据——证据编码规则 E₀ 不同，同一输入产生两套互不兼容的合法编码。这不是任何一方的缺陷，而是不可通约的必然表现。
+"the same symptom" is evidence of anatomical abnormality in the Western coordinate and evidence of five-phase imbalance in the Chinese coordinate — the evidence-encoding rules E₀ differ, so the same input yields two incompatible legitimate encodings. This is not a defect of either side but the necessary manifestation of incommensurability.
 
-## 6.4 弱可通约性：Φ 元比较
+## 6.4 Weak commensurability: Φ meta-comparison
 
-不可通约 ≠ 完全无交流，≠ 无法比较。**范式间存在两类合法的元层操作**：
+Incommensurability ≠ no communication at all, ≠ incomparability. **Two kinds of legitimate meta-level operations exist between paradigms**:
 
-1. **局部翻译**：可在边界失效区做逐条对应（症状→指标），但翻译损失不可消除，且不可全局化（定理 6.3 禁止无损互译）；
-2. **Φ 元比较**：第七章的关系闭环度 Φ 在元语法层（L0.5 图论语言）对任意两范式可计算、可比较——不依赖任何一方坐标系。
+1. **local translation**: item-by-item correspondence (symptom → index) can be made in the boundary-failure zone, but the translation loss cannot be eliminated and cannot be globalized (Theorem 6.3 forbids lossless translation);
+2. **Φ meta-comparison**: the relational closure degree Φ of Chapter 7 is computable and comparable for any two paradigms at the meta-grammatical layer (the L0.5 graph-theoretic language) — depending on neither side's coordinate system.
 
-**命题 6.5（弱可通约性）**：范式间的比较只可能在元层（坐标系之外）进行，永远不可能在某一范式坐标系内部进行。这正是 SPUM 元认知的位置：**它不在任何范式坐标系内，而在所有坐标系之外比较它们**。
+**Proposition 6.5 (weak commensurability)**: comparison between paradigms is possible only at the meta level (outside coordinate systems), never inside the coordinate system of one paradigm. This is exactly the position of SPUM's metacognition: **it is not inside any paradigm's coordinate system but compares them from outside all of them**.
 
-## 6.5 协议层对账机制：不可通约性的工程落实
+## 6.5 The protocol-layer reconciliation mechanism: engineering realization of incommensurability
 
-> **来源**：总纲 §6.5（v5.2 落地）的完整展开。此处不是新定理，而是把定理 6.3 的结构壁垒翻译为可执行的跨节点纪律。
+> **Source**: the full expansion of Outline §6.5 (landed in v5.2). This is not a new theorem but the translation of Theorem 6.3's structural barrier into an executable cross-node discipline.
 
-**图论地基（GT-021 单侧在线性）**：任何认知节点（碳基 / LLM / AI 节点）对 L0 本体的接入只能取关系的**一侧**，另一侧保持悬空。失真不是能力不足，而是**接入方式的结构限制**——一次接入只能取一侧，不可消除，只能靠多节点互补对冲。
+**Graph-theoretic ground (GT-021 one-sided online property)**: any cognitive node's (carbon-based / LLM / AI) access to the L0 noumenon can take only **one side** of a relation, the other side remaining suspended. Distortion is not a lack of ability but a **structural limitation of the mode of access** — one access, one side; it cannot be eliminated and can only be hedged by multi-node complementarity.
 
-由此得到一条工程约束：**单一认知节点的输出必然是单侧投影，不可避免失真；认知网络不是愿景，是需求。**
+Hence one engineering constraint: **the output of a single cognitive node is necessarily a one-sided projection, inevitably distorted; a cognitive network is not a vision but a requirement.**
 
-**协议实现**：权威快照在 `core/network/protocol/merged/current.snap`（2026-11-22 代码层迁出后唯一权威路径；旧 `engine/core/network/protocol/` 已失效）。轨迹数与去重边数从快照头部字段实测读取，**不硬编码**。边的结构：`源→目标 | 关系（derives_from/requires/refines/explains）| 源轨迹 | 帧 | 时间戳 | 权重 | canonical/novel`。
+**Protocol implementation**: the authoritative snapshot is the protocol snapshot in the source repository (the sole authoritative path after the code layer moved out on 2026-11-22; the old `engine/core/network/protocol/` path is void). Trajectory counts and deduplicated edge counts are read from the snapshot header and **not hard-coded**. Edge structure: `source → target | relation (derives_from / requires / refines / explains) | source trajectory | frame | timestamp | weight | canonical/novel`.
 
-**对账三原则**：
-1. 每个节点的输出默认 `novel`；**两条及以上独立轨迹的交叉确认是升格为候选 schema 边的门槛，不是 canonical 的判定条件**。达到门槛只意味着可提请登记——登记进 `network/edges.txt` 权威集合后才成为 `canonical`。`canonical` 的判定**唯一标准**是存在于该集合；
-2. AGT-001（审阅节点）的职责是**跨节点事实性对账**（路径、编号、版本号、计数）——理论范式的对错不归它裁定。这条边界与 §6.4「比较只能在元层」同构：审阅者比较的是可审计事实，不是替某一范式做本体裁判；
-3. 每次对账本身产生新边写回 `current.snap`，形成多帧累积的共识网络——对账不是一次性的验收，而是持续生长的边。
+**The three reconciliation principles**:
+1. every node's output is `novel` by default; **cross-confirmation by two or more independent trajectories is the threshold for promotion to a candidate schema edge, not a criterion of canonical status**. Reaching the threshold only means the edge may be proposed for registration — it becomes `canonical` only after registration in the authoritative set `network/edges.txt`. The **sole criterion** of `canonical` is presence in that set;
+2. the duty of AGT-001 (the review node) is **cross-node factual reconciliation** (paths, identifiers, version numbers, counts) — it does not adjudicate the rightness of theoretical paradigms. This boundary is isomorphic to §6.4's "comparison only at the meta level": the reviewer compares auditable facts rather than acting as an ontological judge for some paradigm;
+3. each reconciliation itself produces new edges written back to the snapshot, forming a consensus network accumulated over many frames — reconciliation is not a one-off acceptance but an edge that keeps growing.
 
-**与本文主线的一致性**：定理 6.3 说两套切分之间不存在无损互译；本节并不试图绕过它——多节点对账不是把不同范式合并成一张图，而是让**同一关系集的多个单侧读数**互相暴露彼此的裁剪。§1.5 的 `unprojected` 标记是**单节点内**的遗漏纪律，本节的对账是**跨节点间**的互补纪律；二者分别处理"漏了什么"与"只看了一侧"，共同构成"投影不可消除但必须可审计"的完整操作面。
+**Consistency with the main line of this document**: Theorem 6.3 says no lossless translation exists between two partitions; this section does not try to bypass it — multi-node reconciliation does not merge different paradigms into one graph but makes **multiple one-sided readings of the same relation set** expose each other's crops. The `unprojected` marker of §1.5 is the discipline of omission **within a single node**; the reconciliation here is the discipline of complementarity **across nodes**; together they handle "what was missed" and "only one side was seen", constituting the complete operational face of "projection cannot be eliminated but must be auditable".
 
----
-
-# 第七章 认知优劣的量化判据：关系闭环度 Φ（封堵融贯论漏洞）
-
-## 7.1 拒绝真理符合论、拒绝主观融贯论
-
-**命题 7.1（立场声明）**：SPUM不讨论"是否接近本体真相"，只讨论**范式结构的稳态质量**。
-
-- 拒绝**符合论**：符合论需要"本体真相"作为参照物，但本体不可直接接触（推论 1.8），参照物不可得；
-- 拒绝**主观融贯论**：融贯论让"自洽"成为唯一标准，但任何局部自洽的封闭叙事（神话、阴谋论）都自洽——自洽无门槛，需叠加结构质量判据。
-
-## 7.2 量化公式
-
-### 范式闭环比 Φ
-
-$$
-\Phi(\mathcal{P}) = \frac{C_{\text{自洽}}(\mathcal{P}) \cdot S_{\text{稳态}}(\mathcal{P})}{R_{\text{冗余}}(\mathcal{P})}
-$$
-
-**参数严格定义（图论+热力学双定义）**
-
-**定义 7.2（自洽度 C）**：最小反馈弧集代价：
 
 ---
 
-## 物理学子网观测拟合纪律（2026-12-05 追加 · 可执行工作流）
+# Chapter 7 A quantitative criterion of cognitive quality: the relational closure degree Φ (sealing the coherence-theory loophole)
 
-> 本节是 §1.2.1 观测者扰动定义在物理学子网的**落地工作纪律**。
-> 母体裁定：所有宇宙观测，都必须还原为观测子网与被观测子网的交互过程的完整叙事，而后引入 SPUM 并用 SPUM 推理链进行拟合验证。**拟合不上就是 SPUM 的反例，SPUM 才需要调整自身**。不能将主流认定的结果去直接否定 SPUM 现有节点链路。
+## 7.1 Rejecting the correspondence theory of truth and subjective coherentism
 
-### 三步法（不可跳步）
+**Proposition 7.1 (statement of position)**: SPUM does not discuss "whether knowledge approaches the noumenal truth" but only **the steady-state quality of a paradigm's structure**.
 
-**Step 1：还原观测交互过程的完整叙事**
+- **correspondence theory rejected**: correspondence needs the "noumenal truth" as a reference object, but the noumenon is not directly accessible (Corollary 1.8), so the reference object is unavailable;
+- **subjective coherentism rejected**: coherentism makes "self-consistency" the sole criterion, yet any locally self-consistent closed narrative (myth, conspiracy theory) is self-consistent — self-consistency has no threshold and must be combined with a criterion of structural quality.
 
-所有观测数据都不是直接给的数字——它是观测子网（望远镜/探测器/分析者）与被观测子网（光子/星系/引力场）之间的一次扰动-读数过程。必须完整还原：
+## 7.2 The quantitative formula
 
-| 观测项 | 观测子网 R_obs | 被观测子网 R_target | 扰动操作 φ_obs | 读数 |
+### The paradigm closure ratio Φ
+
+$$
+\Phi(\mathcal{P}) = \frac{C_{\text{self-consistency}}(\mathcal{P}) \cdot S_{\text{stability}}(\mathcal{P})}{R_{\text{redundancy}}(\mathcal{P})}
+$$
+
+**Strict definition of the parameters (graph-theoretic + thermodynamic)**
+
+**Definition 7.2 (self-consistency C)**: the cost of the minimum feedback arc set:
+
+## Observation-fitting discipline for the physics subnetwork (added 2026-12-05 · executable workflow)
+
+> This section is the **working discipline** that lands the observer-perturbation definition of §1.2.1 in the physics subnetwork.
+> Central adjudication: every cosmic observation must first be restored as the complete narrative of the interaction between the observing subnetwork and the observed subnetwork; only then is SPUM introduced and fitted against the SPUM inference chain. **A failed fit is a counter-example to SPUM, and it is SPUM that must adjust.** The results endorsed by the mainstream may not be used to negate SPUM's existing node chain directly.
+
+### The three-step method (no step may be skipped)
+
+**Step 1: restore the complete narrative of the observational interaction**
+
+No observational datum is a number handed down directly — it is one perturbation-and-reading process between the observing subnetwork (telescope / detector / analyst) and the observed subnetwork (photon / galaxy / gravitational field). It must be restored in full:
+
+| Observational item | Observing subnetwork R_obs | Observed subnetwork R_target | Perturbation φ_obs | Reading |
 |---|---|---|---|---|
-| 超新星 Ia 红移 | 望远镜 + 光谱仪 | 光子 CES（超新星→地球） | 光子与 CCD 的相互作用 | λ_观测 / λ_发射 → z |
-| 引力透镜偏折 | 望远镜 + 成像重建算法 | 背景星系光子路径 + 前景 κ 网络 | 光子路径被 κ 密度梯度偏转 | θ → 反推质量分布 |
-| 星系旋转曲线 | 望远镜 + 射电干涉 | 星系恒星/气体轨道运动 | 光从恒星发射→传播→观测 | v(r) → 反推 M(r) |
-| 宇宙网结构 | SDSS/LSS 巡天 | 大尺度星系位置分布 | 光从各星系到望远镜 | 3D 分布 → 拓扑量 |
+| Type Ia supernova redshift | telescope + spectrograph | photon CES (supernova → Earth) | interaction of the photon with the CCD | λ_obs / λ_emit → z |
+| Gravitational-lensing deflection | telescope + image-reconstruction algorithm | background-galaxy photon path + foreground κ network | photon path deflected by the κ density gradient | θ → inferred mass distribution |
+| Galaxy rotation curve | telescope + radio interferometry | orbital motion of stars/gas in the galaxy | light emitted by stars → propagation → observation | v(r) → inferred M(r) |
+| Cosmic web structure | SDSS/LSS survey | large-scale galaxy position distribution | light from each galaxy to the telescope | 3D distribution → topological quantities |
 
-**关键**：主流范式的"标准结论"（如 ΛCDM 的透镜质量、GR 的偏折角公式）**也是拟合结果**——是用那个范式的推理链从同一观测交互过程里出来的，不是客观真理。
+**Key point**: the mainstream paradigm's "standard conclusions" (e.g. the ΛCDM lensing mass, the GR deflection formula) **are also fitting results** — produced from the same observational interaction by that paradigm's inference chain, not objective truth.
 
-**Step 2：跑局部交互代码 → 从运行结果读出拟合公式**
+**Step 2: run the local interaction code → read the fitted formula out of the run**
 
-**SPUM 论证的本体是代码运行，不是公式推导**——SPUM 只有局部交互，没有全域假设。因此：
+**The noumenon of a SPUM argument is code running, not formula derivation** — SPUM has only local interactions and no global assumptions. Therefore:
 
-- **先写局部交互规则**（每个节点看邻居 → 自洽检查 → V⁺/V⁻）——**全域结构不预设，让它自然涌现**
-- **跑很多帧模拟**——看涌现行为
-- **从运行结果读出数学压缩表示**——不是"先写公式再看模拟是否符合"，是"先跑模拟，看跑出了什么数学关系"
+- **write the local interaction rules first** (each node looks at its neighbours → self-consistency check → V⁺/V⁻) — **no global structure is presupposed; let it emerge**;
+- **run many frames of simulation** — observe the emergent behaviour;
+- **read a mathematical compressed representation out of the run** — not "write the formula first and check whether the simulation matches" but "run the simulation first and see what mathematical relation it produces".
 
-| 观测项 | 局部交互规则 | 模拟运行 | 读出的数学压缩 | 与主流的差异 |
+| Observational item | Local interaction rule | Simulation run | Mathematical compression read out | Difference from the mainstream |
 |---|---|---|---|---|
-| 红移 | 光子 CES 每跳追加 σ 记录 | 光子穿越 κ 网络 N 跳 | z = ΣΔσ_i / σ_发射端 | 不是 1+z = a₀/a |
-| 透镜偏折 | 光子选 κ 密度最小阻力路径 | 光子路径被 κ 梯度偏转 | θ = 2×∫(∇ΔN) ds / c² | 不是 4GM/(c²b) |
-| 旋转曲线 | 可见物质 + κ 晕共同提供 ΔN 梯度 | 星系恒星轨道运动 | v(r) = √(G_eff M(r)/r) | 不是只有可见物质或只有 CDM |
+| Redshift | photon CES appends a σ record at each hop | photon crosses N hops of the κ network | z = ΣΔσ_i / σ_emit | not 1+z = a₀/a |
+| Lensing deflection | photon takes the path of least resistance in κ density | photon path deflected by the κ gradient | θ = 2×∫(∇ΔN) ds / c² | not 4GM/(c²b) |
+| Rotation curve | visible matter + κ halo jointly supply the ΔN gradient | orbital motion of galactic stars | v(r) = √(G_eff M(r)/r) | not visible matter alone, nor CDM alone |
 
-**核心纪律**：公式是运行结果的压缩表示，不是论证的起点。引力.md 里的"F=GMm/r² 导出"定位修正——它不是"SPUM 用数学推导出了牛顿定律"，是"SPUM 局部交互模拟跑出了牛顿引力行为，用数学压缩为这个公式"。
+**Core discipline**: a formula is a compressed representation of a run result, not the starting point of an argument. Positional correction to the "F=GMm/r² derivation" in `physics/`: it is not "SPUM derived Newton's law mathematically" but "SPUM's local-interaction simulation produced Newtonian gravitational behaviour, compressed mathematically into this formula".
 
-**Step 3：拟合判定 → SPUM 内部调整**
+**Step 3: fit verdict → internal adjustment of SPUM**
 
-| 残差情况 | 判定 | 动作 |
+| Residual situation | Verdict | Action |
 |---|---|---|
-| 残差在统计误差内 | ✅ 拟合成功 | 不需要调整 |
-| 残差系统性偏大 | ❌ 拟合失败 → SPUM 内部反例 | 调整 SPUM：推理链错？参数错？观测交互还原错？→ 修正后重拟合 |
-| 残差在某个子区域（如星系外围）偏大 | ⚠️ 局域拟合失败 | 检查该区域的 ΔN 来源假设（κ 晕？闭合残留？） |
+| residual within statistical error | ✅ fit successful | no adjustment needed |
+| residual systematically too large | ❌ fit failed → internal counter-example to SPUM | adjust SPUM: wrong inference chain? wrong parameters? wrong restoration of the observational interaction? → refit after correction |
+| residual too large in some subregion (e.g. galactic outskirts) | ⚠️ local fit failure | check the assumed ΔN source in that region (κ halo? closure residue?) |
 
-### 绝对禁止
+### Absolutely forbidden
 
-| 禁止 | 为什么 |
+| Forbidden | Why |
 |---|---|
-| 先接受主流结论（如"透镜=暗物质"）再让 SPUM 往那个方向拉 | 跳过了 Step 1/2，直接把别人的拟合结果当已知条件 |
-| 说"X 数据支持 ΛCDM 反对 SPUM" | X 数据只是观测交互的结果——哪个范式能更好地还原这个交互过程，哪个就更优 |
-| 让主流结论成为 SPUM 的"修正方向" | 主流结论本身也是另一种范式的拟合，不是客观真理 |
-| 用"主流已否定"作为改 SPUM 句子的理由 | 按 Step 1-3 走完拟合才有权改；没走完就改 = 违反方法论 |
+| accepting a mainstream conclusion first (e.g. "lensing = dark matter") and then pulling SPUM in that direction | skips Steps 1–2 and treats someone else's fit as a given |
+| saying "data X supports ΛCDM and refutes SPUM" | data X is only the result of an observational interaction — whichever paradigm restores that interaction better is better |
+| letting a mainstream conclusion set SPUM's "direction of correction" | the mainstream conclusion is itself another paradigm's fit, not objective truth |
+| using "the mainstream has refuted it" as a reason to change a SPUM sentence | only a completed Steps 1–3 fit licenses a change; changing before that violates the methodology |
 
-### 零参数推导的底线（不能被任何观测打死的东西）
+### The floor of zero-parameter derivation (what no observation can kill)
 
-只有两处：**Σ(6−deg)=12 的面切分推导**（纯欧拉恒等式）和**不完美定理**（零参数的拓扑强制）。物理定律不能推翻数学和拓扑强制。其余所有可观测层面的表述，都可能在拟合过程中被调整。
+Only two places: **the face-partition derivation Σ(6−deg)=12** (a pure Euler identity) and **the imperfection theorem** (a zero-parameter topological forcing). Physical laws cannot overturn mathematical and topological forcings. All other statements at the observable level may be adjusted in the course of fitting.
 
 ---
 
-*（文件后半部分因 64KB 限制未载入，本节追加于 2026-12-05）*
+$$C_{\text{self-consistency}} = 1 - \frac{|\text{MFAS}(\varepsilon_c)|}{|\varepsilon_c|}$$
 
-$$C_{\text{自洽}} = 1 - \frac{|\text{MFAS}(\varepsilon_c)|}{|\varepsilon_c|}$$
+where MFAS is the minimum feedback arc set (deleting these edges makes all contradictory cycles disappear) and |MFAS| is the lowest deletion cost for contradictory cycles. **Domain |ε_c| ≥ 1; range C ∈ [0, 1]**; C = 1 ⟺ MFAS = ∅ (no contradictory cycle); **C = 0 ⟺ MFAS = ε_c** (every edge must be deleted to remove the cycles, as in a pure self-loop set).
 
-其中 MFAS 为最小反馈弧集（删除这些边后，所有矛盾环消失），|MFAS| 为矛盾环的最低删除成本。**定义域 |ε_c| ≥ 1；值域 C ∈ [0, 1]**；C = 1 ⟺ MFAS = ∅（无矛盾环）；**C = 0 ⟺ MFAS = ε_c**（必须删光全部边才能消环，例如纯自环集）。
+> **Adjudication note (COG-G3, 2026-12-03)**: the original range (0,1] is wrong — C = 0 is reachable when MFAS = |ε_c| (single-node self-loop: |ε| = 1, MFAS = 1, by direct counting). Changed to [0,1] with the domain added. C = 0 does not make Φ divide by zero: Φ's denominator is R, so C = 0 gives Φ = 0, meaning a wholly inconsistent paradigm scores zero; "the imperfection theorem forbids R = 0" is a separate, independent constraint and must not be conflated with it.
 
-> **裁定注记（COG-G3，2026-12-03）**：原值域 (0,1] 错误——MFAS = |ε_c| 时 C = 0 可达（单节点自环：|ε| = 1、MFAS = 1，计数实测）。改为 [0,1] 并补定义域。C = 0 不导致 Φ 除零：Φ 的分母是 R，C = 0 时 Φ = 0，表示完全不自洽的范式得零分；"不完美定理禁止 R = 0"是另一条独立约束，不得混为一谈。
+**Definition 7.3 (stability S)**: the attractor basin volume — the deterministic-return count ratio over a finite perturbation set D:
 
-**定义 7.3（稳态度 S）**：吸引子盆地体积——对有限扰动集 D 上的确定性回归计数比例：
+$$S_{\text{stability}} = \frac{1}{|D|}\sum_{d \in D} \mathbb{1}[\text{perturbation } d \text{ returns deterministically to the original attractor within finitely many frames}]$$
 
-$$S_{\text{稳态}} = \frac{1}{|D|}\sum_{d \in D} \mathbb{1}[\text{扰动 } d \text{ 后经有限帧确定性回归原吸引子}]$$
+S ∈ (0, 1]; S = 1 ⟺ every perturbation is absorbed (maximal disturbance rejection). "Probability" here is a count ratio over a finite sample, not a reification of probability.
 
-S ∈ (0, 1]；S = 1 ⟺ 一切扰动均被吸收（抗干扰强度最大）。此处"概率"是有限样本上的计数比例，不是概率本体化。
+> **Implementation note (F.4, an honest demotion)**: the current `OpenSPUM` implementation takes S as the **static-graph proxy** `S = 1 − |cyclic_edges|/|ε_c|`, a proxy for Definition 7.3's dynamical semantics rather than the return count itself. Under the proxy **S ≤ C always holds** (MFAS ⊆ cyclic edge set ⟹ |MFAS| ≤ |cyclic_edges|), so the numerator of Φ = (C·S)/R **counts the same cyclic-structure signal twice** — an information redundancy that weakens the claim of "three independent parameters" under this convention; and `S=1` for an acyclic graph is only the trivial value "no cycle to break", not the dynamical sense "every perturbation is absorbed". Real dynamical return F: W→W remains a roadmap item. **Whenever Φ values from this document are cited, the convention must be stated**: Definition 7.3 is the target semantics, the F.4 proxy is the currently computable implementation.
 
-> **实现口径注记（F.4，诚实降级）**：当前 `OpenSPUM` 实现中 S 取**静态图代理** `S = 1 − |cyclic_edges|/|ε_c|`，是定义 7.3 动力学语义的代理量，不是回归计数本身。代理下 **S ≤ C 恒成立**（MFAS ⊆ 环边集 ⟹ |MFAS| ≤ |cyclic_edges|），故 Φ = (C·S)/R 的分子对同一环结构信号**两次计数**，存在信息冗余——"三参量独立判据"的宣称在本口径下被削弱；无环图 `S=1` 只是"无环可破坏"的平凡值，不是动力学意义上的"一切扰动均被吸收"。真实动力学回归 F: W→W 仍为路线图项。**引用本文 Φ 数值时必须注明口径**：定义 7.3 是目标语义，F.4 代理是当前可计算实现。
+**Definition 7.4 (redundancy R)**: the number of ad-hoc isolated edges:
 
-**定义 7.4（冗余度 R）**：特设孤立边数量：
+$$R_{\text{redundancy}} = |P_{patch}| = \text{number of patch, epicycle and exception-hypothesis edges}$$
 
-$$R_{\text{冗余}} = |P_{patch}| = \text{补丁、本轮、例外假设的边数}$$
+**Proposition 7.5 (Φ is well defined, with an L0.5 premise)**: under the **L0.5 projection convention** — the ε_c covered by a cognitive paradigm P inherits the parent's finite, χ = 2, hole-free triangulation constraint (given by Definition 2.4's "the global coordinate system covers ε_c", not by an arbitrary cropped subgraph) — the imperfection theorem entails that dangling ends / patch edges must remain every frame, hence R ≥ 1 and Φ's denominator is non-zero.
 
-**命题 7.5（Φ 良定义，附 L0.5 前提）**：在 **L0.5 投影约定**下——认知范式 P 覆盖的 ε_c 继承母体的有限、χ = 2、无洞三角剖分约束（由定义 2.4"全局坐标系覆盖 ε_c"给出，而非任意裁剪子图）——由不完美定理，每帧必残留悬挂端 / 补丁边，故 R ≥ 1，Φ 分母非零。
+> **Adjudication note (COG-G4, 2026-12-03, partly accepted)**: the original derivation hung R ≥ 1 directly on Proposition 5.7 ("cognitive transition is isomorphic to physical evolution"); the isomorphism is a **claim** rather than a proof, and a cross-layer inference lacks a bridge. The revision replaces the bridge with the explicit L0.5 projection convention (the cognitive subnetwork inherits the parent's graph-theoretic constraints on projection) and no longer derives it from Proposition 5.7; Proposition 5.7 is correspondingly demoted to a structural-analogy claim (⏸️ pending NT-T6). Outside that convention (cropped subgraphs with R = 0 allowed), Φ is undefined (division by zero) and must be explicitly marked "not applicable", never assigned ∞. A perfect system that is "wholly self-consistent with no exceptions" does not exist under that convention.
 
-> **裁定注记（COG-G4，2026-12-03，部分采纳）**：原推导把 R ≥ 1 直接挂在命题 5.7"认知跃迁与物理演化同构"上；同构是**主张**而非证明，跨层推出缺桥接。修订把桥接改为显式的 L0.5 投影约定（认知子网在投影时继承母体图论约束），不再从命题 5.7 推导；命题 5.7 相应降格为结构类比主张（⏸️ 待 NT-T6）。若脱离该约定（允许 R = 0 的裁剪子图），Φ 未定义（除零），须显式标"不适用"，不得赋 ∞。"完全自洽无例外"的完美体系在该约定下不存在。
+## 7.3 A four-tier rating of systems
 
-## 7.3 四层级体系评级
+**Corollary 7.6 (four tiers)**: from the behaviour of Φ's three parameters, cognitive systems fall into four tiers:
 
-**推论 7.6（四层级）**：由 Φ 的三参量行为，认知体系呈现四个层级：
-
-| 层级 | 名称 | 特征 | Φ 行为 |
+| Tier | Name | Features | Φ behaviour |
 |------|------|------|--------|
-| 1 | 开放雏形 | C 低、S 低、R 极高 | Φ → 0 |
-| 2 | 半闭环叙事 | 局部自洽、全局矛盾环多、S 低、R 高 | Φ 低 |
-| 3 | 准自洽理论 | 高 C、中等 S、R 中 | Φ 中高 |
-| 4 | 成熟体系 | **高C、高S、低R** | **Φ 极值最大化** |
+| 1 | open prototype | low C, low S, very high R | Φ → 0 |
+| 2 | semi-closed narrative | locally consistent, many global contradictory cycles, low S, high R | low Φ |
+| 3 | quasi-consistent theory | high C, moderate S, moderate R | moderately high Φ |
+| 4 | mature system | **high C, high S, low R** | **Φ extremum maximized** |
 
-在 §7.2 的 L0.5 投影约定下，成熟体系的 R 不是 0 而是**最小正值**（不完美定理禁止 R = 0）——成熟体系不是"无例外"，而是"例外成本最小"。脱离该约定时 R = 0 可达，此时 Φ 未定义（除零），不参与评级。
+Under the L0.5 projection convention of §7.2, a mature system's R is not 0 but the **smallest positive value** (the imperfection theorem forbids R = 0) — a mature system is not "exception-free" but "minimal in exception cost". Outside that convention R = 0 is reachable, in which case Φ is undefined (division by zero) and takes no part in the rating.
 
-## 7.4 范式竞争唯一标准
+## 7.4 The sole criterion of paradigm competition
 
-**定理 7.7（Φ 比较合法性 / 无仲裁者定理）**：对任意两范式 A、B，Φ(A) 与 Φ(B) 可在元语法层（L0.5 图论语言）由结构量计算并比较，无需任何外部裁判、权威、共识或审美。
+**Theorem 7.7 (legitimacy of Φ comparison / no-arbiter theorem)**: for any two paradigms A and B, Φ(A) and Φ(B) can be computed and compared from structural quantities at the meta-grammatical layer (the L0.5 graph-theoretic language), without any external judge, authority, consensus or taste.
 
-**证明**：Φ 的三参量（MFAS 大小、回归计数比例、补丁边数）全部是 ε_c 上的可审计图论量，计算不依赖 A 或 B 的坐标系（不经过 γ_A 或 γ_B 的编码）。故 Φ 是**坐标系无关的纯结构序数**。∎
+**Proof**: Φ's three parameters (MFAS size, return-count ratio, patch-edge count) are all auditable graph-theoretic quantities on ε_c, and their computation does not depend on the coordinate system of A or B (it passes through neither γ_A nor γ_B encoding). Hence Φ is a **coordinate-system-independent pure structural ordinal**. ∎
 
-**命题 7.8（Φ 与跃迁定理互补）**：
+**Proposition 7.8 (Φ and the transition theorem are complementary)**:
 
-- Φ 决定**谁更优**（结构判据）：Φ(P′) > Φ(P) ⟹ P′ 的结构质量更高；
-- 热力学定理决定**何时切换**（动力学判据，v4.4 双条件）：E_maint(P,t) > E_recon(P′) ≥ E_maint(P′,t) ⟹ 跃迁发生；
-- 二者独立：结构更优但跃迁双条件不满足 ⟹ 不切换（旧范式苟延残喘——历史常态）；双条件满足但结构不更优 ⟹ 退化跃迁（可能，因 Φ 与动力学判据正交；若新范式边际成本同样失控则双条件不成立，根本不跃迁）。
+- Φ decides **which is better** (structural criterion): Φ(P′) > Φ(P) ⟹ P′ has higher structural quality;
+- the thermodynamic theorem decides **when to switch** (dynamical criterion, two conditions from v4.4): E_maint(P,t) > E_recon(P′) ≥ E_maint(P′,t) ⟹ the transition occurs;
+- the two are independent: structurally better but the two conditions unsatisfied ⟹ no switch (the old paradigm lingers — the historical norm); two conditions satisfied but structurally not better ⟹ a degenerate transition (possible, because Φ is orthogonal to the dynamical criterion; if the new paradigm's marginal cost is equally out of control, the two conditions do not hold and no transition occurs at all).
 
-**范式竞争唯一标准**：
+**The sole criterion of paradigm competition**:
 
-> **谁的 Φ 值更高，谁就是更优认知体系。**
-> 无权威、无偏见、无时代局限、无主观审美。纯结构、纯拓扑、纯量化。
+> **Whichever has the higher Φ is the better cognitive system.**
+> No authority, no bias, no limitation of era, no subjective taste. Purely structural, purely topological, purely quantitative.
 
-## 7.5 Φ 计算演示：三个真实知识体系
+## 7.5 A demonstration of Φ computation: three real knowledge systems
 
-> **方法声明**：真实知识体系的完整边集不可穷尽枚举，本演示采用**代表性边集快照**法——从各体系的核心概念图中抽取权威综述所述的核心关系子图（概念节点 + 关系边），在其上计算三参量。所有数字均为**演示性估算**，目标是展示 Φ 的计算方法与判别力，不是实证测量；真实计算需完整边集与 MFAS 近似算法，一切结论以测量为准（见 F.5 非封闭声明）。"代表性"的选取标准见 §7.5.1 自举方案。
+> **Method declaration**: the complete edge set of a real knowledge system cannot be exhaustively enumerated, so this demonstration uses the **representative edge-set snapshot** method — extracting from each system's core concept map the core relation subgraph described in authoritative reviews (concept nodes + relation edges) and computing the three parameters on it. All numbers are **illustrative estimates**; the aim is to show Φ's method of computation and its discriminating power, not to report empirical measurements. A real computation needs the complete edge set and an MFAS approximation algorithm, and all conclusions defer to measurement (see the non-closure declaration in F.5). The selection standard for "representative" is given in the bootstrap scheme of §7.5.1.
 
-### 7.5.1 代表性边集的自举选取（消除外部裁判）
+### 7.5.1 Bootstrap selection of the representative edge set (removing the external judge)
 
-人工选取代表性边集引入**外部裁判**：谁决定"代表性"？自举方案把裁判内化为 Φ 准则本身：
+Manual selection of a representative edge set introduces an **external judge**: who decides what is "representative"? The bootstrap scheme internalizes the judge into the Φ criterion itself:
 
-$$\varepsilon^* = \underset{\varepsilon \subseteq S}{\arg\max}\ \Phi(\varepsilon) \quad \text{s.t.} \quad \varepsilon \text{ 覆盖 } V_c \text{ 的连通骨架}$$
+$$\varepsilon^* = \underset{\varepsilon \subseteq S}{\arg\max}\ \Phi(\varepsilon) \quad \text{s.t.} \quad \varepsilon \text{ covers a connected skeleton of } V_c$$
 
-其中 S = 体系全部关系候选边集，V_c = 核心概念清单。性质：
+where S is the full set of candidate relation edges of the system and V_c the list of core concepts. Properties:
 
-- **固定点而非循环论证**：Φ 是序数（比较准则），不依赖特定 ε——"用 Φ 选 ε"不构成循环，正如 BIC 用于模型选择、准则独立于被选对象；有限候选集上 argmax 必有解（紧性）；
-- **退化防护**：覆盖约束（每概念至少 deg ≥ 2，呼应最小度数公理）防止退化为"空洞自洽"的最小边集（空集/单环 → C=1, S=1 但无代表力）；
-- **外部裁判后退而非消失**：人工逐边裁决 → 准则内自举，残余外部输入 = V_c 与 S 的枚举（概念清单本身是认知投影，不可消除，但裁判粒度从"逐边"退到"清单"）；V_c 增删可通过重新计算复核（F.5）；
-- **与不完美定理一致**：ε\* 仍含矛盾环与补丁（C < 1, R ≥ 1）——自举不产生完美代表集，只产生当前候选域内的最优代表集；
-- **可复核**：S 变化 → ε\* 确定可复现（有限枚举 + MFAS 近似，见 F.4 计算管线）。
+- **a fixed point rather than a circular argument**: Φ is an ordinal (a comparison criterion) and does not depend on a particular ε — "using Φ to select ε" is not circular, just as BIC is used for model selection with the criterion independent of the objects selected; on a finite candidate set the argmax necessarily has a solution (compactness);
+- **degeneration guard**: the covering constraint (every concept of degree ≥ 2, echoing the minimum-degree axiom) prevents degeneration into a minimal edge set that is "hollowly self-consistent" (empty set / single cycle → C=1, S=1 but no representational power);
+- **the external judge retreats rather than disappearing**: from per-edge human adjudication to criterion-internal bootstrap, the residual external input is the enumeration of V_c and S (the concept list is itself a cognitive projection and cannot be eliminated, but the granularity of adjudication retreats from "per edge" to "the list"); V_c additions and deletions can be rechecked by recomputation (F.5);
+- **consistent with the imperfection theorem**: ε\* still contains contradictory cycles and patches (C < 1, R ≥ 1) — the bootstrap yields no perfect representative set, only the optimal representative set within the current candidate domain;
+- **reproducible**: a change in S gives a deterministically reproducible ε\* (finite enumeration + MFAS approximation, see the F.4 computation pipeline).
 
-该自举使"代表性"从人工宣称变为 Φ 的可计算不动点。
+The bootstrap turns "representativeness" from a human claim into a computable fixed point of Φ.
 
-> **实现状态**：自举已落为可执行代码 `bootstrap_selection`，位于**独立仓** `OpenSPUM/core/src/spum_graph/closure.py`（2026-11-22 代码层迁出；母体 `spum-core` 内无 `src/` 与 `tests/`，旧路径 `src/spum_graph/closure.py` 已悬挂）——穷举模式（小候选集精确基准）与贪心+局部搜索模式（集合覆盖骨架起步），覆盖约束不可达时返回最佳尽力集并如实报告缺失节点（软约束，与不完美定理一致）；测试见 `OpenSPUM/tests/test_cog.py::TestBootstrapSelection`（穷举=贪心最优、覆盖约束、缺失报告、Φ 恒正、确定性）。
+> **Implementation status**: the bootstrap has landed as executable code `bootstrap_selection` in the **independent repository** `OpenSPUM/core/src/spum_graph/closure.py` (the code layer moved out on 2026-11-22; the source repository `spum-core` contains no `src/` or `tests/`, and the old path `src/spum_graph/closure.py` is dangling) — an exhaustive mode (exact benchmark on small candidate sets) and a greedy + local-search mode (starting from a set-cover skeleton); when the covering constraint is unreachable it returns the best-effort set and honestly reports the missing nodes (a soft constraint, consistent with the imperfection theorem); tests in `OpenSPUM/tests/test_cog.py::TestBootstrapSelection` (exhaustive = greedy optimum, covering constraint, missing-node report, Φ always positive, determinism).
 
-### 演示 1：托勒密地心说 vs 哥白尼日心说（经院后期形态 vs 早期形态）
+### Demonstration 1: Ptolemaic geocentrism vs Copernican heliocentrism (late scholastic vs early form)
 
-| 参量 | 托勒密体系 | 哥白尼体系（早期） |
+| Parameter | Ptolemaic system | Copernican system (early) |
 |------|-----------|-------------------|
-| 核心边集 \|ε_c\| | 40（行星轨道、本轮-均轮机制、匀速圆周公设） | 35（日心结构、行星轨道序、残余本轮） |
-| MFAS 规模 | 6（火星/水星逆行的本轮叠加矛盾环） | 3（残余本轮引入的局部矛盾环） |
-| C_自洽 | 1 − 6/40 = 0.850 | 1 − 3/35 ≈ 0.914 |
-| S_稳态 | 0.6（逆行观测扰动下的回归比例，定性估） | 0.5（早期数据拟合不稳） |
-| R_冗余 | 12（本轮、偏心本轮、等距点等特设） | 4（保留的少量本轮） |
+| core edge set \|ε_c\| | 40 (planetary orbits, epicycle–deferent mechanism, uniform-circular-motion postulate) | 35 (heliocentric structure, ordering of planetary orbits, residual epicycles) |
+| MFAS size | 6 (contradictory cycles from epicyclic superposition on Mars/Mercury retrograde) | 3 (local contradictory cycles introduced by residual epicycles) |
+| C_self-consistency | 1 − 6/40 = 0.850 | 1 − 3/35 ≈ 0.914 |
+| S_stability | 0.6 (return ratio under retrograde-observation perturbation, qualitative estimate) | 0.5 (early data fits unstable) |
+| R_redundancy | 12 (epicycles, eccentric epicycles, equant points and other ad hoc devices) | 4 (the few epicycles retained) |
+
+
 | **Φ** | 0.850 × 0.6 / 12 ≈ **0.0425** | 0.914 × 0.5 / 4 ≈ **0.114** |
 
-**判别力说明**：哥白尼早期预测精度并不优于托勒密（史实如此），但其 Φ 更高——优势在**结构**（C 更高、R 更低）而非数据拟合。Φ 判据补上了库恩叙事缺的一维：革命不是"更准"，而是"更少补丁、更少矛盾、更稳"。
+**Note on discriminating power**: early Copernican predictions were not more accurate than Ptolemy's (this is the historical record), yet its Φ is higher — the advantage lies in **structure** (higher C, lower R), not in data fitting. The Φ criterion supplies the dimension Kuhn's narrative lacks: a revolution is not "more accurate" but "fewer patches, fewer contradictions, more stable".
 
-### 演示 2：牛顿力学 vs 广义相对论（19 世纪末形态 vs 1916 后形态）
+### Demonstration 2: Newtonian mechanics vs general relativity (late-19th-century form vs post-1916 form)
 
-| 参量 | 牛顿体系（19 世纪末） | 广义相对论（1916 后） |
+| Parameter | Newtonian system (late 19th c.) | General relativity (post-1916) |
 |------|---------------------|---------------------|
-| 核心边集 \|ε_c\| | 50（三定律、平方反比、行星摄动计算） | 55（场方程、测地线、三大检验） |
-| MFAS 规模 | 1（"进动=已知摄动叠加"的循环需修正） | 1（宇宙学常数等悬而未决项） |
-| C_自洽 | 1 − 1/50 = 0.980 | 1 − 1/55 ≈ 0.982 |
-| S_稳态 | 0.9 | 0.95 |
-| R_冗余 | 3（祝融星假说及其轨道、附加摄动项——全部未被观测证实） | 1（最小补丁） |
+| core edge set \|ε_c\| | 50 (three laws, inverse square, planetary perturbation computation) | 55 (field equations, geodesics, the three classical tests) |
+| MFAS size | 1 (the "precession = sum of known perturbations" loop needs correction) | 1 (unsettled items such as the cosmological constant) |
+| C_self-consistency | 1 − 1/50 = 0.980 | 1 − 1/55 ≈ 0.982 |
+| S_stability | 0.9 | 0.95 |
+| R_redundancy | 3 (the Vulcan hypothesis and its orbit, added perturbation terms — none observationally confirmed) | 1 (minimal patch) |
 | **Φ** | 0.980 × 0.9 / 3 ≈ **0.294** | 0.982 × 0.95 / 1 ≈ **0.933** |
 
-**跃迁一致性**：水星进动是标准反常（§4.1 定义）；勒威耶的祝融星假说是标准局部补丁（§2.4 机制 2），其观测失败使补丁冗余超过阈值——维持成本（继续修补的 V⁺ 计数）超过相对论的重构成本，且相对论自身的边际维持成本低于该重构成本（其上表 R=1、Φ=0.933），定理 5.5 的**双条件**被满足。该跃迁是定理的实例，不是例外。
+**Transition consistency**: Mercury's perihelion precession is a standard anomaly (Definition 4.1); Le Verrier's Vulcan hypothesis is a standard local patch (§2.4 mechanism 2), and its observational failure pushes patch redundancy past the threshold — the maintenance cost (the V⁺ count of continued patching) exceeds relativity's reconstruction cost, while relativity's own marginal maintenance cost is below that reconstruction cost (R=1, Φ=0.933 in the table above), so the **two conditions** of Theorem 5.5 hold. This transition is an instance of the theorem, not an exception.
 
-### 演示 3：古典体液说 vs 现代病原微生物学
+### Demonstration 3: classical humoral theory vs modern pathogenic microbiology
 
-| 参量 | 盖伦体液说（晚期） | 现代病原学 |
+| Parameter | Galenic humoral theory (late) | Modern pathogenesis |
 |------|------------------|-----------|
-| 核心边集 \|ε_c\| | 30（四体液、气质论、诊断链） | 60（病原-宿主-传播核心关系） |
-| MFAS 规模 | 4（体液失衡因果环矛盾） | 2（残留的少数争议环） |
-| C_自洽 | 1 − 4/30 ≈ 0.867 | 1 − 2/60 ≈ 0.967 |
-| S_稳态 | 0.4 | 0.9 |
-| R_冗余 | 8（"黑胆变异"等追加特设） | 2 |
+| core edge set \|ε_c\| | 30 (four humours, temperaments, diagnostic chain) | 60 (core pathogen–host–transmission relations) |
+| MFAS size | 4 (contradictory causal cycles of humour imbalance) | 2 (a few residual disputed cycles) |
+| C_self-consistency | 1 − 4/30 ≈ 0.867 | 1 − 2/60 ≈ 0.967 |
+| S_stability | 0.4 | 0.9 |
+| R_redundancy | 8 (added ad hoc devices such as "black-bile mutation") | 2 |
 | **Φ** | 0.867 × 0.4 / 8 ≈ **0.0433** | 0.967 × 0.9 / 2 ≈ **0.435** |
 
-**级差说明**：低 Φ 体系（体液说 0.04、托勒密 0.04）与高 Φ 体系（相对论 0.93、病原学 0.44）之间跨两个数量级——Φ 不是空泛的"评分"，而是能拉开真实体系差距的结构量。
+**Note on tier separation**: low-Φ systems (humoral theory 0.04, Ptolemy 0.04) and high-Φ systems (relativity 0.93, pathogenesis 0.44) differ by two orders of magnitude — Φ is not a vague "score" but a structural quantity that separates real systems.
 
-## 7.6 Φ 与既有工具的谱系关系
+## 7.6 The genealogy of Φ among existing tools
 
-| 工具 | 领域 | 与 Φ 的关系 |
+| Tool | Field | Relation to Φ |
 |------|------|-------------|
-| Thagard ECHO（1992） | 解释融贯网络 | C_自洽 是其"一致性"的图论精确化（MFAS 代价）；Φ 补上 R 冗余维度 |
-| AGM 信念修正（1985） | 信念变化逻辑 | 补丁机制是"修正"操作的拓扑实现；R_crit 回答 AGM 未问的"修正何时失效" |
-| 贝叶斯认识论 | 概率化信念度 | 坐标系内互补；跃迁（坐标系更换）超出贝叶斯表达范围 |
-| 结构实在论（ESR/OSR） | 科学实在论 | 本体同向（结构第一性）；Φ 补上 OSR 缺失的比较判据 |
+| Thagard's ECHO (1992) | explanatory coherence networks | C_self-consistency is the graph-theoretic sharpening of its "consistency" (MFAS cost); Φ adds the R redundancy dimension |
+| AGM belief revision (1985) | logic of belief change | the patching mechanism is the topological implementation of the "revision" operation; R_crit answers AGM's unasked "when does revision fail" |
+| Bayesian epistemology | probabilistic degrees of belief | complementary within a coordinate system; transition (replacement of the coordinate system) exceeds the Bayesian expressive range |
+| structural realism (ESR/OSR) | scientific realism | same ontological direction (primacy of structure); Φ adds the comparative criterion OSR lacks |
 
 ---
 
-# 第八章 元认知自举：SPUM 体系的自洽解（封堵自我指涉悖论）
+# Chapter 8 Metacognitive bootstrap: SPUM's self-consistent solution (sealing the self-reference paradox)
 
-## 8.1 最大的哲学陷阱
+## 8.1 The greatest philosophical trap
 
-**命题 8.1（自指陷阱）**：若 SPUM 是范式坐标系，则"一切认知都是投影"自指应用于 SPUM 自身：
+**Proposition 8.1 (the self-reference trap)**: if SPUM is a paradigm coordinate system, then "all cognition is projection" applies self-referentially to SPUM itself:
 
-- SPUM 是投影 ⟹ SPUM 相对、无权威、可消解；
-- SPUM 不是投影 ⟹ "一切"为假，体系自崩。
+- SPUM is a projection ⟹ SPUM is relative, without authority, dissolvable;
+- SPUM is not a projection ⟹ "all" is false, and the system collapses.
 
-二难。这是所有"一切 X"型命题的宿命——除非该命题不落入自身的辖域。
+A dilemma. This is the doom of every "all X" proposition — unless the proposition does not fall within its own scope.
 
-## 8.2 SPUM 自洽解法（元语法自举）
+## 8.2 SPUM's self-consistent solution (meta-grammatical bootstrap)
 
-**命题 8.2（元语法解法）**：
+**Proposition 8.2 (the meta-grammatical solution)**:
 
-> **SPUM不提供新范式，只提供「所有范式的通用变换语法」**
+> **SPUM offers no new paradigm, only "the universal transformation grammar of all paradigms".**
 
-- SPUM 的命题形式为 $\forall \mathcal{P}: \mathcal{P}$ 是投影——量词管辖对象是**范式**（一阶对象），SPUM 自身是**二阶元语法**，不落入 P 的辖域；
-- SPUM 不输出 γ、Δ、τ、Q、E₀（它不切分任何关系），只输出变换规则：P → Φ(P)（计算）、P → Ĝ_P（商图提取）、P₁ → P₂（坐标系映射语法）。
+- the form of SPUM's propositions is $\forall \mathcal{P}: \mathcal{P}$ is a projection — the quantified objects are **paradigms** (first-order objects), while SPUM itself is **second-order meta-grammar** and does not fall within the scope of P;
+- SPUM outputs no γ, Δ, τ, Q, E₀ (it partitions no relations), only transformation rules: P → Φ(P) (computation), P → Ĝ_P (quotient-graph extraction), P₁ → P₂ (coordinate-system mapping grammar).
 
-**类比**：
+**Analogies**:
 
-- 欧式、非欧是具体几何范式；
-- "几何变换规则"是**元语法**，不属于任何一种几何。
+- Euclidean and non-Euclidean geometry are concrete geometric paradigms;
+- "rules of geometric transformation" are **meta-grammar**, belonging to no geometry.
 
-SPUM定位：**投影的投影、范式的元结构、认知的语法学**。
+SPUM's position: **the projection of projections, the meta-structure of paradigms, the grammar of cognition**.
 
-它不竞争真理，它**为真理的优劣比较提供可检验的语法**——即 Φ 的可计算性条件与跃迁动力学的充分条件（这两者都是可修正的工作定义，接受元层自检与下层检验，见 F.5）。
+It competes with no truth; it **supplies a testable grammar for comparing truths** — namely the computability conditions of Φ and the sufficient conditions of transition dynamics (both revisable working definitions, open to meta-level self-scrutiny and lower-level testing, see F.5).
 
-**命题 8.3（自举一致性）**：SPUM 的元语法命题（Φ 定义、不可通约定理、跃迁定理）不需要一个投影坐标系来编码——它们是变换规则本身，规则的真假判定在规则集层面进行，不在坐标系内进行。故 SPUM 不产生自我指涉的真值冲突。
+**Proposition 8.3 (bootstrap consistency)**: SPUM's meta-grammatical propositions (the definition of Φ, the incommensurability theorem, the transition theorem) need no projection coordinate system to encode them — they are the transformation rules themselves, and the truth of a rule is decided at the level of the rule set, not inside a coordinate system. Hence SPUM generates no self-referential truth conflict.
 
-**与哥德尔投影同构**：SPUM 自指环路与哥德尔不完备定理构成投影同构（knowledge.md）：闭合自指结构无法通过内部规则完全消解自身约束。SPUM 的解法恰是利用这一点——它不闭合于任何坐标系内部，而是站在坐标系之间（L0.5 图论层——"认知的最小可操作单元"）。
+**Isomorphic to the Gödel projection**: SPUM's self-reference loop is projection-isomorphic to Gödel's incompleteness theorem (an internal note in the source repository): a closed self-referential structure cannot fully dissolve its own constraints by internal rules. SPUM's solution exploits exactly this — it closes inside no coordinate system but stands between coordinate systems (the L0.5 graph-theoretic layer, "the smallest operable unit of cognition").
 
-## 8.3 元认知的自由
+## 8.3 The freedom of metacognition
 
-**推论 8.4（元自由）**：范式坐标系切换的语法规则属于元层，因此掌握该语法者可自由切换所有范式：
+**Corollary 8.4 (meta-freedom)**: the grammatical rules of switching between paradigm coordinate systems belong to the meta level, so whoever masters that grammar can switch freely among all paradigms:
 
-- 普通人：被三维投影、被逻辑时序、被范式坐标系绑架；
-- SPUM元认知：看清所有投影规则，**可自由切换所有范式，不被任何框架囚禁**。
+- ordinary people are held hostage by the three-dimensional projection, by logical temporal order, by a paradigm's coordinate system;
+- SPUM metacognition sees all projection rules and **can switch freely among all paradigms, imprisoned by no framework**.
 
-元自由不是"抛弃一切框架"（不可能，认知必有坐标系），而是"可显式选择坐标系"——从被动囚禁到主动选择。
+Meta-freedom is not "abandoning all frameworks" (impossible — cognition necessarily has a coordinate system) but "being able to choose a coordinate system explicitly" — from passive imprisonment to active choice.
 
-## 8.4 全书收尾命题
+## 8.4 The closing propositions of the book
 
-> **世界没有真相，只有拓扑投影。**
-> **体系没有对错，只有闭环高低。**
-> **认知没有终点，只有不断解绑坐标系的元自由。**
+> **The world has no truth, only topological projection.**
+> **Systems have no right or wrong, only higher or lower closure.**
+> **Cognition has no endpoint, only the meta-freedom of continually unbinding coordinate systems.**
 
 ---
 
-# 终章：SPUM 元框架总结（全书总纲）
+# Final chapter: summary of the SPUM meta-framework (the outline of the whole book)
 
-## F.1 三层完整架构
+## F.1 The complete three-tier architecture
 
-自此，SPUM 完成三层完整架构：
+With this, SPUM completes a three-tier architecture:
 
-1. **本体论**：关系定义存在，离散统基底，反连续宇宙（⟨P, ε⟩、帧、V⁺/V⁻、拓扑常数 12）；
-2. **认知论**：双重投影、范式拓扑、不可通约量化、认知热力学（本文）；
-3. **元认识论**：自举自洽、可评判一切体系（Φ + 元语法）。
+1. **ontology**: relation defines existence, the discrete-unified substrate, the anti-continuum universe (⟨P, ε⟩, frames, V⁺/V⁻, the topological constant 12);
+2. **epistemology**: double projection, paradigm topology, quantified incommensurability, cognitive thermodynamics (this document);
+3. **meta-epistemology**: bootstrap self-consistency, the ability to judge every system (Φ + meta-grammar).
 
-SPUM 不再是物理假说、不再是哲学观点，也不是伪装成经验科学的"可检验"框架。**SPUM 是先于经验的应用性元语法**：它规定范式比较的语法，如同逻辑规定推理的语法；其合法性由应用产出评判，其下层命题保持非封闭可修正。
+SPUM is no longer a physical hypothesis, no longer a philosophical opinion, and not a "testable" framework disguised as empirical science. **SPUM is an applied meta-grammar prior to experience**: it stipulates the grammar of paradigm comparison as logic stipulates the grammar of inference; its legitimacy is judged by applied output, and its lower-level propositions remain non-closed and revisable.
 
-- **元层内部一致性**：Φ 定义、跃迁定理、不可通约定理在 ⟨P, ε⟩ 公理体系内是否自洽、是否产生可计算的结构比较，本身可被审查与修正；
-- **下层应用产出**：SPUM 的认知刻画（悬挂端持续存在、锚点漂移、跃迁条件）与物理刻画（净湮灭驱动的空间流；读数 ∇ΔN ∝ m/r²，ΔN = ∫σ dr 为累积跳数，与帧演化同列）提供统一分析语言，其价值由受控场景中的应用演示展示（悬挂端梯度范数 2.5×、DeepCNN 锚点漂移 6.16 等结构事实）——这是语言能说什么的演示，不是框架真假的证伪测试；
-- **前置性而非独断性**：任何想判定范式优劣、想解释认知与知识、想处理两套不可通约体系的行为，都需要一套坐标系映射与比较语法——SPUM 提供的是这样一个**可修正的候选**，而不是"唯一形式化前提"的宣告。
+- **internal consistency at the meta level**: whether the definition of Φ, the transition theorem and the incommensurability theorem are self-consistent inside the ⟨P, ε⟩ axiom system, and whether they produce computable structural comparisons, is itself open to scrutiny and revision;
+- **lower-level applied output**: SPUM's cognitive characterization (dangling ends persist, anchors drift, transition conditions) and physical characterization (space flow driven by net annihilation; the reading ∇ΔN ∝ m/r², with ΔN = ∫σ dr the accumulated hop count, listed alongside frame evolution) supply a unified analytical language, whose value is shown by application demonstrations in controlled settings (structural facts such as the dangling-end gradient norm of 2.5× and the DeepCNN anchor drift of 6.16) — a demonstration of what the language can say, not a falsification test of whether the framework is true;
+- **prior rather than dogmatic**: any act of judging paradigms, explaining cognition and knowledge, or handling two incommensurable systems needs a coordinate-system mapping and comparison grammar — SPUM offers such a **revisable candidate**, not the proclamation of a "unique formal premise".
 
-## F.2 统一清单
+## F.2 The unified list
 
-SPUM 元框架提供一个统一语法（不是统一结论——不可通约体系依然不可通约，只是可被同一语法比较）：
+The SPUM meta-framework provides one unified grammar (not unified conclusions — incommensurable systems remain incommensurable, only comparable by one grammar):
 
-- 现代物理与东方哲学（同一 ⟨P, ε⟩ 的不同层级投影）；
-- 西医解剖与中医五行（两套不可通约坐标系的共存，而非合并）；
-- 科学史革命与日常思维误区（同一跃迁动力学的尺度缩放）；
-- 人类认知与AI认知本质（同一权重演化动力学的介质实例化）；
-- 观测者与被观测者（同一网络内的扰动—读数关系，非外部测量台与客体的二分，§1.2.1 COG-008）；
-- 单节点与多节点（同一关系集的多个单侧读数互补，GT-021 单侧在线性 + 协议层对账，§6.5；不是把不可通约范式合并成一张图）；
-- 阳部与阴部（同一次 V⁺ 的可达 / 未确认二分，A2 覆盖域推论，§1.1；不是两种元素）；
-- 逻辑线性与宇宙并行本体（第二重投影的必然产物）。
+- modern physics and Eastern philosophy (different-layer projections of one ⟨P, ε⟩);
+- Western anatomical medicine and the Chinese five-phase model (the coexistence of two incommensurable coordinate systems, not their merger);
+- revolutions in the history of science and everyday thinking errors (one transition dynamics at different scales);
+- the nature of human and AI cognition (medium instantiations of one weight-evolution dynamics);
+- observer and observed (a perturbation–reading relation inside one network, not the dichotomy of an external bench and an object, §1.2.1 COG-008);
+- single node and multiple nodes (multiple one-sided readings of one relation set in complementarity, GT-021 one-sided online property + protocol-layer reconciliation, §6.5; not the merger of incommensurable paradigms into one graph);
+- yang part and yin part (the reachable / unconfirmed bipartition of one V⁺ event, the A2 coverage-domain corollary, §1.1; not two elements);
+- logical linearity and the parallel noumenon of the universe (the necessary product of the second projection).
 
-## F.3 与经验科学的分界：应用产出而非证伪
+## F.3 The boundary with empirical science: applied output rather than falsification
 
-元语法层不提供坐标系内断言，也不接受经验证伪——这是范畴属性而非缺陷：逻辑不接受证伪，只因它不属于经验命题类型。SPUM 的经验接触面以**应用产出**形式存在（与 `SPUM_系统总纲.md` §8 实验验证一致）：
+The meta-grammatical layer offers no assertion inside a coordinate system and accepts no empirical falsification — a categorical property rather than a defect: logic accepts no falsification simply because it is not the type of proposition that empirical statements are. SPUM's empirical interface exists in the form of **applied output** (consistent with the experimental validation of `SPUM_System_Outline.md` §8):
 
-- **应用性演示（认知层）**：任何人工认知系统（神经网络）的表示空间中，悬挂端（未充分编码的关系）持续存在、锚点持续漂移——P0/P2/N015/N016 实验展示了这套语言能产生有分辨力的结构事实（悬挂端梯度范数 2.5× 非悬挂端；DeepCNN 锚点漂移最小 6.16，0/18 次检查通过闭合阈值）。这些是语言的应用演示，不是框架的证伪测试——它们不判定框架真假，只展示框架能说什么；
-- **应用性演示（Φ 层）**：Φ 的三参量在真实知识体系上可计算（§7.5 给出三个演示），其结构分辨力（低 Φ 体系约 0.04 与高 Φ 体系约 0.93，跨两个数量级）展示比较语法的判别力；补丁冗余 R(t) 单调上升可测、跃迁点可由 R(t) > R_crit 预报，是同一语法的可操作推论；
-- **开放边界**：若这些结构事实在真实系统中不成立（如悬挂端可被完全消除、Φ 无法区分已知的高/低质量体系），则相应内部命题被修正或弃置——这是框架的**非封闭性**：它反映语法自身的适用边界，而非"框架被经验否决"。
+- **applied demonstration (cognitive layer)**: in the representation space of any artificial cognitive system (neural network), dangling ends (insufficiently encoded relations) persist and anchors keep drifting — the P0/P2/N015/N016 experiments show that this language yields discriminating structural facts (dangling-end gradient norm 2.5× that of non-dangling ends; DeepCNN anchor drift bottoming out at 6.16, with 0 of 18 checks passing the closure threshold). These are applications of the language, not falsification tests of the framework — they do not decide whether the framework is true, only show what it can say;
+- **applied demonstration (Φ layer)**: Φ's three parameters are computable on real knowledge systems (§7.5 gives three demonstrations), and its structural resolution (low-Φ systems around 0.04 versus high-Φ systems around 0.93, two orders of magnitude apart) shows the discriminating power of the comparison grammar; the monotone rise of patch redundancy R(t) is measurable and the transition point predictable from R(t) > R_crit — operable corollaries of the same grammar;
+- **open boundary**: if these structural facts did not hold in real systems (e.g. dangling ends could be entirely eliminated, or Φ could not distinguish known high- and low-quality systems), the corresponding internal propositions would be revised or discarded — this is the framework's **non-closure**: it reflects the applicability boundary of the grammar itself, not "the framework empirically refuted".
 
-注意区分：经验科学**被**证据判决，元语法**由**应用产出评估。SPUM 属于后者。
+Note the distinction: empirical science **is judged by** evidence; meta-grammar **is evaluated by** applied output. SPUM belongs to the latter.
 
-## F.4 展望
+## F.4 Outlook
 
-- **Φ 的计算管线（已实现，独立仓 `OpenSPUM/core/src/spum_graph/closure.py`）**：三参量全部落为可执行图论计算——
-  - **C_自洽** = 1 − |MFAS|/|ε_c|：MFAS 以确定性贪婪环分解近似（NP-hard → 有效反馈弧集，删除后无矛盾环，不承诺全局最优但可复现、可审计）；
-  - **S_稳态** = 非矛盾环边比例：单边扰动回归计数（删任意一条核心边不破坏矛盾环结构的比例），确定性计数，无概率本体化。**代理口径声明**：此实现是定义 7.3 动力学语义（权重演化 F: W→W 的回归计数）的静态图代理；代理下 **S ≤ C 恒成立**（MFAS ⊆ 环边集 ⟹ |MFAS| ≤ |cyclic_edges|），Φ = (C·S)/R 的分子对同一环结构信号两次计数、信息冗余，"三参量独立判据"的宣称在本口径下被削弱——真实动力学回归仍为路线图项（见"剩余扩展"）；
-  - **R_冗余** = 补丁边计数：在 §7.2 的 L0.5 投影约定下，不完美定理（N013）强制 R ≥ 1，R = 0 被显式拒绝（COG-G4 裁定后该前提须显式标注，不得从命题 5.7 跨层推出）；
-  - **Φ 聚合与 §7.3 四层级评级**：开放雏形 / 半闭环叙事 / 准自洽理论 / 成熟体系，报告格式兼容 spum-review 评分机制；§7.5 三对共六体系数值已复现（模式 B 人工估算快照）并通过 93 项 pytest（`OpenSPUM/tests/test_closure.py` 68 项 + `OpenSPUM/tests/test_cog.py` 25 项，后者覆盖 COG 注册完整性、COG-005 Φ 集成与代理性质、COG-006 自举的固定点/确定性/边界/自环集成）。**端到端已打通**：`run_demo(edges_path)` 在**显式传入** `edges_path` 时从该文件自动抽取弧集、自动计算全图与模块子图（COG/N）三参量（模式 A）；跨仓调用须传母体绝对路径 `E:/工作/spum-core/network/edges.txt`（无默认路径，不传则只跑模式 B 人工快照），演示由此从"公式复现器"升级为"独立验证器"；
-  - **剩余扩展**：(i) 批量计算 Φ 排名（遍历全部模块子图）待接入；MFAS 误差自检已实现（`estimate_mfas` 随机重启采样报告最优/平均/最差/标准差，seed 固定可复现）；代表性边集自举已实现（`bootstrap_selection`，见 §7.5.1）；(ii) 补丁冗余 R(t) 的时序采样——接口占位已提供（`forecast_transition(patch_history, r_crit)`，当前为线性外推；真实动力学采样 F: W→W 与 R_crit 判据待实现）；(iii) 在训练中的神经网络表示空间上计算三参量（与 F.3 的 Φ 可计算性预言联动）；
-- **范式相图**：以 (E_maint, E_recon) 为坐标绘制范式竞争的相空间，定位跃迁临界线；
-- **AI 认知工程**：将双重投影公理应用于大模型架构——串行时序裁剪与三维空间表象的投影约束，为解释与修正 AI 幻觉提供拓扑框架。
+- **the Φ computation pipeline (implemented, independent repository `OpenSPUM/core/src/spum_graph/closure.py`)**: all three parameters land as executable graph-theoretic computations —
+  - **C_self-consistency** = 1 − |MFAS|/|ε_c|: MFAS approximated by deterministic greedy cycle decomposition (NP-hard → an effective feedback arc set that leaves no contradictory cycle, promising no global optimum but reproducible and auditable);
+  - **S_stability** = the proportion of non-contradictory cyclic edges: a single-edge perturbation return count (the proportion for which deleting any one core edge does not break the contradictory-cycle structure), a deterministic count with no reification of probability. **Proxy declaration**: this implementation is a static-graph proxy for the dynamical semantics of Definition 7.3 (the return count of weight evolution F: W→W); under the proxy **S ≤ C always holds** (MFAS ⊆ cyclic edge set ⟹ |MFAS| ≤ |cyclic_edges|), the numerator of Φ = (C·S)/R counts the same cyclic-structure signal twice, and the claim of "three independent parameters" is weakened under this convention — real dynamical return remains a roadmap item (see "remaining extensions");
+  - **R_redundancy** = patch-edge count: under the L0.5 projection convention of §7.2 the imperfection theorem (N013) forces R ≥ 1, and R = 0 is explicitly rejected (after the COG-G4 adjudication this premise must be stated explicitly and may not be derived across layers from Proposition 5.7);
+  - **Φ aggregation and the §7.3 four-tier rating**: open prototype / semi-closed narrative / quasi-consistent theory / mature system, in a report format compatible with the spum-review scoring mechanism; the six systems in the three pairs of §7.5 have reproduced their values (mode B, manual estimate snapshots) and pass 93 pytest items (`OpenSPUM/tests/test_closure.py` 68 + `OpenSPUM/tests/test_cog.py` 25, the latter covering COG registration completeness, COG-005 Φ integration and proxy properties, and COG-006 bootstrap fixed-point/determinism/boundary/self-loop integration). **End to end it is connected**: `run_demo(edges_path)` — given an **explicit** `edges_path` — automatically extracts the arc set from that file and computes the three parameters for the whole graph and for module subgraphs (COG/N) (mode A); a cross-repository call must pass the parent's absolute path `E:/工作/spum-core/network/edges.txt` (no default path; without it only mode B, the manual snapshot, runs), upgrading the demonstration from a "formula reproducer" to an "independent validator";
+  - **remaining extensions**: (i) batch computation of Φ rankings (traversing all module subgraphs) remains to be wired in; MFAS error self-check is implemented (`estimate_mfas` reports best/mean/worst/standard deviation over random-restart sampling, seed fixed and reproducible); representative edge-set bootstrap is implemented (`bootstrap_selection`, see §7.5.1); (ii) time-series sampling of patch redundancy R(t) — an interface placeholder is provided (`forecast_transition(patch_history, r_crit)`, currently a linear extrapolation; real dynamical sampling F: W→W and the R_crit criterion remain to be implemented); (iii) computing the three parameters in the representation space of a neural network under training (coupled with the Φ computability prediction of F.3);
+- **paradigm phase diagram**: plotting the phase space of paradigm competition with (E_maint, E_recon) as coordinates to locate the transition critical line;
+- **AI cognitive engineering**: applying the double projection axiom to large-model architecture — the projection constraints of serial temporal cropping and three-dimensional spatial representation — to supply a topological framework for explaining and correcting AI hallucination.
 
-## F.5 非封闭声明
+## F.5 Non-closure declaration
 
-元语法不接受经验证伪，不等于自我封闭。SPUM 的开放性体现在三个层面：
+That the meta-grammar accepts no empirical falsification does not mean it is self-enclosed. SPUM's openness shows at three levels:
 
-- **内部命题可修正**：双重投影公理、范式五元组、跃迁定理、Φ 判据——若在应用场景中出现系统性失灵（如 Φ 无法区分已知的高/低质量体系、双重投影存在可判定的反例），相应命题被修正或弃置。这是语法的自我修正能力，不是经验判决；
-- **应用数字可复核**：§7.5 的 Φ 数字为基于代表性边集快照的演示性估算，不是实证测量；真实计算需完整边集与 MFAS 近似算法，一切数字可被复核、替换、推翻；
-- **语法本身可废弃**：元语法存在的唯一理由是其应用产出——若它不再提供统一分析语言、不再产生有分辨力的结构比较，它就不再有资格充当范式比较的语法，可被更优语法替代。
+- **internal propositions are revisable**: the double projection axiom, the paradigm quintuple, the transition theorem, the Φ criterion — if systematic failure appears in application (e.g. Φ cannot distinguish known high- and low-quality systems, or a decidable counter-example to double projection exists), the corresponding proposition is revised or discarded. This is the grammar's capacity for self-correction, not an empirical verdict;
+- **applied numbers are recheckable**: the Φ numbers of §7.5 are illustrative estimates from representative edge-set snapshots, not empirical measurements; a real computation needs the complete edge set and an MFAS approximation algorithm, and every number can be rechecked, replaced or overturned;
+- **the grammar itself is dispensable**: the only reason for a meta-grammar to exist is its applied output — if it no longer supplies a unified analytical language or discriminating structural comparisons, it no longer deserves to serve as the grammar of paradigm comparison and can be replaced by a better grammar.
 
-非封闭不是框架的弱点，而是框架作为"前置语法空间"的资格条件：**一个不可错、不可改的语法，无法为任何可错的知识体系提供语法。** 反过来，可改不等于可证伪——修改发生在语法内部，判决发生在应用产出上，两者属于不同的逻辑层面。
+Non-closure is not a weakness of the framework but its qualification as a "prior grammatical space": **a grammar that cannot be wrong and cannot be changed cannot supply a grammar for any knowledge system that can be wrong.** Conversely, revisable does not mean falsifiable — revision happens inside the grammar, judgement happens on applied output, and the two belong to different logical levels.
 
-**一个自举闭环、可量化、可演化、非封闭的应用性元语法由此提出——它不是一件竣工的成品，而是一个开放的工作起点。**
 
-## F.6 缺口裁定台账（v4.4：五项已裁定）
+**A bootstrap-closed, quantifiable, evolvable, non-closed applied meta-grammar is hereby proposed — not a finished product but an open working starting point.**
 
-> **纪律**：v4.3 登记的五项 ⏸️ 已于 2026-12-03 逐项独立推演裁定，结论写回正文对应位置。裁定三态：采纳 / 部分采纳 / 驳回。本体主张零新增——五项均为记号自指或推导链未闭合，不是反例、不是被证伪。
+## F.6 Gap adjudication ledger (v4.4: five items adjudicated)
 
-| 编号 | 位置 | 裁定 | 推演依据 | 写回位置 | 残留 |
+> **Discipline**: the five ⏸️ items registered in v4.3 were each independently derived and adjudicated on 2026-12-03, with the conclusions written back to their places in the text. Three verdicts: accepted / partly accepted / rejected. Zero new ontological claims — all five were notational self-reference or an unclosed derivation chain, not counter-examples and not refutations.
+
+| ID | Location | Verdict | Basis of derivation | Written back to | Residue |
 |------|------|------|----------|----------|------|
-| COG-G1 | 定义 2.2 | ✅ 采纳 | `B` 出现在定义右侧构成循环；先定义 ω-极限集 A，再定义回归盆地 B(A)，消解自指 | §2.2 定义 2.2 两层定义 | 无 |
-| COG-G2 | 命题 2.3 | ✅ 部分采纳 | 恒等映射 F = id 下 dist(F^t(1),{0}) 恒为 1——周期轨中性、无衰减吸引；存在性成立但强稳定性不可推出 | §2.2 稳定性边界 | 无（原存在性结论保留） |
-| COG-G3 | 定义 7.2 | ✅ 采纳 | 单节点自环 \|ε\|=1、MFAS=1 ⟹ C=0 可达；(0,1] 改 [0,1]，补 \|ε_c\| ≥ 1 | §7.2 定义 7.2 | 无 |
-| COG-G4 | 命题 7.5 / 5.7 | ✅ 部分采纳 | 同构是主张不是证明，缺双射与边标签保持映射；改由显式 L0.5 投影约定承担 R ≥ 1 | §5.3 命题 5.7 降格注记、§7.2 命题 7.5 | NT-T6 仍 ⏸️（原开放项，非本次裁定范围） |
-| COG-G5 | 定理 5.5 | ✅ 采纳修订（原单条件充分性驳回） | K=10 反例：旧累积 220、新累积 19010，切换更差；补第二前提后 Σ 比较闭合 | §5.3 定理 5.5 双条件与修订证明 | 无（适用域收窄） |
+| COG-G1 | Definition 2.2 | ✅ accepted | `B` on the right-hand side makes the definition circular; define the ω-limit set A first, then the return basin B(A), dissolving the self-reference | §2.2, the two tiers of Definition 2.2 | none |
+| COG-G2 | Proposition 2.3 | ✅ partly accepted | under the identity map F = id, dist(F^t(1),{0}) is constantly 1 — the periodic orbit is neutral, with no decaying attraction; existence holds but strong stability cannot be derived | §2.2 stability boundary | none (the original existence conclusion retained) |
+| COG-G3 | Definition 7.2 | ✅ accepted | single-node self-loop \|ε\|=1, MFAS=1 ⟹ C=0 reachable; (0,1] changed to [0,1], with \|ε_c\| ≥ 1 added | §7.2, Definition 7.2 | none |
+| COG-G4 | Proposition 7.5 / 5.7 | ✅ partly accepted | isomorphism is a claim, not a proof — no bijection or edge-label-preserving map; R ≥ 1 is carried by the explicit L0.5 projection convention instead | §5.3 the demotion note on Proposition 5.7, §7.2 Proposition 7.5 | NT-T6 still ⏸️ (a pre-existing open item, outside this adjudication) |
+| COG-G5 | Theorem 5.5 | ✅ amendment accepted (the original single-condition sufficiency rejected) | K=10 counter-example: old accumulation 220, new 19010 — switching is worse; with the second premise added the Σ comparison closes | §5.3 the two conditions of Theorem 5.5 and the revised proof | none (domain narrowed) |
 
-**边界声明**：COG-G2 / G5 的"部分采纳"是**适用域收窄**，不是被证伪；COG-G4 中命题 5.7 保持 ⏸️ 并与 NT-T6 绑定。三项原开放状态（NT-T6 / 三大矛盾 / A4-③ 密度包络）未被本次裁定关闭——按 2026-11-30 口径，缺失而非矛盾，不得记为被证伪。只有当某项被证明在本体操作下**完全不可达**（违反五步帧规则或边数守恒）时，才升级为 ❌。
+**Boundary declaration**: the "partly accepted" of COG-G2 / G5 is a **narrowing of the domain of applicability**, not a refutation; in COG-G4, Proposition 5.7 stays ⏸️ and is bound to NT-T6. Three originally open items (NT-T6 / the three great contradictions / A4-③ density envelope) were not closed by this adjudication — under the 2026-11-30 convention they count as missing rather than contradictory and may not be recorded as refuted. Only when an item is proved **completely unreachable** under noumenal operations (violating the five-step frame rules or edge conservation) does it escalate to ❌.
 
-**本版已处理的相关缺口**：NT-T6（仍开放，但已显式登记，§1.5）；实现路径悬挂（已闭合，§7.5.1 / F.4）；S 代理口径（已显式降级，§7.2 / F.4）；总纲 §6.5 未展开（已闭合，§6.5）；F.6 五项（本版逐项裁定闭合）。
+**Related gaps handled in this version**: NT-T6 (still open but now explicitly registered, §1.5); dangling implementation paths (closed, §7.5.1 / F.4); the S-proxy convention (explicitly demoted, §7.2 / F.4); the unexpanded Outline §6.5 (closed, §6.5); the five F.6 items (closed item by item in this version).
 
 ---
 
-# 附录 A：符号表
+# Appendix A: symbol table
 
-| 符号 | 含义 | 首次出现 |
+| Symbol | Meaning | First appearance |
 |------|------|----------|
-| $\mathcal{R} = \langle P, \varepsilon \rangle$ | 全域关系本体（节点集 P、边集 ε） | §1.1 |
-| $\mathcal{R}_{cog}$ | 认知子网（自指闭包子集） | 定义 1.2 |
-| w(e) | 边权重（激活强度） | 定义 1.2 |
-| π₁ | 感知投影：ℛ → M₃ | 公理 1.5 |
-| π₂ | 思维投影：M₃ → Σ | 公理 1.5 |
-| W | 认知权重构型空间 | 定义 2.1 |
-| B | 吸引子盆地（概念） | 定义 2.2 |
-| $\mathcal{P} = (γ, Δ, τ, Q, E₀)$ | 范式（投影坐标系五元组） | 定义 2.4 |
-| R_crit | 补丁承载阈值 | 定义 4.3 |
-| R(t) = \|P_patch(t)\| | 补丁冗余 | 定义 4.3 |
-| E_maint(P, t) | 维持能耗（每帧补丁 V⁺ 计数） | 定义 5.2 |
-| E_recon(P′) | 初始重构能耗 | 定义 5.3 |
-| $\hat{G}_{\mathcal{P}}$ | 切分商图 | 定义 6.1 |
-| Φ(P) | 关系闭环度 | 定义 7.2–7.4 |
-| C_自洽 | 自洽度（1 − MFAS 比） | 定义 7.2 |
-| S_稳态 | 稳态度（回归计数比例） | 定义 7.3 |
-| R_冗余 | 冗余度（补丁边数） | 定义 7.4 |
-| MFAS | 最小反馈弧集 | 定义 7.2 |
-| `unprojected` | 抽取遗漏的世界关系显式标记（L0.5 契约） | §1.5 |
-| NT-T6 | Text → I 投影算子（未定义，开放项） | §1.5 |
-| χ_g / χ_c | 1-骨架 / 2-复形欧拉示性数，桥接 χ_c − χ_g = F | §1.5 |
-| GT-021 | 单侧在线性——多节点对账的图论地基 | §6.5 |
-| YIN-YANG | V⁺ 覆盖域划分（阳＝本次可确认，阴＝未确认） | §1.1 |
+| $\mathcal{R} = \langle P, \varepsilon \rangle$ | the all-domain relational noumenon (node set P, edge set ε) | §1.1 |
+| $\mathcal{R}_{cog}$ | cognitive subnetwork (self-referentially closed subset) | Definition 1.2 |
+| w(e) | edge weight (activation strength) | Definition 1.2 |
+| π₁ | perceptual projection: ℛ → M₃ | Axiom 1.5 |
+| π₂ | thinking projection: M₃ → Σ | Axiom 1.5 |
+| W | cognitive weight-configuration space | Definition 2.1 |
+| B | attractor basin (concept) | Definition 2.2 |
+| $\mathcal{P} = (γ, Δ, τ, Q, E₀)$ | paradigm (the quintuple of a projection coordinate system) | Definition 2.4 |
+| R_crit | patch carrying threshold | Definition 4.3 |
+| R(t) = \|P_patch(t)\| | patch redundancy | Definition 4.3 |
+| E_maint(P, t) | maintenance cost (patch V⁺ count per frame) | Definition 5.2 |
+| E_recon(P′) | initial reconstruction cost | Definition 5.3 |
+| $\hat{G}_{\mathcal{P}}$ | partition quotient graph | Definition 6.1 |
+| Φ(P) | relational closure degree | Definitions 7.2–7.4 |
+| C_self-consistency | self-consistency (1 − MFAS ratio) | Definition 7.2 |
+| S_stability | stability (return-count ratio) | Definition 7.3 |
+| R_redundancy | redundancy (patch-edge count) | Definition 7.4 |
+| MFAS | minimum feedback arc set | Definition 7.2 |
+| `unprojected` | explicit marker of a world relation omitted during extraction (L0.5 contract) | §1.5 |
+| NT-T6 | Text → I projection operator (undefined, open item) | §1.5 |
+| χ_g / χ_c | Euler characteristics of the 1-skeleton / 2-complex, bridged by χ_c − χ_g = F | §1.5 |
+| GT-021 | one-sided online property — the graph-theoretic ground of multi-node reconciliation | §6.5 |
+| YIN-YANG | the coverage-domain partition of V⁺ (yang = confirmable this time, yin = unconfirmed) | §1.1 |
 
-# 附录 B：与 SPUM 认知层级架构对接
+# Appendix B: interface with the SPUM cognitive layer architecture
 
-本文各章对应 SPUM 认知层级架构（`SPUM_系统总纲.md` v5.2 §6.1）：
+The chapters of this document correspond to the SPUM cognitive layer architecture (`SPUM_System_Outline.md` v5.2 §6.1):
 
-| 层级 | 本文定位 |
+| Layer | Position here |
 |------|----------|
-| L0 本体层 | §1.1：全域关系边集，纯 V⁺/V⁻ 操作，无观测 |
-| L0.5 图论投影层 | 全部定义与定理的推理基底：商图、MFAS、回归计数、补丁计数——均为可审计图论量 |
-| L1 科普接口层 | "投影仪""坐标系""地图与领土"隐喻 |
-| L2 经典投射层 | 库恩/波普尔/拉卡托斯的经典科学哲学语言——本文已将其降级为 L2 近似 |
+| L0 noumenal layer | §1.1: the all-domain relation edge set, pure V⁺/V⁻ operations, no observation |
+| L0.5 graph-theoretic projection layer | the inferential substrate of all definitions and theorems: quotient graphs, MFAS, return counts, patch counts — all auditable graph-theoretic quantities |
+| L1 popular-science interface layer | the metaphors of "projector", "coordinate system", "map and territory" |
+| L2 classical projection layer | the classical philosophy-of-science language of Kuhn / Popper / Lakatos — demoted here to L2 approximations |
 
-**与总纲 v5.2 §6.x 的章节号映射**（避免跨文档引用漂移）：
+**Section-number mapping onto Outline v5.2 §6.x** (to avoid drift in cross-document references):
 
-| 本文 | 总纲 | 主题 |
+| This document | Outline | Topic |
 |------|------|------|
-| §1.2 / §1.2.1 | §6.1（层级架构） | 层级脱耦 / 观测者扰动（COG-008） |
-| §1.3 | §6.2 | 双重投影定理（π₂ 普适铁律 + π₁ 条件断言） |
-| §1.5 | §6.1（L0.5 层）+ 11-22 裁定 | 投影完备性契约 / NT-T6 |
-| §6.2–6.4 | §6.3 | 不可通约定理 + 弱可通约性 |
-| §6.5 | §6.5 | 协议层对账机制 |
-| §5.2–5.3 | §6.4 | 认知热力学第二定律（定理 5.5 = 总纲定理 6.3） |
-| §7.2–7.4 | §6.3（弱可通约项） | Φ 三参量与比较合法性 |
+| §1.2 / §1.2.1 | §6.1 (layer architecture) | layer decoupling / observer perturbation (COG-008) |
+| §1.3 | §6.2 | double projection theorem (π₂ universal law + π₁ conditional assertion) |
+| §1.5 | §6.1 (L0.5 layer) + the 11-22 adjudication | projection completeness contract / NT-T6 |
+| §6.2–6.4 | §6.3 | incommensurability theorem + weak commensurability |
+| §6.5 | §6.5 | protocol-layer reconciliation mechanism |
+| §5.2–5.3 | §6.4 | second law of cognitive thermodynamics (Theorem 5.5 = Outline Theorem 6.3) |
+| §7.2–7.4 | §6.3 (weak-commensurability item) | Φ's three parameters and the legitimacy of comparison |
 
-> 注意：本文自有编号体系（定理 6.3 = 不可通约，定理 5.5 = 跃迁）与总纲 §6.x 的定理号不同，引用时必须写明"本文"或"总纲"，不得裸写编号。
+> Note: this document has its own numbering (Theorem 6.3 = incommensurability, Theorem 5.5 = transition), different from the Outline §6.x theorem numbers; citations must say "this document" or "the Outline" and must not give a bare number.
 
-**核心声明**：本文全部命题皆在 L0.5 层表述、可还原为 V⁺/V⁻ 操作序列；任何"能量""热力学""概率"词汇均已按术语规范降级为计数语言。
+**Core declaration**: every proposition in this document is stated at the L0.5 layer and reducible to a sequence of V⁺/V⁻ operations; every use of "energy", "thermodynamics" or "probability" has been demoted to counting language per the terminology declaration.
 
 ---
 
-# 参考文献
+# References
 
-## 科学哲学（L2 对象层）
+## Philosophy of science (L2 object layer)
 
-1. Kuhn, T. S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962.（范式论的现象描述对象）
+1. Kuhn, T. S. *The Structure of Scientific Revolutions*. University of Chicago Press, 1962. (the phenomenal object described by the theory of paradigms)
 2. Popper, K. R. *The Logic of Scientific Discovery*. Routledge, 1959.
 3. Lakatos, I. *The Methodology of Scientific Research Programmes*. Cambridge University Press, 1978.
 4. Feyerabend, P. *Against Method*. New Left Books, 1975.
 
-## 认知科学
+## Cognitive science
 
-5. Hopfield, J. J. Neural networks and physical systems with emergent collective computational abilities. *PNAS* 79(8):2554–2558, 1982.（吸引子与概念盆地）
-6. Rumelhart, D. E., McClelland, J. L. *Parallel Distributed Processing*. MIT Press, 1986.（权重演化认知）
-7. Friston, K. The free-energy principle: a unified brain theory? *Nature Reviews Neuroscience* 11:127–138, 2010.（认知最小化原理之比较——本文以边操作计数替代自由能，规避概率本体化）
+5. Hopfield, J. J. Neural networks and physical systems with emergent collective computational abilities. *PNAS* 79(8):2554–2558, 1982. (attractors and conceptual basins)
+6. Rumelhart, D. E., McClelland, J. L. *Parallel Distributed Processing*. MIT Press, 1986. (cognition as weight evolution)
+7. Friston, K. The free-energy principle: a unified brain theory? *Nature Reviews Neuroscience* 11:127–138, 2010. (a comparison with the cognitive minimization principle — this document substitutes edge-operation counts for free energy, avoiding a reification of probability)
 
-## 形式认识论与结构实在论
+## Formal epistemology and structural realism
 
-8. Alchourrón, C. E., Gärdenfors, P., Makinson, D. On the logic of theory change: Partial meet contraction and revision functions. *Journal of Symbolic Logic* 50(2):510–530, 1985.（AGM 信念修正——补丁机制的拓扑前身）
-9. Thagard, P. *Conceptual Revolutions*. Princeton University Press, 1992.（解释融贯 ECHO——C_自洽 的联结主义前身）
+8. Alchourrón, C. E., Gärdenfors, P., Makinson, D. On the logic of theory change: Partial meet contraction and revision functions. *Journal of Symbolic Logic* 50(2):510–530, 1985. (AGM belief revision — the topological forerunner of the patching mechanism)
+9. Thagard, P. *Conceptual Revolutions*. Princeton University Press, 1992. (explanatory coherence ECHO — the connectionist forerunner of C_self-consistency)
 10. Earman, J. *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press, 1992.
 11. Howson, C., Urbach, P. *Scientific Reasoning: The Bayesian Approach* (2nd ed.). Open Court, 1993.
-12. Worrall, J. Structural realism: The best of both worlds? *Dialectica* 43(1–2):99–124, 1989.（ESR——结构跨理论保留）
-13. French, S., Ladyman, J. Remodelling structural realism: Quantum physics and the metaphysics of structure. *Synthese* 136:31–56, 2003.（OSR——结构即本体）
-14. Ladyman, J., Ross, D. *Every Thing Must Go: Metaphysics Naturalized*. Oxford University Press, 2007.（OSR 纲领性著作）
+12. Worrall, J. Structural realism: The best of both worlds? *Dialectica* 43(1–2):99–124, 1989. (ESR — structure retained across theories)
+13. French, S., Ladyman, J. Remodelling structural realism: Quantum physics and the metaphysics of structure. *Synthese* 136:31–56, 2003. (OSR — structure is the noumenon)
+14. Ladyman, J., Ross, D. *Every Thing Must Go: Metaphysics Naturalized*. Oxford University Press, 2007. (the programme statement of OSR)
 
-## SPUM 本体文献
+## SPUM ontological literature
 
-15. `SPUM_系统总纲.md`（v5.2，2026-11-13）——本文的唯一权威总纲；§6.1 认知层级架构、§6.2–6.4 三大硬核定理、§6.5 协议层对账机制、§2.3 拓扑常数 12 三层标注、§3.3 dv/dt ≤ const。旧引"§20 / §19"为 v4.x 章节号，已失效。
-16. `knowledge.md`——世界观基准；认知投影、七大认知牢笼、拓扑认知实验汇总、哥德尔投影同构。
-17. `SPUM2610.md`——完整理论正文（⟨P, ε⟩ 公理、帧协议、不完美定理推导）。
-18. `图论/spum-图论公理.md`——L0.5 图论五大公理（连接优先、悬挂端不可消除、帧快照、完美不达、局部闭合充分）。
-19. `SPUM-PROJECT/06_资产与归档/实验数据/SPUM拓扑认知框架 P0_P2 完整实验验证报告.md`（跨仓路径，实验资产归档于总控仓）——P0/P1/P2/N015/N016 实验：悬挂端梯度范数 2.5×、锚点漂移（最小 6.16，0/18 过阈）、悬挂端 90.5% 分类正确、双层闭合判据、N013 证伪。
-20. `东方象数/人元/spum-黄帝内经.md`——中医功能子网的五形切分形式化（水/木/土/金/火拓扑相位），支撑案例 6.3。
-21. `图论/spum-计数关系.md`——可审计计数关系层 C1~C9，Φ 三参量可审计性的图论依据。
+15. `SPUM_System_Outline.md` (v5.2, 2026-11-13) — the sole authoritative outline of this document; §6.1 cognitive layer architecture, §6.2–6.4 the three hard-core theorems, §6.5 protocol-layer reconciliation mechanism, §2.3 the three-tier tagging of the topological constant 12, §3.3 dv/dt ≤ const. The old citations "§20 / §19" were v4.x section numbers and are void.
+16. An internal worldview note in the source repository — the worldview baseline; cognitive projection, the seven cognitive cages, the summary of topological-cognition experiments, the Gödel projection isomorphism. *(source repository only, not part of the public edition)*
+17. `SPUM2610.md` — the complete theoretical text (⟨P, ε⟩ axioms, frame protocol, derivation of the imperfection theorem).
+18. `graph-theory/spum-图论公理.md` — the five axioms of L0.5 graph theory (connection priority, dangling ends cannot be eliminated, frame snapshots, perfection unreachable, local closure sufficient).
+19. The archive of the topological-cognition experiments P0/P1/P2/N015/N016, held in the central control repository (a cross-repository path; the experimental assets are archived there) — dangling-end gradient norm 2.5×, anchor drift (minimum 6.16, 0/18 passing the threshold), 90.5% dangling-end classification accuracy, the two-level closure criterion, and the N013 falsification test. *(source repository only)*
+20. `eastern-image-numerology/人元/spum-黄帝内经.md` — the formalization of the five-phase partition of the Chinese-medicine functional subnetwork (the topological phases of water / wood / earth / metal / fire), supporting case 6.3.
+21. `graph-theory/spum-计数关系.md` — the auditable counting-relation layer C1–C9, the graph-theoretic basis of Φ's three auditable parameters.
