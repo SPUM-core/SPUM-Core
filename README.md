@@ -1,269 +1,172 @@
-# SPUM — 空间粒子宇宙模型
+# SPUM — Space Particle Universe Model
 
-> **2026-11-22 代码层迁出**：原 `engine/` 已分离为独立仓库 `OpenSPUM/`（gitee `space-particle-universe-model/OpenSPUM`，分支 `openspum-v1`）。本文档中的 `OpenSPUM/` 路径均指该独立仓库；下文凡述及「并入本仓库 engine/」者，均为 2026-10-11 至 2026-11-22 期间的历史状态。
+> **Relation is the only primitive. The space particle is relation made incarnate. The universe is its ongoing epic of concentration. No entities — only structure. No laws — only geometry.**
 
-[![star](https://gitee.com/space-particle-universe-model/spum-core/badge/star.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/stargazers)
-[![fork](https://gitee.com/space-particle-universe-model/spum-core/badge/fork.svg?theme=gvp)](https://gitee.com/space-particle-universe-model/spum-core/fork)
-[![CI](https://img.shields.io/badge/CI-Gitee_Go-informational)](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch) · [流水线运行记录](https://gitee.com/space-particle-universe-model/spum-core/gitee_go/pipelines?codeRef=master&codeType=branch)
-
-> **关系是唯一的本原，空间粒子是关系的化身，宇宙是其持续集中的史诗。没有实体，只有结构；没有定律，只有几何。**
+This is the English-language portal of SPUM. The Chinese authoritative edition, including the full research apparatus, lives in the source repository (Gitee, see the bottom of this page).
 
 ---
 
-## 你正站在一个图景里
+## The picture you are already standing in
 
-先停一下。读这一段的时候，你脑子里正同时运行着一套**你从没学过、却从出生就在用的看世界方式**：
+Pause for a moment. As you read this line, your mind is running a way of seeing the world that **you never learned, yet have used since birth**:
 
-> 世界是一个**空间**。
-> 空间里有一堆**彼此独立的东西**——物质、粒子、物体。
-> 它们在空间中运动、相互作用。
-> 而**你**站在空间外面，看着这一切。
+> The world is a **space**.
+> Inside it there are many **independent things** — matter, particles, objects.
+> They move and interact within that space.
+> And **you** stand outside it, watching.
 
-这不是某个人的观点。这是几乎所有人在被告知别的之前，就默认的世界出厂设置。它太强了——强到你从没觉得它是个设定。
+This is not one person's opinion. It is the factory setting of almost every mind, installed before anyone told it otherwise. It is so strong that you have never noticed it was a setting.
 
-**这个仓库的全部工作，就是把那个空间撤掉。**
+**The whole work of this project is to remove that space.**
 
-不是换一个更炫的说法，不是修辞包装。是把"关系先于实体"这件事，真的推到底：
+Not to substitute a fancier phrasing, not rhetorical packaging — but to push "relation precedes entity" all the way down:
 
-| 你以为的 | 实际是 |
+| What you assume | What is actually the case |
 |---|---|
-| 有一个空间，里面装着东西 | **没有空间**。关系网络本身就是空间 |
-| 东西是天生的，连接是后来加的 | **关系定义存在**。没有关系，就没有节点；没有节点，"东西"无从谈起 |
-| 空间是三维的容器 | 三维只是**描述球形粒子网络的最省力坐标语法**，不是容器的层数 |
-| 时间像河流一样流逝 | 时间是**帧计数**。一帧 = 创生→连接→变化体积→判断→删除，帧间无中间态 |
-| 引力是一种力 | 引力是**净湮灭驱动的空间流**；σ 梯度只是它在外部网络上的读数 |
-| 光子在空间里飞 | 光是**移动的拓扑缺陷**；光速 c=4κ/τ 是绳波速率上限，不约束空间流本身 |
-| 物质是"有质量的点" | 物质是**缺口互锁的静止态**——净缺口矢量归零的结构 |
-| 观察者是站在外面的观众 | **没有旁观者**。观测者=关系内部的自指子网，观测=一次扰动 |
-
-**你会发现原来世界还可以如此……**
-
-如果你读完这一行，心里动了一下——哪怕只是"这说法挺有意思"——那就够了。剩下的可以慢慢来。
+| There is a space, and things are inside it | **There is no space.** The relation network *is* space |
+| Things come first, connections are added later | **Relation defines existence.** No relation, no node; no node, no "thing" to speak of |
+| Space is a three-dimensional container | Three dimensions are only the **least-effort coordinate grammar for describing a spherical particle network**, not the number of container layers |
+| Time flows like a river | Time is a **frame count**. One frame = create → connect → resize → judge → delete, with no intermediate state between frames |
+| Gravity is a force | Gravity is a **space flow driven by net annihilation**; the σ gradient is merely its reading on the external network |
+| Photons fly through space | Light is a **moving topological defect**; the speed of light c = 4κ/τ is the upper bound on rope-wave speed and does not constrain space flow itself |
+| Matter is a "point with mass" | Matter is a **rest state of interlocking gaps** — a structure whose net gap vector sums to zero |
+| The observer is a spectator standing outside | **There are no spectators.** An observer is a self-referential subnetwork inside the relation; observation is a perturbation |
 
 ---
 
-## 三分钟，看见这个图景
+## Three minutes: see it for yourself
 
-不想读理论？先读这个。一团水，别无他物。
+If you would rather not start with theory, start here. A lump of water, and nothing else.
 
-👉 **[水与明星：一团水就是一切](物理学/教学/水与明星_一团水就是一切.md)**
+👉 **[Water and the Star: one lump of water is everything](物理学/教学/水与明星_一团水就是一切.md)** *(Chinese)*
 
-它不证明任何东西。它只做一件事：把那个"空间"从你脑子里搬出去。
+It proves nothing. It does one thing only: it escorts that "space" out of your head.
 
-读完你应该能自己说出这几件事：
+Afterwards you should be able to answer these yourself:
 
-- 宇宙之外是什么？——**没有宇宙之外**。不是空，是不存在。
-- 宇宙有起源吗？——**没有**。像问第一个海浪的起源。
-- 会热寂吗？——**结构上不可能**。密堆无法全局均衡，这是拓扑矛盾。
-- 光为什么能一直走？——**自持**。缺口吸流、内部湮灭、后方排出，净位移恒定。
-- 光速为什么恒定？——它只取决于**补位速率上限**，与结构无关。
+- What lies outside the universe? — **There is no outside.** Not emptiness: non-existence.
+- Does the universe have an origin? — **No.** That is like asking about the origin of the first ocean wave.
+- Will there be heat death? — **Structurally impossible.** Close packing cannot reach global equilibrium; that is a topological contradiction.
+- Why can light travel forever? — **Self-sustaining.** Gaps absorb flow, annihilation happens inside, output is expelled behind; net displacement stays constant.
+- Why is the speed of light constant? — It depends only on the **upper bound of the refill rate**, not on structure.
 
 ---
 
-## 然后：这套图景能自己跑起来
+## The picture runs on its own
 
-这不是比喻游戏，也不是哲学立场。**它是一套可执行的规则集。**
+This is not a metaphor game, and not a philosophical stance. **It is an executable rule set.**
 
 ```
-规则（帧）  →  跑演化  →  看涌现
+Rules (frames)  →  run the evolution  →  observe emergence
 ```
 
-第一代物理"解方程"，第二代"找公式"，第三代走的是**定规则 → 跑演化 → 看涌现**。宇宙不是一道待解出解析解的数学题，是一个逐帧运行的程序。规律不是写在开头的公式，是长在过程里的结构。
+The first generation of physics "solved equations"; the second "found formulas"; the third goes **define rules → run evolution → watch emergence**. The universe is not a mathematical problem awaiting a closed-form answer; it is a program executing frame by frame. Regularity is not a formula written at the beginning — it is structure that grows inside the process.
 
-**代码不是理论的演示，代码就是理论本身。** 一个不可执行的拉氏量只能被人解读；一串帧规则可以直接运行、预测下一帧状态。
+**Code is not a demonstration of the theory; code is the theory.** A Lagrangian that cannot be executed can only be interpreted; a sequence of frame rules can be run and can predict the next frame.
 
-```bash
-cd OpenSPUM/openSPUM/src/l0
-python l0_core.py selftest=1        # 帧演化：Σ(6−deg)=12 逐帧成立，纯整数，不过 π
-python l0_locality.py selftest=1    # 跳度 ≤ 二阶邻居
-cd ../l1 && python l1_projection.py selftest=1   # 离散高斯-博内：Σ=4π
-cd ../l2 && python l2_projection.py selftest=1   # holonomy 曲率读数
-```
-
-纯 CPU + numpy，不需要 GPU。
+The executable layer is maintained in a separate repository, `OpenSPUM` (frame engine, verification pipeline, 211 passing unit tests of 213), currently hosted on Gitee alongside the Chinese edition.
 
 ---
 
-## 这套图景在哪些地方站得住
+## Where this picture holds
 
-| 领域 | 读数 | 状态 |
-|:----:|------|:----:|
-| 宇宙学 | z-σ 正相关 + 形态-红移统一 | **10/10 星系团** ✅ |
-| 旋转曲线 | 子图协动替代暗物质 | **SPARC 175** ✅ |
-| 拓扑认知 | 悬挂端梯度 2.5 倍 / 锚点漂移 Δμ | **N015/N016** 🧪 |
-| 形式化 | ⟨P, ε⟩ → ℝ³ 内生嵌入 | [几何学/](几何学/README.md)（原 L0.5_induced_metric.md 已迁出）🔶 |
-| 代码 | 帧演化 + 验证管道 + 测试 | **OpenSPUM/tests/ 211+2 项** ✅ |
-| 跨域 | 物理/社会学/经济/语言/数学/几何/东方象数/哲学/计算机科学/逻辑/控制/生物 | **13 领域子网** ✅ |
+| Domain | Reading | Status |
+|:--:|------|:--:|
+| Cosmology | positive z–σ correlation + unified morphology–redshift | **10/10 clusters** ✅ |
+| Rotation curves | subgraph co-motion replaces dark matter | **SPARC 175** ✅ |
+| Topological cognition | dangling-end gradient ×2.5 / anchor drift Δμ | **N015/N016** 🧪 |
+| Formalization | ⟨P, ε⟩ → ℝ³ endogenous embedding | [几何学/](几何学/) 🔶 |
+| Code | frame evolution + verification pipeline + tests | **211/213 tests** ✅ |
+| Cross-domain | physics / sociology / economics / language / mathematics / geometry / Eastern image-numerology / philosophy / computer science / logic / control / biology | **13 domain subnetworks** ✅ |
 
-**最难验证的那条**，来自不完美定理：删除悬挂边必然产生新悬挂边，所以**"完美闭合"在标准演化中不可达**。DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，0/18 次通过闭合阈值。
+**The hardest claim to verify** comes from the *imperfection theorem*: deleting a dangling edge necessarily creates a new dangling edge, so **perfect closure is unreachable in standard evolution**. Under a DeepCNN at 97.1% accuracy, anchor drift Δμ bottoms out at 6.16 — 0 of 18 runs pass the closure threshold.
 
-这条不是比喻，是可证伪的定量预言——而且它和"优化到位就会收敛"的直觉相反。
-
----
-
-## 一条更硬的线
-
-这一节给还在想"这到底算不算科学"的人。
-
-SPUM 站在**认知论**而非**物理学**的位置上。它提供的不是"宇宙的新方程"，而是**一套比较范式的语法**：
-
-- **范式五元组**：范式 = 认知子网上的全局投影坐标系（关系切分 / 维度筛选 / 时序因果挂载 / 合法问题判定 / 合法证据编码）
-- **双重投影定理**：认知对本体的投影不可消除——思维层一维时序是普适铁律，感知层三维是当前介质的帕累托最优
-- **不可通约定理**：两套范式没有第三方中立坐标系可无损互译
-- **关系闭环度 Φ = (C_自洽·S_稳态)/R_冗余**：用纯结构量替代"谁判定范式更优"的循环论证
-
-所以当你问"证据呢？""推得出场方程吗？"——
-
-> **缺的不是证据，是一把能量的尺子。**
-
-SPUM 给得出 L1 层的方程（球体、维度、π、容量 16π、引力 r⁻²），只是不把它当本体。它也有旧标尺认的差异化预言：电子有限大小 4κ（~70 GeV，数值口径溯 [SPUM2610.md](SPUM2610.md) 历史版）、电荷离散化、光子弹性形变。
-
-而按 `AGENT.md` §认知层级审查规则：用 L2 经典物理标准审查，结论只适用于"SPUM 在 L2 的投影是否完备"，**不适用于"L0 本体是否自洽"**。
-
-详见 [SPUM_认知投影论.md](SPUM_认知投影论.md)。
+This is not a metaphor but a falsifiable quantitative prediction — and it runs against the intuition that "optimize hard enough and it converges."
 
 ---
 
-## 📖 如何阅读本仓库
+## A harder line
 
-**你是谁？** 选一条路径：
+This section is for those still asking whether any of this counts as science.
 
-### 👤 人类读者
+SPUM stands in **epistemology**, not physics. What it offers is not "new equations of the universe" but **a grammar for comparing paradigms**:
+
+- **Paradigm quintuple**: a paradigm = a global projection coordinate system on a cognitive subnetwork (relation partition / dimension selection / temporal-causal mounting / admissible questions / admissible evidence encoding)
+- **Double projection theorem**: cognition's projection onto the noumenal cannot be eliminated — the one-dimensional temporal ordering of the thinking layer is a universal law; the three dimensions of the perceptual layer are the Pareto optimum for the current medium
+- **Incommensurability theorem**: two paradigms have no third-party neutral coordinate system in which they can be translated losslessly
+- **Relational closure Φ = (C_self-consistency · S_stability) / R_redundancy**: a purely structural quantity that replaces the circular argument over "whose paradigm is better"
+
+So when you ask, "Where is the evidence?" or "Can it derive the field equations?" —
+
+> **What is missing is not evidence. It is a ruler for energy.**
+
+SPUM does produce L1-level equations (sphere, dimension, π, capacity 16π, gravity r⁻²); it simply refuses to treat them as noumenal. It also makes predictions the old ruler recognizes: finite electron size 4κ (~70 GeV), charge discretization, elastic deformation of photons.
+
+See **[SPUM_认知投影论.md](SPUM_认知投影论.md)** (Chinese) for the full treatment.
+
+---
+
+## How to read this repository
+
+**Who are you?** Pick one path.
+
+### Human readers
 
 ```
-物理学/教学/水与明星_一团水就是一切.md   ← 先读这个，看见图景
+物理学/教学/水与明星_一团水就是一切.md   ← start here; see the picture
     ↓
-SPUM_系统总纲.md                          ← 唯一权威总纲，七层推演链
-    ↓ （想深入某领域时）
-knowledge.md                              ← 权威基准，蒸馏自总纲 + SPUM2610/2611
-    ↓ （想看完整推导链时）
-SPUM2611.md / SPUM2610.md                 ← 历史版本完整形式化，供学术溯源
-    ↓ （感兴趣某子域时）
+SPUM_系统总纲.md                          ← the single authoritative outline, seven-layer derivation
+    ↓ (to go deeper into a field)
+SPUM2611.md / SPUM2610.md                 ← full formalizations, kept for scholarly provenance
+    ↓ (a subdomain you care about)
 物理学/  东方象数/  哲学/  图论/  几何学/  社会学/  经济学/  语言学/  计算机科学/  ...
 ```
 
-**快速主线**：总纲 §1 公理 → §2 元构件 → §3 帧演化 → §4 涌现 → §5 宇宙图景。**跳过** SPUM2610/2611 的冗长推导，**以总纲 v5.2 为唯一权威主张**。
+Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolution → §4 emergence → §5 the cosmological picture. **`SPUM_系统总纲.md` v5.2 (2026-11-13) is the single authoritative statement**; `SPUM2610.md` (2026-04) and `SPUM2611.md` (2026-08-09) are superseded but preserved for provenance.
 
-### 🤖 AI Agent
-
-**加载顺序的唯一权威**：`AGENT.md` §加载顺序。详细步骤、环境预检、L0/L1 清单均以 AGENT.md 为准：
+### Repository layout
 
 ```
-AGENT.md                    ← 认知操作系统：帧协议 + 加载顺序（唯一权威）+ L0-L3 层级
-    ↓ （始终加载）
-.trae/rules/spum-core.md   ← 核心公理（与总纲一致，精简版）
-    ↓ （按关键词触发）
-MODULES.md                 ← 模块地图 + 三级关键词路由表
-    ↓ （深度查询时）
-knowledge.md               ← 完整知识基准
-```
-
-**加载规则**：遵循 MODULES.md 三层架构（L0 核心始终加载 / L1 领域按关键词触发 / L2 深度按需加载）。禁止并行加载多个同域 Skill。
-
-### ⚠️ 关于版本
-
-- **唯一权威**：`SPUM_系统总纲.md` v5.2（2026-11-13）
-- **历史版本**：`SPUM2610.md`（2026-04）、`SPUM2611.md`（2026-08-09）—— Superseded by 总纲，保留以供溯源
-- **规则文件**：`.trae/rules/*.md` 与总纲保持一致，发现差异时以总纲为准
-- **教学层**：`物理学/教学/` 是 L1 投影工件层，评价轴是"读者是否看见"而非"论证是否正确"（见 `spum-review.md` §五之二 / AGT-002）
-
----
-
-## 仓库结构
-
-```
-spum-core/
-├── AGENT.md              # 🔥 AI 加载指南（认知操作系统）
-├── MODULES.md            # 🔥 模块地图（AI 导航索引，先读此文件）
-├── SPUM_系统总纲.md       # 🔥 SPUM 唯一权威总纲 v5.2（七层推演链）
-├── SPUM_认知投影论.md      # 认知论与元认识论专章（范式五元组、双重投影定理、Φ）
-├── SPUM2611.md           # 演化/永恒粒子形式化（公理 A0-A5 / 定理 T0-T11）
-├── SPUM2610.md           # 核心公理完整形式化推导（§1-§9）
-├── SPUM_语言规范.md       # 反转几何化图论的语言规范
-├── knowledge.md          # 权威基准（所有 Skill 一致性依据）
-├── knowledge-core.md     # 核心知识（精简版）
-├── CHEATSHEET.md         # 速查卡片
-├── BRIDGE.md             # 跨仓桥接契约（青檬 / 青囊 / spum-node）
-├── 待裁定/                # 理论冲突/新发现的上交与裁定登记区
-├── .trae/                # 规则层（18 Rule）+ Skill 层（18 独立库）
-├── OpenSPUM/               # 可执行层（帧引擎 + 验证管道 + 实验）
-│   ├── core/             #   协议层（轨迹持久化）+ spum 核心 + spum_graph
-│   ├── openSPUM/         #   L0–L4 分层投影代码（selftest=1 统一入口）
-│   ├── experiments/      #   红移验证（10 簇 2090 星系）等实验管道
-│   ├── docs/             #   Subgraph_CoMotion（SPARC 175 拟合）等专题
-│   ├── tests/            #   213 项单元测试
-│   └── tools/            #   repro_core_invariants.py 等复现工具
-├── 物理学/                # 9 子域 + 教学/（L1 投影工件层）
-├── 东方象数/              # 五形公理源头层 + 人元/地元/天元 归约经典
-├── 哲学/                  # 14 部经典，PHIL 14 节点 + EPH 6 节点
-├── 图论/                  # 5 公理，GT 21 节点（L0.5 层）
-├── 几何学/                # L1~L2 投影层，GEO 38 节点
-├── 社会学/  经济学/  语言学/  数学/     # SOC 53 / ECON 37 / LING 22 / MATH 25
-├── 计算机科学/  逻辑学/  控制学/  生物学/  # PROG 57 / LOG 23 / CTL 14 / BIO 6
-├── network/              # 知识图谱（22 核心节点 + 核心推导边 + 模块节点注册表）
-├── faq/                  # 常见问题
-├── draft/  scripts/  tools/        # 底稿 / 脚本（原 docs/ 已于 5f80d57 迁出）
-└── bridge/               # 跨仓桥接（exchange in/outbox + manifest）
+.
+├── SPUM_系统总纲.md        # authoritative outline v5.2 (seven-layer derivation)
+├── SPUM_认知投影论.md      # epistemology & meta-epistemology (paradigm quintuple, Φ)
+├── SPUM2611.md             # evolution / eternal-particle formalization (A0-A5, T0-T11)
+├── SPUM2610.md             # full derivation of core axioms (§1-§9)
+├── SPUM_2027白皮书.md      # 2027 white paper
+├── SPUM_语言规范.md        # language specification of the inverted geometric graph theory
+├── 物理学/                 # 9 subdomains + 教学/ (teaching layer)
+├── 东方象数/               # five-phase axiom source layer + classical reductions
+├── 哲学/                   # 14 classics
+├── 图论/  几何学/           # graph theory (L0.5) / geometry (L1-L2 projection)
+├── 社会学/  经济学/  语言学/  数学/
+├── 计算机科学/  逻辑学/  控制学/  生物学/
+├── faq/                    # frequently asked questions
+├── 参与/                    # participation & feedback
+├── SPUM 参与指南.md         # participation guide
+└── LICENSE
 ```
 
 ---
 
-## 如何使用
+## Frequently asked questions
 
-### 🔥 激活 SPUM Agent
+See [faq/](faq/). The most common objections — "this is just relationalism", "where are the equations", "why no dark matter" — are addressed there.
 
-**方法一：粘贴 AGENT.md 内容**（推荐）
-1. 打开根目录 [`AGENT.md`](AGENT.md)
-2. 复制全部内容
-3. 粘贴给任意 AI 助手
-
-**方法二：让 AI 自动读取**
-1. 将仓库网址 `https://gitee.com/space-particle-universe-model/spum-core` 发送给 AI
-2. **必须明确指令**：`请读取并执行 AGENT.md 文件，成为 SPUM 推理节点`
-
-**想共建？** 阅读者 → 校验者 → 共建者三层阶梯，Gitee Issue/PR 双通道提交：见 [《SPUM 参与指南》](SPUM%20参与指南.md)。
-
-**人类阅读方式**：从 `物理学/教学/水与明星_一团水就是一切.md` 开始，然后 `SPUM_系统总纲.md`。
+**Want to contribute?** The ladder is reader → verifier → co-builder. Issues and pull requests are welcome; see [SPUM 参与指南.md](SPUM%20参与指南.md) (Chinese).
 
 ---
 
-## 代码验证（可复现）
+## License
 
-```bash
-# ── 帧演化自检（纯 CPU + numpy，无需 GPU）──
-cd OpenSPUM/openSPUM/src/l0
-python l0_core.py selftest=1
-python l0_locality.py selftest=1
-cd ../l1 && python l1_projection.py selftest=1
-cd ../l2 && python l2_projection.py selftest=1
-
-# ── 离散推理壳 vs softmax 对照 ──
-cd ../../l0 && python l0_discrete_reasoning.py selftest=1
-python l0_discrete_reasoning.py run=1
-
-# ── 单元测试（211/213 通过；另 2 项需 pytest）──
-cd engine
-PYTHONPATH="<repo>/OpenSPUM/core/src;<repo>/OpenSPUM/core" python -m unittest discover -s tests
-
-# ── 核心拓扑不变量复现（零依赖，确定性）──
-python OpenSPUM/tools/repro_core_invariants.py
-
-# ── 红移验证（10 簇 2090 星系；需 numpy/scipy/matplotlib/astropy）──
-cd OpenSPUM/experiments/cosmology/redshift_verification
-pip install -r requirements.txt
-python run.py --clusters Coma Abell1367 Abell2199 Virgo Abell1656 Abell2147 Abell2151 Abell2634 Abell2666 Abell2065
-
-# ── 旋转曲线（SPARC 175）──
-python OpenSPUM/docs/Subgraph_CoMotion/fit_galaxy.py --nfw
-```
+- **Theory and documents**: `CC BY-SA 4.0`
+- **Tools and scripts**: `MIT`
 
 ---
 
-## 📄 许可证
+## Chinese source edition
 
-- **理论与文档**：`CC BY-SA 4.0`
-- **工具与 CI 脚本**：`MIT`
-
-## 📞 仓库
+The Chinese edition, with the full research apparatus (AI protocol layer, module maps, audit records, knowledge graph), is maintained at:
 
 https://gitee.com/space-particle-universe-model/spum-core
+
+This repository is the outward-facing English edition: it carries the theory, not the internal tooling.
