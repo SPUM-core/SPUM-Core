@@ -140,11 +140,11 @@
 |------|------|
 | 任何编程/代码/算法/Bug/并发任务 | **本速查卡**（Single-Shot） |
 | 需要深度推导/写文档 | + `skill.md` + 对应 `spum-*.md` |
-| LLM 训练/微调/推理 | + `spum-大模型与AI.md` |
-| Agent 记忆/上下文/自改进 | + `spum-智能体工程.md` |
-| 模型选型/架构/量化/长上下文/评测集 | + `spum-模型拓扑与稀疏架构.md` + `spum-大模型与AI.md` |
-| 多端架构/契约与配置治理 | + `spum-多端架构与AI运维.md` |
-| AI 运维/文档治理 | + `spum-多端架构与AI运维.md` + `迭代协议.md` |
-| 架构设计/重构 | + `spum-软件演化.md` |
+| LLM 训练/微调/推理 | + `spum-llm-and-ai.md` |
+| Agent 记忆/上下文/自改进 | + `spum-agent-engineering.md` |
+| 模型选型/架构/量化/长上下文/评测集 | + `spum-model-topology-and-sparse-architecture.md` + `spum-llm-and-ai.md` |
+| 多端架构/契约与配置治理 | + `spum-multi-end-architecture-and-ai-ops.md` |
+| AI 运维/文档治理 | + `spum-multi-end-architecture-and-ai-ops.md` + `迭代协议.md` |
+| 架构设计/重构 | + `spum-software-evolution.md` |
 | 回写经验 | + `迭代协议.md` |
 | 完整编程分析 | + `spum-core.md` + `spum-reasoning.md` + skill.md + 全部 spum-*.md |

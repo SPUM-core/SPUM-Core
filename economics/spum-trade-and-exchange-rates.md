@@ -2,7 +2,7 @@
 
 > 归约路径：国际贸易 = 跨子图交易边 → 比较优势 = 各子图 deg→V⁺ 转化比的差异 → 汇率 = 两种货币子图的 σ_money 交换比 → 国际货币层级 = 子图套子图
 > 版本：2026-10-21 v1.0（ECON-035~037，模块推进计划 Phase E4）
-> 上游依赖：`spum-经济网络.md`（ECON-001~004）、`spum-货币与价值.md`（ECON-005~007）、`spum-市场与价格.md`（ECON-008~010）、`spum-经济危机.md`（ECON-020~022）、`spum-制度与政策.md`（ECON-023~025）
+> 上游依赖：`spum-economic-network.md`（ECON-001~004）、`spum-money-and-value.md`（ECON-005~007）、`spum-markets-and-prices.md`（ECON-008~010）、`spum-economic-crisis.md`（ECON-020~022）、`spum-institutions-and-policy.md`（ECON-023~025）
 
 ---
 

@@ -4,7 +4,7 @@
 >
 > 版本：v1.0（计划基线）｜制定：2026-10-21｜依据：`语言学/README.md` 里程碑表、`AGENT.md` 母体约束 + RULE-COUNT、`MODULES.md` 三级词路由、`.trae/rules/spum-review.md` 四维验收、`.trae/rules/spum-anti-pattern.md` 反模式自检
 >
-> 体例参照：`社会学/纳入计划.md`（Phase 分阶段 + 归约路径/依赖/产出/验收门）、`经济学/module-roadmap.md`（现状基线走计数链）
+> 体例参照：`社会学/inclusion-plan.md`（Phase 分阶段 + 归约路径/依赖/产出/验收门）、`经济学/module-roadmap.md`（现状基线走计数链）
 >
 > **本计划定位**：不是新理论，是把语言学模块从「22 节点静态建档」推进到「可注册、可复算、与全仓同构闭合」的活模块。每一 Phase 结项前必须通过 `spum-review.md` 四维评分（各项 ≥ 70）与反模式自检。
 >

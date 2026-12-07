@@ -2,7 +2,7 @@
 
 > 归约路径：货币 = 标准化 V⁺/V⁻ 对偶令牌（ECON-006）→ 银行 = 货币边创生子图 → 信贷 = 内生货币 V⁺ → 利率 = 跨帧折现率的分层结构
 > 版本：2026-10-21 v1.0（ECON-026~028，模块推进计划 Phase E1）
-> 上游依赖：`spum-货币与价值.md`（ECON-005~007）、`spum-劳动与资本.md`（ECON-014~016）、`spum-经济危机.md`（ECON-020~022）
+> 上游依赖：`spum-money-and-value.md`（ECON-005~007）、`spum-labor-and-capital.md`（ECON-014~016）、`spum-economic-crisis.md`（ECON-020~022）
 
 ---
 

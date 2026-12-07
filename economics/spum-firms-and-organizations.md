@@ -2,7 +2,7 @@
 
 > 归约路径：企业 = 内部 V⁺ 替代市场 V⁺ 的闭合子图 → 交易成本 = 建立/维护市场边的开销 → 企业边界 = 内部协调成本 = 市场交易成本的临界点 → 委托-代理 = 内部边的不对称 deg 结构
 > 版本：2026-10-21 v1.0（ECON-029~031，模块推进计划 Phase E2）
-> 上游依赖：`spum-经济网络.md`（ECON-001~004）、`spum-劳动与资本.md`（ECON-014~016）、`spum-制度与政策.md`（ECON-023~025）
+> 上游依赖：`spum-economic-network.md`（ECON-001~004）、`spum-labor-and-capital.md`（ECON-014~016）、`spum-institutions-and-policy.md`（ECON-023~025）
 
 ---
 

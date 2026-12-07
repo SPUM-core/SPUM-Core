@@ -35,18 +35,18 @@
 
 | 文件 | 核心命题 | 节点 |
 |------|---------|------|
-| [spum-经济网络.md](spum-经济网络.md) | G_econ ⊂ G_social ⊂ ⟨P,ε⟩；交易=双向V⁺/V⁻；σ_econ；经济不完美定理 | ECON-001~004 |
-| [spum-货币与价值.md](spum-货币与价值.md) | 价值=∇σ_resource拓扑信号；货币=标准化V⁺/V⁻对偶令牌；价格=货币边/资源边交换比 | ECON-005~007 |
-| [spum-市场与价格.md](spum-市场与价格.md) | 市场=高连通替代路径子图；竞争=替代路径存在；均衡=∇σ趋零；一价定律=小世界收敛 | ECON-008~010 |
-| [spum-供需与分配.md](spum-供需与分配.md) | 需求=σ缺口；供给=σ盈余；分配=σ分布快照；市场出清=剩余∇σ<运输成本 | ECON-011~013 |
-| [spum-劳动与资本.md](spum-劳动与资本.md) | 劳动=deg消耗（流量）；资本=累积V⁺容量（存量）；工资=deg定价；利息=跨帧折现率 | ECON-014~016 |
-| [spum-增长与周期.md](spum-增长与周期.md) | 增长=净V⁺累积；GDP=交易边权重和；周期=σ阻尼振荡；稳态=拓扑饱和 | ECON-017~019 |
-| [spum-经济危机.md](spum-经济危机.md) | 危机=V⁻级联；系统性风险=全连通无防火墙；σ重构=清除坏边后重建 | ECON-020~022 |
-| [spum-制度与政策.md](spum-制度与政策.md) | 制度边=元约束（产权/契约/准入）；政策=V⁺/V⁻注入（ΔS，META-T7）；监管防火墙=子图隔离边 | ECON-023~025 |
-| [spum-金融中介.md](spum-金融中介.md) | 金融中介=货币边创生子图；信贷=内生货币V⁺；利率=跨帧折现率分层（L0→L1→L2） | ECON-026~028 |
-| [spum-企业与组织.md](spum-企业与组织.md) | 企业=内部V⁺替代市场V⁺的闭合子图；交易成本=市场边开销；委托-代理=内部边不对称deg | ECON-029~031 |
-| [spum-信息与博弈.md](spum-信息与博弈.md) | 信息=σ采样；信息不对称=采样邻域包含；博弈=同帧策略互动；声誉=边历史统计 | ECON-032~034 |
-| [spum-贸易与汇率.md](spum-贸易与汇率.md) | 贸易=跨子图交易边；汇率=σ_money跨子图交换比；国际货币层级=子图嵌套 | ECON-035~037 |
+| [spum-经济网络.md](spum-economic-network.md) | G_econ ⊂ G_social ⊂ ⟨P,ε⟩；交易=双向V⁺/V⁻；σ_econ；经济不完美定理 | ECON-001~004 |
+| [spum-货币与价值.md](spum-money-and-value.md) | 价值=∇σ_resource拓扑信号；货币=标准化V⁺/V⁻对偶令牌；价格=货币边/资源边交换比 | ECON-005~007 |
+| [spum-市场与价格.md](spum-markets-and-prices.md) | 市场=高连通替代路径子图；竞争=替代路径存在；均衡=∇σ趋零；一价定律=小世界收敛 | ECON-008~010 |
+| [spum-供需与分配.md](spum-supply-demand-and-distribution.md) | 需求=σ缺口；供给=σ盈余；分配=σ分布快照；市场出清=剩余∇σ<运输成本 | ECON-011~013 |
+| [spum-劳动与资本.md](spum-labor-and-capital.md) | 劳动=deg消耗（流量）；资本=累积V⁺容量（存量）；工资=deg定价；利息=跨帧折现率 | ECON-014~016 |
+| [spum-增长与周期.md](spum-growth-and-cycles.md) | 增长=净V⁺累积；GDP=交易边权重和；周期=σ阻尼振荡；稳态=拓扑饱和 | ECON-017~019 |
+| [spum-经济危机.md](spum-economic-crisis.md) | 危机=V⁻级联；系统性风险=全连通无防火墙；σ重构=清除坏边后重建 | ECON-020~022 |
+| [spum-制度与政策.md](spum-institutions-and-policy.md) | 制度边=元约束（产权/契约/准入）；政策=V⁺/V⁻注入（ΔS，META-T7）；监管防火墙=子图隔离边 | ECON-023~025 |
+| [spum-金融中介.md](spum-financial-intermediation.md) | 金融中介=货币边创生子图；信贷=内生货币V⁺；利率=跨帧折现率分层（L0→L1→L2） | ECON-026~028 |
+| [spum-企业与组织.md](spum-firms-and-organizations.md) | 企业=内部V⁺替代市场V⁺的闭合子图；交易成本=市场边开销；委托-代理=内部边不对称deg | ECON-029~031 |
+| [spum-信息与博弈.md](spum-information-and-games.md) | 信息=σ采样；信息不对称=采样邻域包含；博弈=同帧策略互动；声誉=边历史统计 | ECON-032~034 |
+| [spum-贸易与汇率.md](spum-trade-and-exchange-rates.md) | 贸易=跨子图交易边；汇率=σ_money跨子图交换比；国际货币层级=子图嵌套 | ECON-035~037 |
 
 ---
 
@@ -128,7 +128,7 @@
 
 > **⚠️ 2026-09-25 迁移说明（2026-10-21 回写修正）**：本模块的全部实现代码（18 个 .py + `_lib/`）已于 2026-09-25（spum-core commit `5f80d57`「全量迁出 C 类实现代码」）迁至子项目 **`qingmeng-engine/experiments/economics/`**。spum-core 自此为纯理论仓（.md/.txt/.csv），本目录不含任何 .py——按旧版 README 在本目录运行 `from daily_phase import ...` 必然 ImportError。
 >
-> **使用方式**：进入 `qingmeng-engine/experiments/economics/` 后按下方架构与示例运行；理论依据以本目录七个 `spum-*.md` 为唯一权威。验证结论已按母体反馈协议回流为 **[SPUM_股票预测_关键发现与代码总结.md](SPUM_股票预测_关键发现与代码总结.md)**（v1.2，2026-08-13）。
+> **使用方式**：进入 `qingmeng-engine/experiments/economics/` 后按下方架构与示例运行；理论依据以本目录七个 `spum-*.md` 为唯一权威。验证结论已按母体反馈协议回流为 **[SPUM_股票预测_关键发现与代码总结.md](SPUM_stock-prediction-findings-and-code-summary.md)**（v1.2，2026-08-13）。
 
 将 SPUM 五形相位理论应用于 A 股市场，从"价格曲线拟合"转向"实体相位识别"。
 
@@ -207,10 +207,10 @@ financial data → industry_mapping.py → phase detection → coupling chain �
 | v1.1 | 2026-07-09 | **股票分析工具**：五形相位识别 + 行业适配映射 + 耦合链过渡预测 |
 | v1.2 | 2026-08-13 | **引擎验证与校准**：合成语义 8/8 通过；修复 percentile 并列极值 bug、earth 公式缺陷；预测规则 v3 数据校准（火亢=动量延续↗、金亢=突破↗、火+水=过热反转↘）；跨股票回测 acc 50.5%，↘ 信号 53.0% 为最强方向 |
 | v1.2.x | 2026-10-21 | **债务清理（计划 Phase E0）**：代码迁出回写（README/股票总结文档改指 qingmeng-engine）、悬空跨模块引用修正、skill.md 版本对齐 |
-| v1.2.1 | 2026-10-21 | **E5 验证闭环**：spum_cycle 行情路径 40/40 结构有效；日线→季度领先性检验阴性（26.7% vs 持续性 78.9%，p=0.62，如实记录）；A 股 σ 分布实测 G=0.7438/HHI≈190（5097 只，2026-10-21）——见 [SPUM_经济学模块_E5验证记录_20261021.md](SPUM_经济学模块_E5验证记录_20261021.md) |
+| v1.2.1 | 2026-10-21 | **E5 验证闭环**：spum_cycle 行情路径 40/40 结构有效；日线→季度领先性检验阴性（26.7% vs 持续性 78.9%，p=0.62，如实记录）；A 股 σ 分布实测 G=0.7438/HHI≈190（5097 只，2026-10-21）——见 [SPUM_经济学模块_E5验证记录_20261021.md](SPUM_economics-module_E5-verification-record_20261021.md) |
 | v1.3 | ✅ 2026-10-21 | 制度与金融（ECON-023~028）+ 企业与信息（ECON-029~034）+ 跨模块交叉边（计划 Phase E1~E3） |
-| v1.4 | ✅ 2026-10-21 | 经济政策（货币/财政/产业）的 SPUM 形式化——已并入 Phase E1 `spum-制度与政策.md` |
-| v2.0 | ✅ 2026-10-21 | 全球经济子图——贸易网络、汇率、国际金融体系（计划 Phase E4 `spum-贸易与汇率.md`，ECON-035~037） |
+| v1.4 | ✅ 2026-10-21 | 经济政策（货币/财政/产业）的 SPUM 形式化——已并入 Phase E1 `spum-institutions-and-policy.md` |
+| v2.0 | ✅ 2026-10-21 | 全球经济子图——贸易网络、汇率、国际金融体系（计划 Phase E4 `spum-trade-and-exchange-rates.md`，ECON-035~037） |
 
 ---
 
