@@ -1,822 +1,820 @@
-# SPUM 空间粒子宇宙模型 · 2027 白皮书
+# The SPUM Space-Particle Universe Model · 2027 Whitepaper
 
-> **一句话**：没有空间，只有关系网络；宇宙不是膨胀，是集中。
+> **In one sentence**: there is no space, only a relational network; the universe is not expanding, it is concentrating.
 >
-> **版本**：2027 年度版　|　**基准日**：2026-11-20　|　**代码基准**：`engine/openSPUM`（v0.2）
-> **体例**：与 `SPUM2610.md`、`SPUM2611.md`、`SPUM_系统总纲.md`（v5.2，2026-11-13）同构；口径冲突处以总纲 v5.2 为准
-> **阅读入口**：不想读理论，先读《水与明星：一团水就是一切》（`物理学/教学/水与明星_一团水就是一切.md`）
+> **Version**: 2027 annual edition　|　**Baseline date**: 2026-11-20　|　**Code baseline**: the `OpenSPUM` engine (v0.2), maintained in a separate repository
+> **Genre**: isomorphic with `SPUM2610.md`, `SPUM2611.md` and `SPUM_System_Outline.md` (v5.2, 2026-11-13); where conventions conflict, the Outline v5.2 prevails
+> **Reading entry point**: if you do not want to read theory first, read *Water and the Star: One Mass of Water Is Everything* (`physics/teaching/water-and-the-star.md`)
 
 ---
 
-## 摘要
+## Abstract
 
-SPUM（Space-Particle Universe Model，空间粒子宇宙模型）以一条公理替换当代宇宙学的三项默认设定：**空间是容器、物质是实体、力是原因**。换上的那一条只有六个字——**关系定义存在**，即存在即被关系确认。宇宙的本体是一张二值、无向的关系网络 ⟨P, ε⟩；空间、几何、质量、引力、红移全部是这张网络在局部被读出的结果，而不是输入。
+SPUM (Space-Particle Universe Model) replaces three default settings of contemporary cosmology — **space is a container, matter is an entity, force is a cause** — with a single axiom of six words: **relations define existence**, i.e. to exist is to be confirmed by relations. The noumenon of the universe is a binary, undirected relational network ⟨P, ε⟩; space, geometry, mass, gravity and redshift are all results read locally out of this network, not inputs.
 
-由此得到四组可陈述的结果：**几何是计数出来的**——2 → 6 → 12 由一次面切分给出，12 / 42 / 50 是四个来源不同、层级不同的数，全程不引入度量与 π；**结构是饱和出来的**——空间粒子撑开体积，饱和为晶子（D_max = 4κ），12 晶子闭环、13+ 缺口结构、物质粒子构成三个不可混标的尺度；**演化是跳帧的**——一帧五步，帧间无中间态，局部闭合可达而全局"无悬挂端且静止"不可达；**宇宙在集中**——引力是净湮灭驱动的空间流，红移是光子数据链上的跳数势差 ΔN = ∫σ dr。
+Four groups of stateable results follow: **geometry is counted out** — 2 → 6 → 12 comes from one face partition, and 12 / 42 / 50 are three numbers of different origin and different layer, with no metric and no π introduced anywhere along the way; **structure is saturated out** — space particles push out volume and saturate into crystallites (D_max = 4κ), with the 12-crystallite closed shell, the 13+ gap structure and the material particle forming three scales that must not be mislabelled; **evolution skips frames** — a frame has five steps, with no intermediate state between frames, and local closure is reachable while a global "no dangling ends and at rest" is not; **the universe is concentrating** — gravity is a space flow driven by net annihilation, and redshift is a hop-count potential difference ΔN = ∫σ dr on the photon data chain.
 
-工程侧以 `engine/openSPUM` 把上述规则在 L0–L4 逐层实现，统一入口做结构自检；实证侧有 SPARC 175 星系旋转曲线 **94.3% 有效**（AIC/BIC 优于 NFW，未引入暗物质项）、SDSS 10 团 2090 星系团内 z-σ 正相关 **10/10**；理论侧仍有**三处投影定义待完成**（⏸️）。
+On the engineering side the `OpenSPUM` engine implements these rules layer by layer over L0–L4 with a unified entry point performing structural self-checks; on the empirical side there are the SPARC 175-galaxy rotation curves at **94.3% valid** (AIC/BIC better than NFW, with no dark-matter term introduced) and an intra-cluster z–σ positive correlation over 2090 galaxies in 10 SDSS clusters at **10/10**; on the theoretical side **three projection definitions remain unfinished** (⏸️).
 
-本文对全部主张做**三态分级**：已核验 / 待验证 / 待完成。未完成处一律标注状态；可数出的数字必须给出计数链，不可数出的数字必须显式标注为投影。**"缺失"不等于"矛盾"**——只有证明某观测在 L0 操作下完全不可达（违反边数守恒或五步帧规则），才可判为被证伪。
+Every claim in this document carries a **three-state grade**: verified / to be verified / to be completed. Anything unfinished is marked as such; any number that can be counted must show its counting chain, and any number that cannot must be explicitly marked as a projection. **"Missing" does not mean "contradictory"** — only a proof that an observation is completely unreachable under L0 operations (violating edge conservation or the five-step frame rules) counts as a falsification.
 
-**关键词**：关系本体论｜离散时空｜拓扑计数｜图论物理｜净湮灭｜涌现｜证据分级
-
----
-
-## 本文结构
-
-全文四个段落：**公理**（§二）给出唯一根与五条结构公理；**结构**（§三–§五）从计数走到空间、粒子、晶子与帧；**读数**（§六–§七）把结构翻译为可观测量与可证伪预言；**工程与证据**（§八–§十二）给出实现、复现条件、三态分级、边界声明、路线图与参与方式。
-
-附录五件：术语与记号（A）、关键定理证明梗概（B）、数字出生证台账（C）、推导链—章节对照（D）、常见质疑（E）；文末为参考文献。
+**Keywords**: relational ontology | discrete spacetime | topological counting | graph-theoretic physics | net annihilation | emergence | evidence grading
 
 ---
 
-## 一、问题的提出：三项默认设定
+## Structure of this document
 
-几乎所有人从出生起就默认一套世界观，而且从没觉得它是一个"设定"：世界是一个空间，空间里装着一堆彼此独立的东西，它们在空间中运动、相互作用，而"你"站在空间外面看着这一切。
+Four parts: **axioms** (§2) give the single root and five structural axioms; **structure** (§3–§5) walks from counting to space, particles, crystallites and frames; **readings** (§6–§7) translate structure into observables and falsifiable predictions; **engineering and evidence** (§8–§12) give the implementation, conditions for reproduction, three-state grading, boundary declarations, the roadmap and how to take part.
 
-SPUM 的全部工作，是把那个空间撤掉。
+Five appendices: terms and notation (A), proof sketches of the key theorems (B), a ledger of birth certificates for the numbers (C), derivation chain → section cross-reference (D), ten common objections (E); references at the end.
 
-| 默认设定 | SPUM 的实际主张 |
+---
+
+## 1. The problem: three default settings
+
+Almost everyone is raised inside one worldview and has never felt it to be a "setting": the world is a space, the space holds a lot of mutually independent things, those things move and interact in space, and "you" stand outside the space watching it all.
+
+SPUM's entire work is to remove that space.
+
+| Default setting | What SPUM actually claims |
 |---|---|
-| 有一个空间，里面装着东西 | **没有空间**。关系网络本身就是空间 |
-| 东西是天生的，连接是后来加的 | **关系定义存在**。没有关系就没有节点，没有节点则"东西"无从谈起 |
-| 空间是三维容器 | 三维是**描述球形粒子网络的最省力坐标语法**，不是容器的层数 |
-| 时间像河流一样流逝 | 时间是**帧计数**。一帧 = 创生→连接→变化体积→判断→删除，帧间无中间态 |
-| 引力是一种力 | 引力是**净湮灭驱动的空间流**；σ 梯度是它在外部网络上的读数 |
-| 光子在空间里飞 | 光是**移动的拓扑缺陷**；光速是绳波速率上限，不约束空间流本身 |
-| 物质是"有质量的点" | 物质是**缺口互锁的静止态**——净缺口矢量归零的结构 |
-| 观察者是站在外面的观众 | **没有旁观者**。观测者 = 关系内部的自指子网，观测 = 一次扰动 |
+| There is a space, and things are inside it | **There is no space.** The relational network itself is space |
+| Things are innate; connections are added later | **Relations define existence.** Without relations there are no nodes, and without nodes "things" cannot even be discussed |
+| Space is a three-dimensional container | Three dimensions are **the most economical coordinate grammar for describing a network of spherical particles**, not the number of container layers |
+| Time flows like a river | Time is **frame counting**. A frame = create → connect → change volume → judge → delete, with no intermediate state between frames |
+| Gravity is a force | Gravity is **a space flow driven by net annihilation**; the σ gradient is its reading on the external network |
+| Photons fly through space | Light is **a moving topological defect**; the speed of light is the ceiling on rope-wave rate and does not constrain space flow itself |
+| Matter is "a point with mass" | Matter is **the rest state of interlocking gaps** — a structure whose net gap vector is zero |
+| The observer is a spectator standing outside | **There are no spectators.** An observer = a self-referential subnetwork inside the relations; observation = one perturbation |
 
-这套模型的方法论位置是**第三代物理**：第一代"解方程"，第二代"找公式"，第三代走 **定规则 → 跑演化 → 看涌现**。宇宙不是一道待解出解析解的数学题，而是一个逐帧运行的程序；规律不是写在开头的公式，是长在过程里的结构。
+The methodological position of this model is **third-generation physics**: the first generation "solves equations", the second "finds formulas", the third goes **set rules → run evolution → watch emergence**. The universe is not a mathematical problem awaiting an analytic solution but a program running frame by frame; regularities are not formulas written at the start but structures that grow inside the process.
 
-由此确立本项目的工程信条：**代码不是理论的演示，代码就是理论本身**——一个不可执行的拉氏量只能被解读，一串帧规则可以直接运行并预测下一帧状态。
+Hence the project's engineering creed: **code is not a demonstration of the theory, code is the theory itself** — a Lagrangian that cannot be executed can only be interpreted, whereas a string of frame rules can be run directly and predict the next frame's state.
 
-这条信条是双向的。代码跑出的数也会反过来审问理论：结构自检证明不了本体为真，外部读数才能；反之，外部读数也取消不了内部实现的责任。第三部分（§八）因此把自检的实际通过率、依赖条件与评分闸门的真实判定全部列出，包括未通过的项。
-
----
-
-## 二、公理体系
-
-撤掉空间之后，剩下的不是"空"，是**关系**。这一章只做一件事：把"存在"这个词，从实体语法改写成关系语法。
-
-### 2.1 唯一的根公理
-
-> **公理 A0（关系定义存在）**：一个事物存在，当且仅当它参与关系。存在 = 被关系确认 = 在网络中排他占据一个位置：度数 0 即不存在，度数 ≥ 1 即最小存在。
-
-A0 附带一层判据结构：`deg(v) ≥ 1` 是**存在确认阈值**（哪怕那条关系是悬挂边这种瞬态）；自洽闭合网络的最小**持续**度数是 2——度数为 1 的节点会在帧末的修剪规则下被删除，属"被确认但尚未稳定"的瞬态存在（推论 T1a）。
-
-由 A0 直接得到三条结论：
-
-- **关系优先于实体**：不是先有粒子再有关系，而是关系显化、撑出空间。孤立节点无法被确认存在。
-- **表面本体论**：网络之外无存在，网络之内无内部，关系之外无剩余。宇宙只有表面（关系），没有内部（非关系）。"体积"是观测者为最小化描述复杂度而反向构造的几何表象。
-- **一切存在皆为宇宙**：宇宙不是容纳存在的容器，宇宙就是存在本身的总和——恰好等同于关系网络的全部节点与边。
-
-### 2.2 结构公理与排序假设
-
-五条结构公理一次性显式引入，此后全程不再加外来输入：
-
-| 公理 | 内容 |
-|---|---|
-| **A1 关系二值** | ε : P×P → {0,1}，无向。关系要么相切（1），要么不相切（0），没有第三种 |
-| **A2 排他占据** | 关系承载占据，占据不可同时满足。单个关系占据的最小尺度为 κ，独占面积 κ² 不可再分；度数为 0 的节点不可存在 |
-| **A3 闭合守恒** | 对任意**完全三角剖分**的闭合子图 S（χ(S)=2），Σ_{v∈S}(6 − deg_S(v)) = 6χ(S) = 12 |
-| **A4 VSPT 规则** | 除实化边外还有由未实化连接构成的**虚面粒子树**：生长锚定 k ≥ 3、分支锁定 120°、密度包络（自抑制递推）。VSPT 的可生长性是电荷的拓扑起源 |
-| **A5 VCAP 规则** | 相邻虚面的**协同湮灭**即电流；对偶激发即电磁辐射；拓扑应力沿 **→_σ** 链式传递 |
-
-| 排序假设 | 内容 |
-|---|---|
-| **A6 边隙优先** | 面位与边位不可同时占据（互斥条件 C10）；关系容量按"最满原则"先填边位、再及面位。**42 的必然性由此而来**，不由 A1–A5 直接给出 |
-
-三条须与公理同框阅读的状态标注：
-
-- **A4 的密度包络规则目前是待合并提案**（`engine/experiments/chemistry/L3-动力学/帧迭代-VSPT第三律修订.md`，v1.1 提案帧）。该规则主张节点数沿径向先增后减、峰值在层级 4，并据此证伪单一幂律 ρ ∝ r⁻³（CPU 实测 4.19、GPU 实测 1.87）。提案未经合并前，不计入已核验项。
-- **A5 的记号分层**：**→_σ** 是 L0 原生方向信号（局域排他密度差的方向）；**∇σ** 是 L1 宏观读数。二者不得互换书写。
-- **A6 的定位**：它是排序假设，不是公理（总纲 v5.2 亦如此定位）。但在 42 的计数链上，A6 与 A1–A5 同等承重——**凡引用 42，必须同时引用 A6**。
-
-### 2.3 差异：A0 的第一次显化
-
-关系网络不需要起点——它的存在不依赖任何事件。但它需要第一笔：**差异**。
-
-**差异从 A0 直接推出**：存在必须可判别。"有关系 / 无关系"这个判别本身，就是最小的差异。若万物无差异，则一切同一，"存在"与"虚无"无法区分，宇宙连"存在"都无从谈起。
-
-**差异只能一分为二。** 一次区分只给出"此"与"彼"两端。第三项若与前两者无差异，它就不存在；若它有差异，那它是"**对前两者的差异**"，属第二次切分，不是第一次。所以"多"从来不是一次分出来的，而是**二的递归**——第三项永远是"二元的二元"。A1 的二值性由此获得本体论承担：关系要么相切（1），要么不相切（0），没有第三种。
-
-差异一旦出现，就必须被界定——差异若不被边界围住，就会坍缩回无差异。边界是最小的差异载体；在离散逻辑下，边界的最小不可分单元就是一个**节点**。于是有了递进的必然：
-
-```
-差异 → 边界 → 节点 → 关联 → 闭合
-```
-
-孤立节点无法被确认存在（A0），所以节点必须关联；关联若开放，总有一个未定义的"外部"，所以关联必须闭合。宇宙从第一笔差异出发，走到一张闭合的关系网络——这就是 ⟨P, ε⟩。
-
-> **必要的澄清**："第一笔"是叙事修辞，不是时间起源。关系网络始终在场，差异只是网络中被读到的局部判别——就像海水始终存在，海浪只是它的一种组织方式，不能问"海浪出现之前海水在做什么"。
-
-### 2.4 推导结构
-
-全文的推导根只有 A0；结构公理 A1–A5 仅在 2.2 一次性引入；A6 是排序假设。其余全部是逐级推论，包括"帧变化率上界"（原元约束 M0）——它是 A0 离散性的必然推论（定理 T0），**不是输入**。推导的严谨，指每一步都标明由哪条输入承担。
-
-```
-A0 关系定义存在
- ├─ T0 单帧有界 —— A0 离散性 + A2 排他占据：帧的全局可比性
- ├─ 2.3 差异 —— 关系二值性即最小差异；差异只能一分为二（A1 的叙事展开）
- ├─ 三 几何发生学 —— 计数 → 闭合 → 几何（T1b：2→6→12）
- ├─ 3.2–3.3 几何的涌现 —— 12 / 30 / 20、正二十面体、π 的降级
- ├─ 四 结构 —— 空间粒子（关系的化身）→ 晶子（饱和的终极形态）
- ├─ 五 动力学 —— 帧的节律（五步不可约）→ 不完美定理
- ├─ 六 宇宙学读数 —— 净方向为集中；红移 = 跳数势差
- └─ 七 预言 —— 每条读数必须自带"什么结果算它错"
-```
+The creed cuts both ways. Numbers produced by the code also interrogate the theory: structural self-checks cannot prove the noumenon true, only external readings can; conversely, external readings cannot absolve the implementation of its responsibilities. Part four (§8) therefore lists the actual pass rates, the dependency conditions and the real verdicts of the scoring gate in full, including the items that fail.
 
 ---
 
-## 三、几何发生学：从计数到空间
+## 2. The axiom system
 
-> **空间和几何不是推导的输入，是推导的输出。**
+Once space is removed, what remains is not "void" but **relation**. This chapter does one thing only: rewrite the word "existence" from entity grammar into relation grammar.
 
-### 3.1 数字的诞生：2 → 6 → 12
+### 2.1 The single root axiom
 
-**定理 T1b（面切分）**：任一关系池被一个面切开，必然分成两半；半池饱和的计数恒为 6，两半合成 12。
+> **Axiom A0 (relations define existence)**: a thing exists if and only if it takes part in relations. Existence = confirmed by relations = exclusively occupying a position in the network: degree 0 means non-existence, degree ≥ 1 means minimal existence.
 
-证明只有三句：① 一次区分只给出两端——落在一条边上，就是**一条边只有两侧、恰属 2 个面**（两面性）；② 半池"饱和" = n 个节点的 C(n,2) 个关系位无一空缺，即半池是完全图 Kₙ——空着的关系位就是面还能再切进去的那缝；③ 两面性给出 n − 2 = 2，故 n = 4，半池 K₄ 的关系数 C(4,2) = 6，两半相加 **6 + 6 = 12**。
+A0 carries a two-tier structure of criteria: `deg(v) ≥ 1` is the **threshold of confirmed existence** (even if that relation is a transient such as a dangling edge); the minimal **sustained** degree of a self-consistent closed network is 2 — a node of degree 1 is deleted under the pruning rule at the end of a frame and belongs to the class "confirmed but not yet stable" — transient existence (Corollary T1a).
 
-`2 → 6 → 12` 全程只用"切分事件"与"饱和计数"——**不含度量、半径、π，也不用欧拉恒等式**。12 不是被引用的常数，是一次可重复执行的计数操作的输出。
+Three conclusions follow directly from A0:
 
-按本项目通行的计数协议（RULE-COUNT 四元组：对象 → 计数操作 → 数值 → 约束），任何数值陈述都必须给出它怎么被数出来；给不出计数操作的数字，标"待核实"，不得输出。附录 C 是本文全部关键数字的出生证台账。
+- **relations take priority over entities**: it is not that particles come first and relations after, but that relations manifest and push out space. An isolated node cannot be confirmed to exist.
+- **surface ontology**: outside the network there is no existence, inside the network there is no interior, outside relations there is no remainder. The universe has only a surface (relations) and no interior (non-relations). "Volume" is a geometric representation the observer constructs backwards to minimize descriptive complexity.
+- **everything that exists is the universe**: the universe is not a container holding existence; the universe is the sum of existence itself — exactly all the nodes and edges of the relational network.
 
-### 3.2 四个数不得混列
+### 2.2 Structural axioms and the ordering assumption
 
-同一中心球，被问"最多能连几个"——这是个病问句，必须先定球径规则。规则一变，答案就变：
+Five structural axioms are introduced explicitly once, and no foreign input is added thereafter:
 
-| 读数 | 值 | 计数操作 | 层级 | 状态 |
+| Axiom | Content |
+|---|---|
+| **A1 relational binarity** | ε : P×P → {0,1}, undirected. A relation is either tangent (1) or not tangent (0); there is no third case |
+| **A2 exclusive occupancy** | relations carry occupancy, and occupancy cannot be satisfied simultaneously. The minimal scale occupied by a single relation is κ, and the exclusive area κ² is indivisible; a node of degree 0 cannot exist |
+| **A3 closure conservation** | for any **completely triangulated** closed subgraph S (χ(S)=2), Σ_{v∈S}(6 − deg_S(v)) = 6χ(S) = 12 |
+| **A4 VSPT rules** | besides realized edges there is a **virtual-face particle tree** formed by unrealized connections: growth anchoring k ≥ 3, branch locking at 120°, density envelope (self-inhibiting recursion). The growability of a VSPT is the topological origin of charge |
+| **A5 VCAP rules** | **cooperative annihilation** of adjacent virtual faces is current; dual excitation is electromagnetic radiation; topological stress is transmitted in chains along **→_σ** |
+
+| Ordering assumption | Content |
+|---|---|
+| **A6 edge-gap priority** | face sites and edge sites cannot be occupied simultaneously (mutual-exclusion condition C10); relational capacity fills edge sites first by the "fullest-fill principle", and face sites after. **The necessity of 42 comes from this**, not directly from A1–A5 |
+
+Three status tags that must be read in the same frame as the axioms:
+
+- **A4's density-envelope rule is currently a proposal pending merge** (a v1.1 proposal frame in the source repository). It claims that the node count first rises and then falls with radius, peaking at level 4, and on that basis falsifies a single power law ρ ∝ r⁻³ (CPU measured 4.19, GPU 1.87). Until the proposal is merged it does not count as a verified item.
+- **A5's notation layering**: **→_σ** is the L0 native direction signal (the direction of the local exclusive-density difference); **∇σ** is the L1 macroscopic reading. The two must never be written interchangeably.
+- **A6's position**: it is an ordering assumption, not an axiom (the Outline v5.2 places it the same way). But on the counting chain of 42, A6 bears as much weight as A1–A5 — **whoever cites 42 must cite A6 along with it**.
+
+### 2.3 Difference: A0's first manifestation
+
+The relational network needs no starting point — its existence depends on no event. But it needs a first stroke: **difference**.
+
+**Difference follows directly from A0**: existence must be discriminable. The very discrimination "related / not related" is the minimal difference. If all things were without difference, everything would be identical, "existence" could not be distinguished from "nothingness", and the universe could not even begin to speak of "existing".
+
+**Difference can only split in two.** One distinction yields only the two ends "this" and "that". If a third item has no difference from the first two, it does not exist; if it does have a difference, then it is "**the difference from the first two**" and belongs to a second cut, not the first. So "many" is never split out in one go but is **the recursion of two** — a third item is always "a binary of binaries". A1's binarity thereby receives its ontological bearer: a relation is either tangent (1) or not tangent (0), with no third case.
+
+Once difference appears it must be bounded — a difference not enclosed by a boundary collapses back into no difference. A boundary is the minimal carrier of difference; under discrete logic the minimal indivisible unit of a boundary is a **node**. Hence the necessary progression:
+
+```
+difference → boundary → node → association → closure
+```
+
+An isolated node cannot be confirmed to exist (A0), so nodes must associate; if the association were open there would always be an undefined "outside", so the association must close. Setting out from the first stroke of difference, the universe walks to a closed relational network — that is ⟨P, ε⟩.
+
+> **A necessary clarification**: "the first stroke" is narrative rhetoric, not a temporal origin. The relational network is always present; difference is only a local distinction read within the network — as seawater is always there and a wave is only one way it organizes itself, one cannot ask "what the seawater was doing before the wave appeared".
+
+### 2.4 The structure of the derivation
+
+The only derivation root of the whole text is A0; the structural axioms A1–A5 are introduced once, in 2.2; A6 is an ordering assumption. Everything else is a step-by-step corollary — including "the ceiling on the per-frame rate of change" (formerly the meta-constraint M0), which is a necessary corollary of A0's discreteness (Theorem T0), **not an input**. Rigour of derivation means that every step states which input carries it.
+
+```
+A0 relations define existence
+ ├─ T0 single-frame boundedness — A0 discreteness + A2 exclusive occupancy: global comparability of frames
+ ├─ 2.3 difference — relational binarity is the minimal difference; difference can only split in two (narrative unfolding of A1)
+ ├─ 3 the genesis of geometry — counting → closure → geometry (T1b: 2→6→12)
+ ├─ 3.2–3.3 the emergence of geometry — 12 / 30 / 20, the regular icosahedron, the demotion of π
+ ├─ 4 structure — space particles (the incarnation of relations) → crystallites (the saturated ultimate form)
+ ├─ 5 dynamics — the rhythm of frames (five irreducible steps) → the imperfection theorem
+ ├─ 6 cosmological readings — the net direction is concentration; redshift = hop-count potential difference
+ └─ 7 predictions — every reading must carry its own "what result would make it wrong"
+```
+
+---
+
+## 3. The genesis of geometry: from counting to space
+
+> **Space and geometry are not inputs of the derivation but its output.**
+
+### 3.1 The birth of number: 2 → 6 → 12
+
+**Theorem T1b (face partition)**: any relation pool cut by one face is necessarily divided into two halves; the saturated count of a half-pool is always 6, and the two halves compose 12.
+
+The proof has only three sentences: ① one distinction yields only two ends — landing on an edge, this says **an edge has only two sides and belongs to exactly 2 faces** (two-sidedness); ② a half-pool being "saturated" = none of the C(n,2) relation sites of n nodes is vacant, i.e. the half-pool is a complete graph Kₙ — a vacant relation site is the seam through which a face could cut in further; ③ two-sidedness gives n − 2 = 2, hence n = 4, the half-pool K₄ has C(4,2) = 6 relations, and the two halves sum to **6 + 6 = 12**.
+
+`2 → 6 → 12` uses throughout only "partition events" and "saturated counting" — **no metric, no radius, no π, and not even the Euler identity**. 12 is not a constant being cited but the output of a repeatable counting operation.
+
+By the counting protocol used throughout the project (the RULE-COUNT quadruple: object → counting operation → value → constraint), every numerical statement must show how it is counted; a number for which no counting operation can be given must be marked "to be verified" and must not be output. Appendix C is the ledger of birth certificates for all the key numbers in this document.
+
+### 3.2 The four numbers must not be mixed
+
+The same central sphere, asked "how many can it connect to at most" — this is a malformed question and the sphere-radius rule must first be fixed. Change the rule and the answer changes:
+
+| Reading | Value | Counting operation | Layer | Status |
 |---|---|---|---|---|
-| **组合 12** | 12 | 面切分：半池 K₄ 的 6 + 6；等价于 Σ(6−deg)=12 的最饱和解（n=12, d=5） | **L0 本体层** | 已核验（推导 + 实现自检） |
-| **接吻数 12** | 12 | 十二顶点各配一个**等大**球，逐一验证相切；"最多"这一句由外部定理承担（Schütte–van der Waerden, 1953） | **L1 几何投影** | 与组合 12 **同现**，不互推（投影算子 NT-T6 未落地） |
-| **全接触数 42** | 42 | 12 顶点位 + 30 边位 = 42，在 A6 面/边互斥下按最满原则取定 | **L1 投影（组合截断）** | 已核验（实现自检 + 越界登记） |
-| **容量 50** | 50 | 30 边位 + 20 面位 = E + F | **L1 组合容量（C7 定义）** | 已核验（定义 + 自检） |
-| （位置数 62） | 62 | 12 + 30 + 20，全部位置 | L1 | 登记，不作读数引用 |
+| **combinatorial 12** | 12 | face partition: 6 + 6 of the half-pool K₄; equivalently the most saturated solution of Σ(6−deg)=12 (n=12, d=5) | **L0 noumenal layer** | verified (derivation + implementation self-check) |
+| **kissing number 12** | 12 | one **equal-sized** sphere at each of the twelve vertices, tangency verified one by one; the "at most" in that sentence is carried by an external theorem (Schütte–van der Waerden, 1953) | **L1 geometric projection** | **co-occurs** with combinatorial 12, not mutually derivable (the projection operator NT-T6 is not in place) |
+| **full-contact count 42** | 42 | 12 vertex sites + 30 edge sites = 42, fixed by the fullest-fill principle under A6 face/edge mutual exclusion | **L1 projection (combinatorial truncation)** | verified (implementation self-check + out-of-bounds register) |
+| **capacity 50** | 50 | 30 edge sites + 20 face sites = E + F | **L1 combinatorial capacity (Definition C7)** | verified (definition + self-check) |
+| (position count 62) | 62 | 12 + 30 + 20, all positions | L1 | registered, not cited as a reading |
 
-三条必须说清的界线：
+Three boundaries that must be stated:
 
-1. **12 有两条路、三条来源，同现而非互推**。组合 12 由闭合守恒强制（L0），L0 内部有两条互不引用的推导——面切分（T1b）与纯组合（T2／欧拉关系）；接吻 12 是三维等大球几何容量（L1），另有一条启发式路径（16π → k₀ = 12）亦落 L1。三条路径殊途同归，但**层级不同**。"组合 12 → 几何 12"的投影算子**尚未落地**（登记 NT-T6，开放）。因此"三维空间与正二十面体的真正起源"应读作"该组合读数在宏观投影中与三维密堆／接吻数**同现**"，而不是 L0 内的推导——接吻数的定义就是"等大球最多 12 个"，"最多"必须先定球径规则。
-2. **42 是截断，50 是容量，62 是位置**。42 ≤ 50 < 62：演化实际到达 42；50 是它永远到不了的组合容量；62 是全部位置的算术和。三者不是近似关系，是三条不同的计数路径。
-3. **16π ≈ 50.27 属 L1 投影，不是 L0 计数**。它在 L0 的组合影子是 `50 = E + F`。按负片协议：可数出的数字必须展示计数链，不可数出的数字必须显式标注"这是 L1 投影"。
+1. **12 has two routes and three sources, co-occurring rather than mutually derivable.** Combinatorial 12 is forced by closure conservation (L0), and inside L0 there are two derivations that cite each other nowhere — face partition (T1b) and the purely combinatorial route (T2 / Euler relation); kissing 12 is the geometric capacity of equal spheres in three dimensions (L1), with another heuristic route (16π → k₀ = 12) also landing in L1. The three routes converge, but **the layers differ**. The projection operator "combinatorial 12 → geometric 12" is **not yet in place** (registered as NT-T6, open). Hence "the true origin of three-dimensional space and the regular icosahedron" must be read as "this combinatorial reading **co-occurs** with three-dimensional close packing / the kissing number in the macroscopic projection", not as a derivation inside L0 — the definition of the kissing number is "at most 12 equal spheres", and "at most" presupposes a sphere-radius rule.
+2. **42 is the truncation, 50 the capacity, 62 the positions.** 42 ≤ 50 < 62: evolution actually reaches 42; 50 is the combinatorial capacity it can never reach; 62 is the arithmetic sum of all positions. The three are not approximations of one another but three different counting paths.
+3. **16π ≈ 50.27 belongs to the L1 projection, not L0 counting.** Its L0 combinatorial shadow is `50 = E + F`. By the negative-plate protocol: numbers that can be counted must display their counting chain, and numbers that cannot must be explicitly marked "this is an L1 projection".
 
-几何可行性亦有越界登记：icosa12 在 60° 下合法（最小张角 ≈ 63.43°），cubic14 在 60° 下**非法**（最小张角 ≈ 54.74°），放宽到 54° 才转合法；icosa13 在 60° 下非法。登记越界不是补丁，是边界的正面陈述。
+Geometric feasibility also has an out-of-bounds register: icosa12 is legal at 60° (minimum subtended angle ≈ 63.43°), cubic14 is **illegal** at 60° (minimum subtended angle ≈ 54.74°) and becomes legal only if the threshold is relaxed to 54°; icosa13 is illegal at 60°. Registering an out-of-bounds case is not a patch but a positive statement of the boundary.
 
-> **角度归属**：角度不是 L0 的原生量，L0 里与之对应的是**顶点价**（60° ↔ 六价、120° ↔ 三面共用一边）。因此"最小张角"判定整体属 **L1 投影层**，其 60°/54° 阈值是投影层的工作假设，不是公理。凡引用张角的结论，都须带这一句——否则"不含度量的 L0"会被自己的角度表打穿。
+> **Where angles belong**: an angle is not an L0 native quantity; what corresponds to it in L0 is **vertex valence** (60° ↔ six-valent, 120° ↔ three faces sharing an edge). Hence the whole "minimum subtended angle" test belongs to the **L1 projection layer**, and its 60°/54° thresholds are working assumptions of the projection layer, not axioms. Any conclusion citing a subtended angle must carry this sentence — otherwise "an L0 without metrics" would be punctured by its own angle table.
 
-### 3.3 正二十面体的必然性
+### 3.3 The necessity of the regular icosahedron
 
-**定理 T2（拓扑常数）**：闭合子图 S 满足 Σ_{v∈S}(6 − deg_S(v)) = 12；其最饱和（最大度数）的对称解为 12 个节点、各度数 5。
+**Theorem T2 (the topological constant)**: a closed subgraph S satisfies Σ_{v∈S}(6 − deg_S(v)) = 12; its most saturated (maximal-degree) symmetric solution is 12 nodes of degree 5.
 
-证明是整数论：设所有节点度数相等为 d、节点数为 n，则 n(6 − d) = 12。整数解三组——n = 4, d = 3（正四面体）；n = 6, d = 4（正八面体）；n = 12, d = 5（正二十面体）。闭合构型中 d = 6 使 Σ(6 − d) = 0，违背闭合守恒，故 **d ≤ 5**。密堆要求度数最大，于是唯一取 **n = 12、d = 5**，每个节点贡献角度亏损 6 − 5 = 1，12 × 1 = 12。
+The proof is number theory: let all nodes have equal degree d and let there be n nodes; then n(6 − d) = 12. There are three integer solutions — n = 4, d = 3 (regular tetrahedron); n = 6, d = 4 (regular octahedron); n = 12, d = 5 (regular icosahedron). In a closed configuration d = 6 gives Σ(6 − d) = 0, violating closure conservation, hence **d ≤ 5**. Close packing demands the maximal degree, so the unique choice is **n = 12, d = 5**, with each node contributing an angle deficit 6 − 5 = 1 and 12 × 1 = 12.
 
-由此再锁两个数：12 × 5 = 60 = 2|ε| ⟹ **|ε| = 30**；欧拉关系给出 **|F| = 20**（T3）。
+Two more numbers are thereby locked: 12 × 5 = 60 = 2|ε| ⟹ **|ε| = 30**; the Euler relation gives **|F| = 20** (T3).
 
-二十面体不是被"选"出来的形状。它是 60 的度数预算被"闭合 + 最大度数"两条约束锁死之后，唯一剩下的摆法。宇宙的第一个"原子"，是一次整数除法的余数。
+The icosahedron is not a shape that gets "chosen". Once the degree budget of 60 is locked by the two constraints "closure + maximal degree", it is the only arrangement left. The universe's first "atom" is the remainder of an integer division.
 
-### 3.4 π 的降级
+### 3.4 The demotion of π
 
-π 不是宇宙固有常数，而是人类以六方向直角坐标认知各向同性球体时，必然引入的**认知压缩因子**。宇宙本体只记录整数 12 与拓扑约束。
+π is not an intrinsic constant of the universe but the **cognitive compression factor** necessarily introduced when humans cognize an isotropic sphere through six-direction Cartesian coordinates. The cosmic noumenon records only the integer 12 and the topological constraints.
 
-π 不出现在计数链里，只出现在投影量中（球面、体积、容差、正则嵌入、球面剖分）。这不是回避，而是**减法**：把投影显式标注出来，投影之外留下的余数才是 L0。在纯组合路径中，π 完全不出现。
+π appears nowhere in the counting chain, only in projected quantities (spheres, volumes, tolerances, regular embeddings, spherical triangulations). This is not evasion but **subtraction**: mark the projection explicitly, and the remainder left outside the projection is L0. On the purely combinatorial path π does not appear at all.
 
 ---
 
-## 四、结构：从泡泡到晶子
+## 4. Structure: from bubbles to crystallites
 
-### 4.1 空间粒子：关系的化身
+### 4.1 Space particles: the incarnation of relations
 
-节点不是点，是**泡泡**。
+A node is not a point but a **bubble**.
 
-每个节点承载的关系数（度数）决定它撑开的体积：度数越高，泡泡越大。**体积之内是混沌**——无差异、无结构、无关系，只作为关系的边界存在；**体积之外是关系网络**——宇宙唯一真实的本体。所以"体积"不是内禀属性，是度数在观测侧的反向投影（L1）；度数是真身（L0）。
+The number of relations a node carries (its degree) determines the volume it pushes out: the higher the degree, the larger the bubble. **Inside the volume is chaos** — no difference, no structure, no relations, existing only as the boundary of relations; **outside the volume is the relational network** — the only real noumenon of the universe. So "volume" is not an intrinsic property but the backward projection of degree on the observer side (L1); degree is the true body (L0).
 
-三条随之而来的读数：
+Three readings follow:
 
-- **唯一标识**：每个泡泡在诞生时获得一个全域唯一的标识——这是数学自然数的物理源头。
-- **存在即球体**：泡泡在投影中的形态是球——最小空间原子在三维语法下最省力的表达。
-- **体积不守恒，边数守恒**：泡泡可胀可缩，总边数 |ε| 是唯一的全局锚点（理论外推；局部拓扑守恒是可检验事实）。
+- **unique identity**: every bubble receives a globally unique identifier at birth — the physical origin of the mathematical natural numbers.
+- **existence is spherical**: the bubble's form in the projection is a sphere — the most economical expression of the minimal space atom under three-dimensional grammar.
+- **volume is not conserved; edge count is**: bubbles can swell and shrink, but the total edge count |ε| is the only global anchor (a theoretical extrapolation; local topological conservation is a testable fact).
 
-### 4.2 晶子：饱和的终极形态
+### 4.2 Crystallites: the ultimate form of saturation
 
-一个泡泡持续吸收关系，一条、两条、十几条…… 直到撞上拓扑硬上限 **D_max = 4κ**（κ 为最小差异尺度，由关系网络自校准；半径 2κ，由 A2 + T0 共同导出）。此时它再也加不进一条连接——这就是**晶子**：饱和的终极形态，纯实、封闭、无虚实二分，不可再还原。
+A bubble keeps absorbing relations — one, two, a dozen — until it hits the hard topological ceiling **D_max = 4κ** (κ the minimal difference scale, self-calibrated by the relational network; radius 2κ, derived jointly from A2 + T0). It can then admit not one more connection — this is a **crystallite**: the saturated ultimate form, purely real, closed, with no real/virtual dichotomy, irreducible.
 
-晶子的度数上限由互斥截断给出：容量 50，实际 42（见 §3.2）。一旦饱和，它的组合方式只剩排列与缺口，不再有度数增长——**组合刚性**。
+The degree ceiling of a crystallite is given by mutual-exclusion truncation: capacity 50, actual 42 (see §3.2). Once saturated, the only combinatorics left is arrangement and gaps, with no further growth in degree — **combinatorial rigidity**.
 
-晶子是宇宙唯一的砖块。全部结构由它叠成，按尺度分三级：
+The crystallite is the universe's only brick. Every structure is stacked from it, in three scales:
 
-| 结构 | 构成 | 性质 | 对应 |
+| Structure | Composition | Property | Correspondence |
 |---|---|---|---|
-| **晶子** | 单个饱和空间粒子 | D = 4κ，deg ≤ 42，纯实封闭 | 存在的绝对基础单元 |
-| **12 晶子闭环**（永恒粒子·闭环型） | 12 个晶子正二十面体密堆 | 第一个无缺口结构；对外**零关系流交换**，只余原生引力 | 暗物质候选 |
-| **13+ 晶子**（永恒粒子·缺口型） | 闭壳被打破，缺口无法愈合 | 缺口有内禀方向，被关系流驱动着永不停歇地改变位置；c = 4κ/τ 是绳波速率上限 | 光 |
-| **物质粒子** | 12 个**永恒粒子**（非 12 个独立晶子）以二十面体对称锁闭 | 中子开口全朝内、对外等效开口为 0；质子留 2 个朝外开口（对外开口占比 4.17%，`SPUM2610` §5） | 质子 / 中子 |
+| **crystallite** | a single saturated space particle | D = 4κ, deg ≤ 42, purely real and closed | the absolute basic unit of existence |
+| **12-crystallite closed shell** (eternal particle, closed type) | 12 crystallites close-packed in a regular icosahedron | the first gap-free structure; **zero relation-flow exchange** with the outside, only native gravity remains | dark-matter candidate |
+| **13+ crystallite** (eternal particle, gap type) | the closed shell is broken and the gap cannot heal | the gap has an intrinsic direction and is driven by the relation flow to change position ceaselessly; c = 4κ/τ is the rope-wave rate ceiling | light |
+| **material particle** | 12 **eternal particles** (not 12 independent crystallites) locked in icosahedral symmetry | a neutron has all openings facing inward with an equivalent outward opening of 0; a proton keeps 2 outward openings (outward opening fraction 4.17%, `SPUM2610.md` §5) | proton / neutron |
 
-### 4.3 三个不可混标的尺度
+### 4.3 Three scales that must not be mislabelled
 
-表里四个条目、三个尺度：**晶子**（单体，4κ）／**永恒粒子**（多晶子的拓扑锁定组合，12 闭环与 13+ 缺口都属这一级）／**物质粒子**（12 个永恒粒子的锁闭）。
+Four entries in the table, three scales: **crystallite** (single body, 4κ) / **eternal particle** (a topologically locked combination of several crystallites — both the 12 closed shell and the 13+ gap structure belong here) / **material particle** (the locking of 12 eternal particles).
 
-混标会让"12"这个数字同时指三样东西——这是本领域最常见的误读，也是本文必须自带的一张对照表。判据很简单：**说"12"之前，先问是哪一级的 12**。晶子的 12 是顶点数，晶子闭环的 12 是成员数，物质粒子的 12 是永恒粒子数；三个 12 数值相同、层级不同、不可互换论据。
-
----
-
-## 五、动力学：帧与不完美定理
-
-### 5.1 五步帧
-
-宇宙不流动，它**跳帧**。一个完整帧是五步序列：
-
-1. **创生**——新边被创建，必对偶于某处湮灭；
-2. **连接**——新边建立，度数重算；
-3. **变化体积**——度数变化导致等效体积变化，σ 局部波动；
-4. **判断**——检查所有度数，是否存在悬挂边（deg < 2）；
-5. **删除**——删除所有悬挂边；若某节点度数降至 0，同步删除该节点。
-
-一帧内没有循环、没有级联——一帧只做一次删除。删除后新产生的悬挂边，是下一帧的起点。总边数守恒是唯一的全局锚点（理论外推；局部拓扑守恒是可检验事实）：演化的本质不是创造与毁灭，而是**关系容量的重分配**。
-
-**为什么是五步，不是四步或六步？** 每一步承担一件别步不能承担的事：
-
-- 去掉**创生**：网络没有新边，度数账本不变，帧退化为恒等变换——演化不存在；
-- 去掉**连接**：新边不进账本，判断读到的是旧账——删除的对象错位；
-- 去掉**变化体积**：度数变化不落到 σ，局域密度不更新，下一帧的创生条件失真（这一步是 L1 投影的入口，L0 只记"等效体积"）；
-- 去掉**判断**：删除没有依据，修剪退化为随机；
-- 去掉**删除**：悬挂边累积，网络失去自洽，A0 的存在阈值失效。
-
-**次序也不可交换**：创生必先对偶记账，连接后才能重算度数，度数变化才谈体积，体积与度数都落账后才能判断，判断之后才能删。次序颠倒 = 用未写入的账本做判断。所以五步不是流程图的美学选择，是**账本依赖链的唯一线性化**。
-
-### 5.2 不完美定理
-
-**图论版**：在任何持续演化的离散关系网络中，不存在**全局状态**同时满足"无悬挂端（所有节点度数 ≥ 2）"与"全局静止（所有度数帧间不变）"。
-
-这句话必须补上强弱：**局部闭合可达，全局不可达**。局部闭合确有实例——12 晶子闭环、42 团簇握手自洽（43 球构造 Σdeg = 204 = 2 × 102，最小度数 ≥ 3，无悬挂端）。但"局部都闭合"不等于"全局无悬挂端且静止"。
-
-**几何版**：在球体密堆构型中，**各向同性与均匀性永远无法同时满足**——强求密度均匀则边界与缺陷处破坏各向同性；强求各向同性则密度必须随位置变化。离散球体的刚性相切关系（A2）不允许连续介质式的完美妥协。
-
-**证明梗概**（三重机制，逐条对应一侧）：
-
-1. **创生侧**：填补一个空隙必然产生更多新空隙——空隙是创生的前提，创生又生产新的前提；
-2. **闭合侧**：闭合子图内部创生被抑制、湮灭自由——闭合 ≠ 静止；
-3. **删除侧**：删除悬挂边必在别处再生悬挂端（删掉一条边，它的远端就成了新的悬挂端）——旧帧的残留是新帧的起点。
-
-在认知投影层还有第四重封条：**锚点永不锁定**——N016 实验中，DeepCNN 在 97.1% 正确率下，锚点漂移率 Δμ 的最小值仍为 6.16，**0/18 次**通过闭合阈值。
-
-**为什么 12 晶子闭环不算"全局完美"？** 因为它只是局部闭合：它对外的边界不是几何外壳，而是 σ 场维持的界面（外缘 σ 升高 → 连接判定距离缩短 → 远侧连接无法成立）。它仍在帧中，净湮灭继续发生。**"闭合"是关系流的零点，不是演化的终点。**
-
-结论：宇宙是一台**永不停机的演化引擎**。旧帧的残留是新帧的动力；不完美不是缺陷，是演化得以继续的唯一方式。热寂在结构上不可能——密堆无法全局均衡，这是拓扑矛盾，不是时间尺度问题。
+Mislabelling makes the number "12" refer to three things at once — the most common misreading in this field, and the reason this document must carry a comparison table of its own. The test is simple: **before saying "12", ask which scale's 12 it is**. The crystallite's 12 is a vertex count, the closed shell's 12 is a membership count, the material particle's 12 is an eternal-particle count; three 12s of equal value, different layer, and non-interchangeable as evidence.
 
 ---
 
-## 六、宇宙学读数：集中而非膨胀
+## 5. Dynamics: frames and the imperfection theorem
 
-> **口号与严谨说法**：口号是"宇宙在集中"。严谨说法是——**宇宙是关系的多向拓扑重组，集中是它的净方向**。
+### 5.1 The five-step frame
+
+The universe does not flow, it **skips frames**. A complete frame is a five-step sequence:
+
+1. **create** — new edges are created, necessarily dual to annihilation somewhere;
+2. **connect** — the new edges are established and degrees recomputed;
+3. **change volume** — the change in degree changes the equivalent volume, and σ fluctuates locally;
+4. **judge** — check all degrees for dangling edges (deg < 2);
+5. **delete** — delete all dangling edges; if some node's degree drops to 0, delete that node at the same time.
+
+Within a frame there is no loop and no cascade — a frame performs exactly one deletion. The dangling edges newly produced by the deletion are the starting point of the next frame. Conservation of the total edge count is the only global anchor (a theoretical extrapolation; local topological conservation is a testable fact): the essence of evolution is not creation and destruction but **the redistribution of relational capacity**.
+
+**Why five steps, not four or six?** Because each step carries something no other step can carry:
+
+- remove **create**: the network has no new edges, the degree ledger is unchanged, the frame degenerates into the identity map — evolution does not exist;
+- remove **connect**: new edges do not enter the ledger, the judge reads an old account — the objects deleted are misaligned;
+- remove **change volume**: the change in degree does not land on σ, local density is not updated, and the creation conditions of the next frame are distorted (this step is the entrance of the L1 projection; L0 records only "equivalent volume");
+- remove **judge**: the deletion has no basis and pruning degenerates into randomness;
+- remove **delete**: dangling edges accumulate, the network loses self-consistency and A0's existence threshold fails.
+
+**The order is not interchangeable either**: creation must be entered into the dual ledger first, degrees can only be recomputed after connection, volume can only be discussed after the degree changes, the judgement can only be made once volume and degree are both in the ledger, and deletion can only follow the judgement. Reverse the order = judge with a ledger that has not been written. So the five steps are not an aesthetic choice of flowchart but **the only linearization of the ledger's dependency chain**.
+
+### 5.2 The imperfection theorem
+
+**Graph-theoretic version**: in any persistently evolving discrete relational network, no **global state** satisfies both "no dangling ends (all node degrees ≥ 2)" and "global rest (all degrees unchanged between frames)".
+
+This sentence must carry its strength: **local closure is reachable, global closure is not**. There are real instances of local closure — the 12-crystallite closed shell, and the handshake-consistent 42 cluster (43-sphere construction, Σdeg = 204 = 2 × 102, minimum degree ≥ 3, no dangling ends). But "every locality is closed" does not mean "globally no dangling ends and at rest".
+
+**Geometric version**: in a sphere-packing configuration, **isotropy and homogeneity can never be satisfied simultaneously** — force density homogeneity and isotropy breaks at boundaries and defects; force isotropy and density must vary with position. The rigid tangency relations of discrete spheres (A2) allow no continuous-medium-style perfect compromise.
+
+**Sketch of proof** (three mechanisms, each corresponding to one side):
+
+1. **creation side**: filling one gap necessarily produces more new gaps — gaps are the precondition of creation, and creation produces new preconditions;
+2. **closure side**: inside a closed subgraph creation is suppressed and annihilation free — closure ≠ rest;
+3. **deletion side**: deleting a dangling edge necessarily regenerates dangling ends elsewhere (delete an edge and its far end becomes a new dangling end) — the residue of the old frame is the starting point of the new frame.
+
+At the cognitive projection layer there is a fourth seal: **anchors never lock** — in experiment N016, with a DeepCNN at 97.1% accuracy, the anchor-drift rate Δμ still bottoms out at 6.16, with **0 of 18** checks passing the closure threshold.
+
+**Why is the 12-crystallite closed shell not "globally perfect"?** Because it is only locally closed: its outer boundary is not a geometric shell but an interface maintained by the σ field (the outer rim's σ rises → the connection judgement distance shortens → connections on the far side cannot form). It is still in the frames and net annihilation continues. **"Closure" is the zero point of relation flow, not the endpoint of evolution.**
+
+Conclusion: the universe is an evolution engine that **never stops**. The residue of the old frame is the motive power of the new frame; imperfection is not a defect but the only way evolution can continue. Heat death is structurally impossible — a close packing cannot be globally balanced; this is a topological contradiction, not a question of time scale.
+
+
+---
+
+## 6. Cosmological readings: concentration, not expansion
+
+> **Slogan versus rigorous statement**: the slogan is "the universe is concentrating". The rigorous statement is — **the universe is a multidirectional topological reorganisation, and concentration is its net direction**.
 >
-> A4/A5 的虚面协同动力学给出的是**耗散-创生循环**——电磁辐射带走局部结构，同时驱动新的关联。所以局部永远有逆向重组；宇宙不是单向收缩，而是"集中与扩散、闭锁与开环、湮灭与创生的永恒博弈"（总纲 v5.2 §5.1）。
+> What the virtual-face cooperative dynamics of A4/A5 gives is a **dissipation–creation cycle** — electromagnetic radiation carries local structure away while driving new associations. So locally there is always reverse reorganisation; the universe is not a one-way contraction but "an eternal contest between concentration and diffusion, locking and opening, annihilation and creation" (Outline v5.2 §5.1).
 >
-> "集中"是全局统计读数，**不是每一步的方向**。把口号当逐步断言读，会把模型读成一台单向压缩机——那不是 SPUM。
+> "Concentration" is a global statistical reading, **not the direction of every step**. Read the slogan as a step-by-step assertion and the model turns into a one-way compressor — that is not SPUM.
 
-### 6.1 红移是跳数差
+### 6.1 Redshift is a hop-count difference
 
-红移不是"空间被拉伸"的结果，而是**光子数据链上的累积读数**。读数定义为跳数势差：
+Redshift is not the result of "space being stretched" but **a cumulative reading along the photon data chain**. The reading is defined as a hop-count potential difference:
 
 $$\Delta N=\int \sigma\,dr,\qquad z \;=\; k\cdot\bigl[\Delta N(r_s)-\Delta N(r_o)\bigr]$$
 
-两个通道：**引力红移 = 势差**（同一帧内两端势不同）；**宇宙学红移 = 光路累积**（沿路径逐段累加）。红移不是本征属性，是**读数**——同一条光子数据链，在源端与观测端各读一次跳数，差值即 z。
+Two channels: **gravitational redshift = potential difference** (different potentials at the two ends within the same frame); **cosmological redshift = accumulation along the light path** (summed segment by segment along the path). Redshift is not an intrinsic property but a **reading** — the same photon data chain is read once at each of the source and the observer, and the difference is z.
 
-定量部分尚缺两件：① σ(l) 沿光路的帧动力学形式尚未从帧动力学严格推导；② 归一常数 k 尚未确定（z 无量纲、ΔN 是整数计数，这个 k 不是装饰）。二者合并为待完成项"矛盾一"（§9.3）。**只留一个 `∝` 而回避 k，等于把定量缺口藏进符号里**——本文因此显式写出 k 并标"待定"。
+Two things are still missing on the quantitative side: ① the frame-dynamical form of σ(l) along the light path has not been rigorously derived from frame dynamics; ② the normalization constant k has not been determined (z is dimensionless and ΔN is an integer count, so this k is not decoration). The two are merged into the pending item "Conflict One" (§9.3). **Keeping only a `∝` and dodging k is hiding the quantitative gap inside a symbol** — hence this document writes k explicitly and marks it "to be determined".
 
-**第三项未声明假设（COG-H01，2026-12-04）**：线性 \(z \propto d\) 还要求沿光路的 σ 偏差 \(\delta(l)=\sigma(l)-\sigma_0\) 近似为常数——\(\delta=\delta_0\) 才给出 \(Z\propto d\)；多中心收缩的自然预期（远处集中源更多、\(\delta\) 随距离增长）给出 \(Z \propto d^2\)。原文"远处平均 σ 更高 → 哈勃关系线性"中间缺这一步，故线性形式标为**待推导假设**，单调增长的表观远离结论不变。
+**A third undeclared assumption (COG-H01, 2026-12-04)**: a linear \(z \propto d\) also requires the σ deviation along the light path \(\delta(l)=\sigma(l)-\sigma_0\) to be approximately constant — only \(\delta=\delta_0\) gives \(Z\propto d\); whereas the natural expectation of multicentre contraction (more concentrated sources far away, so \(\delta\) grows with distance) gives \(Z \propto d^2\). The original text's step from "the average σ is higher far away → the Hubble relation is linear" is missing this intermediate step, so the linear form is marked as a **hypothesis to be derived**, while the conclusion that the apparent recession increases monotonically stands.
 
-### 6.2 引力是净湮灭驱动的空间流
+### 6.2 Gravity is a space flow driven by net annihilation
 
-引力不是力，是**净湮灭驱动的空间流**；σ 梯度是它在外部网络上的读数。更准确的一句：**引力 = 关系抽离**——净湮灭把关系从近处抽走，局域 σ 升高，等效为空间向源流动。
+Gravity is not a force but **a space flow driven by net annihilation**; the σ gradient is its reading on the external network. More precisely: **gravity = withdrawal of relations** — net annihilation withdraws relations from nearby, local σ rises, which is equivalent to space flowing towards the source.
 
-**记号分层**：L0 记 **→_σ**（局域排他密度差的方向，原生信号）；**∇σ** 是 L1 宏观读数。二者不可互换书写（这也是 §2.2 公理 A5 用 →_σ 的原因）。
+**Notation layering**: L0 records **→_σ** (the direction of the local exclusive-density difference, the native signal); **∇σ** is the L1 macroscopic reading. The two must never be written interchangeably (which is why §2.2 axiom A5 uses →_σ).
 
-远程读数的权威口径为 **a ∝ r⁻²**。任何 r⁻³ 形式的远程读数与本文口径不一致，不构成 SPUM 的预言。
+The authoritative form of the long-range reading is **a ∝ r⁻²**. Any long-range reading of the form r⁻³ is inconsistent with this document's convention and does not constitute a prediction of SPUM.
 
-### 6.3 旋转曲线：子图协动替代暗物质
+### 6.3 Rotation curves: subgraph co-motion in place of dark matter
 
-在 SPARC 175 星系样本上，子图协动模型**无需暗物质晕**即可给出旋转曲线读数：**94.3% 样本有效**，AIC/BIC 优于 NFW 剖面。
+On the SPARC 175-galaxy sample, the subgraph co-motion model gives rotation-curve readings **without a dark-matter halo**: **94.3% of the sample valid**, with AIC/BIC better than the NFW profile.
 
-这是本模型目前在外部队列上最硬的一项读数——它的意义不是"拟合得好"，而是**同一套图规则在未引入暗物质项的前提下给出了同量级的读数**。
+This is the hardest reading this model has produced on an external sample so far — its significance is not "fits well" but that **the same set of graph rules gives a reading of the same order of magnitude without introducing a dark-matter term**.
 
-> **口径登记**："有效" = 通过该实验预设的收敛／残差判据的样本占比（判据定义在实验报告内，本文不代填）。**自由度未减**：模型没有增加拟合参数——这一点是它与"加一层暗物质"最本质的差别。
+> **Convention register**: "valid" = the fraction of the sample passing the convergence / residual criteria preset by that experiment (the criteria are defined inside the experiment report; this document does not fill them in on its behalf). **No reduction of degrees of freedom**: the model adds no fitting parameters — this is the most essential difference between it and "adding a layer of dark matter".
 
-### 6.4 团内结构与形态关联
+### 6.4 Intra-cluster structure and morphological correlation
 
-在 SDSS 10 个星系团、2090 个星系样本上：
+On 2090 galaxies in 10 SDSS clusters:
 
-- **团内 z-σ 正相关 10/10 支持**（平均 ρ = 0.30）；
-- **形态-红移关联 10/10 支持**（相同密度下早型星系比晚型更红）；
-- 线比随 σ 变化（P1）在模拟中检出 ρ = +0.094、p = 0.036。
+- **intra-cluster z–σ positive correlation, 10/10 supported** (mean ρ = 0.30);
+- **morphology–redshift correlation, 10/10 supported** (at the same density, early-type galaxies are redder than late-type);
+- the line-ratio variation with σ (P1) is detected in simulation at ρ = +0.094, p = 0.036.
 
-三个读数用的是同一套图规则的不同投影面，**且都是先给判据、后看数据**——顺序在证据分级里算数（见 §7.2）。
+The three readings use different projection faces of the same set of graph rules, **and in every case the criterion was given first and the data looked at afterwards** — the order counts in evidence grading (see §7.2).
 
-### 6.5 独立实验分支：温差力矩
+### 6.5 An independent experimental branch: the thermodiffusive torque
 
-此分支**不依赖本文定理链**，须单独看待：帕尔贴芯片对向嵌入云母天平，温差驱动空间量转移产生反常力矩，**4 个实验日重复验证**，竞力模型 f₀ = 0.997 Hz，R_type ≈ 2.5 跨条件一致。
+This branch **does not depend on the theorem chain of this document** and must be considered separately: Peltier chips embedded face-to-face in a mica balance, a temperature difference driving a transfer of spatial quantity that produces an anomalous torque, **repeated over 4 experimental days**, with the competitive-force model f₀ = 0.997 Hz and R_type ≈ 2.5 consistent across conditions.
 
-> 两个符号尚无正文定义：f₀ 为竞力模型特征频率，R_type 为跨条件类型比值，**定义以实验分文为准**。本文把它们登记进附录 A 的"待补定义"组——引用一个自己没定义的符号，是白皮书最容易失守的地方。
+> Two symbols as yet have no definition in the main text: f₀ is the characteristic frequency of the competitive-force model and R_type the cross-condition type ratio; **their definitions are to be found in the experiment's own paper**. This document registers them in the "definitions to be supplied" group of Appendix A — citing a symbol one has not defined is the easiest place for a whitepaper to lose its footing.
 
 ---
 
-## 七、可检验预言
+## 7. Testable predictions
 
-### 7.1 预言清单
+### 7.1 The prediction list
 
-散落在各节的可检验项，集中成一张表。**每条都必须回答一句"什么结果算它错"**——给不出这一句的，不算预言，只能算描述。
+The testable items scattered through the sections are collected into one table. **Each must answer the sentence "what result would make it wrong"** — an item that cannot supply that sentence is not a prediction but only a description.
 
-| 编号 | 预言 | 判据 | 当前读数 | 证伪条件 |
+| No. | Prediction | Criterion | Current reading | Falsification condition |
 |---|---|---|---|---|
-| P0 | 团内 z-σ 正相关 | σ 越高，星系红移越大 | SDSS 10 团 2090 星系，10/10，ρ = 0.30 | 同量级样本出现 10/10 反号 |
-| P1 | 形态-红移关联 | 同密度下早型更红 | 10/10 支持 | 同密度样本中出现系统性反号 |
-| P2 | 谱线波长依赖 | 线比随 σ 变化，波长依赖可辨 | 模拟 ρ = +0.126（p = 0.005）；真实 n = 13，Hα/Hβ 均未显著（p > 0.25） | 高分辨率大样本上反号 |
-| P3 | 团内 σ 梯度 × 旋转曲线 | 旋转曲线尾部随团内 σ 抬升 | 未跑 | 未跑即未证伪，登记为待验证 |
-| P4 | 旋转曲线无暗物质 | 图规则给出与观测同量级读数 | SPARC 175，94.3% 有效，AIC/BIC 优于 NFW | 加入暗物质项后 AIC/BIC 显著更优 |
-| P5 | 电荷的拓扑起源 | VSPT 可生长性 → 电荷量子化 | 定性（A4） | 找到与拓扑无关的电荷机制 |
-| P6 | 电子有限大小 4κ | 4κ 尺度上的散射偏离 | 未测 | 测到点粒子极限至 ≪ 4κ |
-| P7 | 质子/电子质量比 1836.15 | γ 由拓扑正推，而非由实验反推 | γ ≈ 153 反推 | 正推给出与 1836.15 不相容的值 |
-| P8 | 温差力矩 | f₀、R_type 跨条件稳定 | 4 实验日重复，f₀ = 0.997 Hz，R_type ≈ 2.5 | 独立复现失败 |
+| P0 | intra-cluster z–σ positive correlation | the higher σ, the greater the galaxy redshift | 2090 galaxies in 10 SDSS clusters, 10/10, ρ = 0.30 | a sample of the same size shows 10/10 of the opposite sign |
+| P1 | morphology–redshift correlation | at equal density, early types are redder | 10/10 supported | a systematic opposite sign in density-matched samples |
+| P2 | spectral-line wavelength dependence | line ratios vary with σ, with discernible wavelength dependence | simulation ρ = +0.126 (p = 0.005); real n = 13, neither Hα/Hβ significant (p > 0.25) | opposite sign on a large high-resolution sample |
+| P3 | intra-cluster σ gradient × rotation curves | the rotation-curve tail rises with intra-cluster σ | not run | not run is not falsified; registered as to be verified |
+| P4 | rotation curves without dark matter | graph rules give readings of the observed order | SPARC 175, 94.3% valid, AIC/BIC better than NFW | AIC/BIC significantly better once a dark-matter term is added |
+| P5 | the topological origin of charge | VSPT growability → charge quantization | qualitative (A4) | a charge mechanism found that is independent of topology |
+| P6 | finite electron size 4κ | scattering deviation at the 4κ scale | not measured | a point-particle limit measured down to ≪ 4κ |
+| P7 | proton/electron mass ratio 1836.15 | γ derived forward from topology, not fitted backwards from experiment | γ ≈ 153 back-inferred | a forward derivation giving a value incompatible with 1836.15 |
+| P8 | thermodiffusive torque | f₀, R_type stable across conditions | 4 experimental days repeated, f₀ = 0.997 Hz, R_type ≈ 2.5 | independent reproduction fails |
 
-### 7.2 判据次序
+### 7.2 The order of criteria
 
-判据先于数据，是预言与拟合的分水岭。同一条读数，若判据在看到数据之后才定，它就不进这张表——它可以作为探索记录存在，但不能作为证据引用。
+Criterion before data is the watershed between a prediction and a fit. For the same reading, if the criterion was fixed only after the data had been seen, it does not enter this table — it may exist as an exploratory record, but it may not be cited as evidence.
 
-这条次序在本文里是可检查的：P0、P1 的判据写在观测管道之前；P2 同时登记模拟（显著）与真实样本（不显著）两组，**不因模拟好看而隐去真实样本**；P3 干脆写"未跑"。三态分级的可信度，就建在这种不体面的诚实上。
+This order is checkable within the document: the criteria for P0 and P1 were written before the observing pipeline; P2 registers both the simulation (significant) and the real sample (not significant), **refusing to hide the real sample just because the simulation looks good**; P3 simply writes "not run". The credibility of the three-state grading is built on exactly this unglamorous honesty.
 
 ---
 
-## 八、工程实现：可执行的图景
+## 8. Engineering implementation: an executable picture
 
-SPUM 的"实证层"是 `engine/openSPUM`——把拓扑公理（⟨P, ε⟩ 关系网络 + 五步帧规则）逐层实现为可执行代码，在 L0→L4 上还原物理世界的涌现。
+SPUM's "empirical layer" is the `OpenSPUM` engine — the topological axioms (the ⟨P, ε⟩ relational network plus the five-step frame rules) implemented layer by layer as executable code, reconstructing the emergence of the physical world over L0→L4.
 
-### 8.1 层级
+> **Scope note**: the implementation, its tools and its experiment directories live in the separate `OpenSPUM` code repository. This document is the theory part; repository-internal paths quoted below are recorded for traceability and are not shipped here.
 
-| 层级 | 定位 | 对应读数 |
+### 8.1 Layers
+
+| Layer | Position | Corresponding readings |
 |---|---|---|
-| **L0** | 拓扑计数层 | Σ(6−deg)=12 逐帧、晶子密堆、悬挂边演化 |
-| **L1** | 动力学层 | 帧演化、创生湮灭、净湮灭效应（引力）、三层接触读数 12/42/50 |
-| **L2** | 五形识别层 | 链式传输、闭合环路、密度梯度等拓扑相位 |
-| **L3** | 工程可视化层 | 光谱指纹、宇宙学预言量化 |
-| **L4** | 演化层 | 长时间尺度演化、净湮灭画像 |
+| **L0** | topological counting layer | Σ(6−deg)=12 frame by frame, crystallite close packing, dangling-edge evolution |
+| **L1** | dynamical layer | frame evolution, creation and annihilation, net-annihilation effect (gravity), three-tier contact readings 12/42/50 |
+| **L2** | five-form recognition layer | topological phases such as chain transmission, closed loops, density gradients |
+| **L3** | engineering visualisation layer | spectral fingerprints, quantified cosmological predictions |
+| **L4** | evolution layer | long-time-scale evolution, net-annihilation portraits |
 
-> **符号纪律**：L0–L4 是**模型内部层级**，不得与外部框架混用。凡指经典物理／ΛCDM，一律称"外部口径"，不称"L2 口径"。
+> **Notation discipline**: L0–L4 are **model-internal layers** and must not be mixed with external frameworks. Whenever classical physics or ΛCDM is meant, the term used is "external convention", never "L2 convention".
 
-### 8.2 统一入口
+### 8.2 The unified entry point
 
 ```bash
-# 须在仓库根目录执行（engine/openSPUM 以相对路径定位）
-python engine/openSPUM/openspum.py list        # 列出全部可跑项
-python engine/openSPUM/openspum.py all         # 一键：四不变量 + 单元测试 + 全层 selftest + 评分
-python engine/openSPUM/openspum.py arbitrate   # 本体竞争裁定装置（见 §11.2）
+# must be run from the repository root (the engine locates itself by relative paths)
+python engine/openSPUM/openspum.py list        # list all runnable items
+python engine/openSPUM/openspum.py all         # one shot: four invariants + unit tests + full-layer selftest + scoring
+python engine/openSPUM/openspum.py arbitrate   # the ontological competition adjudication rig (see §11.2)
 ```
 
-入口以环境层强制 UTF-8 输出，`--json` 报告为机器可读（供 CI 门禁与 artifact 归档），三份流水线配置均已收口到统一入口。
+The entry point forces UTF-8 output at the environment layer, and the `--json` report is machine-readable (for CI gates and artifact archiving); all three pipeline configurations have been closed into the unified entry point.
 
-### 8.3 实测读数与复现条件
+### 8.3 Measured readings and conditions for reproduction
 
-**项数结构**：27 项 = 24 项 selftest（L0 13 / L1 6 / L2 1 / L3 1 / L4 2 / core 1）+ 四不变量 + 单元测试 + 评分。
+**Item structure**: 27 items = 24 selftests (L0 13 / L1 6 / L2 1 / L3 1 / L4 2 / core 1) + four invariants + unit tests + scoring.
 
-**实测**（2026-11-22 复测；原始记录 2026-11-20，Windows / Python 3.13.18）：
+**Measured** (re-measured 2026-11-22; original record 2026-11-20, Windows / Python 3.13.18):
 
-| 环境 | 结果 | 说明 |
+| Environment | Result | Note |
 |---|---|---|
-| 依赖齐备（pytest + numpy） | **27/27 通过** | 基准读数（2026-11-22 复现一致） |
-| 裸环境（无第三方库） | 21/27 通过，6 失败 | 见下表（2026-11-20 记录） |
+| dependencies complete (pytest + numpy) | **27/27 pass** | baseline reading (reproduced identically 2026-11-22) |
+| bare environment (no third-party libraries) | 21/27 pass, 6 fail | see the table below (2026-11-20 record) |
 
-单元测试条数：**211**（`unit:engine-tests` 的 unittest 发现数，2026-11-22 复测；2026-11-20 记录为 213——差异源于测试集本身的增删，引用时须带日期）。
+Unit-test count: **211** (the unittest discovery count of `unit:engine-tests`, re-measured 2026-11-22; the 2026-11-20 record was 213 — the difference comes from additions and removals in the test set itself, so the date must be quoted).
 
-裸环境 6 项失败明细（2026-11-20 记录）——**5 项是依赖缺失，1 项是评分判定（与依赖无关），没有一项是理论或实现失败**：
+The 6 failures in the bare environment (2026-11-20 record) — **5 are missing dependencies, 1 is a scoring verdict (unrelated to dependencies), and not one is a theory or implementation failure**:
 
-| 失败项 | 原因 |
+| Failing item | Reason |
 |---|---|
-| `unit:engine-tests` | 缺 pytest（unittest 发现 213 tests，2 项 collection error） |
-| `selftest:l0/l0_gpu.py` | 缺 numpy |
-| `selftest:l0/l0_locality.py` | 经 l0_gpu 间接依赖 numpy |
-| `selftest:l0/l0_project.py` | 缺 numpy |
-| `selftest:l0/l0_topology.py` | 缺 numpy |
-| `score:SPUM_系统总纲.md` | 裸环境下的旧评分判定（见 8.4 评分器版本记要；依赖齐备环境下已转 PASS） |
+| `unit:engine-tests` | pytest missing (unittest discovers 213 tests, 2 collection errors) |
+| `selftest:l0/l0_gpu.py` | numpy missing |
+| `selftest:l0/l0_locality.py` | numpy reached indirectly through l0_gpu |
+| `selftest:l0/l0_project.py` | numpy missing |
+| `selftest:l0/l0_topology.py` | numpy missing |
+| `score:SPUM_System_Outline.md` | the old scoring verdict in the bare environment (see the scorer version note in 8.4; it has turned PASS with dependencies complete) |
 
-**依赖口径**：主链路零新依赖；单元测试需 pytest，四个 L0 selftest 需 numpy。复现前执行：
+**Dependency convention**: zero new dependencies on the main path; unit tests need pytest, and the four L0 selftests need numpy. Before reproducing, run:
 
 ```bash
-pip install pytest numpy      # 仅测试链需要
+pip install pytest numpy      # needed only by the test chain
 ```
 
-入口当前没有依赖跳过开关。这意味着"克隆即可复现"这句话在裸环境里是不成立的——它成立的前提被上面两行写明了。这是已登记的工程缺口（§11.1 第 2 项）。
+The entry point currently has no dependency-skip switch. This means that "clone and reproduce" does not hold in a bare environment — the conditions under which it does hold are written out in the two lines above. This is a registered engineering gap (§11.1 item 2).
 
-### 8.4 评分闸门
+### 8.4 The scoring gate
 
-评分器对两份主文档的判定（**2026-11-22 复测**；2026-11-20 首次记录为 ROLLBACK，评分器升级后转 PASS）：
+The scorer's verdict on the two main documents (**re-measured 2026-11-22**; the first 2026-11-20 record was ROLLBACK, which turned PASS after the scorer upgrade):
 
-| 文档 | 四维读数 | LE | 判定 | 警告 |
+| Document | Four-dimensional readings | LE | Verdict | Warnings |
 |---|---|---|---|---|
-| `SPUM_系统总纲.md` | A80 / B95 / C80 / D85 | 1 | **PASS** | 未覆盖 N022（SPUM-图论） |
-| `knowledge.md` | A90 / B90 / C100 / D85 | 0 | **PASS** | — |
+| `SPUM_System_Outline.md` | A80 / B95 / C80 / D85 | 1 | **PASS** | N022 (SPUM graph theory) not covered |
+| `knowledge.md` (source repository only) | A90 / B90 / C100 / D85 | 0 | **PASS** | — |
 
-规则见 `engine/tools/score_calculator.py`（评分器 v5.0）：任一维 < 50 → ROLLBACK；**LE ≥ 2 → ROLLBACK**；四维均 ≥ 70 且 LE ≤ 1 → PASS。两份文档现均已过闸。
+The rules are in `engine/tools/score_calculator.py` (scorer v5.0): any dimension < 50 → ROLLBACK; **LE ≥ 2 → ROLLBACK**; all four dimensions ≥ 70 with LE ≤ 1 → PASS. Both documents now pass the gate.
 
-> **评分器版本记要**：本文初版（2026-11-20）引用的判定规则出自 `engine/core/src/core/review.py`（四维评审门），其时两份主文档判 ROLLBACK。此后评分器升级为 `engine/tools/score_calculator.py`（v5.0，N001–N022 词汇对齐 + L0.5 依赖检测），统一入口 `openspum.py score` 调用的是后者，复测转 PASS。`review.py` 保留为协议层四维评审接口，二者判定维度不同，**引用时须指明版本**。
+> **Scorer version note**: the verdict rule cited in the first edition of this document (2026-11-20) came from `engine/core/src/core/review.py` (a four-dimensional review gate), under which both main documents were judged ROLLBACK. The scorer was later upgraded to `engine/tools/score_calculator.py` (v5.0, N001–N022 vocabulary alignment + L0.5 dependency detection), which is what the unified entry point `openspum.py score` calls, and the re-measurement turned PASS. `review.py` is retained as the protocol-layer four-dimensional review interface; the two judge on different dimensions, and **the version must be stated when citing**.
 
-评分器测的是**文档对知识网络的覆盖度与"梯子依赖"**，不测理论真假。PASS 同样不等于理论被证——它等于"文档已把知识网络接上、层级依赖降到阈值内"。闸门就是闸门：**过即过，未过即未过**，本文照实登记，不把它挪进脚注。
+What the scorer measures is **the documents' coverage of the knowledge network and their "ladder dependency"**, not whether the theory is true. A PASS does not mean the theory has been proven either — it means "the document has wired the knowledge network up and brought hierarchical dependency below the threshold". A gate is a gate: **pass is pass and fail is fail**, and this document registers it honestly rather than moving it into a footnote.
 
-### 8.5 系统状态（截至基准日）
+### 8.5 System status (as of the baseline date)
 
-| 线 | 状态 |
+| Line | Status |
 |---|---|
-| **理论** | 公理体系收束：A0 为唯一根、A1–A5 一次性显式引入，`SPUM_系统总纲.md` v5.2 的七层推演链为唯一权威；M0 全局同步已作为 T0 定理归于 A0 离散性推论 |
-| **实证** | 三条外部读数落地：SDSS 10 团 2090 星系团内 z-σ 正相关 10/10；SPARC 175 星系旋转曲线 94.3% 有效（AIC/BIC 优于 NFW）；温差力矩独立分支 4 实验日重复。另有 N015/N016 锚点漂移读数（Δμ 最小 6.16） |
-| **工程** | `engine/` **211** 条单元测试（`unit:engine-tests` 的 unittest 发现数，2026-11-22 复测）；统一入口全量自检 **27/27 通过**（依赖齐备环境）／21/27（裸环境）；CI 为真实闸门（路径、PYTHONPATH、评分器豁免体系、Merkle 哈希校验链均已修复）；反模式评分器接入闸门，两份主文档**均判 PASS**（v5.0 评分器） |
-| **生态** | 跨域归约子网 13 领域，注册表 **500 个唯一节点 / 580 条边**（`network/nodes.txt` 22 + `network/module_nodes.txt` 478；PROG 57 / SOC 53 / GEO 38）；spum-node MCP 推理节点公网上线（10 工具，reduce／restore 技能闭环）；教学层《水与明星》图文版；《SPUM 参与指南》三层阶梯 + Gitee 双通道 |
+| **theory** | the axiom system is closed: A0 is the only root, A1–A5 introduced explicitly once, and the seven-layer derivation chain of `SPUM_System_Outline.md` v5.2 is the sole authority; the former global synchrony constraint M0 has been assigned to A0's discreteness corollary as Theorem T0 |
+| **empirics** | three external readings landed: intra-cluster z–σ positive correlation over 2090 galaxies in 10 SDSS clusters at 10/10; SPARC 175-galaxy rotation curves at 94.3% valid (AIC/BIC better than NFW); the independent thermodiffusive-torque branch repeated over 4 experimental days. In addition there are the N015/N016 anchor-drift readings (Δμ minimum 6.16) |
+| **engineering** | **211** unit tests in `engine/` (unittest discovery count of `unit:engine-tests`, re-measured 2026-11-22); full self-check through the unified entry point **27/27 pass** (dependencies complete) / 21/27 (bare environment); CI is a real gate (paths, PYTHONPATH, the scorer exemption system and the Merkle hash verification chain all fixed); the anti-pattern scorer is wired into the gate and both main documents **pass** (v5.0 scorer) |
+| **ecosystem** | cross-domain reduction subnet of 13 fields, registry of **500 unique nodes / 580 edges** (22 + 478; PROG 57 / SOC 53 / GEO 38); the spum-node MCP inference node online publicly (10 tools, reduce／restore skill loop closed); the teaching layer *Water and the Star* in illustrated form; the three-tier participation ladder with the Gitee dual channel |
 
 ---
 
-## 九、证据状态与局限
+## 9. Evidence status and limitations
 
-### 9.1 已核验（三列）
+### 9.1 Verified (three columns)
 
-"已核验"分三列各自成立才算硬：**推导核验**（有没有证）、**实现核验**（代码跑不跑绿）、**外部数据核验**（有没有外面的数据背书）。
+"Verified" is hard only when three columns each stand on their own: **derivation check** (is there a proof), **implementation check** (does the code run green), **external-data check** (is there outside data backing it).
 
-| 条目 | 层级 | 推导核验 | 实现核验 | 外部数据核验 |
+| Item | Layer | Derivation check | Implementation check | External-data check |
 |---|---|---|---|---|
-| 闭合守恒 Σ(6−deg)=12 | L0 | T1b、T2 已证（纯整数，不过 π） | 逐帧自检全绿 | 不适用（本体层无外部对应物） |
-| 三层接触读数 12 / 42 / 50 | L0 / L1 | T1b+T2 ／ T5+A6+C10 ／ C7 定义 | 三配置自检全绿，越界登记齐备 | 接吻数 12 有外部定理背书（1953）；42 为内部截断读数 |
-| 不完美定理（图论版 + 几何版） | L0 | 已证（三重机制），局部可达／全局不可达 | 演化 selftest 通过 | 不适用 |
-| 单帧有界 T0 | L0 | 由 A0 离散性 + A2 推出（推论，非假设） | 自检通过 | 不适用 |
-| 子图协动旋转曲线 | L2 / L3 | 模型已给出 | 管道跑通 | SPARC 175，94.3% 有效，AIC/BIC 优于 NFW |
-| 团内 z-σ 正相关 | L3 | — | 管道跑通 | SDSS 10 团 2090 星系，10/10（ρ = 0.30） |
-| 形态-红移关联 | L3 | — | 管道跑通 | 10/10 支持 |
-| 温差力矩（独立分支） | 实验 | 不依赖本文定理链 | 装置可复现 | 4 实验日重复，f₀ = 0.997 Hz，R_type ≈ 2.5 |
-| 引擎结构自检 | 工程 | — | 27/27（依赖齐备）／21/27（裸环境） | 不适用 |
+| closure conservation Σ(6−deg)=12 | L0 | T1b, T2 proved (pure integers, no π) | frame-by-frame self-check all green | not applicable (the noumenal layer has no external counterpart) |
+| three-tier contact readings 12 / 42 / 50 | L0 / L1 | T1b+T2 ／ T5+A6+C10 ／ definition C7 | three configurations self-check green, out-of-bounds register complete | kissing number 12 backed by an external theorem (1953); 42 is an internal truncation reading |
+| imperfection theorem (graph + geometric versions) | L0 | proved (three mechanisms), locally reachable / globally unreachable | evolution selftest passes | not applicable |
+| single-frame boundedness T0 | L0 | derived from A0's discreteness + A2 (a corollary, not an assumption) | self-check passes | not applicable |
+| subgraph co-motion rotation curves | L2 / L3 | the model supplies it | pipeline runs | SPARC 175, 94.3% valid, AIC/BIC better than NFW |
+| intra-cluster z–σ positive correlation | L3 | — | pipeline runs | 2090 galaxies in 10 SDSS clusters, 10/10 (ρ = 0.30) |
+| morphology–redshift correlation | L3 | — | pipeline runs | 10/10 supported |
+| thermodiffusive torque (independent branch) | experiment | independent of this document's theorem chain | apparatus reproducible | 4 experimental days repeated, f₀ = 0.997 Hz, R_type ≈ 2.5 |
+| engine structural self-check | engineering | — | 27/27 (dependencies complete) ／ 21/27 (bare) | not applicable |
 
-### 9.2 待验证
+### 9.2 To be verified
 
-| 条目 | 当前读数 | 缺什么 |
+| Item | Current reading | What is missing |
 |---|---|---|
-| P2 谱线波长依赖 | 模拟数据 SII 与 σ 相关显著（ρ = +0.126，p = 0.005）；真实样本 n = 13 时 Hα/Hβ 均未达显著（p > 0.25） | 高分辨率光谱 + 更大真实样本 |
-| P3 团内 σ 梯度 × 旋转曲线 | 未跑 | SPARC × SDSS 交叉匹配 |
-| 质子／电子质量比 R ≈ 1836.15 | γ ≈ 153 由实验值反推 | γ 的严格拓扑计算尚未建立（正推未成） |
-| A4 密度包络规则 | 仿真确认峰值在层级 4；单一幂律 ρ ∝ r⁻³ 被证伪 | 提案待合并（`帧迭代-VSPT第三律修订.md` v1.1） |
-| 膨胀机制区分力 | **L4 单中心层观测简并**：rho_bg 恒为 −1.0000（记账恒等式，零区分力），rho_core 为规则读数 | **观测者视角面采样**（CTL-004 / COG-008），或证明该层不可分 |
+| P2 spectral-line wavelength dependence | in simulation, SII correlates with σ significantly (ρ = +0.126, p = 0.005); on the real sample at n = 13 neither Hα nor Hβ reaches significance (p > 0.25) | high-resolution spectra + a larger real sample |
+| P3 intra-cluster σ gradient × rotation curves | not run | SPARC × SDSS cross matching |
+| proton/electron mass ratio R ≈ 1836.15 | γ ≈ 153 back-inferred from the measured value | a rigorous topological computation of γ (forward derivation not yet achieved) |
+| A4 density-envelope rule | simulation confirms the peak at level 4; a single power law ρ ∝ r⁻³ is falsified | proposal pending merge (v1.1) |
+| discriminatory power of the expansion mechanism | **L4 single-centre layer observationally degenerate**: rho_bg is identically −1.0000 (a bookkeeping identity with zero discriminating power), rho_core is a rule reading | **observer-viewpoint face sampling** (CTL-004 / COG-008), or a proof that this layer is inseparable |
 
-### 9.3 待完成（⏸️，不是被证伪）
+### 9.3 To be completed (⏸️, not falsified)
 
-| 编号 | 问题 | 正确诊断 |
+| No. | Problem | Correct diagnosis |
 |---|---|---|
-| 矛盾一 | 红移定量化与全局 σ 演化 | 口径已统一为跳数势差 ΔN = ∫σ dr；**σ(l) 沿光路的帧动力学形式待完成**，**归一常数 k 待定** |
-| 矛盾二 | 力律的诱导 | **诱导坐标函数待定义**（Finsler 度量提案主张"嵌入度量 = Finsler 度量"，尚未采纳） |
-| 矛盾三 | 多中心收缩 → 表观哈勃流 | **观测者锚定偏置待推导**（观测者自身在 σ 场中漂移时的视界投影公式） |
+| Conflict One | quantification of redshift and global σ evolution | the convention is unified as the hop-count potential difference ΔN = ∫σ dr; **the frame-dynamical form of σ(l) along the light path is pending**, and **the normalization constant k is to be determined** |
+| Conflict Two | the induction of the force law | **the inducing coordinate function is to be defined** (the Finsler-metric proposal, "embedded metric = Finsler metric", has not been adopted) |
+| Conflict Three | multicentre contraction → apparent Hubble flow | **the observer anchoring bias is to be derived** (the horizon-projection formula for when the observer itself drifts in the σ field) |
 
-SPUM 宇宙学框架的当前状态是 **"⏸️ 待完成投影定义"**，而不是"❌ 数学不自洽"。任何以外部口径（经典物理／ΛCDM）判定"L0 本体不自洽"的审查，都必须先用 L0 的图论语言复述该问题，并证明其违反五步帧规则或边数守恒，否则视为范畴误用。
+The current state of the SPUM cosmological framework is **"⏸️ projection definitions pending"**, not "❌ mathematically inconsistent". Any review that judges "the L0 noumenon is inconsistent" using an external convention (classical physics / ΛCDM) must first restate the problem in L0's graph-theoretic language and prove that it violates the five-step frame rules or edge conservation; otherwise it is treated as a category error.
 
-### 9.4 已登记的判负结论
+### 9.4 Registered negative results
 
-判负也是读数，且比正面读数更难伪造。
+A negative result is also a reading, and harder to fake than a positive one.
 
-- **漂移对照实验（EXP-001/002/004，540 轮长对话）**：规约层（词表／闭环校验）对小模型显著有效；**公理文本注入无特异增益**；7B 级模型承接不了世界观，深度微调会因两套世界观冲突导致能力崩溃。由此得到的推广边界：技能受众定位为 Agent 工作流，世界观级质变预期在 70B 级以上（待验）。
-- **膨胀机制对照审计**：L4 单中心层读数为两造共预测，`rho_bg` 恒为 −1.0000（记账恒等式），故该层不具区分力，判为观测简并（详见 §11.2）。
-- **A4 密度包络**：单一幂律 ρ ∝ r⁻³ 被 CPU/GPU 两路实测否掉（4.19 / 1.87），峰值在层级 4 的提案尚待合并。
+- **Drift control experiments (EXP-001/002/004, 540 turns of long dialogue)**: the protocol layer (vocabulary / closed-loop verification) is markedly effective for small models; **injecting axiom text gives no specific gain**; 7B-class models cannot carry a worldview, and deep fine-tuning collapses capability through the clash of two worldviews. The generalisation boundary drawn from this: the skill audience is positioned at agent workflows, while worldview-level qualitative change is expected above 70B (to be verified).
+- **Control audit of expansion mechanisms**: the L4 single-centre-layer readings are co-predicted by both candidates, with `rho_bg` identically −1.0000 (a bookkeeping identity), so this layer has no discriminating power and is judged observationally degenerate (see §11.2 for details).
+- **A4 density envelope**: a single power law ρ ∝ r⁻³ is rejected by measurement on both the CPU and GPU routes (4.19 / 1.87); the proposal that the peak sits at level 4 is still awaiting merge.
+
 
 ---
 
-## 十、边界声明
+## 10. Declaration of boundaries
 
-为避免把内部一致性误读为外部裁决，以下边界随本文一并引用：
+To prevent internal consistency from being misread as an external verdict, the following boundaries are cited together with this document:
 
-1. **不主张三矛盾已解决**。三条均为 ⏸️ 待完成投影定义；矛盾一的归一常数 k 同样待定。
-2. **不主张膨胀机制已裁定**。该竞争在 L4 单中心层判为观测简并，**该层不作胜负判定**——不是"尚未裁定"，是"在这一层不可裁定"。
-3. **不主张对外部宇宙本体的裁决权**。引擎内读数不支持某条本体陈述，不等于该陈述被证伪；L4 读不到投影 ≠ 投影不存在。
-4. **不承诺发表、不承诺通过评审**。本文陈述的是模型现状与年度目标，不是成果承诺。
-5. **数字口径分层**。可数出的数字必须展示计数链；不可数出的数字（π、16π ≈ 50.27、坐标、容差、正则嵌入、最小张角）必须显式标注为 L1 投影。
-6. **未完成 ≠ 被证伪**。缺失的投影算子标注 ⏸️；只有证明某观测在 L0 操作下完全不可达，才可标记 ❌。
-7. **不主张评分闸门已通过**。**2026-11-22 复测：两份主文档在 v5.0 评分器下均判 PASS**（§8.4）；但评分器测的是文档覆盖度与层级依赖，不测理论真假——闸门过，不等于理论被外部验证。本文同时不主张旧评分器（`review.py`）下的 ROLLBACK 结论已失效，两套判定维度不同，须按版本引用。
-8. **不主张裸环境 27/27**。27/27 以依赖齐备为前提，明细见 §8.3。
-9. **不主张 42 由 A1–A5 直接给出**。42 需要 A6（排序假设）+ C10（面／边互斥），A6 不属公理层。
-10. **不主张本文数字永不过期**。本文全部工程类数字（注册表规模、测试条数、评分读数）随仓库演进漂移，出生证台账（附录 C）记录的是**基准日快照**，不是恒定值。引用时须带日期，或自行复算。
+1. **We do not claim that the three conflicts are resolved.** All three are ⏸️ projection definitions pending; the normalization constant k of Conflict One is likewise undetermined.
+2. **We do not claim that the expansion mechanism has been adjudicated.** That contest is judged observationally degenerate at the L4 single-centre layer, and **no verdict of victory is given at that layer** — not "not yet adjudicated" but "not adjudicable at this layer".
+3. **We do not claim jurisdiction over the external cosmic noumenon.** A reading inside the engine not supporting some noumenal statement does not mean the statement is falsified; L4 failing to read a projection ≠ the projection not existing.
+4. **We promise no publication and no passing of peer review.** This document states the model's present state and annual goals, not commitments about results.
+5. **Numerical conventions are layered.** Numbers that can be counted must display their counting chain; numbers that cannot (π, 16π ≈ 50.27, coordinates, tolerances, regular embeddings, minimum subtended angles) must be explicitly marked as L1 projections.
+6. **Unfinished ≠ falsified.** Missing projection operators are marked ⏸️; only a proof that an observation is completely unreachable under L0 operations permits a ❌.
+7. **We do not claim the scoring gate is passed** in any unconditional sense. **Re-measured 2026-11-22: both main documents are judged PASS under the v5.0 scorer** (§8.4); but the scorer measures document coverage and hierarchical dependency, not whether the theory is true — passing the gate does not mean the theory has been externally validated. Nor does this document claim that the ROLLBACK verdicts under the old scorer (`review.py`) have lapsed; the two judge on different dimensions and must be cited by version.
+8. **We do not claim 27/27 in a bare environment.** 27/27 presupposes complete dependencies; details in §8.3.
+9. **We do not claim that 42 follows directly from A1–A5.** 42 requires A6 (the ordering assumption) + C10 (face／edge mutual exclusion), and A6 is not at the axiom layer.
+10. **We do not claim that the numbers here will never expire.** All engineering numbers in this document (registry size, test counts, scoring readings) drift as the repository evolves; the birth-certificate ledger (Appendix C) records a **snapshot at the baseline date**, not a constant. Cite with the date or recompute for yourself.
 
 ---
 
-## 十一、路线图
+## 11. Roadmap
 
-以下各条均为工程与判定目标，每条给出**判定标准**与**交付形态**，不含任何"将发表／将过审"类承诺。
+All items below are engineering and adjudication goals, each with a **criterion** and a **deliverable form**, containing no "will be published / will pass review" commitments.
 
-### 11.1 年度行动
+### 11.1 Annual actions
 
-**1. 投影定义闭环：把至少一条 ⏸️ 推到可计算**
-在矛盾一（帧动力学 + 归一常数 k）、矛盾二（诱导坐标）、矛盾三（锚定偏置）中选一条，给出投影算子并跑出定量读数。判定：该条从 ⏸️ 变为"已给出投影算子 + 至少一条与外部数据可比的定量读数"；未闭环则保持 ⏸️ 并说明卡在哪一步。交付：`engine/experiments/` 下的一个目录 = 脚本 + 报告 + 结论三态。
+**1. Close the loop on projection definitions: push at least one ⏸️ to computability**
+Among Conflict One (frame dynamics + normalization constant k), Conflict Two (inducing coordinates) and Conflict Three (anchoring bias), choose one, supply the projection operator and run out a quantitative reading. Criterion: that item moves from ⏸️ to "projection operator supplied + at least one quantitative reading comparable with external data"; if not closed, it stays ⏸️ with a statement of where it is stuck. Deliverable: one directory under `engine/experiments/` = script + report + three-state conclusion.
 
-**2. 从"实现没崩"到"公理 → 代码忠实性"**
-把自检覆盖面从"结构自洽"推进到"每个关键数字带出生证"：凡进入正文的数字必须能回溯到一次可重复执行的计数操作（四元组），否则标"待核实"（台账见附录 C）。判定：关键数字 100% 可回溯或已标注；入口 JSON 报告纳入 CI 门禁并覆盖全层；门禁报告须**区分"依赖缺失"与"实现失败"**，并补一个依赖跳过开关（`--exclude-deps`）。交付：门禁 artifact + 数字台账。
+**2. From "the implementation did not crash" to "axioms → code faithfulness"**
+Push self-check coverage from "structural self-consistency" to "every key number carries a birth certificate": every number entering the main text must trace back to a repeatable counting operation (the quadruple), otherwise it is marked "to be verified" (ledger in Appendix C). Criterion: 100% of key numbers traceable or marked; the entry point's JSON report wired into the CI gate and covering all layers; the gate report must **distinguish "missing dependency" from "implementation failure"** and add a dependency-skip switch (`--exclude-deps`). Deliverable: gate artifact + number ledger.
 
-**3. 实证层接进统一入口**
-把 `engine/experiments/` 已有产出（核物理 p0_gate 报告、宇宙学 P0/P1/P2 管道、热力学实验日数据、五行耦合）纳入统一入口与门禁，使"跑没跑、绿不绿"可被机器看守。判定：每条实验 = 脚本 + `report.json` + 一条 CI 门禁 + 一个三态结论。此纪律作为实验层内部规范执行，不上升为全项目唯一指标。交付：入口新增作业 + 门禁配置。
+**3. Wire the empirical layer into the unified entry point**
+Bring existing `engine/experiments/` outputs (the nuclear-physics p0_gate report, the cosmological P0/P1/P2 pipelines, thermodynamic experimental-day data, five-form coupling) into the unified entry point and gate, so that "did it run, is it green" can be watched by a machine. Criterion: each experiment = script + `report.json` + one CI gate + a three-state conclusion. This discipline applies as internal convention to the experiment layer and does not become the sole project-wide metric. Deliverable: new entry-point jobs + gate configuration.
 
-**4. 评分闸门转 PASS（已达成，转入"警告清零"）**
-- **2026-11-22 复测：两份主文档在 v5.0 评分器下均判 PASS**（总纲 A80/B95/C80/D85，LE=1；knowledge A90/B90/C100/D85，LE=0；§8.4）。原定目标"判定为 PASS 或 WARN，且警告项清零"中，**PASS 已达成，警告项尚存**——`SPUM_系统总纲.md` 仍有 1 项警告（未覆盖 N022 / SPUM-图论）。
-- 余下工作：补 `SPUM_系统总纲.md` 对 N022（SPUM-图论）的映射，把警告项清零。判定：总纲警告项归零，且评分器版本与判定口径在文档中显式标注（避免 §8.4 记要的版本歧义重演）。交付：门禁报告 + 变更后的评分配置 + 总纲的 N022 映射段。
+**4. Turn the scoring gate to PASS (achieved; moving on to "clear the warnings")**
+- **Re-measured 2026-11-22: both main documents are judged PASS under the v5.0 scorer** (Outline A80/B95/C80/D85, LE=1; knowledge A90/B90/C100/D85, LE=0; §8.4). Of the original goal "judged PASS or WARN with warnings cleared", **PASS has been achieved, warnings remain** — `SPUM_System_Outline.md` still carries 1 warning (N022 / SPUM graph theory not covered).
+- Remaining work: add the mapping from `SPUM_System_Outline.md` to N022 (SPUM graph theory) and clear the warning. Criterion: the Outline's warnings drop to zero, and the scorer version and judging convention are stated explicitly in the documents (to prevent another version ambiguity like the note in §8.4). Deliverable: gate report + changed scoring configuration + the N022 mapping section in the Outline.
 
-**5. 青檬引擎：从"注入 SPUM"到"以关系定义存在运行的 LLM"**
-路径不是更多注入，而是换机制：让关系网络成为模型的数据结构与推理骨架本身。按 ITER-024 的裁决，世界观是闭环后的涌现——语料与推理机制必须构成可行走的闭环网络，而非定义的堆料。三层内化：
+**5. The Qingmeng engine: from "injecting SPUM" to "an LLM that runs on relations defining existence"**
+The path is not more injection but a change of mechanism: let the relational network become the model's own data structure and reasoning scaffold. By the ruling of ITER-024, a worldview is an emergence after closure — the corpus and the reasoning mechanism must form a walkable closed network, not a heap of definitions. Three layers of internalisation:
 
-1. **数据层**：训练语料不再以定义文本为主，而从 ⟨P,ε⟩ 注册表（500 节点 / 580 边）生成**可行走的轨迹语料**——每条样本是一条沿边推演路径（锚根 → 展开 → 回溯）。模型学的是网络的行走方式，不是节点的背诵。
-2. **推理层**：把已验证的离散推理内核（`l0_discrete_reasoning` v1.3：五规则 + V⁻ 悬挂端删除 + 桥主导）作为 LLM 生成层之上的结构约束——生成候选 → 图上校验 → 悬挂端修剪。模型"说出的概念"必须能在图上锚根，锚不住的生成被当作悬挂端修剪。
-3. **规模预期**：闭环涌现的质变预期在 70B 级；7B–32B 级上做的是**机制验证**（内化路径 vs 注入路径的判别），不是质变冲刺。
+1. **data layer**: training corpora are no longer dominated by definitional text but generated from the ⟨P,ε⟩ registry (500 nodes / 580 edges) as **walkable trajectory corpora** — each sample is a derivation path along edges (anchor → unfold → backtrack). What the model learns is how the network walks, not recitation of nodes.
+2. **reasoning layer**: place the verified discrete reasoning kernel (`l0_discrete_reasoning` v1.3: five rules + V⁻ dangling-end deletion + bridge dominance) as a structural constraint above the LLM's generation layer — generate candidates → verify on the graph → prune dangling ends. "Concepts the model utters" must be anchorable on the graph; generation that cannot be anchored is pruned as a dangling end.
+3. **scale expectation**: the qualitative change from closed-loop emergence is expected at the 70B level; at 7B–32B what is being done is **mechanism validation** (discriminating the internalisation path against the injection path), not a sprint for qualitative change.
 
-判定：设计"内化 vs 注入"判别实验（同规模模型、同任务、两路径对照）并跑出可复现读数。若内化路径在同规模下对锚点保持／推理一致性测得对注入基线的显著增益，机制验证通过；若无差异，登记判负并定位原因（数据层不足／推理层约束未触发／规模不够）。交付：实验目录（脚本 + report.json + 三态结论），读数回写 §9。
+Criterion: design an "internalisation vs injection" discriminating experiment (same model scale, same task, two paths compared) and run out reproducible readings. If the internalisation path shows a significant gain over the injection baseline on anchor retention / reasoning consistency at the same scale, mechanism validation passes; if there is no difference, register a negative result and locate the reason (insufficient data layer / reasoning-layer constraint never triggered / scale too small). Deliverable: experiment directory (script + report.json + three-state conclusion), with readings written back into §9.
 
-### 11.2 本体竞争：可区分性
+### 11.2 Ontological competition: discriminability
 
-膨胀机制 A（多中心收缩）与 B（物质离散）在 L4 演化层接受区分力检验（vminus dense/dangling × cap12/cap64 四组合）。检验结果：
+Expansion mechanism A (multicentre contraction) and B (matter discreteness) undergo a discriminating-power test at the L4 evolution layer (four combinations of vminus dense/dangling × cap12/cap64). Results:
 
-- `rho_bg` 四组合**恒为 −1.0000** —— 这是**记账恒等式**，零区分力，不构成机制证据；
-- `rho_core` 随规则变化 —— 这是**规则读数**，不是机制读数；
-- **A 与 B 都预测"核心净湮灭 + 背景净创生"** —— 该读数两造共预测。
+- `rho_bg` across all four combinations is **identically −1.0000** — a **bookkeeping identity**, zero discriminating power, not mechanistic evidence;
+- `rho_core` varies with the rules — a **rule reading**, not a mechanism reading;
+- **both A and B predict "net annihilation in the core + net creation in the background"** — that reading is co-predicted by both candidates.
 
-故该层读数不具区分力，判为 **L4 单中心层观测简并**，不作胜负裁定。A 的差异化主张（膨胀 = 视界投影）落在本层**不采样**的观测者视角面（CTL-004 / COG-008）——读数缺席不等于主张不成立。
+Hence the readings at this layer have no discriminating power and are judged **observationally degenerate at the L4 single-centre layer**, with no verdict of victory. A's differentiating claim (expansion = horizon projection) lies on the observer-viewpoint face (CTL-004 / COG-008), which this layer **does not sample** — an absent reading does not mean the claim fails.
 
-年度目标有两条路：让装置采样观测者漂移，争取给出**两造不共预测**的读数；或明确登记"该层不可分"，并给出"哪一层才可能分"的边界定义——**承认测不出，也是一条结论**。
+The annual goal has two routes: let the rig sample observer drift and strive for a reading **both candidates do not co-predict**; or explicitly register "this layer is inseparable" and give the boundary definition of "which layer could possibly separate them" — **admitting that it cannot be measured is also a conclusion**.
 
-判定：三态之一——**区分力 > 0 且有胜负** / **该层不可分（附分层边界定义）** / **待验证（附卡点）**。三种都算合格；只有"拿共预测的读数说分了胜负"不合格。交付：裁定 artifact + 区分力审计报告 + 冲突报告状态更新，哈希链完整。
+Criterion: one of three states — **discriminating power > 0 with a winner** / **the layer is inseparable (with a layered boundary definition)** / **to be verified (with the blocking point)**. All three count as acceptable; only "claiming a winner from a co-predicted reading" is unacceptable. Deliverable: adjudication artifact + discriminating-power audit report + updated conflict-report status, with the hash chain intact.
 
-**装置的三层限定**（缺一层都不可引用）：① 只判引擎内部一致性，不判外部宇宙的膨胀本体；② 只判 L4 单中心层，该层已判观测简并；③ 零区分力 ≠ 证据。引用纪律：**不得单独引用任何单侧命中率**，必须连同"L4 单中心层观测简并"一起引用。
+**Three-layer qualification of the rig** (all three required for citation): ① it judges only the engine's internal consistency, not the external universe's expansion noumenon; ② it judges only the L4 single-centre layer, which has already been found observationally degenerate; ③ zero discriminating power ≠ evidence. Citation discipline: **no single-sided hit rate may be cited on its own**; it must always be cited together with "L4 single-centre layer observationally degenerate".
 
-### 11.3 中期目标（2027–2028）
+### 11.3 Mid-term goals (2027–2028)
 
-| 方向 | 目标 | 判定标准 |
+| Direction | Goal | Criterion |
 |---|---|---|
-| 理论 | 三处 ⏸️ 投影定义全部闭环或给出精确卡点定位 | 每年度至少推进一条；未闭环者必须能说出卡在哪一步、需要什么 |
-| 宇宙学 | 膨胀机制：给出区分力 > 0 的读数，或登记"该层不可分" | 三态之一：有胜负／不可分（附边界）／待验证（附卡点） |
-| 工程 | 实验层 100% 纳入门禁；评分闸门警告清零（**PASS 已达成 2026-11-22**） | 每条实验 = 脚本 + report.json + CI 门禁 + 三态；总纲 N022 覆盖补齐、警告项归零 |
-| LLM | 青檬内化 vs 注入判别实验完成 | 同规模对照读数落盘，机制验证通过或登记判负 |
-| 生态 | 参与体系跑通首轮循环 | 首批校验者转正；至少一条外部反例进入 `待裁定/` 并出三态结论 |
-| 基础设施 | MCP 节点多点部署 | 公网节点 ≥ 2，spum_hash 一致性校验常态化 |
-| 入口 | spum.cn 官网上线 | 定位为入口镜像（信源始终在本仓库），含参与链路 |
+| theory | all three ⏸️ projection definitions closed, or a precise statement of where they block | at least one advanced each year; anything not closed must state where it is stuck and what it needs |
+| cosmology | expansion mechanism: produce a reading with discriminating power > 0, or register "the layer is inseparable" | one of three states: a winner ／ inseparable (with boundary) ／ to be verified (with the blocking point) |
+| engineering | 100% of the experiment layer wired into the gate; scoring-gate warnings cleared (**PASS achieved 2026-11-22**) | each experiment = script + report.json + CI gate + three-state; the Outline's N022 coverage completed and warnings at zero |
+| LLM | the Qingmeng internalisation-vs-injection discriminating experiment completed | same-scale comparative readings on disk; mechanism validation passes or a negative result registered |
+| ecosystem | the participation system completes its first cycle | first validators promoted; at least one external counterexample enters the hold-for-ruling register with a three-state conclusion |
+| infrastructure | multi-point deployment of MCP nodes | at least 2 public nodes, with spum_hash consistency checks routine |
+| entry | the spum.cn website online | positioned as an entry mirror (the source of truth always being this repository), including the participation chain |
 
-### 11.4 长期愿景（2028+）
+### 11.4 Long-term vision (2028+)
 
-以下是**本仓库自身的义务清单**，不是对外部世界的预言：
+The following is **this repository's own list of obligations**, not a prophecy about the outside world:
 
-1. **证据分级逐年收缩**：⏸️ → ✅ 的每一次迁移都由可复现实验驱动；白皮书年度化发布，逐年读数可直接对比——证据分级表就是本项目的进度条。
-2. **让质疑变得便宜**："定规则 → 跑演化 → 看涌现"要成为任何质疑者都能独立执行的公共方法：克隆仓库即可复现全部读数，任何反例都有进入裁定流程的正式通道，裁定结论三态公开。**检验 SPUM 不需要相信 SPUM，只需要运行 SPUM**——前提是依赖齐备（§8.3）；把"装好依赖"压成一行命令，本身就是工程目标之一。
-3. **差异化预言等待外部检验**：旋转曲线无暗物质读数、电荷的拓扑起源、电子有限大小 4κ——最终裁决权在观测共同体手里。本仓库的义务是把"可检验"做到位（算子可执行、读数可复现、预言可证伪），不预设检验结果。
-4. **跨域归约网络持续生长**：13 领域子网之外，每一条新边都必须过锚根校验（回溯到公理层）才可入库——网络的生长由协议保证质量，不由声量保证规模。
-5. **范式方法论输出**：第三代物理的完整工作流（规则集 → 帧引擎 → 涌现读数 → 三态证据分级 → 裁定流程）沉淀为可复用的研究范式，供任何想用同构方法研究其它离散系统的团队取用。
-6. **关系本位的语言模型**：青檬内化路线的远期延伸——当一个语言模型的语料、推理与修正机制都以 ⟨P,ε⟩ 关系网络为骨架时，"以关系定义存在运行"是否在行为层面可辨识（锚点稳定性、反模式免疫、推演闭环率）。规模与架构不预设，判据先行登记。
+1. **The evidence grade shrinks year by year**: every migration ⏸️ → ✅ is driven by a reproducible experiment; the whitepaper is published annually, so readings are directly comparable year on year — the evidence-grade table is this project's progress bar.
+2. **Make objections cheap**: "set rules → run evolution → watch emergence" must become a public method any objector can execute alone: clone the repository and all readings reproduce, any counterexample has a formal channel into the adjudication process, and adjudication conclusions are published in three states. **Testing SPUM does not require believing SPUM, only running it** — provided the dependencies are complete (§8.3); compressing "install the dependencies" into one command is itself one of the engineering goals.
+3. **Differentiating predictions await external test**: the rotation-curve reading without dark matter, the topological origin of charge, the finite electron size 4κ — the final adjudication lies with the observing community. This repository's obligation is to make "testable" real (operators executable, readings reproducible, predictions falsifiable), not to prejudge the results.
+4. **The cross-domain reduction network keeps growing**: beyond the 13-field subnet, every new edge must pass anchor validation (tracing back to the axiom layer) before it can be admitted — the network's growth is guaranteed in quality by protocol, not in size by volume of noise.
+5. **Exporting the paradigm's methodology**: the complete third-generation-physics workflow (rule set → frame engine → emergent readings → three-state evidence grading → adjudication process) is settled into a reusable research paradigm, for any team that wants to study other discrete systems with an isomorphic method.
+6. **A relation-first language model**: the long-range extension of the Qingmeng internalisation route — when a language model's corpus, reasoning and correction mechanisms all take the ⟨P,ε⟩ relational network as scaffold, is "running on relations defining existence" identifiable at the behavioural level (anchor stability, anti-pattern immunity, derivation closure rate)? Scale and architecture are not presupposed; the criteria are registered first.
 
 ---
 
-## 十二、参与方式
+## 12. How to take part
 
-### 12.1 最小复现路径
+### 12.1 The minimal reproduction path
 
 ```bash
-cd spum-core                                  # 仓库根目录
-pip install pytest numpy                      # 仅测试链需要；主链路零新依赖
-python engine/openSPUM/openspum.py all         # 全量自检（四不变量 + 单元测试 + 全层 selftest + 评分）
-python engine/openSPUM/openspum.py readout     # 三层接触读数：icosa12 → 12/42/50
-python engine/openSPUM/openspum.py arbitrate   # 本体竞争裁定装置（见 §11.2）
-python engine/tools/repro_core_invariants.py   # 四不变量复现
+cd spum-core                                  # repository root
+pip install pytest numpy                      # needed only by the test chain; zero new dependencies on the main path
+python engine/openSPUM/openspum.py all         # full self-check (four invariants + unit tests + full-layer selftest + scoring)
+python engine/openSPUM/openspum.py readout     # three-tier contact readings: icosa12 → 12/42/50
+python engine/openSPUM/openspum.py arbitrate   # the ontological competition adjudication rig (see §11.2)
+python engine/tools/repro_core_invariants.py   # reproduction of the four invariants
 ```
 
-### 12.2 提交冲突与发现
+### 12.2 Submitting conflicts and findings
 
-仓库设"待裁定登记区"（`待裁定/`），用于正式上交理论冲突、新发现与新感悟。归档三态：**采纳**（更新公理层结论）／**驳回**（保持原样并给出可回写的理由）／**待验证**（列入实验清单）。每份上报带同名 sidecar manifest（artifact / producer / generated_at / sha256），哈希链保持完整。裁定装置只产出裁定材料与建议，**最终采纳／驳回由人类 core 拍板回写**。
+The repository maintains a "hold-for-ruling register" (source repository only) for formal submissions of theoretical conflicts, new findings and new insights. Filing has three states: **adopted** (updating the axiom-layer conclusion) / **rejected** (leaving things as they are with a reason that can be written back) / **to be verified** (entered on the experiment list). Each submission carries a sidecar manifest of the same name (artifact / producer / generated_at / sha256), keeping the hash chain intact. The adjudication rig produces only adjudication materials and recommendations; **final adoption or rejection is decided and written back by the human core**.
 
-### 12.3 当前待裁定条目
+### 12.3 Current items held for ruling
 
-| 编号 | 类型 | 严重度 | 主题 | 状态 |
+| No. | Type | Severity | Subject | Status |
 |---|---|---|---|---|
-| conflict-report-20261118-001 | 理论冲突 | major | 膨胀机制：多中心收缩（COSM-002/006）vs 物质离散机制 | **待验证 · L4 单中心层观测简并**（裁定材料 feedback-verdict-20261118-001） |
+| conflict-report-20261118-001 | theoretical conflict | major | expansion mechanism: multicentre contraction (COSM-002/006) vs the matter-discreteness mechanism | **to be verified · L4 single-centre layer observationally degenerate** (adjudication material feedback-verdict-20261118-001) |
 
 ---
 
-## 附录 A　术语与记号
+## Appendix A　Terms and notation
 
-> 收录原则：正文出现即收；能给出定义的给定义；给不出定义的显式标注"待补"——不假装定义过。
+> Inclusion principle: include whatever appears in the main text; give a definition where one can be given; mark "to be supplied" explicitly where one cannot — never pretend something has been defined.
 
-### A.1 本体与计数
+### A.1 Noumenon and counting
 
-| 记号 / 术语 | 定义 | 出处 |
+| Notation / term | Definition | Source |
 |---|---|---|
-| **⟨P, ε⟩** | 关系网络：节点集 P + 边集 ε（无向、二值、无权重） | A1 |
-| **A0 关系定义存在** | 存在 = 被关系确认 = 排他占据一个网络位置（deg ≥ 1） | §2.1 |
-| **κ** | 最小差异尺度，一切空间尺度的原生单元；切点独占面积 κ² | A2 |
-| **D_max = 4κ** | 晶子临界直径（半径 2κ），由 A2 与 T0 共同导出 | 定理 T8 |
-| **组合 12** | 闭合守恒的最饱和对称解（n=12, d=5），纯组合计数 | T1b / T2 |
-| **接吻 12** | 三维等大球几何容量（L1 投影读数） | 外部定理（1953）+ NT-T6 |
-| **截断 42** | 12 顶点位 + 30 边位，在 A6 面/边互斥下取最满 | T5 + A6 + C10 |
-| **容量 50** | 30 边位 + 20 面位 = E + F（组合容量定义） | C7 |
-| **位置 62** | 12 + 30 + 20，全部位置的算术和（不作读数引用） | `SPUM2611` §八 |
-| **RULE-COUNT 四元组** | 对象 → 计数操作 → 数值 → 约束；给不出计数操作的数字标"待核实" | §3.1 |
+| **⟨P, ε⟩** | the relational network: node set P + edge set ε (undirected, binary, unweighted) | A1 |
+| **A0 relations define existence** | existence = confirmed by relations = exclusive occupancy of one network position (deg ≥ 1) | §2.1 |
+| **κ** | the minimal difference scale, the native unit of every spatial scale; a contact point exclusively occupies area κ² | A2 |
+| **D_max = 4κ** | the critical diameter of a crystallite (radius 2κ), derived jointly from A2 and T0 | Theorem T8 |
+| **combinatorial 12** | the most saturated symmetric solution of closure conservation (n=12, d=5), purely combinatorial counting | T1b / T2 |
+| **kissing 12** | the geometric capacity of equal spheres in three dimensions (an L1 projection reading) | external theorem (1953) + NT-T6 |
+| **truncated 42** | 12 vertex sites + 30 edge sites, filled to the maximum under A6 face/edge mutual exclusion | T5 + A6 + C10 |
+| **capacity 50** | 30 edge sites + 20 face sites = E + F (a combinatorial capacity definition) | C7 |
+| **positions 62** | 12 + 30 + 20, the arithmetic sum of all positions (not cited as a reading) | `SPUM2611.md` §8 |
+| **RULE-COUNT quadruple** | object → counting operation → value → constraint; a number without a counting operation is marked "to be verified" | §3.1 |
 
-### A.2 动力学
+### A.2 Dynamics
 
-| 记号 / 术语 | 定义 | 出处 |
+| Notation / term | Definition | Source |
 |---|---|---|
-| **τ** | 帧长（一帧的时间刻度） | 五步帧 |
-| **五步帧** | 创生 → 连接 → 变化体积 → 判断 → 删除；一帧一次删除，无级联 | §5.1 |
-| **悬挂边** | 端点在帧末度数将降至 < 2 的边；一帧内只删一次 | §5.1 |
-| **VSPT** | 虚面粒子树：未实化连接构成的结构，生长锚定 k≥3、分支锁定 120°、密度包络自抑制 | A4 |
-| **VCAP** | 相邻虚面的协同湮灭：即电流；对偶激发即电磁辐射 | A5 |
-| **→_σ** | L0 原生方向信号：局域排他密度差的方向 | A5 |
-| **∇σ** | **L1 宏观读数**（不是 L0 量，不可与 →_σ 混写） | §6.2 |
-| **σ = \|P\|/\|ε\|** | 空间密度：节点数／边数；⟨deg⟩ = 2/σ | 总纲 §1 |
-| **净湮灭** | 单位帧内湮灭事件数减创生事件数；引力即净湮灭驱动的空间流 | §6.2 |
-| **c = 4κ/τ** | 绳波传播速率上限（不约束空间流本身） | `SPUM2611` §八 |
+| **τ** | frame length (the time tick of one frame) | five-step frame |
+| **five-step frame** | create → connect → change volume → judge → delete; one deletion per frame, no cascades | §5.1 |
+| **dangling edge** | an edge whose endpoint's degree will drop below 2 at the end of the frame; deleted only once per frame | §5.1 |
+| **VSPT** | virtual-face particle tree: the structure formed by unrealized connections, with growth anchoring k≥3, branch locking at 120°, and a self-inhibiting density envelope | A4 |
+| **VCAP** | cooperative annihilation of adjacent virtual faces: current; dual excitation: electromagnetic radiation | A5 |
+| **→_σ** | the L0 native direction signal: the direction of the local exclusive-density difference | A5 |
+| **∇σ** | an **L1 macroscopic reading** (not an L0 quantity and not to be written interchangeably with →_σ) | §6.2 |
+| **σ = \|P\|/\|ε\|** | spatial density: node count／edge count; ⟨deg⟩ = 2/σ | Outline §1 |
+| **net annihilation** | annihilation events minus creation events per frame; gravity is the space flow driven by net annihilation | §6.2 |
+| **c = 4κ/τ** | the ceiling on rope-wave propagation rate (does not constrain space flow itself) | `SPUM2611.md` §8 |
 
-### A.3 结构
+### A.3 Structure
 
-| 术语 | 定义 |
+| Term | Definition |
 |---|---|
-| **晶子** | 饱和的空间粒子：D = 4κ，deg ≤ 42，纯实封闭 |
-| **晶子结** | 多个晶子的组合与密堆，性质由数量、邻接模式、缺口矢量决定 |
-| **永恒粒子** | 多晶子的拓扑锁定结构（12 晶子闭环／13+ 缺口结构） |
-| **物质粒子** | 12 个永恒粒子的正二十面体锁闭（质子 2 个朝外开口，对外开口 4.17%） |
-| **闭环（12 晶子）** | 第一个无缺口结构，对外零关系流交换，只余原生引力 → 暗物质候选 |
+| **crystallite** | a saturated space particle: D = 4κ, deg ≤ 42, purely real and closed |
+| **crystallite knot** | a combination and close packing of several crystallites, whose properties are fixed by the count, the adjacency pattern and the gap vector |
+| **eternal particle** | a topologically locked structure of several crystallites (the 12-crystallite closed shell ／ the 13+ gap structure) |
+| **material particle** | the icosahedral locking of 12 eternal particles (a proton keeps 2 outward openings, an outward opening fraction of 4.17%) |
+| **closed shell (12 crystallites)** | the first gap-free structure, with zero relation-flow exchange with the outside and only native gravity remaining → dark-matter candidate |
 
-### A.4 读数与实验
+### A.4 Readings and experiments
 
-| 记号 | 定义 | 状态 |
+| Notation | Definition | Status |
 |---|---|---|
-| **ΔN = ∫σ dr** | 跳数势差：光子沿路径累积的跳数积分 | 口径统一 |
-| **k** | 红移归一常数（z = k·ΔN 差） | **待定**（矛盾一） |
-| **Δμ** | 锚点漂移率 | 值 6.16（N016 最小），判据见 GT-006 |
-| **γ** | 内部耦合增强因子（T11 静质量的耦合项） | 由 1836.15 反推 ≈ 153，正推未成 |
-| **f₀** | 竞力模型特征频率（0.997 Hz） | **待补定义**（实验分文） |
-| **R_type** | 跨条件类型比值（≈ 2.5） | **待补定义**（实验分文） |
-| **LE** | 梯子依赖度（评分器指标，≥ 2 即 ROLLBACK） | `score_calculator.py` |
+| **ΔN = ∫σ dr** | hop-count potential difference: the hop-count integral a photon accumulates along its path | convention unified |
+| **k** | the redshift normalization constant (z = k·ΔN difference) | **to be determined** (Conflict One) |
+| **Δμ** | anchor drift rate | value 6.16 (N016 minimum), criteria in GT-006 |
+| **γ** | internal coupling enhancement factor (the coupling term of T11 rest mass) | back-inferred from 1836.15 as ≈ 153; forward derivation not achieved |
+| **f₀** | characteristic frequency of the competitive-force model (0.997 Hz) | **definition to be supplied** (experiment's own paper) |
+| **R_type** | cross-condition type ratio (≈ 2.5) | **definition to be supplied** (experiment's own paper) |
+| **LE** | ladder-dependency degree (a scorer metric; ≥ 2 means ROLLBACK) | `score_calculator.py` |
 
-### A.5 层级与状态
+### A.5 Layers and states
 
-| 记号 | 定义 |
+| Notation | Definition |
 |---|---|
-| **L0** | 拓扑计数层（纯整数，不含度量／π／角度） |
-| **L1** | 动力学层；也用于标注"投影读数"（体积、球面、张角） |
-| **L2** | **五形识别层**（拓扑相位识别；不得与"经典物理／ΛCDM 口径"混用） |
-| **L3** | 工程可视化层（光谱指纹、预言量化） |
-| **L4** | 演化层（长时间尺度、净湮灭画像） |
-| **✅ / 待验证 / ⏸️** | 三态：已核验 / 待验证 / 待完成（⏸️ 不是 ❌） |
+| **L0** | topological counting layer (pure integers, no metric／π／angles) |
+| **L1** | dynamical layer; also used to mark "projection readings" (volume, sphere, subtended angle) |
+| **L2** | **five-form recognition layer** (topological phase recognition; not to be mixed with the "classical physics／ΛCDM convention") |
+| **L3** | engineering visualisation layer (spectral fingerprints, quantified predictions) |
+| **L4** | evolution layer (long time scales, net-annihilation portraits) |
+| **✅ / to be verified / ⏸️** | the three states: verified / to be verified / to be completed (⏸️ is not ❌) |
 
 ---
 
-## 附录 B　关键定理证明梗概
+## Appendix B　Sketches of the key proofs
 
-> 只给梗概，不给全文——全文在 `SPUM2611.md` 与各分支文档。梗概的用途：让审查者一眼判断"这一步是证了，还是没证"。
+> Only sketches, not the full text — the full text is in `SPUM2611.md` and the branch documents. The purpose of a sketch is to let a reviewer see at a glance whether this step has been proved or not.
 
-### B.1　T0 单帧有界（是推论，不是输入）
+### B.1　T0 single-frame boundedness (a corollary, not an input)
 
-**前提**：A0（离散：存在即可数、可数即有限）+ A2（排他占据，最小尺度 κ）。
-**结论**：一帧内可变化的边数有上界 C，且 C 与节点总数 N 无关。
-**梗概**：离散 → 可数 → 单帧完成的动作有限；任意一次关系变更都必须落在 ≥ κ² 的独占位上，故单帧可处理的变更数被"独占面积"封顶。**C 与 N 无关这一条由 A2 承接**，不是假设。
-**边界**：这是**上界**，不是具体值；具体值需在引擎里测。
+**Premises**: A0 (discrete: to exist is to be countable, and countable is finite) + A2 (exclusive occupancy, minimal scale κ).
+**Conclusion**: the number of edges that can change within one frame has an upper bound C, and C is independent of the total node count N.
+**Sketch**: discrete → countable → the actions completed within one frame are finite; any relation change must land on an exclusive site of ≥ κ², so the number of changes a single frame can process is capped by "exclusive area". **The independence of C from N is carried by A2**, not assumed.
+**Boundary**: this is an **upper bound**, not a specific value; the specific value must be measured in the engine.
 
-### B.2　T1b 面切分（2 → 6 → 12）
+### B.2　T1b face partition (2 → 6 → 12)
 
-**前提**：一次区分只给两端（差异只能一分为二）+ 一条边恰属两面（两面性）+ 半池饱和即完全图。
-**结论**：2 → 6 → 12，全程不含度量、半径、π、欧拉恒等式。
-**梗概**：两面性 ⟹ n − 2 = 2 ⟹ n = 4；半池 K₄ ⟹ C(4,2) = 6；两半相加 12。
-**边界**：它给出的是**12 的来历**，不是"12 是宇宙常数"；后者是 T2 的活。
+**Premises**: one distinction yields only two ends (difference can only split in two) + an edge belongs to exactly two faces (two-sidedness) + a saturated half-pool is a complete graph.
+**Conclusion**: 2 → 6 → 12, with no metric, radius, π or Euler identity anywhere along the way.
+**Sketch**: two-sidedness ⟹ n − 2 = 2 ⟹ n = 4; half-pool K₄ ⟹ C(4,2) = 6; the two halves sum to 12.
+**Boundary**: what it gives is **where 12 comes from**, not "12 is a constant of the universe" — the latter is T2's job.
 
-### B.3　T2 / T3 拓扑常数与组合签名
+### B.3　T2 / T3 the topological constant and the combinatorial signature
 
-**前提**：A3 闭合守恒（完全三角剖分、χ = 2）+ 均匀饱和。
-**结论**：Σ(6 − deg) = 12；最饱和对称解 n = 12、d = 5；进而 |ε| = 30、|F| = 20。
-**梗概**：设均匀度数 d、节点数 n ⟹ n(6 − d) = 12 ⟹ 整数解三组（4,3）（6,4）（12,5）；d = 6 使 Σ = 0 违背守恒，故 d ≤ 5；密堆要求度数最大 ⟹ 唯一取（12,5）。12×5 = 60 = 2|ε| ⟹ |ε| = 30；欧拉关系 ⟹ |F| = 20。
-**边界**：三组解都闭合，**只有一组饱和**。"12 是被迫的"指"在密堆要求下被迫"，不是"闭合守恒只能给 12"。
+**Premises**: A3 closure conservation (complete triangulation, χ = 2) + uniform saturation.
+**Conclusion**: Σ(6 − deg) = 12; the most saturated symmetric solution n = 12, d = 5; and hence |ε| = 30, |F| = 20.
+**Sketch**: with uniform degree d and node count n ⟹ n(6 − d) = 12 ⟹ three integer solutions (4,3) (6,4) (12,5); d = 6 makes Σ = 0, violating conservation, so d ≤ 5; close packing demands the maximal degree ⟹ uniquely (12,5). 12×5 = 60 = 2|ε| ⟹ |ε| = 30; the Euler relation ⟹ |F| = 20.
+**Boundary**: all three solutions are closed, **only one is saturated**. "12 is forced" means "forced under the close-packing requirement", not "closure conservation can only give 12".
 
-### B.4　T5 / C8　42 的截断
+### B.4　T5 / C8 the truncation of 42
 
-**前提**：T2/T3（12 顶点 + 30 边 + 20 面）+ A6（边隙优先）+ C10（面位与边位互斥）。
-**结论**：42 ≤ 50 < 62；42 是演化实际到达的读数，50 是容量，62 是位置数。
-**梗概**：12 + 30 = 42（顶点位与边位可同时被占）；30 + 20 = 50（容量上界）；12 + 30 + 20 = 62（全部位置）。互斥使"边位优先"从排序偏好升为必然。
-**边界**：**42 的必然性依赖 A6**——A6 不是公理。这一句必须与 42 同框出现。
+**Premises**: T2/T3 (12 vertices + 30 edges + 20 faces) + A6 (edge-gap priority) + C10 (face sites and edge sites are mutually exclusive).
+**Conclusion**: 42 ≤ 50 < 62; 42 is the reading evolution actually reaches, 50 is the capacity, 62 is the position count.
+**Sketch**: 12 + 30 = 42 (vertex sites and edge sites can be occupied simultaneously); 30 + 20 = 50 (the capacity upper bound); 12 + 30 + 20 = 62 (all positions). Mutual exclusion raises "edge sites first" from an ordering preference to a necessity.
+**Boundary**: **the necessity of 42 depends on A6** — A6 is not an axiom. This sentence must appear in the same frame as 42.
 
-### B.5　不完美定理（双层）
+### B.5　The imperfection theorem (two versions)
 
-**前提**：五步帧（每帧至少一次创生、一次删除）+ A2（排他）+ 密堆刚性。
-**结论**：全局"无悬挂端且静止"不可达；局部闭合可达（12 闭环、42 团簇）。
-**梗概**：三重机制——创生侧（填补空隙必然产生更多空隙）、闭合侧（内部创生被抑制、湮灭自由）、删除侧（删一条边就在远端造出新悬挂端）。
-**边界**：**局部可达是定理的一半**；漏掉它，"12 闭环完美"就成了反例。
+**Premises**: the five-step frame (at least one creation and one deletion per frame) + A2 (exclusive occupancy) + packing rigidity.
+**Conclusion**: a global "no dangling ends and at rest" is unreachable; local closure is reachable (the 12 closed shell, the 42 cluster).
+**Sketch**: three mechanisms — creation side (filling a gap necessarily produces more gaps), closure side (internal creation suppressed while annihilation is free), deletion side (deleting an edge creates a new dangling end at its far end).
+**Boundary**: **local reachability is half of the theorem**; omit it and "the 12 closed shell is perfect" becomes a counterexample.
 
 ---
 
-## 附录 C　数字出生证台账
+## Appendix C　Ledger of birth certificates for the numbers
 
-> 凡进入正文的数字，在这里给出"它怎么被数出来、属于哪层、现在什么状态"。
+> Every number that enters the main text is given here along with "how it is counted, which layer it belongs to, and what state it is in now".
 
-| 数字 | 值 | 计数操作 | 层级 | 状态 |
+| Number | Value | Counting operation | Layer | Status |
 |---|---|---|---|---|
-| 2 | 2 | 一次区分只给两端 | L0 | ✅ |
-| 6 | 6 | 半池饱和 = K₄，C(4,2) = 6 | L0 | ✅ |
-| 12（组合） | 12 | 6 + 6；等价于 n(6−d)=12 的最饱和解 | L0 | ✅ |
+| 2 | 2 | one distinction yields only two ends | L0 | ✅ |
+| 6 | 6 | saturated half-pool = K₄, C(4,2) = 6 | L0 | ✅ |
+| 12 (combinatorial) | 12 | 6 + 6; equivalently the most saturated solution of n(6−d)=12 | L0 | ✅ |
 | 30 | 30 | 12×5 = 60 = 2\|ε\| | L0 | ✅ |
-| 20 | 20 | 欧拉关系由 12/30 得出（χ = 2） | L0 | ✅ |
-| 12（接吻） | 12 | 十二顶点各配等大球，逐一验证相切 | L1 投影 | ✅ 同现（NT-T6 开放） |
-| 42 | 42 | 12 顶点位 + 30 边位，A6 互斥取最满 | L1 截断 | ✅ |
-| 50 | 50 | 30 边位 + 20 面位 = E + F | L1 容量 | ✅（定义） |
-| 62 | 62 | 12 + 30 + 20 | L1 | 登记 |
-| 16π | ≈ 50.27 | 球表面积公式（连续几何） | **L1 投影** | 不可数，须标注 |
-| 4κ | 4κ | A2 + T0 导出的临界直径 | 混合 | ✅（推导） |
-| 4.17% | 4.17% | 质子 2 个朝外开口／总开口 | L1 投影 | ✅（`SPUM2610` §5） |
-| 1836.15 | 1836.15 | **外部实测常数**（非本项目计数） | 外部 | 待验证（γ 正推未成） |
-| 153 | ≈153 | 由 1836.15 反推 γ | 反推 | 待验证 |
-| 6.16 | 6.16 | N016 实测 Δμ 最小值 | 实验 | ✅（0/18 过阈值） |
-| 0.30 | 0.30 | SDSS 10 团 z-σ 平均相关系数 | 外部数据 | ✅（10/10） |
-| 94.3% | 94.3% | SPARC 175 星系中通过判据的占比 | 外部数据 | ✅ |
-| 27 | 27 | 24 selftest + 四不变量 + 单元测试 + 评分 | 工程 | ✅（依赖齐备） |
-| 21 | 21 | 裸环境通过项 | 工程 | 已登记（§8.3） |
-| 211 | 211 | `unit:engine-tests` unittest 发现数（2026-11-22 复测；2026-11-20 记录为 213） | 工程 | ✅ |
-| 500 / 580 | 500 / 580 | 注册表唯一节点／有效边（22 + 478） | 工程 | ✅（2026-11-22 复测；2026-11-20 记录为 480 = 22 + 458） |
+| 20 | 20 | the Euler relation gives it from 12/30 (χ = 2) | L0 | ✅ |
+| 12 (kissing) | 12 | an equal sphere at each of the twelve vertices, tangency verified one by one | L1 projection | ✅ co-occurring (NT-T6 open) |
+| 42 | 42 | 12 vertex sites + 30 edge sites, taken to the maximum under A6 mutual exclusion | L1 truncation | ✅ |
+| 50 | 50 | 30 edge sites + 20 face sites = E + F | L1 capacity | ✅ (definition) |
+| 62 | 62 | 12 + 30 + 20 | L1 | registered |
+| 16π | ≈ 50.27 | the sphere-surface-area formula (continuous geometry) | **L1 projection** | uncountable, must be marked |
+| 4κ | 4κ | critical diameter derived from A2 + T0 | mixed | ✅ (derivation) |
+| 4.17% | 4.17% | a proton's 2 outward openings ／ total openings | L1 projection | ✅ (`SPUM2610.md` §5) |
+| 1836.15 | 1836.15 | **an externally measured constant** (not a count of this project) | external | to be verified (forward derivation of γ not achieved) |
+| 153 | ≈153 | γ back-inferred from 1836.15 | back-inference | to be verified |
+| 6.16 | 6.16 | the N016 measured minimum Δμ | experiment | ✅ (0/18 pass the threshold) |
+| 0.30 | 0.30 | the mean z–σ correlation coefficient over 10 SDSS clusters | external data | ✅ (10/10) |
+| 94.3% | 94.3% | the fraction of the SPARC 175 galaxies passing the criteria | external data | ✅ |
+| 27 | 27 | 24 selftests + four invariants + unit tests + scoring | engineering | ✅ (dependencies complete) |
+| 21 | 21 | items passing in the bare environment | engineering | registered (§8.3) |
+| 211 | 211 | unittest discovery count of `unit:engine-tests` (re-measured 2026-11-22; the 2026-11-20 record was 213) | engineering | ✅ |
+| 500 / 580 | 500 / 580 | registry unique nodes ／ valid edges (22 + 478) | engineering | ✅ (re-measured 2026-11-22; the 2026-11-20 record was 480 = 22 + 458) |
 
 ---
 
-## 附录 D　推导链—章节对照
+## Appendix D　Derivation chain → section cross-reference
 
-| 推导阶段 | 内容 | 本文位置 |
+| Derivation stage | Content | Location in this document |
 |---|---|---|
-| A0 | 关系定义存在（唯一根） | §2.1 |
-| T0 | 单帧有界（推论，非输入） | §9.1、附录 B.1 |
-| 差异 | 关系二值性即最小差异；一分为二 | §2.3 |
-| 几何发生学 | 2 → 6 → 12（T1b，面切分） | §3.1 |
-| 计数分层 | 组合 12 / 接吻 12 / 截断 42 / 容量 50（位置 62） | §3.2 |
-| 几何涌现 | T2/T3：12 / 30 / 20，正二十面体唯一饱和解 | §3.3 |
-| π 的降级 | π 只属投影，不入计数链 | §3.4 |
-| 空间粒子 | 体积 = 度数投影；唯一标识；存在即球体 | §4.1 |
-| 晶子 | D_max = 4κ；饱和；组合刚性 | §4.2 |
-| 尺度分辨 | 晶子 / 永恒粒子 / 物质粒子 | §4.3 |
-| 帧 | 五步帧与五步不可约性 | §5.1 |
-| 不完美 | 局部可达、全局不可达（双重机制） | §5.2 |
-| 集中 | 多向拓扑重组，净方向为集中 | §6 |
-| 红移 | 跳数势差 ΔN = ∫σ dr | §6.1 |
-| 电磁／质量支线 | A4/A5 → VSPT/VCAP；T10/T11 | §2.2、§4.1、§6.2 |
-| 工程 | L0–L4 实现、自检、评分闸门 | §8 |
-| 证据 | 三列已核验 / 待验证 / 待完成 / 判负 | §9 |
+| A0 | relations define existence (the only root) | §2.1 |
+| T0 | single-frame boundedness (a corollary, not an input) | §9.1, Appendix B.1 |
+| difference | relational binarity is the minimal difference; splitting in two | §2.3 |
+| genesis of geometry | 2 → 6 → 12 (T1b, face partition) | §3.1 |
+| counting layers | combinatorial 12 / kissing 12 / truncated 42 / capacity 50 (positions 62) | §3.2 |
+| geometric emergence | T2/T3: 12 / 30 / 20, the regular icosahedron as the unique saturated solution | §3.3 |
+| the demotion of π | π belongs only to projections and never enters the counting chain | §3.4 |
+| space particles | volume = projection of degree; unique identity; existence is spherical | §4.1 |
+| crystallites | D_max = 4κ; saturation; combinatorial rigidity | §4.2 |
+| scale resolution | crystallite / eternal particle / material particle | §4.3 |
+| frames | the five-step frame and its irreducibility | §5.1 |
+| imperfection | locally reachable, globally unreachable (dual mechanisms) | §5.2 |
+| concentration | multidirectional topological reorganisation, net direction concentration | §6 |
+| redshift | hop-count potential difference ΔN = ∫σ dr | §6.1 |
+| electromagnetic／mass branch | A4/A5 → VSPT/VCAP; T10/T11 | §2.2, §4.1, §6.2 |
+| engineering | L0–L4 implementation, self-check, scoring gate | §8 |
+| evidence | three columns verified / to be verified / to be completed / negative | §9 |
 
 ---
 
-## 附录 E　常见质疑十条
+## Appendix E　Ten common objections
 
-**Q1　42 是证出来的，还是数出来的？**
-数出来的，且在两条约束下被迫（A6 互斥 + T2/T3 的 30 边位）。但它依赖一条**排序假设**——所以正确说法是"42 需要 A6"，不是"42 由 A1–A5 推出"。拿掉 A6，42 就退回"偏好"。
+**Q1　Is 42 proved or counted out?**
+Counted out, and forced under two constraints (A6 mutual exclusion + the 30 edge sites of T2/T3). But it depends on an **ordering assumption** — so the correct statement is "42 needs A6", not "42 follows from A1–A5". Remove A6 and 42 falls back to a "preference".
 
-**Q2　12 到底是不是接吻数？**
-是，也不是。L0 的组合 12 与 L1 的接吻 12 是**同一个整数、两条来源**，"组合 12 → 几何 12"的投影算子尚未落地（NT-T6）。所以只能说**同现**，不能说推出。凡把 12 当"三维空间起源"的表述，都是越界。
+**Q2　Is 12 the kissing number or not?**
+Both and neither. The combinatorial 12 of L0 and the kissing 12 of L1 are **the same integer with two sources**, and the projection operator "combinatorial 12 → geometric 12" is not yet in place (NT-T6). So one may only say **co-occurrence**, not derivation. Any statement treating 12 as "the origin of three-dimensional space" is out of bounds.
 
-**Q3　不要暗物质，旋转曲线凭什么？**
-凭同一套图规则在未加暗物质项的前提下给出同量级读数：SPARC 175 星系，94.3% 有效，AIC/BIC 优于 NFW。它的力量在"**没有多一个自由参数**"，不在"拟合得漂亮"。
+**Q3　No dark matter — on what grounds do the rotation curves stand?**
+On the grounds that the same set of graph rules gives readings of the same order of magnitude without a dark-matter term: SPARC 175 galaxies, 94.3% valid, AIC/BIC better than NFW. Its strength lies in "**not one extra free parameter**", not in "fitting prettily".
 
-**Q4　红移公式量纲对得上吗？**
-对不上，除非有 k。z 无量纲、ΔN 是整数计数，所以写成 `z = k·(ΔN_s − ΔN_o)` 并把 k 标为待定。**只留一个 `∝` 而回避 k，是把定量缺口藏进符号里**——那不是本项目的纪律。
+**Q4　Are the dimensions of the redshift formula consistent?**
+Not unless there is a k. z is dimensionless and ΔN is an integer count, so it is written `z = k·(ΔN_s − ΔN_o)` with k marked to be determined. **Keeping only a `∝` and dodging k is hiding the quantitative gap inside a symbol** — that is not this project's discipline.
 
-**Q5　这不就是拟合吗？**
-判别标准是次序：**先给判据、后看数据**算预言；先看数据、再调判据算拟合。§7.1 每一条都写了"什么结果算它错"——给不出这一句的，本文不称预言。
+**Q5　Isn't this just fitting?**
+The discriminator is order: **criterion first, data afterwards** counts as a prediction; data first, criterion adjusted afterwards counts as a fit. Every row of §7.1 states "what result would make it wrong" — what cannot supply that sentence is not called a prediction here.
 
-**Q6　评分闸门未过，说明什么？**
-说明文档工程没达标：LE 超标、N022 未覆盖。评分器测的是知识网络覆盖度与层级依赖，不测理论真假，所以 ROLLBACK 不等于理论被否。但它确实是闸门——所以它写在 §8.4 与边界声明第 7 条，不藏在脚注里。
+**Q6　What does it mean that the scoring gate has not been passed?**
+It means the document engineering fell short: LE over the limit, N022 not covered. The scorer measures knowledge-network coverage and hierarchical dependency, not whether the theory is true, so ROLLBACK does not mean the theory is refuted. But it is genuinely a gate — hence it is written in §8.4 and boundary declaration 7, not hidden in a footnote.
 
-**Q7　27/27 不是自己证明自己吗？**
-结构自检证明的是"实现与公理自洽、没有崩"，证明不了"本体为真"。真正的检验在外部读数（§6.3–6.4）与可证伪预言（§7.1）。两层不能互相顶替——这是 §9.1 拆三列的原因。
+**Q7　Isn't 27/27 the system proving itself?**
+Structural self-check proves "the implementation is self-consistent with the axioms and has not crashed"; it cannot prove "the noumenon is true". The real tests are the external readings (§6.3–6.4) and the falsifiable predictions (§7.1). The two levels cannot substitute for each other — which is why §9.1 splits into three columns.
 
-**Q8　不完美定理是不是同义反复？**
-不是。同义反复是"因为每帧都创生，所以不可能静止"。定理的实质在**局部可达／全局不可达**这一刀：12 闭环、42 团簇确实无悬挂端，它们的存在恰恰证明定理说的不是"没有完美"，而是"完美不能全局"。
+**Q8　Is the imperfection theorem a tautology?**
+No. A tautology would be "because every frame creates, rest is impossible". The substance of the theorem is the cut between **locally reachable ／ globally unreachable**: the 12 closed shell and the 42 cluster really have no dangling ends, and their existence proves precisely that the theorem is not saying "there is no perfection" but "perfection cannot be global".
 
-**Q9　与 ΛCDM 是什么关系？**
-不是替代方程，是换本体。ΛCDM 在同一张时空舞台上加参数；SPUM 把舞台撤掉，只留关系网络。两者只在**读数层**可比（红移、旋转曲线、团内结构），在本体层不可通约——所以用外部口径直接判 L0 不自洽，是范畴误用。
+**Q9　What is its relation to ΛCDM?**
+Not a replacement of equations but a replacement of the noumenon. ΛCDM adds parameters on the same spacetime stage; SPUM removes the stage and keeps only the relational network. The two are comparable only at the **reading layer** (redshift, rotation curves, intra-cluster structure) and incommensurable at the noumenon layer — so judging L0 inconsistent directly with an external convention is a category error.
 
-**Q10　我该从哪开始读？**
-三条路：想被说服，读 §一 + 《水与明星》；想审，读 §九 + 附录 B + 附录 C；想跑，读 §八 + §十二。**三条路都不需要先相信。**
-
----
-
-## 参考文献
-
-**仓库内文档（本文口径的来源）**
-
-1. `SPUM2610.md` —— §1–§9 完整形式化；物质粒子开口占比（§5）
-2. `SPUM2611.md` —— 公理 A0–A5、定理 T0–T11、计数链 C0–C9、术语章
-3. `SPUM_系统总纲.md`（v5.2，2026-11-13）—— 七层推演链，唯一权威；12 三层裁定、→_σ/∇σ 分层、多向拓扑重组
-4. `SPUM_认知投影论.md` —— 认知论层（观测者扰动、双重投影）
-5. `SPUM_语言规范.md` —— 记号与写法规范
-6. `knowledge.md` / `knowledge-core.md` —— 知识网络全本与精简本
-7. `network/nodes.txt`、`network/module_nodes.txt` —— 注册表（500 节点）与边集（580 边）
-8. `逻辑树.md`、`MODULES.md`、`BRIDGE_TEMPLATE.md` —— 推导结构、模块清单、裁定协议
-9. `物理学/教学/水与明星_一团水就是一切.md` —— 教学层入口
-10. `SPUM 参与指南.md` —— 三层参与阶梯
-11. `engine/openSPUM/openspum.py`、`engine/openSPUM/src/l0–l4` —— 统一入口与分层实现
-12. `engine/tools/score_calculator.py` —— v5.0 四维评分与判定规则（统一入口 `openspum.py score` 调用；协议层另有 `engine/core/src/core/review.py` 四维评审门，判定维度不同，引用须带版本）
-13. `engine/experiments/chemistry/L3-动力学/帧迭代-VSPT第三律修订.md`（v1.1 提案）—— 密度包络
-14. `engine/experiments/cosmology/` —— 红移验证、诱导度量、旋转曲线管道
-15. `待裁定/conflict-report-20261118-001.json`、`feedback-verdict-20261118-001.json` —— 膨胀机制裁定材料
-
-**外部文献（仅用于外部读数与外部定理）**
-
-16. Schütte, K. & van der Waerden, B. L. (1953) —— 等大球接吻数为 12
-17. Lelli, F., McGaugh, S. S. & Schombert, J. M. (2016) —— SPARC 星系旋转曲线样本（175 星系）
-18. SDSS 星系团样本 —— 团内 z-σ 与形态-红移关联所用观测数据
+**Q10　Where should I start reading?**
+Three routes: to be convinced, read §1 + *Water and the Star*; to review, read §9 + Appendix B + Appendix C; to run, read §8 + §12. **None of the three requires believing first.**
 
 ---
 
-> **宇宙最终宣言**：没有舞台，没有时钟，没有推手——只有无数泡泡在相切的刹那，编织出名为宇宙的泡泡海洋。这片海洋只有一个动词：**集中**。而集中没有终点——因为不完美，所以永恒。
+## References
 
-*SPUM 2027 白皮书 · 基准日 2026-11-20 · 仓库：gitee.com/space-particle-universe-model/spum-core · 全部读数可经 §12.1 命令复现，依赖前置见 §8.3*
+**Documents in this repository (the source of this document's conventions)**
 
+1. `SPUM2610.md` — full formalisation of §1–§9; the outward opening fraction of material particles (§5)
+2. `SPUM2611.md` — axioms A0–A5, theorems T0–T11, counting chains C0–C9, glossary
+3. `SPUM_System_Outline.md` (v5.2, 2026-11-13) — the seven-layer derivation chain, sole authority; the three-tier ruling on 12, the →_σ/∇σ layering, multidirectional topological reorganisation
+4. `SPUM_Epistemic_Projection.md` — the epistemological layer (observer perturbation, double projection)
+5. `SPUM_Language_Spec.md` — notation and writing conventions
+6. `physics/teaching/water-and-the-star.md` — the teaching-layer entry point
+7. `SPUM_Participation_Guide.md` — the three-tier participation ladder
+8. *(source repository only)* the knowledge-network full text and its abridged edition, the node/edge registry (`500` nodes / `580` edges), the derivation tree, the module list and the adjudication protocol, plus the experiment directories (redshift verification, induced metric, rotation-curve pipeline, and the density-envelope proposal frame) and the conflict-report adjudication material
+9. `engine/openSPUM/openspum.py` and `engine/openSPUM/src/l0–l4` — the unified entry point and the layered implementation (in the separate `OpenSPUM` code repository)
+10. `engine/tools/score_calculator.py` — the v5.0 four-dimensional scoring and verdict rules (called by the unified entry point `openspum.py score`; the protocol layer additionally has the four-dimensional review gate `engine/core/src/core/review.py`, which judges on different dimensions and must be cited by version)
+
+**External literature (used only for external readings and external theorems)**
+
+11. Schütte, K. & van der Waerden, B. L. (1953) — the kissing number of equal spheres is 12
+12. Lelli, F., McGaugh, S. S. & Schombert, J. M. (2016) — the SPARC galaxy rotation-curve sample (175 galaxies)
+13. The SDSS cluster sample — the observational data used for intra-cluster z–σ and morphology–redshift correlations
+
+---
+
+> **Final declaration of the universe**: no stage, no clock, no pushing hand — only countless bubbles that, at the instant of tangency, weave a bubble ocean named the universe. This ocean has one verb only: **concentrate**. And concentration has no endpoint — because it is imperfect, it is eternal.
+
+*SPUM 2027 Whitepaper · baseline date 2026-11-20 · Chinese source edition: gitee.com/space-particle-universe-model/spum-core · all readings reproducible via the §12.1 commands, dependency prerequisites in §8.3*
