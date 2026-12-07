@@ -38,7 +38,7 @@ Not to substitute a fancier phrasing, not rhetorical packaging — but to push "
 
 If you would rather not start with theory, start here. A lump of water, and nothing else.
 
-👉 **[Water and the Star: one lump of water is everything](物理学/教学/水与明星_一团水就是一切.md)** *(Chinese)*
+👉 **[Water and the Star: one lump of water is everything](physics/teaching/water-and-the-star.md)** *(Chinese)*
 
 It proves nothing. It does one thing only: it escorts that "space" out of your head.
 
@@ -75,7 +75,7 @@ The executable layer is maintained in a separate repository, `OpenSPUM` (frame e
 | Cosmology | positive z–σ correlation + unified morphology–redshift | **10/10 clusters** ✅ |
 | Rotation curves | subgraph co-motion replaces dark matter | **SPARC 175** ✅ |
 | Topological cognition | dangling-end gradient ×2.5 / anchor drift Δμ | **N015/N016** 🧪 |
-| Formalization | ⟨P, ε⟩ → ℝ³ endogenous embedding | [几何学/](几何学/) 🔶 |
+| Formalization | ⟨P, ε⟩ → ℝ³ endogenous embedding | [geometry/](geometry/) 🔶 |
 | Code | frame evolution + verification pipeline + tests | **211/213 tests** ✅ |
 | Cross-domain | physics / sociology / economics / language / mathematics / geometry / Eastern image-numerology / philosophy / computer science / logic / control / biology | **13 domain subnetworks** ✅ |
 
@@ -102,7 +102,7 @@ So when you ask, "Where is the evidence?" or "Can it derive the field equations?
 
 SPUM does produce L1-level equations (sphere, dimension, π, capacity 16π, gravity r⁻²); it simply refuses to treat them as noumenal. It also makes predictions the old ruler recognizes: finite electron size 4κ (~70 GeV), charge discretization, elastic deformation of photons.
 
-See **[SPUM_认知投影论.md](SPUM_认知投影论.md)** (Chinese) for the full treatment.
+See **[SPUM_Epistemic_Projection.md](SPUM_Epistemic_Projection.md)** (Chinese) for the full treatment.
 
 ---
 
@@ -113,36 +113,36 @@ See **[SPUM_认知投影论.md](SPUM_认知投影论.md)** (Chinese) for the ful
 ### Human readers
 
 ```
-物理学/教学/水与明星_一团水就是一切.md   ← start here; see the picture
+physics/teaching/water-and-the-star.md   ← start here; see the picture
     ↓
-SPUM_系统总纲.md                          ← the single authoritative outline, seven-layer derivation
+SPUM_System_Outline.md                          ← the single authoritative outline, seven-layer derivation
     ↓ (to go deeper into a field)
 SPUM2611.md / SPUM2610.md                 ← full formalizations, kept for scholarly provenance
     ↓ (a subdomain you care about)
-物理学/  东方象数/  哲学/  图论/  几何学/  社会学/  经济学/  语言学/  计算机科学/  ...
+physics/  eastern-image-numerology/  philosophy/  graph-theory/  geometry/  sociology/  economics/  linguistics/  computer-science/  ...
 ```
 
-Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolution → §4 emergence → §5 the cosmological picture. **`SPUM_系统总纲.md` v5.2 (2026-11-13) is the single authoritative statement**; `SPUM2610.md` (2026-04) and `SPUM2611.md` (2026-08-09) are superseded but preserved for provenance.
+Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolution → §4 emergence → §5 the cosmological picture. **`SPUM_System_Outline.md` v5.2 (2026-11-13) is the single authoritative statement**; `SPUM2610.md` (2026-04) and `SPUM2611.md` (2026-08-09) are superseded but preserved for provenance.
 
 ### Repository layout
 
 ```
 .
-├── SPUM_系统总纲.md        # authoritative outline v5.2 (seven-layer derivation)
-├── SPUM_认知投影论.md      # epistemology & meta-epistemology (paradigm quintuple, Φ)
+├── SPUM_System_Outline.md        # authoritative outline v5.2 (seven-layer derivation)
+├── SPUM_Epistemic_Projection.md      # epistemology & meta-epistemology (paradigm quintuple, Φ)
 ├── SPUM2611.md             # evolution / eternal-particle formalization (A0-A5, T0-T11)
 ├── SPUM2610.md             # full derivation of core axioms (§1-§9)
-├── SPUM_2027白皮书.md      # 2027 white paper
-├── SPUM_语言规范.md        # language specification of the inverted geometric graph theory
-├── 物理学/                 # 9 subdomains + 教学/ (teaching layer)
-├── 东方象数/               # five-phase axiom source layer + classical reductions
-├── 哲学/                   # 14 classics
-├── 图论/  几何学/           # graph theory (L0.5) / geometry (L1-L2 projection)
-├── 社会学/  经济学/  语言学/  数学/
-├── 计算机科学/  逻辑学/  控制学/  生物学/
+├── SPUM_2027_Whitepaper.md      # 2027 white paper
+├── SPUM_Language_Spec.md        # language specification of the inverted geometric graph theory
+├── physics/                 # 9 subdomains + teaching/ (teaching layer)
+├── eastern-image-numerology/               # five-phase axiom source layer + classical reductions
+├── philosophy/                   # 14 classics
+├── graph-theory/  geometry/           # graph theory (L0.5) / geometry (L1-L2 projection)
+├── sociology/  economics/  linguistics/  mathematics/
+├── computer-science/  logic/  cybernetics/  biology/
 ├── faq/                    # frequently asked questions
-├── 参与/                    # participation & feedback
-├── SPUM 参与指南.md         # participation guide
+├── participate/                    # participation & feedback
+├── SPUM_Participation_Guide.md         # participation guide
 └── LICENSE
 ```
 
@@ -152,7 +152,7 @@ Quick main line: outline §1 axioms → §2 meta-components → §3 frame evolut
 
 See [faq/](faq/). The most common objections — "this is just relationalism", "where are the equations", "why no dark matter" — are addressed there.
 
-**Want to contribute?** The ladder is reader → verifier → co-builder. Issues and pull requests are welcome; see [SPUM 参与指南.md](SPUM%20参与指南.md) (Chinese).
+**Want to contribute?** The ladder is reader → verifier → co-builder. Issues and pull requests are welcome; see [SPUM_Participation_Guide.md](SPUM_Participation_Guide.md) (Chinese).
 
 ---
 
