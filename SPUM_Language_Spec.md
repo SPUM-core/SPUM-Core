@@ -3,7 +3,7 @@
 > **Working name**: the SPUM-specific language (unnamed; to be named once the design is fixed)
 > **Version**: v0.2 (draft; adds crystallite density ρ_κ: lexical layer §3.2, semantic layer §5.2)
 > **Layer**: L0 meta-layer — the unified reference manual for translating and judging consistency across all domain documents (physics / sociology / economics / linguistics / mathematics / Eastern image-numerology / Confucian-Buddhist-Daoist studies)
-> **Authoritative baselines**: the first axiom / frames / topological conservation in the source repository's core rules (`spum-core`); the graph-theory axioms GT-001~005 in `graph-theory/spum-graph-axioms.md`; the indicators δ/Δμ/d_topo/σ in `graph-theory/spum-graph-metrics.md`; the S-vector semantic basis in `eastern-image-numerology/spum-五形完备性.md`; addition and subtraction as V⁺/V⁻ in `mathematics/spum-mathematical-axioms.md`
+> **Authoritative baselines**: the first axiom / frames / topological conservation in the source repository's core rules (`spum-core`); the graph-theory axioms GT-001~005 in `graph-theory/spum-graph-axioms.md`; the indicators δ/Δμ/d_topo/σ in `graph-theory/spum-graph-metrics.md`; the S-vector semantic basis in `eastern-image-numerology/spum-five-phase-completeness.md`; addition and subtraction as V⁺/V⁻ in `mathematics/spum-mathematical-axioms.md`
 > **This file is a language specification, not theoretical text** — for the derivations see the authoritative files above; what is defined here is only the language's lexis, syntax, semantics and pragmatics.
 
 ---
@@ -190,7 +190,7 @@ The following expressions are grammatical errors in the SPUM language and must b
 | operational direction | the net V⁺/V⁻ difference (yin-yang): the sign and magnitude of local net creation / net annihilation | L0 syntactic direction |
 | field direction | ∇σ (the fire phase): directed transport from high σ (hot region) to low σ (cold region) | L1.5 semantic direction |
 
-The operational direction is "what happened"; the field direction is "where it flows" — the former is syntactic, the latter semantic. The fire-free-witness proof of five-phase completeness: two graphs with identical four-phase statistics and differing only in ∇σ diverge under identical evolution rules (`eastern-image-numerology/spum-五形完备性.md` §5.1) — the field direction cannot be derived from structure.
+The operational direction is "what happened"; the field direction is "where it flows" — the former is syntactic, the latter semantic. The fire-free-witness proof of five-phase completeness: two graphs with identical four-phase statistics and differing only in ∇σ diverge under identical evolution rules (`eastern-image-numerology/spum-five-phase-completeness.md` §5.1) — the field direction cannot be derived from structure.
 
 > **v0.2 addition**: ∇ρ_κ (the crystallite-density gradient, §3.2) is a discrete gradient isomorphic to ∇σ and likewise a carrier of the **field-direction** semantics, but the directional semantics differ: ∇σ prescribes where density flows (high σ → low σ), while ∇ρ_κ locates the sources of concentration (pointing to crystallite-rich regions). The two cannot be reduced to one another (different source sets: σ's source is the overall edge distribution, ρ_κ's source is the saturated-node subset).
 
@@ -284,9 +284,9 @@ Implementations live in the independent `OpenSPUM` repository (the code layer mo
 | 2. the noumenal layer | the source repository's core rules §1; `graph-theory/spum-graph-axioms.md` axiom 1 |
 | 3. the lexical layer | the source repository's root-node rules (R1–R9); `graph-theory/spum-graph-metrics.md` |
 | 4. the syntactic layer | `graph-theory/spum-graph-axioms.md` axioms 1–5; the source repository's frame-evolution rules §2 |
-| 5. the semantic layer | the source repository's core rules §3; `eastern-image-numerology/spum-五形完备性.md` |
+| 5. the semantic layer | the source repository's core rules §3; `eastern-image-numerology/spum-five-phase-completeness.md` |
 | 6. the pragmatic layer | the source repository's domain skill notes §1.3 and the per-domain skill notes |
-| 7. the limits of power | `eastern-image-numerology/spum-五形完备性.md` §1.1 and §6 |
+| 7. the limits of power | `eastern-image-numerology/spum-five-phase-completeness.md` §1.1 and §6 |
 
 ---
 
