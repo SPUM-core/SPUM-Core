@@ -52,13 +52,30 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TMP_DIR = REPO_ROOT / ".github_publish_tmp"
+# 临时目录必须放在母体仓之外。
+# 2026-12-07 实勘：原实现放在 REPO_ROOT/.github_publish_tmp，脚本第 2 步
+# `git status --porcelain` 会把这个未跟踪目录报成"本地有未提交改动"，
+# 造成脚本自我阻断（clone 已完成、推送未发生，残留目录留给下一次）。
+# 改为系统临时目录，母体工作区在任何时刻都保持干净。
+# 惰性创建：--dry 模式不建目录，避免留下未清理的临时目录。
+import tempfile
+_tmp_dir: Path | None = None
+
+
+def tmp_dir() -> Path:
+    """惰性创建发布临时目录（母体仓之外的系统临时区）。"""
+    global _tmp_dir
+    if _tmp_dir is None:
+        _tmp_dir = Path(tempfile.mkdtemp(prefix="spum-github-publish-"))
+    return _tmp_dir
 
 # ===== 工作文件过滤清单 =====
 # 绝对排除（不在 GitHub 发布仓）
 EXCLUDE_DIRS = {
     ".trae",
     ".workbuddy",
+    ".workflow",       # 2026-12-07 总控裁定：SPUM-CI 门禁配置引用已删评分器，
+                       # 推到 GitHub 后 CI 必失败；且属母体内部流水线配置，非发布内容
     "bridge/exchange",
     "scripts",
     "core/network/protocol",
@@ -160,22 +177,21 @@ def main():
 
     # 4. clone Gitee 到临时目录
     print("=== 步骤 2: clone Gitee 到临时目录 ===")
-    if TMP_DIR.exists():
-        shutil.rmtree(TMP_DIR)
+    work_dir = tmp_dir()
     subprocess.run(
         ["git", "clone", "--depth", "1", "--branch", "master",
          "https://gitee.com/space-particle-universe-model/spum-core.git",
-         str(TMP_DIR)],
+         str(work_dir)],
         check=True,
     )
 
     # 5. 删除工作文件
     print("=== 步骤 3: 删除工作文件 ===")
     import fnmatch
-    for p in list(TMP_DIR.rglob("*")):
+    for p in list(work_dir.rglob("*")):
         if ".git" in p.parts:
             continue
-        rel = p.relative_to(TMP_DIR)
+        rel = p.relative_to(work_dir)
         rel_str = str(rel).replace("\\", "/")
 
         skip = False
@@ -200,18 +216,21 @@ def main():
 
     # 6. commit + push 到 GitHub
     print("=== 步骤 4: commit 清理 + force push 到 GitHub ===")
-    subprocess.run(["git", "add", "-A"], cwd=str(TMP_DIR), check=True)
+    subprocess.run(["git", "add", "-A"], cwd=str(work_dir), check=True)
     subprocess.run(
         ["git", "commit", "-m", "chore: GitHub release — strip working files"],
-        cwd=str(TMP_DIR), capture_output=True,
+        cwd=str(work_dir), capture_output=True,
     )
     r = subprocess.run(
         ["git", "push", "--force", "git@github.com:SPUM-core/SPUM-Core.git", "master"],
-        cwd=str(TMP_DIR),
+        cwd=str(work_dir),
     )
 
-    # 7. 清理临时目录
-    shutil.rmtree(TMP_DIR)
+    # 7. 清理临时目录（容错：失败不掩盖推送结果）
+    try:
+        shutil.rmtree(work_dir)
+    except OSError as e:
+        print(f"[warn] 临时目录清理失败（可手动删除 {work_dir}）：{e}")
 
     if r.returncode == 0:
         print("✅ GitHub 发布推送成功！")
