@@ -1,0 +1,24 @@
+{
+  "session_id": "S-SPUM-20261206-004",
+  "model": "SPUM-REASONING",
+  "origin": "复核σ语义不可裁:定义域限于占据集内(外0节点)故不可裁;d三档向外递减处处有定义;修正湮灭机制(能造母体方向但仅1/3几何档,真破坏是σ场失去定义);d与σ互补须三源合成;l08径向自由度来自开口锥非光改写σ(λ=0仍Δr>0);修session_id覆盖bug并重建002/003manifest",
+  "created_at": "2026-12-06T05:30:26.940904+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 7,
+  "trajectories_created": [
+    "T-20261206-005"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N001",
+    "N005",
+    "N022",
+    "N012",
+    "N013",
+    "N020",
+    "AGT-001"
+  ],
+  "path_depth": 8,
+  "hash": "e56ca3608fde8a0a"
+}

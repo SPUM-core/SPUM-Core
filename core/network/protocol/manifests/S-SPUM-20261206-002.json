@@ -1,0 +1,26 @@
+{
+  "session_id": "S-SPUM-20261206-002",
+  "model": "SPUM-REASONING",
+  "origin": "裁定三维闭环读数:闭环⇔σ带(占据边界环)为单圈,60组零反例,拿掉闭环读数生成过程不变→L2降级;更正3处报告口径;径向自由度恒为0;A暂缓待sigma语义裁定",
+  "created_at": "2026-12-06T03:18:18.790710+00:00",
+  "parent_trajectories": [
+    "T-20261206-001"
+  ],
+  "loaded_edges": 7,
+  "edges_written": 7,
+  "trajectories_created": [
+    "T-20261206-002"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N001",
+    "N005",
+    "N022",
+    "N012",
+    "N013",
+    "N020",
+    "AGT-001"
+  ],
+  "path_depth": 8,
+  "hash": "941549fac757c798"
+}

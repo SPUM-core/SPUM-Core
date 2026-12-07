@@ -1,0 +1,17 @@
+# trajectory: T-20261206-005
+# created: 2026-12-06T05:30:26.949209+00:00
+# session: S-SPUM-20261206-004
+# model: SPUM-REASONING
+# origin: 复核σ语义不可裁:定义域限于占据集内(外0节点)故不可裁;d三档向外递减处处有定义;修正湮灭机制(能造母体方向但仅1/3几何档,真破坏是σ场失去定义);d与σ互补须三源合成;l08径向自由度来自开口锥非光改写σ(λ=0仍Δr>0);修session_id覆盖bug并重建002/003manifest
+# path: AGT-001 → N001 → N005 → N022 → N012 → N013 → N020 → AGT-001
+# signature: 1e68b9a1c0e3
+# topic: sigma-observable-switch-verdict
+# files: sim/orbit3d_cull.py,sim/README-σ语义不可裁裁定-v09.md,core/network/protocol/session_manifest.py
+# === edge set ===
+AGT-001 | N001 | explains | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | novel
+N001 | N005 | explains | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | novel
+N005 | N022 | derives_from | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | canonical
+N022 | N012 | refines | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | canonical
+N012 | N013 | derives_from | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | canonical
+N013 | N020 | explains | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | novel
+N020 | AGT-001 | explains | S-SPUM-20261206-004 | T-20261206-005 | 2026-12-06T05:30:26.946773+00:00 | 1.0 | novel

@@ -29,20 +29,49 @@ from typing import Dict, List, Optional, Set
 _session_counter: int = 0
 
 
+def _manifest_dir() -> Path:
+    """Manifest 存放目录（与 ManifestStore 默认一致：protocol/manifests）。"""
+    return Path(__file__).resolve().parent / "manifests"
+
+
+def _existing_counters(prefix: str, today: str) -> int:
+    """扫描已有 manifest，取同 (前缀, 日期) 下已用的最大计数。
+
+    修 O-SESSION-ID-DUP：原实现用进程内计数器，新进程从 0 起，
+    导致同一天同一模型第二次运行仍出 S-{prefix}-{today}-001，
+    写盘时按 session_id 命名 ⇒ 直接覆盖前一份 manifest。
+    实测 2026-12-06：S-SPUM-20261206-001 被连续覆盖 4 次，
+    002/003 的 manifest 元数据丢失（轨迹快照本体不受影响）。
+    修法：以磁盘已有文件为准取最大计数，进程内计数只作下限。
+    """
+    d = _manifest_dir()
+    if not d.exists():
+        return 0
+    best = 0
+    pat = f"S-{prefix}-{today}-"
+    for f in d.glob(f"{pat}*.json"):
+        tail = f.stem[len(pat):]
+        if tail.isdigit():
+            best = max(best, int(tail))
+    return best
+
+
 def _generate_session_id(model: str) -> str:
     """生成全局唯一的会话 ID。
 
     格式: S-{模型前缀}-{日期}-{计数}
     示例: S-AGNT-20260714-001
 
-    使用单调递增计数器 + 模型前缀 + 日期，保证确定性。
+    计数取 max(进程内计数, 磁盘已用计数)+1，保证：
+      · 同一进程内多次调用单调递增；
+      · 新进程接着已有文件继续编号，不覆盖既有 manifest。
     与 TopologicalAddress.differentiate_from 风格一致。
     """
     global _session_counter
-    _session_counter += 1
     today = datetime.now(timezone.utc).strftime("%Y%m%d")
     # 模型缩写
     prefix = model[:4].upper() if model else "UNKN"
+    _session_counter = max(_session_counter, _existing_counters(prefix, today)) + 1
     return f"S-{prefix}-{today}-{_session_counter:03d}"
 
 
