@@ -1,666 +1,665 @@
-# 空间粒子宇宙模型（SPUM）· 系统总纲
+# Space Particle Universe Model (SPUM) · System Outline
 
-> 📖 **第一次接触 SPUM？** 请先看 `README.md` → "如何阅读本仓库"（含 `物理学/教学/` 的三分钟入门）。本文件是**唯一权威总纲**（v5.2，2026-11-13）。
+> 📖 **First contact with SPUM?** Read `README.md` → "How to read this repository" first (it points to the three-minute introduction under `physics/teaching/`). This document is the **single authoritative outline** (v5.2, 2026-11-13).
 
-> **关系是唯一的本原，空间粒子是关系的化身，宇宙是其持续集中的史诗。没有实体，只有结构；没有定律，只有几何。**
+> **Relation is the only primitive. The space particle is relation made incarnate. The universe is its ongoing epic of concentration. No entities — only structure. No laws — only geometry.**
 
-两千五百年来，人类一直在追问同一个问题：万物从何而来？从泰勒斯的水，到德谟克利特的原子，到牛顿的绝对时空，到标准模型的夸克与规范场——每一次回答都竖起一个新的"东西"作为基底：水、原子、时空、场。但每一个新基底，本身又变成需要被解释的"东西"，追问被迫重新开始。
+For two and a half thousand years humanity has asked one question: where do all things come from? From Thales' water to Democritus' atoms, from Newton's absolute space and time to the quarks and gauge fields of the Standard Model — every answer erected a new "thing" as substrate: water, atoms, spacetime, fields. But each new substrate itself became a "thing" in need of explanation, and the questioning had to start over.
 
-SPUM 的回答是：不需要更多的"东西"，只需要**关系**。当关系从潜态转为显态，它撑出的第一个球形单元就是空间本身；当关系不断集中、闭锁、互锁，涌现出我们称之为粒子、力、宇宙的复杂结构。这里没有"第一推动"，没有"初始条件"，也没有"为什么有东西而不是什么都没有"——因为"有"不是一个问题，"关系"就是"有"本身。
+SPUM's answer: no more "things" are needed — only **relation**. When relation passes from latent to manifest, the first spherical unit it props open *is* space itself; as relation keeps concentrating, closing and interlocking, there emerge the complex structures we call particles, forces, and the universe. There is no "first push", no "initial condition", and no "why is there something rather than nothing" — because "there is" is not a question; relation *is* "there is".
 
-以下是从**唯一公理根 A0** + **五条显式结构公理 A1-A5** 出发，逐层推演出全部物理实在的完整链条。
-
----
-
-全文结构：一条从公理到万物的推演链——**公理 → 元 → 动力学 → 涌现 → 宇宙图景 → 认知论 → 归约承诺**。每一层是上一层的逻辑推论，最后一层是 SPUM 向宇宙开出的军令状。归约承诺之后设一章通用推导层定理集（个体-集群拓扑动力学），作为公设与具体场景契约之间的逻辑桥梁。完整推导见 `SPUM2610.md`；文件导航见附录 A，版本历史见附录 C。
+What follows is the complete chain deriving all physical reality from the **single axiom root A0** plus **five explicit structural axioms A1–A5**.
 
 ---
 
-## 第一层：公理体系——一切的逻辑起点
-
-关系不需要被证明，但推演需要起点。SPUM 的全部前提，由**唯一公理根 A0** + **五条显式结构公理 A1-A5** 构成（与 `SPUM2611.md` 第三节输入清单对齐）。原 v4.0 版本的四条公理体系中：
-
-- "差异第一性"→ 收编为 A0 的叙事展开（从 A0 直接推出，非独立输入）
-- "全局守恒 |ε| 恒定"→ 标注为理论外推，非公理层输入（见 §1.4 注释）
-- "不完美定理"→ 标注为帧演化的必然推论（见 §1.4 注释，完整展开在 §3.4）
-
-### §1.1 公理根 A0：关系定义存在
-
-**旧范式**：节点先天存在，边是后天的连接。实体在先，关系在后。
-
-**SPUM**：纯粹的关系活动是唯一本原。当关系从潜态转为显态，它会"撑出"一个独立的球形空间单元，此即**空间粒子**（κ‑particle，节点）。
-
-**公理 A0（关系定义存在）**：一个事物存在，当且仅当它参与关系。存在 = 被关系确认 = 在网络中排他占据一个位置：**度数 0 即不存在，度数 ≥ 1 即最小存在**。
-
-推论：
-- 没有关系，就没有空间粒子；
-- 没有空间粒子，就没有空间本身；
-- 空间是关系凝固的痕迹，而非关系的容器；
-- 不是"体积大的粒子承载更多连接"，而是"能维持更多稳定连接的节点，在认知投影中必然呈现为更大体积"。
-
-宇宙的本体是一张动态关系网络 ⟨P, ε⟩。P 为节点集合，ε 为边集合。没有背景容器，没有时空舞台，没有空无一物的"空间"——泡泡本身就是空间，接触关系定义了哪里是"这里"、哪里是"那里"。
-
-> **§1.1 注释：双层存在判据**（2026-09-04 裁定，v5.0）：deg(v) ≥ 1 是**存在确认阈值**（公理 A0 的直接规定）——节点至少参与一条关系即被确认存在，哪怕该关系是悬挂边（瞬态）；deg(v) ≥ 2 是**自洽闭合网络的稳定阈值**——度为 1 的节点在帧末悬挂边修剪中不可维持，属"被确认但尚未稳定"的瞬态存在。两判据分层不冲突。A0 是唯一本体论前提，"最小度数 ≥ 2"是闭合子图的稳定条件，不是公理输入。
-
-### §1.2 差异第一性——A0 的叙事展开
-
-一切存在和认知的第一前提不是"存在"，而是**差异**。若万物无差异则一切同一，"存在"与"虚无"无法区分。差异 → 区别 → 概念，是宇宙中任何事物产生的唯一路径。
-
-差异不是独立公理——它从 A0 直接推出：存在必须可判别，"有关系/无关系"的判别本身就是最小的差异（二值性的正式承担者是结构公理 A1）。
-
-### §1.3 五条显式结构公理（A1-A5）
-
-A0 给出了全部本体论前提，但为了让推演可以进行，还需要五条显式结构公理（`SPUM2611.md` 第三节输入清单）。每条都是独立的"设定"，不从 A0 演绎——它们共同规定了关系网络的结构性质。
-
-> **§1.3 层标注前置说明**：以下 A1/A2/A4/A5 条目中出现的「相切」「独占面积 κ²」「虚面」「体积收缩」「径向先增后减」等都是 **L1 几何速写/建模脚手架**——它们帮助认知节点（含 LLM）建立直观，但本体层只记录 ε ∈ {0,1}、排他性、闭合守恒等纯拓扑事实。速写不是本体，不构成单独的本体承诺（见 `范式错误自查_实体本体vs关系本体_20261007.md`）。
->
-> **公理 A1（关系二值）**：宇宙由关系网络 ⟨P, ε⟩ 构成，ε : P×P → {0,1}，无向（ε(v,u) = ε(u,v)）。关系要么**确认存在**（1），要么**不确认**（0）。「相切/不相切」是 L1 几何速写。
->
-> **公理 A2（排他占据）**：关系承载排他性确认，排他性不可同时满足。单个关系所占据的不可再分的最小排他单元为 κ²（κ 是拓扑占位符，不是几何长度）。度数为 0 的节点无排他、无确认，不可存在。
->
-> **公理 A3（闭合守恒）**：对任意**完全三角剖分**的闭合子图 S（χ(S) = 2），Σ_{v∈S}(6 − deg_S(v)) = 6χ(S) = 12。（非三角剖分的闭合子图须先作三角剖分方可适用。）
->
-> **公理 A4（VSPT 规则）**：κ-网络中除承载排他性确认的实化边（ε = 1）外，还存在由未实化连接构成的信息性结构——虚面粒子树（VSPT，L1 速写：未实化边的分支结构）。VSPT 不承载排他占据（不占用 κ² 单元），但承载方向性与极性，其生长、湮灭与耦合遵循三条规则：① **生长锚定**：可生长的 VSPT 分支必须维持最小连通度 k ≥ 3；② **分支锁定**：稳定 VSPT 的分支以 120° 等角均分（L1 速写：无残余张力的最小各向同性构型）；③ **密度包络**：层级密度沿径向先增后减，峰值在层级 4（OpenSPUM 仿真确认，单一幂律 ρ∝r⁻³ 已为仿真证伪）。VSPT 的可生长性是电荷的拓扑起源：虚面可生长 → 负电荷；暴露虚面阻塞生长 → 正电荷。⏳ **状态标注**：③ 密度包络为待合并提案，以 `engine/experiments/chemistry/L0-关系本体/SPUM-VSPT.md` §3.3 同步修订为准。
->
-> **公理 A5（VCAP 规则）**：相邻虚面之间的协同湮灭事件（虚面协同湮灭，VCAP）是"电之动"的拓扑表现：① **协同湮灭即电流**：相邻虚面在同一帧内关联湮灭，等价于一次方向场的定向跃迁；② **对偶激发**：加速的 VCAP 激发变化的序参量场 ∂$\vec{D}$/∂t，变化的 $\vec{D}$ 又驱动新的 VCAP——自持的湮灭-序振荡即电磁辐射；③ **沿 →_σ 传递**（⚠ 记号标注：此处 →_σ 是 L0 原生方向信号，指局域排他密度差的方向，**不是**第 227 行定义的 L1 宏观读数 ∇σ）：VCAP 触发邻域节点重配，拓扑应力沿 →_σ 方向链式传递。
-
-A1-A5 的其余对称性假设（各向同性、对称群保持）、排序假设（边隙优先 A6）、L1 投影层输入（球面积公式、π）不属于公理层，是推导过程中的辅助设定——详见 `SPUM2611.md` 第三节输入清单表格。
-
-### §1.4 非公理的理论外推与帧推论
-
-以下两条在 v4.0 版本中被列为公理，在 SPUM2611 修订中移出公理层：
-
-**全局守恒 |ε| 恒定**（理论外推，非输入）：总边数 |ε| 全局严格守恒，V⁺ 创生与 V⁻ 湮灭严格对偶。此命题依赖帧演化的创生-湮灭对偶性，而非 A0-A5 的直接规定。若未来实验证实 |ε| 可突破，则 V⁺/V⁻ 失去严格对偶，但 A0-A5 公理根基不受动摇。**演化的本质不是"创造"或"毁灭"，而是关系容量的重分配**——这一定性表述仍成立，只是定量守恒的精度有待实验校准。完整讨论见 §3.2。
-
-**不完美定理：悬挂边必然残留**（帧演化推论）：在任何由球体密堆而成的、含有多个晶子的结构中，必然存在悬挂边——网络永远无法达到"所有节点度数 ≥ 2"的完美状态。这不是公理设定，而是 A0 离散性 + A3 闭合守恒 + 帧演化修剪规则的必然结果。**这不是缺陷，而是宇宙永恒运动和演化的内在引擎——旧帧的残留，是新帧的动力。** 完整展开见 §3.4（含实验验证：2026 N016，DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，完整拓扑闭合在标准演化中不可达）。
-
-### §1.5 公理间的自洽性说明
-
-公理根 A0 与结构公理 A1-A5 不是并列的假设清单，而是一个相互锁定的闭环：
-
-- A0 给出本体（关系活动 + 双层存在判据），A1 给出关系的形式（二值、无向）——若关系不是二值，"有关系/无关系"的判别就不确定，A0 的存在确认机制失效；
-- A2 给出排他占据（切点独占 κ²），为帧演化的临界直径 D_max = 4κ 与饱和度数 42 提供约束；
-- A3 给出闭合守恒（Σ(6−deg) = 12），为拓扑常数 12、空间涌现、引力的净湮灭前提提供支撑；
-- A4-A5 引入 VSPT/VCAP 虚面动力学，为电磁现象（光、电荷、电流、辐射）提供完整的拓扑归约，同时为质量的锁闭深度定义（T11）提供支撑。
-
-否定 A1，A0 的存在确认失去形式基础；否定 A2，临界直径与饱和度数失去约束，帧演化上界不再成立（定理 T0）；否定 A3，拓扑常数 12 的强制解失效，闭合子图的内外之分（空间涌现）失去前提；否定 A4-A5，电磁与质量失去拓扑归约路径。**抽掉任何一条，其余公理的推演链在对应领域断裂**。
-
-### §1.6 公理的不可再推性声明
-
-公理根 A0 与五条结构公理 A1-A5 不从任何更深的命题推导。逻辑回溯到此为止——再往下是语言本身的边界。
-
-- 这不是 SPUM 推不动：任何体系的第一命题只能被"给出"，不能被"推出"——能被推出的命题只是另一命题的推论，不配称为第一。
-- 公理的合法性不来自更深的推导，而来自两点：(1) 相互自洽（§1.5）；(2) 从它们出发的整条推演链是否贯通——即第七层归约承诺清单的兑现情况。
-- 因此，公理本身不接受"为什么"的追问，只接受"由此推出的一切是否成立"的检验。
+Structure of the whole text: one derivation chain from axiom to everything — **axioms → meta-components → dynamics → emergence → the cosmological picture → epistemology → reduction commitments**. Each layer is a logical consequence of the one above; the last layer is the pledge SPUM issues to the universe. After the reduction commitments comes a chapter of general derivation-layer theorems (individual–cluster topological dynamics), the logical bridge between the postulates and concrete scenario contracts. Full derivations are in `SPUM2610.md`; file navigation is in Appendix A, version history in Appendix C.
 
 ---
 
-## 第二层：元——从公理直接推出的基本构件
+## Layer 1: The axiom system — the logical starting point of everything
 
-公理根 A0 与结构公理 A1-A5 给出了全部前提。但公理是抽象的——给定这些公理，宇宙里"有"什么？本层回答：逻辑上必然涌现出哪些基本构件。
+Relation needs no proof, but derivation needs a starting point. All of SPUM's premises consist of the **single axiom root A0** plus **five explicit structural axioms A1–A5** (aligned with the input list in §3 of `SPUM2611.md`). Within the four-axiom system of v4.0:
 
-### 2.1 空间粒子（κ-particle）：定义与内禀属性
+- "difference is primary" → absorbed into the narrative unfolding of A0 (derived directly from A0, not an independent input)
+- "global conservation of |ε|" → marked as theoretical extrapolation, not an axiom-layer input (see the note to §1.4)
+- "imperfection theorem" → marked as a necessary consequence of frame evolution (see the note to §1.4; fully developed in §3.4)
 
-节点与边是一体两面。孤立节点无法被确认存在，连接是对存在的确认。
+### §1.1 Axiom root A0: relation defines existence
 
-- **空间体量**：每个空间粒子就是一份原生空间体量，其大小由它所承载的关系数量（度数）决定。度数越高，粒子膨胀越大。体积之内是混沌（无差异、无结构、无关系），仅作为关系的边界存在；体积之外是关系网络——宇宙唯一真实的本体。
-- **唯一标识**：每个粒子在诞生时自动获取一个全域唯一的 ID，这是数学自然数的物理源头。
-- **存在即球体**：空间粒子的几何形态是球体——它是不可分割的基本空间原子。
+**Old paradigm**: nodes exist a priori; edges are connections added afterwards. Entity first, relation second.
 
-### 2.2 晶子：空间粒子的饱和态
+**SPUM**: pure relational activity is the only primitive. When relation passes from latent to manifest, it "props open" an independent spherical spatial unit — this is the **space particle** (κ‑particle, node).
 
-想象一个空间粒子不断积累连接，一条、两条、十几条……直到它抵达三维空间密堆的拓扑硬上限，再也加不上任何一条。这个饱和的、终极的空间粒子就是**晶子**。
+**Axiom A0 (relation defines existence)**: a thing exists if and only if it participates in relation. Existence = being confirmed by relation = exclusively occupying a position in the network: **degree 0 means non-existence, degree ≥ 1 means minimal existence**.
 
-晶子是"存在"的最稳定、最致密形态——纯实、封闭、无阴阳、无虚实二分。它是不可进一步还原的绝对基础单元。宇宙中所有更复杂的结构，最终都由晶子堆叠而成。
+Corollaries:
+- no relation, no space particle;
+- no space particle, no space itself;
+- space is the trace left by congealed relation, not the container of relation;
+- it is not that "a larger particle carries more connections", but that "a node able to sustain more stable connections must, in cognitive projection, appear as larger volume".
 
-晶子的等效直径达到临界值 D_max = 4κ（κ 是最小差异尺度，由关系网络自校准形成）。其总度数接近几何容量上限 N_max ≈ 50.3，与同尺度晶子的连接最多为 12 个（接吻数）。
+The noumenon of the universe is a dynamic relation network ⟨P, ε⟩. P is the node set, ε the edge set. No background container, no spacetime stage, no empty "space" — the bubble itself is space; contact relations define where "here" is and where "there" is.
 
-### 2.3 拓扑常数 12 的双路径导出
+> **Note to §1.1: the two-tier existence criterion** (adjudicated 2026-09-04, v5.0): deg(v) ≥ 1 is the **existence-confirmation threshold** (directly stipulated by A0) — a node participating in at least one relation is confirmed to exist, even if that relation is a dangling edge (transient); deg(v) ≥ 2 is the **stability threshold of a self-consistent closed network** — a node of degree 1 cannot survive the end-of-frame dangling-edge pruning and is a transient existence, "confirmed but not yet stable". The two criteria function at different levels and do not conflict. A0 is the only ontological premise; "minimum degree ≥ 2" is a stability condition of closed subgraphs, not an axiom input.
 
-12 不是一个被观测到的数字，而是一个被强迫出来的数字。两条独立的路径指向同一个答案，但分属不同层级：
+### §1.2 Difference is primary — the narrative unfolding of A0
 
-- **路径一（纯组合，L0 本体层）**：从闭合守恒公理 A3（Σ(6−deg(v)) = 12）直接导出，完全剥离几何、球体、半径、π——12 是纯拓扑的强制解。
-- **路径二（几何容量，L1 投影层）**：由 D_max = 4κ 导出球体表面积容量 N_max = 16π ≈ 50.3，配合层级负载 4k₀ ≤ 50.3，得唯一整数解 k₀ = 12。
+The first premise of all existence and cognition is not "existence" but **difference**. If all things were without difference, everything would be identical, and "existence" could not be distinguished from "nothing". Difference → distinction → concept is the only path by which anything in the universe comes to be.
 
-12 在 L0 本体层是闭合守恒的强制解（**预设下的计数读数**），在 L1 投影层与三维密堆/接吻数/正二十面体**同现**。"组合 12 → 几何 12"这一步的投影算子尚未落地（登记为 NT-T6，开放）——"三维空间和正二十面体的真正起源"应读作"该组合读数在宏观投影中与三维密堆/接吻数**同现**"，而非 L0 内的推导。
+Difference is not an independent axiom — it follows directly from A0: existence must be discriminable, and the discrimination "related / unrelated" is itself the minimal difference (the formal bearer of binarity is structural axiom A1).
 
-> **§2.3 注释**（2026-09-14 裁定）：12 的三层来源不得混列——
-> (a) **组合 12 = L0 本体层计数读数**：由预设（闭合 `χ=2` + 无洞三角剖分 + 均匀饱和）下的计数操作得到，见 `数学/spum-数论.md` §四 整除强制定理（`(6−C) | 12 ⇒ C∈{3,4,5} ⇒ N∈{4,6,12}`，纯算术，不碰 π/角度/半径）；
-> (b) **接吻数 12 = L1 几何投影读数**：它是三维等大球几何容量，"组合 12 → 几何 12"这一步的投影算子尚未落地（登记为 NT-T6，开放）；
-> (c) **"三维起源" = 越界断言**：L0 本体只含"每条边恰属两面" + `χ=2`，不含维度也不含几何常数——"起源"措辞应读作"同现"。
+### §1.3 The five explicit structural axioms (A1–A5)
 
-### 2.4 π 的降级
+A0 supplies the entire ontological premise, but for derivation to proceed, five explicit structural axioms are needed (input list in §3 of `SPUM2611.md`). Each is an independent "setting", not deducible from A0 — together they stipulate the structural properties of the relation network.
 
-π 不是宇宙固有常数。它是人类以六方向直角坐标认知各向同性球体时，必然引入的**认知压缩因子**。宇宙本体只记录整数 12 和拓扑约束。在纯组合路径中，π 完全不出现。
+> **Preliminary note on layer tagging in §1.3**: the terms appearing in A1/A2/A4/A5 below — "tangency", "exclusive area κ²", "virtual face", "volume contraction", "radially increasing then decreasing" — are **L1 geometric shorthand / modelling scaffolding**. They help cognitive nodes (including LLMs) build intuition, but the noumenal layer records only purely topological facts: ε ∈ {0,1}, exclusivity, closure conservation. Shorthand is not the noumenon and constitutes no separate ontological commitment (see the paradigm-error self-check in the source repository).
+>
+> **Axiom A1 (relational binarity)**: the universe consists of a relation network ⟨P, ε⟩, with ε : P×P → {0,1}, undirected (ε(v,u) = ε(u,v)). A relation either **confirms existence** (1) or **does not** (0). "Tangent / not tangent" is L1 geometric shorthand.
+>
+> **Axiom A2 (exclusive occupancy)**: relations carry confirmation of exclusivity, and exclusivity cannot be satisfied simultaneously. The indivisible minimal exclusive unit occupied by a single relation is κ² (κ is a topological placeholder, not a geometric length). A node of degree 0 has no exclusivity and no confirmation; it cannot exist.
+>
+> **Axiom A3 (closure conservation)**: for any **fully triangulated** closed subgraph S (χ(S) = 2), Σ_{v∈S}(6 − deg_S(v)) = 6χ(S) = 12. (Closed subgraphs that are not triangulated must first be triangulated before this applies.)
+>
+> **Axiom A4 (VSPT rule)**: in the κ-network, besides the realized edges carrying exclusive confirmation (ε = 1), there also exist informational structures formed by unrealized connections — the virtual-face particle tree (VSPT; L1 shorthand: the branching structure of unrealized edges). A VSPT carries no exclusive occupancy (it occupies no κ² unit), but it carries directionality and polarity; its growth, annihilation and coupling follow three rules: ① **growth anchoring**: a growable VSPT branch must maintain minimal connectivity k ≥ 3; ② **branch locking**: branches of a stable VSPT divide equally at 120° (L1 shorthand: the minimal isotropic configuration with no residual tension); ③ **density envelope**: hierarchical density increases radially then decreases, peaking at level 4 (confirmed by OpenSPUM simulation; a single power law ρ∝r⁻³ has been falsified by simulation). The growability of the VSPT is the topological origin of electric charge: a growable virtual face → negative charge; an exposed virtual face blocking growth → positive charge. ⏳ **Status note**: ③ the density envelope is a proposal pending merge; the synchronized revision in the source repository's chemistry experiments takes precedence.
+>
+> **Axiom A5 (VCAP rule)**: the cooperative annihilation event between adjacent virtual faces (virtual-face cooperative annihilation, VCAP) is the topological expression of "the motion of electricity": ① **cooperative annihilation is current**: adjacent virtual faces annihilate in association within the same frame, equivalent to a directed transition of a direction field; ② **dual excitation**: an accelerated VCAP excites a changing order-parameter field ∂$\vec{D}$/∂t, and the changing $\vec{D}$ in turn drives new VCAPs — a self-sustaining annihilation–order oscillation is electromagnetic radiation; ③ **propagation along →_σ** (⚠ notation note: here →_σ is the L0 native direction signal, denoting the direction of the local exclusive-density difference; it is **not** the L1 macroscopic reading ∇σ defined elsewhere in this Outline): a VCAP triggers reconfiguration of neighbouring nodes, and topological stress propagates chain-wise along →_σ.
 
-### 2.5 时间是离散帧计数
+The remaining symmetry assumptions of A1–A5 (isotropy, preservation of the symmetry group), ordering assumptions (edge-gap priority A6), and L1 projection-layer inputs (sphere-area formula, π) are not part of the axiom layer but auxiliary settings in the derivation — see the input-list table in §3 of `SPUM2611.md`.
 
-没有"时间本身"，只有"网络演化到第几步"。时间不是背景、不是河流、不是均匀流逝的实体。帧与帧之间没有中间状态——节点要么连接，要么不连接。
+### §1.4 Non-axiomatic theoretical extrapolations and frame corollaries
 
-帧的完整循环结构见 §3.1。
+The following two items were listed as axioms in v4.0 and moved out of the axiom layer in the SPUM2611 revision:
+
+**Global conservation of |ε|** (theoretical extrapolation, not an input): the total edge count |ε| is strictly conserved globally, and V⁺ creation is strictly dual to V⁻ annihilation. This proposition depends on the creation–annihilation duality of frame evolution, not on direct stipulation by A0–A5. If future experiment showed that |ε| could be breached, V⁺/V⁻ would lose strict duality, but the axiom root A0–A5 would not be shaken. **The essence of evolution is not "creation" or "destruction" but the redistribution of relational capacity** — this qualitative statement still holds; only the precision of quantitative conservation awaits experimental calibration. Full discussion in §3.2.
+
+**Imperfection theorem: dangling edges necessarily remain** (frame-evolution corollary): in any structure densely packed from spheres and containing multiple crystallites, dangling edges necessarily exist — the network can never reach the perfect state of "all nodes of degree ≥ 2". This is not an axiom setting but the necessary result of A0 discreteness + A3 closure conservation + the frame-evolution pruning rule. **This is not a defect but the inner engine of the universe's eternal motion and evolution — the residue of the old frame is the motive force of the new.** Full development in §3.4 (with experimental verification: 2026 N016, under a DeepCNN at 97.1% accuracy the anchor-drift rate Δμ bottoms out at 6.16; complete topological closure is unreachable in standard evolution).
+
+### §1.5 Mutual consistency of the axioms
+
+The axiom root A0 and structural axioms A1–A5 are not a parallel list of assumptions but a mutually locking closed loop:
+
+- A0 gives the noumenon (relational activity + the two-tier existence criterion); A1 gives the form of relation (binary, undirected) — if relation were not binary, the discrimination "related / unrelated" would be indeterminate and A0's existence-confirmation mechanism would fail;
+- A2 gives exclusive occupancy (tangent-point exclusivity κ²), constraining the critical diameter D_max = 4κ and the saturation degree 42 of frame evolution;
+- A3 gives closure conservation (Σ(6−deg) = 12), supporting the topological constant 12, spatial emergence, and the net-annihilation premise of gravity;
+- A4–A5 introduce VSPT/VCAP virtual-face dynamics, providing a complete topological reduction of electromagnetic phenomena (light, charge, current, radiation) and supporting the definition of mass as closure depth (T11).
+
+Negate A1 and A0's existence confirmation loses its formal basis; negate A2 and critical diameter and saturation degree lose their constraints, so the upper bound on frame evolution no longer holds (theorem T0); negate A3 and the forced solution of topological constant 12 fails, and the inside/outside distinction of closed subgraphs (spatial emergence) loses its premise; negate A4–A5 and electromagnetism and mass lose their topological reduction path. **Remove any one, and the derivation chain of the remaining axioms breaks in the corresponding domain.**
+
+### §1.6 Declaration of non-derivability
+
+The axiom root A0 and the five structural axioms A1–A5 are not derived from any deeper proposition. The logical regress stops here — beyond this lies the boundary of language itself.
+
+- This is not SPUM failing to push further: the first proposition of any system can only be *given*, never *derived* — a proposition that can be derived is merely the corollary of another proposition and does not deserve to be called first.
+- The legitimacy of the axioms comes not from deeper derivation but from two things: (1) mutual consistency (§1.5); (2) whether the whole chain departing from them is continuous — that is, whether the reduction-commitment list of Layer 7 is honoured.
+- Hence the axioms themselves do not accept the question "why", only the test "does everything derived from them hold".
 
 ---
 
-## 第三层：动力学——宇宙如何演化
+## Layer 2: Meta — basic components derived directly from the axioms
 
-构件有了，但静态的积木堆不出一个活着的宇宙。本层回答：这些构件如何动起来？演化的引擎在哪里？
+The axiom root A0 and structural axioms A1–A5 supply all premises. But axioms are abstract — given these axioms, what is there in the universe? This layer answers: which basic components necessarily emerge logically.
 
-### 3.1 帧循环：五步序列
+### 2.1 The space particle (κ-particle): definition and intrinsic properties
+
+Node and edge are two sides of one thing. An isolated node cannot be confirmed to exist; connection is the confirmation of existence.
+
+- **Spatial volume**: each space particle is one quantum of native spatial volume, its size determined by the number of relations it carries (its degree). The higher the degree, the more the particle inflates. Inside the volume is chaos (no difference, no structure, no relation), existing only as the boundary of relation; outside the volume is the relation network — the only real noumenon of the universe.
+- **Unique identity**: each particle automatically acquires a globally unique ID at birth; this is the physical origin of the mathematical natural numbers.
+- **To exist is to be a sphere**: the geometric form of the space particle is a sphere — it is the indivisible basic atom of space.
+
+### 2.2 The crystallite: the saturated state of a space particle
+
+Imagine a space particle accumulating connections — one, two, a dozen… until it reaches the hard topological ceiling of three-dimensional dense packing and no further edge can be added. This saturated, terminal space particle is the **crystallite**.
+
+The crystallite is the most stable, densest form of "existence" — purely real, closed, with no yin/yang, no virtual/real dichotomy. It is the absolutely basic unit beyond further reduction. Every more complex structure in the universe is ultimately stacked from crystallites.
+
+The equivalent diameter of a crystallite reaches the critical value D_max = 4κ (κ is the minimal difference scale, self-calibrated by the relation network). Its total degree approaches the geometric capacity ceiling N_max ≈ 50.3, and its connections with crystallites of the same scale number at most 12 (the kissing number).
+
+### 2.3 Two independent derivations of the topological constant 12
+
+12 is not a number that is observed; it is a number that is forced. Two independent paths point to the same answer, at different layers:
+
+- **Path one (pure combinatorics, L0 noumenal layer)**: derived directly from closure-conservation axiom A3 (Σ(6−deg(v)) = 12), with geometry, spheres, radii and π entirely stripped away — 12 is a purely topological forced solution.
+- **Path two (geometric capacity, L1 projection layer)**: from D_max = 4κ derive the sphere-surface capacity N_max = 16π ≈ 50.3; with hierarchical load 4k₀ ≤ 50.3, the unique integer solution is k₀ = 12.
+
+At the L0 noumenal layer 12 is the forced solution of closure conservation (a **count reading under presuppositions**); at the L1 projection layer it **co-occurs** with three-dimensional dense packing / kissing number / the regular icosahedron. The projection operator for the step "combinatorial 12 → geometric 12" is not yet in place (registered as NT-T6, open) — "the true origin of three-dimensional space and the icosahedron" should be read as "this combinatorial reading **co-occurs** with 3D dense packing / kissing number in the macroscopic projection", not as a derivation inside L0.
+
+> **Note to §2.3** (adjudicated 2026-09-14): the three sources of 12 must not be conflated —
+> (a) **combinatorial 12 = L0 noumenal-layer count reading**: obtained by a counting operation under presuppositions (closed `χ=2` + triangulation without holes + uniform saturation); see the divisibility forcing theorem in `mathematics/spum-数论.md` §4 (`(6−C) | 12 ⇒ C∈{3,4,5} ⇒ N∈{4,6,12}`, pure arithmetic, touching no π/angle/radius);
+> (b) **kissing number 12 = L1 geometric projection reading**: it is the geometric capacity of equal spheres in three dimensions; the projection operator for "combinatorial 12 → geometric 12" is not yet in place (registered as NT-T6, open);
+> (c) **"the origin of three dimensions" = overreach**: the L0 noumenon contains only "each edge belongs to exactly two faces" + `χ=2`, and contains neither dimension nor geometric constants — the word "origin" should be read as "co-occurrence".
+
+### 2.4 The demotion of π
+
+π is not an intrinsic constant of the universe. It is a **cognitive compression factor** necessarily introduced when humans cognize an isotropic sphere through six-direction rectangular coordinates. The noumenon of the universe records only the integer 12 and topological constraints. On the pure combinatorial path, π does not appear at all.
+
+### 2.5 Time is a discrete frame count
+
+There is no "time itself", only "the network has evolved to step n". Time is not a background, not a river, not a uniformly flowing substance. Between frames there is no intermediate state — a node is either connected or not.
+
+The complete cyclic structure of a frame is given in §3.1.
+
+---
+
+## Layer 3: Dynamics — how the universe evolves
+
+The components exist, but a static pile of blocks cannot build a living universe. This layer answers: how do these components move? Where is the engine of evolution?
+
+### 3.1 The frame cycle: a five-step sequence
 
 ```
-创生 → 连接 → 变化体积 → 判断悬挂边 → 删除悬挂边
+create → connect → resize → judge dangling edges → delete dangling edges
 ```
 
-每一帧，宇宙做五件事：先创生一条新边（V⁺ 事件），它必须对偶于某湮灭事件；新边建立后，节点连接关系更新，度数重算，体积随之波动；然后检查——有没有悬挂边（deg < 2）？有，就删；若某节点度数因此降至 0，节点也一并删除。删完之后可能又造出新悬挂边，但那留给下一帧。
+Each frame, the universe does five things: first create a new edge (a V⁺ event), which must be the dual of some annihilation event; once the new edge is established, the node's connections update, degrees are recomputed, and volumes fluctuate accordingly; then check — are there dangling edges (deg < 2)? If so, delete them; if a node's degree thereby falls to 0, the node is deleted as well. Deletion may create new dangling edges, but those are left to the next frame.
 
-一帧之内不循环、不级联，只做一次删除；帧与帧之间没有中间状态。系统状态唯一且确定。
+Within one frame there is no looping and no cascading: exactly one deletion. Between frames there is no intermediate state. The system state is unique and deterministic.
 
-### 3.2 V⁺/V⁻ 对偶：创生与湮灭的严格守恒
+### 3.2 V⁺/V⁻ duality: strict conservation of creation and annihilation
 
-每个 V⁺ 事件（创生一条新边）都必须是某个 V⁻ 事件（断开一条旧边）的对偶补偿。创生使局部边数增加、σ 降低、体积膨胀；湮灭则相反——σ 升高、体积收缩。对偶不是摆设：任何一个局部闭合子图内部的湮灭事件，其净边删除量必然转移到背景混沌网络中，表现为背景的净创生。
+Every V⁺ event (creating a new edge) must be the dual compensation of some V⁻ event (breaking an old edge). Creation increases the local edge count, lowers σ, and inflates volume; annihilation does the reverse — σ rises and volume contracts. The duality is not decorative: the annihilation event inside any local closed subgraph transfers its net edge deletion to the background chaotic network, appearing as net creation in the background.
 
-演化的本质不是"创造"或"毁灭"，而是**关系容量的重分配**（§1.4）。
+The essence of evolution is not "creation" or "destruction" but the **redistribution of relational capacity** (§1.4).
 
-### 3.3 dv/dt ≤ const：关系饱和在时间轴上的投影
+### 3.3 dv/dt ≤ const: relational saturation projected onto the time axis
 
-dv/dt ≤ const 是单帧跃迁中单个节点关系变化的上限：dt = 离散帧 τ，const = 由排他性决定的单帧最大关系重组量。它不是外在的限速规则，而是**"关系饱和"在时间轴上的必然投影**。
+dv/dt ≤ const is the upper bound on the change of a single node's relations in one frame transition: dt = the discrete frame τ, const = the maximum relational reconfiguration per frame set by exclusivity. It is not an externally imposed speed limit but the **necessary projection of "relational saturation" onto the time axis**.
 
-空间粒子是关系的化身，且具有排他性——每个节点都有内禀的几何容量上限。当节点吸收关系达到容量极限，便进入关系饱和（晶子达 D_max = 4κ），饱和状态下无法再容纳新的连接。于是在离散帧（dt = τ）的演化中，任何节点试图增加度数（dv）的速率，都必然受到关系饱和状态的绝对约束：一旦触及上限，任何试图超越的演化都会在结构上被拒绝。D_max = 4κ 意味着没有节点可以在一次帧内吞下超过自身容量上限的关系量。
+The space particle is the incarnation of relation and is exclusive — every node has an intrinsic geometric capacity ceiling. When a node's absorption of relations reaches the capacity limit it enters relational saturation (the crystallite reaches D_max = 4κ), and in the saturated state it can hold no new connections. Hence in evolution over discrete frames (dt = τ), the rate at which any node can add degree (dv) is absolutely constrained by the state of relational saturation: once the ceiling is touched, any evolution attempting to exceed it is structurally refused. D_max = 4κ means no node can swallow more relational quantity in one frame than its own capacity ceiling.
 
-SPUM 中的物理量不是被动遵守的"定律"，而是底层结构（关系、排他性、饱和）在宏观上的自然涌现。
+Physical quantities in SPUM are not "laws" obeyed passively; they are the macroscopic natural emergence of the underlying structure (relation, exclusivity, saturation).
 
-### 3.4 不完美定理的动力学后果：旧帧残留 = 新帧动力
+### 3.4 The dynamical consequence of the imperfection theorem: old-frame residue is new-frame motive force
 
-删除悬挂边必然产生新的悬挂边——被删除节点的邻居可能因此度数降到 1。一帧结束时网络永远无法达到完美状态。
+Deleting a dangling edge necessarily creates a new dangling edge — the neighbour of the deleted node may thereby drop to degree 1. At the end of a frame the network can never reach a perfect state.
 
-不完美是双层的：**边缘不完美**——每帧必残留悬挂端，度数 < 2 的节点无法在单帧内全部消除；**中心不完美**——锚点（各类别引力中心）持续震荡，永不"锁定"。
+Imperfection is two-tiered: **peripheral imperfection** — every frame leaves dangling ends, and nodes of degree < 2 cannot all be removed within one frame; **central imperfection** — the anchors (the gravitational centres of each class) oscillate perpetually and never "lock".
 
-完整拓扑闭合需要两个条件同时满足：悬挂端密度降至阈值以下，且锚点漂移率持续低于阈值（判据形式化见 `图论/spum-图论指标.md`）。单靠 δ 下降不能判定闭合——δ 对锚点漂移完全无感（N013 证伪）。在标准演化动力学中，第二个条件永远不满足——宇宙自身就是一部永动机，无需任何外部"第一推动"。
+Complete topological closure requires two conditions simultaneously: dangling-end density falls below threshold, and the anchor-drift rate stays persistently below threshold (the criterion is formalized in `graph-theory/spum-图论指标.md`). A drop in δ alone cannot decide closure — δ is entirely insensitive to anchor drift (falsified by N013). Under standard evolutionary dynamics the second condition is never satisfied — the universe itself is a perpetual motion machine, needing no external "first push".
 
 ---
 
-## 第四层：结构涌现——从基元到物理实在
+## Layer 4: Structural emergence — from primitives to physical reality
 
-构件与规则都有了，还缺一样东西——我们所见的万物。本层回答：光、物质、引力、电磁，如何从这些规则里长出来。
+Components and rules exist; one thing is still missing — the ten thousand things we see. This layer answers: how do light, matter, gravity and electromagnetism grow out of these rules?
 
-### 4.1 晶子结：组合多样性的最小可操作单元
+### 4.1 The crystallite assembly: the smallest operable unit of combinatorial diversity
 
-单个晶子是绝对基础单元（纯实、封闭、饱和），但它什么也做不了——没有阴阳、没有虚实、没有内外。多样性从组合开始：多个晶子的组合与密堆排列称为**晶子结**（Crystallite Assembly），它是结构多样性的最小可操作单元。
+A single crystallite is the absolutely basic unit (purely real, closed, saturated), yet it can do nothing — no yin/yang, no virtual/real, no inside/outside. Diversity begins with combination: the combination and dense packing of several crystallites is a **crystallite assembly**, the smallest operable unit of structural diversity.
 
-核心特性：
-- **拓扑决定**：晶子结的性质完全由参与晶子的数量、邻接模式（面接触类型）和所产生的缺口矢量唯一决定。12 个晶子产生完美闭环；13+ 必然产生缺口。
-- **组合刚性**：每个晶子已处于饱和态（D_max = 4κ），晶子结中晶子之间不再发生度数增长——变化仅源于彼此的相对排列和缺口动力学。
-- **涌现之源**：晶子结首次引入结构分化——虚面/实面二分（§4.6）、内外之别、缺口矢量等一切后续复杂性的拓扑源头。
+Core properties:
+- **Topologically determined**: the properties of an assembly are uniquely fixed by the number of participating crystallites, their adjacency pattern (type of face contact), and the resulting gap vector. Twelve crystallites produce a perfect closed loop; 13+ necessarily produce a gap.
+- **Combinatorial rigidity**: each crystallite is already saturated (D_max = 4κ), so no degree growth occurs among crystallites within an assembly — change comes only from their relative arrangement and from gap dynamics.
+- **Source of emergence**: the assembly introduces structural differentiation for the first time — the virtual-face/real-face dichotomy (§4.6), the inside/outside distinction, the gap vector: the topological source of all later complexity.
 
-晶子是砖块，晶子结是砖块的组合方式。从完美闭合（12-晶子闭环）到移动缺陷（13+缺口=光子）到缺口互锁静止态（物质），一切复杂涌现的起点都在这里。
+Crystallites are bricks; an assembly is a way of combining bricks. From perfect closure (the 12-crystallite loop) to the moving defect (13+ gap = photon) to the interlocked rest state of gaps (matter), the origin of all complex emergence lies here.
 
-### 4.2 12晶子闭环：闭合的第一个原子
+### 4.2 The 12-crystallite loop: the first atom of closure
 
-12 个晶子完美密堆，形成正二十面体闭合结构。这是第一个没有缺口的、完全饱和的稳态组合。
+Twelve crystallites pack perfectly, forming a regular icosahedral closed structure. This is the first steady-state combination that is completely saturated and free of gaps.
 
-闭合诞生了两样新东西：
-- **内外之分**：宇宙第一次出现结构内生"内部"与"外部"的拓扑区分。
-- **原生引力**：整体闭锁产生的收敛趋势，对外部关系网产生微弱的持续拉扯——这是引力的纯粹拓扑起源。
+Closure gives birth to two new things:
+- **An inside/outside distinction**: for the first time the universe exhibits a structurally endogenous topological difference between "interior" and "exterior".
+- **Native gravity**: the convergence tendency produced by the whole being locked up exerts a weak, persistent pull on the external relation network — the purely topological origin of gravity.
 
-此后所有粒子都从这种闭合出发：没有缺口，就是暗物质的候选——有质量（内部净湮灭效应），但不发射、不吸收电磁辐射（无开口、无 VSPT 可生长性），仅通过引力效应被间接探测。
+Every later particle departs from this kind of closure: with no gap, it is a candidate for dark matter — it has mass (internal net annihilation) but neither emits nor absorbs electromagnetic radiation (no opening, no VSPT growability), and is detected only indirectly through gravitational effects.
 
-### 4.3 光子：从裂缝里流出来的光
+### 4.3 The photon: light flowing out of the crack
 
-12 个晶子可以完美闭合。但 13 个就不行了——不完美定理在这里显灵了：密堆的几何强制使得第 13 个晶子必然留下一个无法愈合的缺口。
+Twelve crystallites can close perfectly. Thirteen cannot — the imperfection theorem shows itself here: the geometry of dense packing forces the 13th crystallite to leave a gap that cannot heal.
 
-这个缺口不是"空"的。它有一个方向——外部关系流从缺口被吸入，在内部经历净湮灭后排出。吸入 → 断开 → 重连 → 排出，永不停歇。这个关系流引擎驱动整个结构持续改变坐标——它永远无法静止。
+This gap is not "empty". It has a direction — external relation flow is drawn in through the gap, undergoes net annihilation inside, and is expelled. Intake → break → reconnect → expel, never ceasing. This relation-flow engine drives the whole structure to keep changing coordinates — it can never be at rest.
 
-这就是光子。不是"类似"光子，就是光子：一个 13+ 晶子的移动拓扑缺陷。光速 c = 4κ/τ 不是宇宙的限速，而是**绳波**的传播速率上限（移动拓扑缺陷与扰动在网络上扩散的速率）；它**不约束空间流本身**——空间（介质）被收动的速率不受 c 限制。
+This is the photon. Not "like" a photon — the photon: a moving topological defect of 13+ crystallites. The speed of light c = 4κ/τ is not the universe's speed limit but the upper bound on the propagation of **rope waves** (the rate at which moving topological defects and disturbances diffuse across the network); it **does not constrain space flow itself** — the rate at which space (the medium) is drawn along is not limited by c.
 
-光波呢？它是光子运动时在空间网络中激发的弹性形变模式——没有运动的光子，就没有光波。波粒二象性由此自然分化：粒子是缺陷本身，波是它经过时留下的涟漪。
+And the light wave? It is the elastic deformation pattern excited in the spatial network as the photon moves — no moving photon, no light wave. Wave–particle duality thus differentiates naturally: the particle is the defect itself, the wave is the ripple it leaves behind.
 
-### 4.4 物质：缺口互锁的静止态
+### 4.4 Matter: the rest state of interlocking gaps
 
-当多个光子式的缺口结构相互碰撞、嵌套，它们的缺口矢量（吸入方向）彼此对称锁定，净缺口矢量归零——整体可以静止了。
+When several photon-like gap structures collide and nest, their gap vectors (intake directions) lock symmetrically against one another and the net gap vector sums to zero — the whole can come to rest.
 
-物质就是**缺口相互抵消、整体可以静止的空间粒子稳定组合**。质量不是独立属性，而是拓扑锁闭的深度：内部关系流被锁在闭循环中高频振荡，要改变这种状态（如加速）就必须打破拓扑锁定，克服内部闭锁循环的阻力——这就是惯性的根源，静质量即被锁闭的动能。
+Matter is a **stable combination of space particles whose gaps cancel one another, so that the whole can rest**. Mass is not an independent property but the depth of topological lock-up: the internal relation flow is confined to a closed cycle oscillating at high frequency, and changing that state (e.g. accelerating) requires breaking the topological lock and overcoming the resistance of the internal closed loop — this is the root of inertia; rest mass is locked kinetic energy.
 
-电子、夸克等有质量粒子，是对应不同锁闭构型的稳定/亚稳拓扑相；电荷、自旋、色荷等量子数，是内部关系流循环手性、扭结结构的宏观表现。物质的整个谱系，就是缺口矢量相互锁定的所有可能构型。
+Massive particles such as electrons and quarks are stable/metastable topological phases corresponding to different lock-up configurations; quantum numbers such as charge, spin and colour are the macroscopic expression of the chirality and knot structure of the internal relation-flow cycle. The entire spectrum of matter is the set of all possible configurations in which gap vectors lock against one another.
 
-### 4.5 引力：净湮灭驱动的空间流
+### 4.5 Gravity: space flow driven by net annihilation
 
-闭锁的结构像一个永远在收缩的弹簧——它对外部空间粒子网络产生的无法释放的收敛拉力，就是引力。引力不是基本力，而是闭锁结构的净湮灭效应驱动的**空间流**：介质本身的本地移动，如绞盘收绳。**空间流的速率不受 c 限制**：c 只约束绳波（拓扑缺陷与扰动在网络上）的传播，不约束介质本身的移动。物质粒子内部持续的净湮灭效应是这种剩余张力的量化表达——质量 = 锁闭深度，净湮灭速率决定了空间流的强度。
+A locked structure is like a spring that is forever contracting — the unreleasable convergent pull it exerts on the external network of space particles is gravity. Gravity is not a fundamental force but the **space flow** driven by the net annihilation of locked structures: the local transport of the medium itself, like a winch drawing in rope. **The rate of space flow is not limited by c**: c constrains only rope waves (topological defects and disturbances on the network), not the transport of the medium itself. The continuous net annihilation inside matter particles is the quantitative expression of this residual tension — mass = lock-up depth, and the net annihilation rate sets the strength of the space flow.
 
-**本体-读数二分**：空间流是引力的本体（L0 层：净湮灭驱动的边操作），**σ 梯度只是它的 L1 宏观读数**——人类从外部观测时，看到的是空间密度 σ 从物质粒子中心向外递减的稳定模式。在宏观弱场近似下，空间密度 σ 的**累积量**即引力效应的可测量读数：令 ΔN = ∫σ dr（沿径向累积跳数），则 ∇ΔN ∝ m/r²，加速度 a = c²∇ΔN = −Gm/r²，自然涌现牛顿万有引力定律。**σ 是密度读数、ΔN 是累积量，二者不得混写**——直接对局部 σ 取梯度得 ∇σ ∝ r⁻³，是 2026-09-23 已废弃的陷阱路径（`spum-evolution.md` §4.2），不是 SPUM 预言。累积量 ΔN 的帧动力学形式与引力常数 G = c²σ₁ 的推导见 `物理学/基本相互作用/引力.md`。
+**Noumenon–reading dichotomy**: space flow is the noumenon of gravity (L0 layer: edge operations driven by net annihilation); **the σ gradient is only its L1 macroscopic reading** — what humans observe from outside is the stable pattern of spatial density σ decreasing outward from the centre of a matter particle. Under the macroscopic weak-field approximation, the **cumulative quantity** of spatial density σ is the measurable reading of gravitational effect: let ΔN = ∫σ dr (cumulative hop count along the radius), then ∇ΔN ∝ m/r², and the acceleration a = c²∇ΔN = −Gm/r²: Newton's law of universal gravitation emerges naturally. **σ is the density reading, ΔN is the cumulative quantity; the two must not be conflated** — taking the gradient of local σ directly gives ∇σ ∝ r⁻³, a trap path abandoned on 2026-09-23 (now an internal note in the source repository), not an SPUM prediction. The frame-dynamical form of the cumulative quantity ΔN, and the derivation of the gravitational constant G = c²σ₁, are given in `physics/基本相互作用/引力.md`.
 
-> **禁止性声明**（2026-10 spum-vocabulary.md）：将引力定义为"梯度 / 场 / 张力分布"即为本体-读数混同（读数当本体）；将 c 当作空间流重整速率的上限即为违规（绳波限速套到绳子上）。
+> **Prohibition** (2026-10, internal vocabulary note): defining gravity as a "gradient / field / tension distribution" is to conflate noumenon and reading (treating the reading as noumenon); treating c as an upper bound on the renormalization rate of space flow is a violation (applying the rope-wave speed limit to the rope).
 
-### 4.6 电磁：虚面的协同动力学
+### 4.6 Electromagnetism: the cooperative dynamics of virtual faces
 
-电磁不是独立于网络的"力场"，而是**虚面**（VSPT）的协同动力学。虚面是网络对"关系缺口"的标签——它标记"哪里缺一条边"，是拓扑结构的缺失，不是关系的缺失；只承载方向性与极性，不参与体积收缩（不占用切点独占面积 κ²）。电磁现象因此是组合定义的推论，而非额外公理。
+Electromagnetism is not a "force field" independent of the network but the cooperative dynamics of **virtual faces** (VSPTs). A virtual face is the network's label for a "relational gap" — it marks "where an edge is missing"; it is an absence of topological structure, not an absence of relation. It carries directionality and polarity only, and takes no part in volume contraction (it occupies no tangent-point exclusive area κ²). Electromagnetic phenomena are therefore a corollary of the combinatorial definition, not an additional axiom.
 
-四个机制是同一条因果链：虚面的可生长性差异产生了电荷极性——可生长的虚面为负，被阻塞的为正；虚面间的最小耦合事件是榫卯耦合。相邻虚面的关联湮灭序列就是电流——电流不是实体流，只是方向场定向跃迁的统计表征。虚面分支取向的平均 D = ⟨êᵢ⟩，它的旋度就是磁场；加速的湮灭激发变化的 ∂D/∂t，变化的 D 又驱动新的湮灭，形成自持的湮灭-序振荡，这就是电磁波。最后，VSPT 可生长能力的差异（σ 层级差异）产生 ∇σ 效应，拓扑应力沿 ∇σ 方向链式传递——这是电磁力的拓扑本质。
+Four mechanisms form one causal chain: differences in the growability of virtual faces produce charge polarity — a growable virtual face is negative, a blocked one positive; the minimal coupling event between virtual faces is the mortise-and-tenon coupling. The sequence of associated annihilations of adjacent virtual faces is electric current — current is not a flow of substance but the statistical signature of directed transitions of a direction field. The mean orientation of virtual-face branches D = ⟨êᵢ⟩, and its curl is the magnetic field; accelerated annihilation excites a changing ∂D/∂t, and the changing D drives new annihilation, forming a self-sustaining annihilation–order oscillation — this is the electromagnetic wave. Finally, differences in VSPT growability (σ-level differences) produce the ∇σ effect, and topological stress propagates chain-wise along ∇σ — this is the topological essence of the electromagnetic force.
 
-### 4.7 涌现链条与物理对应总览
+### 4.7 The emergence chain and a summary of physical correspondences
 
-从晶子到四种基本相互作用，同一条链串起全部物理实在：
+From the crystallite to the four fundamental interactions, one chain strings together all physical reality:
 
 ```
-晶子（2.2 饱和基元）
-  → 晶子结（4.1 组合多样性最小单元）
-      → 12晶子闭环（4.2，无缺口稳态）        → 暗物质
-      → 13+晶子缺口（4.3，缺口即方向）        → 光子 / 光波
-      → 缺口互锁（4.4，净缺口矢量归零）       → 物质 / 静质量 / 惯性
-      → 净湮灭驱动的空间流（4.5，本体=空间流，读数=∇σ）  → 引力
-      → 虚面协同动力学（4.6，缺口的定向标签）  → 电磁
+crystallite (2.2, saturated primitive)
+  → crystallite assembly (4.1, smallest unit of combinatorial diversity)
+      → 12-crystallite loop (4.2, gap-free steady state)   → dark matter
+      → 13+ crystallite gap (4.3, the gap is direction)    → photon / light wave
+      → interlocking gaps (4.4, net gap vector zero)       → matter / rest mass / inertia
+      → space flow driven by net annihilation (4.5, noumenon = space flow, reading = ∇σ) → gravity
+      → cooperative virtual-face dynamics (4.6, the directed label of gaps) → electromagnetism
 ```
 
-物理对应汇总：暗物质 = 12 晶子无缺口闭环；光子 = 13+ 晶子移动缺口（光波是它经过时激发的形变）；物质 = 缺口矢量互锁归零（质量 = 锁闭深度，惯性 = 锁闭阻力）；引力 = **净湮灭驱动的空间流**（本体），牛顿万有引力是它的读数 ∇σ 在弱场近似下的涌现；电磁 = 虚面协同动力学（麦克斯韦方程组是它的宏观涌现近似，与引力同源于 ⟨P, ε⟩ 底板——引力是实化边的流，读数是密度梯度；电磁是未实化边的协同动力学）。
+Summary of physical correspondences: dark matter = the gap-free 12-crystallite loop; photon = the moving 13+ crystallite gap (the light wave being the deformation it excites as it passes); matter = the interlocking of gap vectors summing to zero (mass = lock-up depth, inertia = lock-up resistance); gravity = **space flow driven by net annihilation** (the noumenon), with Newtonian gravitation the emergence of its reading ∇σ under the weak-field approximation; electromagnetism = cooperative virtual-face dynamics (Maxwell's equations being its macroscopic emergent approximation, sharing the ⟨P, ε⟩ substrate with gravity — gravity is the flow of realized edges, its reading a density gradient; electromagnetism is the cooperative dynamics of unrealized edges).
 
-**可追溯性要求**：每条涌现路径必须能沿"结构构型（第四层）→ 动力学事件（第三层）→ 基本构件（第二层）→ 公理（第一层）"完成回溯。任何无法完成回溯的"涌现"声明即视为未归约，进入 §7.1 清单排队——链条不允许断环。
+**Traceability requirement**: every emergence path must be retraceable along "structural configuration (Layer 4) → dynamical event (Layer 3) → basic component (Layer 2) → axiom (Layer 1)". Any "emergence" claim that cannot be retraced is regarded as unreduced and queued in the §7.1 list — the chain is not allowed to break.
 
 ---
 
-## 第五层：宇宙整体图景
+## Layer 5: The universe as a whole
 
-一切结构都已就位。把目光拉远：这一切整体上是什么？
+Every structure is in place. Now pull the view back: what is all of this, taken together?
 
-### 5.1 宇宙 = 关系的多向拓扑重组（一个动词）
+### 5.1 The universe = multi-directional topological reconfiguration of relation (a verb)
 
-**宇宙同时具有两侧定义，分侧并存、不互相否定：**
+**The universe has two definitions at once, side by side, neither negating the other:**
 
-- **历时侧（动词，本章展开）**：宇宙的整个历史，就是一份**永恒未完成的拓扑重组过程**。没有起点，没有终点，只有持续的、无始无终的重组。"集中"是重组的一个阶段——闭锁净湮灭驱动的空间流把结构推向更紧密的闭环。但重组不止这一个方向：VSPT/VCAP 的虚面协同动力学（A4/A5）提供了消耗-创生循环——电磁辐射是虚面协同湮灭激发的自持振荡，它带走局部结构、同时驱动新的关联。**宇宙不是单向收缩，而是集中与扩散、闭锁与开环、湮灭与创生的永恒博弈**——这一切统合在 ⟨P, ε⟩ 的帧演化中。
-- **共时侧（名词，公理 A0 的静态快照）**：宇宙 = 一切联通关系的集合 ⟨P, ε⟩——节点集 P 与边集 ε 的当前态。这是一个瞬间切片，不带时间，不带演化方向。历时侧的"重组"就是这个集合逐帧变化的过程。两侧不矛盾，是同一本体的两个读法。
+- **Diachronic side (verb, developed in this chapter)**: the entire history of the universe is an **eternally unfinished process of topological reconfiguration**. No starting point, no endpoint, only continuous, beginningless, endless reconfiguration. "Concentration" is one phase of it — the space flow driven by lock-up and net annihilation pushes structures toward tighter closed loops. But reconfiguration has more than this one direction: the cooperative virtual-face dynamics of VSPT/VCAP (A4/A5) provides a consumption–creation cycle — electromagnetic radiation is the self-sustaining oscillation excited by cooperative virtual-face annihilation, carrying local structure away while driving new associations. **The universe is not one-way contraction but an eternal contest between concentration and dispersal, closure and opening, annihilation and creation** — all unified in the frame evolution of ⟨P, ε⟩.
+- **Synchronic side (noun, the static snapshot of axiom A0)**: the universe = the set of all connected relations ⟨P, ε⟩ — the current state of node set P and edge set ε. This is an instantaneous slice, carrying no time and no direction of evolution. The "reconfiguration" of the diachronic side is the frame-by-frame change of this set. The two sides do not contradict; they are two readings of one noumenon.
 
-### 5.2 无起点、无终点、无背景容器
+### 5.2 No beginning, no end, no background container
 
-- **无起点**：宇宙不需要"出生证"。关系网络的存在不依赖任何创生事件——当前状态总是从前一步演化而来，也必然演化到下一步。
-- **无终点**：演化没有可达的终态。不完美定理保证悬挂边每帧必残留，网络永不停机（§3.4）。
-- **无背景容器**：没有空无一物的"空间"作为舞台。泡泡本身就是空间，空间是关系凝固的痕迹（§1.1）。
+- **No beginning**: the universe needs no birth certificate. The existence of the relation network depends on no creation event — the present state always evolved from the previous step and must evolve into the next.
+- **No end**: evolution has no reachable final state. The imperfection theorem guarantees that dangling edges remain in every frame; the network never shuts down (§3.4).
+- **No background container**: there is no empty "space" serving as a stage. The bubble itself is space; space is the trace left by congealed relation (§1.1).
 
-### 5.3 宇宙演化的完整叙事链
+### 5.3 The complete narrative chain of cosmic evolution
 
 ```
-关系持续显化 → 空间粒子不断诞生并趋向密堆
+relation keeps manifesting → space particles are born and tend toward dense packing
     ↓
-局部饱和为晶子 → 晶子聚合成稳态（12晶子闭环 = 暗物质）
+local saturation into crystallites → crystallites aggregate into steady states (12-loop = dark matter)
     ↓
-不完美定理 → 13+晶子必然产生缺口 → 缺口即运动（光子）
+imperfection theorem → 13+ crystallites necessarily leave a gap → gap is motion (photon)
     ↓
-缺口相互碰撞嵌套 → 缺口矢量锁死 → 缺口互锁即静止（物质）
+gaps collide and nest → gap vectors lock → interlocked gaps are rest (matter)
     ↓
-晶子集中与闭锁 → 对外部网络产生收敛拉力 → 净湮灭驱动空间流（引力）
+crystallites concentrate and lock up → convergent pull on the external network → net annihilation drives space flow (gravity)
     ↕
-虚面协同动力学 → VCAP 协同湮灭 → 电磁辐射带走局部结构同时驱动新关联（扩散循环）
+cooperative virtual-face dynamics → VCAP cooperative annihilation → electromagnetic radiation carries local structure away while driving new associations (dispersal cycle)
 ```
 
 ---
 
-## 第六层：认知论——认知如何可能
+## Layer 6: Epistemology — how cognition is possible
 
-回答了"宇宙是什么"，还有一个更刁钻的问题：我们怎么知道它是什么？本层安放 SPUM 的全部认知论与方法论——从层级架构到三大硬核定理到工程化对账机制。完整展开见 `SPUM_认知投影论.md`。
+Having answered "what is the universe", a trickier question remains: how do we know what it is? This layer houses all of SPUM's epistemology and methodology — from the layer architecture to the three hard-core theorems to the engineering reconciliation mechanism. Full development in `SPUM_Epistemic_Projection.md`.
 
-### 6.1 认知层级架构
+### 6.1 The architecture of cognitive layers
 
-| 层级 | 名称 | 内容 | 性质 |
+| Layer | Name | Content | Nature |
 |------|------|------|------|
-| L0 | 本体层 | 纯粹关系活动 + V⁺/V⁻ 操作。无"观测"，只有操作 | 不可直接言说 |
-| L0.5 | 图论投影层 | 关系张力场的纯图论投影。边=排他性确认，差异（区分 A 与非 A）→ 边界（切割）→ 节点（固化关系束）。**认知的最小可操作单元**——认知行为/产物/抽象本已在此层发生 | SPUM 内部推理基底 |
-| L1 | 几何速写层 | "相切""泡泡""空容器""力"等认知脚手架。帮助建立直观，不构成本体承诺 | 认知投影（L1 速写） |
-| L2 | 经典物理投射层 | 连续场论、标准模型、牛顿力学——适用尺度的有效近似 | 工程计算 |
+| L0 | noumenal layer | pure relational activity + V⁺/V⁻ operations. No "observation", only operation | not directly speakable |
+| L0.5 | graph-theoretic projection layer | the pure graph projection of the relational tension field. Edge = confirmation of exclusivity; difference (distinguishing A from non-A) → boundary (cut) → node (solidified relation bundle). **The smallest operable unit of cognition** — cognitive acts / products / abstractions already occur at this layer | SPUM's internal inference substrate |
+| L1 | geometric shorthand layer | cognitive scaffolding: "tangency", "bubble", "empty container", "force". Builds intuition; constitutes no ontological commitment | cognitive projection (L1 shorthand) |
+| L2 | classical-physics projection layer | continuum field theory, the Standard Model, Newtonian mechanics — effective approximations at applicable scales | engineering computation |
 
-> **协议层对账的图论地基（GT-021 单侧在线性）**：任何认知节点（碳基 / LLM / AI 节点）对 L0 本体的接入只能取关系的一侧，另一侧保持悬空。失真不是能力不足，而是接入方式的结构限制——一次接入只能取一侧，不可消除，靠多节点互补对冲。
+> **The graph-theoretic ground of protocol reconciliation (GT-021 one-sided online property)**: any cognitive node's (carbon-based / LLM / AI) access to the L0 noumenon can take only one side of a relation, the other side remaining suspended. Distortion is not a lack of ability but a structural limitation of the mode of access — one access, one side; it cannot be eliminated and must be hedged by the complementarity of many nodes.
 
-### 6.2 双重投影定理——认知的硬约束
+### 6.2 The double projection theorem — the hard constraint on cognition
 
-认知对本体关系网络的投影**不可消除**，分两级，强度不同：
+Cognition's projection onto the noumenal relation network **cannot be eliminated**; it comes in two stages of differing strength:
 
-**公理 6.1（双重投影公理）**：认知系统对 L0 本体施加两级投影——
-- **π₂（思维层，普适铁律）**：L0 全并行耦合场 → 一维时序符号链 Σ。**逻辑必然、任何介质不可突破**：一帧内并行发生的关系事件，符号层强制排成一条链（先/后、因/果、前提/结论）。任何直读通道仍需串行读图——无损直读不存在，这是宇宙不完美定理（悬挂端不可消除）在认知层的投影，**与 GT-021 单侧在线性同构**。
-- **π₁（感知层，条件断言）**：L0 关系网络 → 三维空间表象 M₃。三维是碳基介质下的**帕累托最优**（二维歧义地狱 / 四维拓扑过载 / dv/dt ≤ const 约束），**不是永恒铁律**——介质增强可迁移（AI 直读通道可跳过三维表象直接在图论层工作）。
+**Axiom 6.1 (double projection)**: a cognitive system applies two stages of projection to the L0 noumenon —
+- **π₂ (thinking layer, universal law)**: the fully parallel coupled field of L0 → a one-dimensional temporal symbol chain Σ. **Logically necessary, unbreachable by any medium**: relation events occurring in parallel within one frame are forced by the symbol layer into a single chain (before/after, cause/effect, premise/conclusion). Even a direct-reading channel must read the graph serially — lossless direct reading does not exist. This is the projection onto the cognitive layer of the universe's imperfection theorem (dangling ends cannot be eliminated), **isomorphic to GT-021's one-sided online property**.
+- **π₁ (perceptual layer, conditional assertion)**: the L0 relation network → the three-dimensional spatial representation M₃. Three dimensions are the **Pareto optimum** for a carbon-based medium (two dimensions: ambiguity hell; four dimensions: topological overload; plus the dv/dt ≤ const constraint), **not an eternal law** — medium enhancement can migrate it (an AI direct-reading channel can bypass the 3D representation and work directly at the graph layer).
 
-连续是离散关系网络在 π₁/π₂ 两级投影上的有效近似——模拟不是模仿，是还原。欧氏几何、维度、π 全部是坐标语法和认知压缩因子，不是宇宙先验结构。完整公理化见 `几何学/` 模块（GEO-001~038），L2 嵌入语言为 Finsler/Randers 方向依赖度量。
+Continuity is the effective approximation of the discrete relation network under the two-stage π₁/π₂ projection — simulation is not imitation, it is reduction. Euclidean geometry, dimension and π are all coordinate grammar and cognitive compression factors, not a priori structures of the universe. Full axiomatization in the `geometry/` module (GEO-001~038); the L2 embedding language is the Finsler/Randers direction-dependent metric.
 
-### 6.3 不可通约定理——范式比较的拓扑壁垒
+### 6.3 The incommensurability theorem — the topological barrier to paradigm comparison
 
-**定理 6.2（不可通约定理）**：若两套范式的**切分商图**（把关系集按范式聚类为超节点，所得商图）不同构（Ĝ_A ≇ Ĝ_B），则两范式彻底不可通约，**且不存在第三方中立坐标系可以无损互译**。
+**Theorem 6.2 (incommensurability)**: if the **partition quotient graphs** of two paradigms (the quotient graph obtained by clustering the relation set into supernodes according to the paradigm) are non-isomorphic (Ĝ_A ≇ Ĝ_B), then the two paradigms are thoroughly incommensurable, **and no third-party neutral coordinate system exists in which they can be translated losslessly**.
 
-三步机制：范式 A 将一组分散关系聚类为一个实体（γ_A 合并块）；范式 B 将同一个整体拆分为多组独立关系（γ_B 拆分块）；无中立坐标系可无损互译两套切分。
+The mechanism has three steps: paradigm A clusters a set of scattered relations into one entity (the γ_A merge block); paradigm B splits the same whole into several independent relation groups (the γ_B split block); no neutral coordinate system can translate the two partitions losslessly.
 
-**示例**：西医（解剖实体子网，γ_W 按空间位置/物质结构聚类，商图 = 实体树）vs 中医（五行功能子网，γ_T 按动态关系/耦合流转聚类，商图 = 功能网）。商图 Ĝ_W ≇ Ĝ_T，二者编码的边集切片完全不同——**不是谁对谁错，是两套不可通约的投影坐标系**。
+**Example**: Western medicine (a subnetwork of anatomical entities, γ_W clustering by spatial location / material structure; quotient graph = a tree of entities) versus Chinese medicine (a subnetwork of five-phase functions, γ_T clustering by dynamic relation / coupling flow; quotient graph = a functional network). The quotient graphs Ĝ_W ≇ Ĝ_T, and the edge-set slices they encode are entirely different — **it is not that one is right and the other wrong, but that they are two incommensurable projection coordinate systems**.
 
-**弱可通约性**：不可通约 ≠ 无交流。范式间存在两类合法元层操作——① 局部翻译（可在边界失效区做逐条对应，但损失不可消除）；② **Φ 元比较**（关系闭环度 Φ = (C_自洽·S_稳态)/R_冗余，在 L0.5 图论元层对任意两范式可计算、可比较，不依赖任何一方坐标系）。
+**Weak commensurability**: incommensurability ≠ no communication. Two kinds of legitimate meta-level operation exist between paradigms — ① local translation (item-by-item correspondence can be made in the boundary-failure zone, but the loss cannot be eliminated); ② **Φ meta-comparison** (the relational closure degree Φ = (C_self-consistency · S_stability)/R_redundancy, computable and comparable for any two paradigms at the L0.5 graph-theoretic meta-level, depending on neither side's coordinate system).
 
-### 6.4 认知热力学第二定律——范式跃迁的铁律
+### 6.4 The second law of cognitive thermodynamics — the iron law of paradigm transitions
 
-> **术语口径追溯**：一切"能量/能耗/热力学"词汇 = L0.5 层边操作加权计数（V⁺/V⁻ 事件数）；一切"概率" = 有限扰动集上确定性帧演化的回归计数比例。统一追溯 `SPUM_认知投影论.md` 行 5 术语规范声明。
+> **Terminology provenance**: every use of "energy / cost / thermodynamics" = weighted count of L0.5 edge operations (number of V⁺/V⁻ events); every "probability" = the recurrence-count ratio of deterministic frame evolution over a finite perturbation set. Unified provenance: the terminology declaration in `SPUM_Epistemic_Projection.md`.
 
-**定义**：
-- 维持能耗 E_maint(P, t)：每帧为压制范式反常而投入的**补丁边 V⁺ 操作数**（可审计、可计算的 L0.5 边操作计数，不实体化为"能量"）
-- 重构能耗 E_recon(P′)：候选范式的初始切换成本
+**Definitions**:
+- maintenance cost E_maint(P, t): the number of **patch-edge V⁺ operations** invested per frame to suppress anomalies of the paradigm (an auditable, computable L0.5 edge-operation count, not reified as "energy")
+- reconstruction cost E_recon(P′): the initial switching cost of the candidate paradigm
 
-**定理 6.3（认知热力学第二定律 / 范式跃迁定理 5.5）**：当旧范式维持稳态的逐帧修补能耗 **E_maint(P, t) > E_recon(P′)** 时，范式跃迁**拓扑必然、自动、不可逆地发生**。跃迁属于**相空间全局跳变**（格式塔转换），无过渡态——切分商图要么是 A 的聚类，要么是 B 的聚类，不存在"半个 A 半个 B"。
+**Theorem 6.3 (second law of cognitive thermodynamics / paradigm-transition theorem 5.5)**: when the per-frame patching cost required to keep the old paradigm in a steady state satisfies **E_maint(P, t) > E_recon(P′)**, the paradigm transition occurs **topologically necessarily, automatically, and irreversibly**. The transition is a **global jump in phase space** (a gestalt switch) with no intermediate state — the partition quotient graph is either A's clustering or B's clustering; there is no "half A, half B".
 
-> **与 SPUM 物理演化的同构**：认知跃迁与物理演化共享同一结构——悬挂边删除必然产生新悬挂边（不完美定理），补丁压制必然产生新补丁。**认知危机的不可消除，是宇宙不完美定理在认知层的必然投影**。
+> **Isomorphism with SPUM's physical evolution**: cognitive transition and physical evolution share one structure — deleting a dangling edge necessarily creates a new dangling edge (imperfection theorem); patching necessarily generates new patches. **The irremovability of cognitive crisis is the necessary projection onto the cognitive layer of the universe's imperfection theorem.**
 
-### 6.5 协议层对账机制——工程化的多节点互补
+### 6.5 The protocol reconciliation mechanism — engineered multi-node complementarity
 
-不可通约定理和单侧在线性（GT-021）直接导出一个工程约束：**单一认知节点的输出必然是单侧投影，不可避免失真**。认知网络因此不是愿景，是需求。
+The incommensurability theorem and the one-sided online property (GT-021) directly yield an engineering constraint: **the output of a single cognitive node is necessarily a one-sided projection, inevitably distorted**. A cognitive network is therefore not a vision but a requirement.
 
-当前仓库的协议层已实现在 `core/network/protocol/merged/current.snap`（2026-11-22 代码层迁出后的唯一权威路径；旧 `engine/core/network/protocol/` 已失效）。轨迹数与去重边数从该快照头部字段实测读取，**不在此硬编码**（截至 2026-11-29 为 `source_trajectories: 39`、`total_edges: 302`）。边的结构：`源→目标 | 关系（derives_from/requires/refines/explains）| 源轨迹 | 帧 | 时间戳 | 权重 | canonical/novel`。**canonical 的唯一判定标准是：该边存在于 `network/edges.txt` 权威集合**——`graph_store.py` 按此加载并打标，不在集合内的一律记 novel。权重 1.0、来源 ≥ 2 条独立轨迹不构成 canonical 判定，只是升格为**候选 schema 边**的门槛。novel 是单节点首次输出（待其他节点核实）。
+The protocol layer of the current repository is realized in the source repository's protocol snapshot (the sole authoritative path after the code layer was moved out on 2026-11-22; the old `engine/core/network/protocol/` path is void). Trajectory counts and deduplicated edge counts are read from the snapshot's header fields and **are not hard-coded here** (as of 2026-11-29: 39 source trajectories, 302 total edges). Edge structure: `source → target | relation (derives_from / requires / refines / explains) | source trajectory | frame | timestamp | weight | canonical/novel`. **The sole criterion of canonical status: the edge exists in the authoritative set `network/edges.txt`** — the graph store loads and labels accordingly, and anything not in the set is recorded as novel. A weight of 1.0 with two or more independent source trajectories does not make an edge canonical; it is only the threshold for promotion to a **candidate schema edge**. Novel means the first output of a single node, pending verification by other nodes.
 
-**对账原则**：
-1. 每一个节点的输出默认 novel；**两条及以上独立轨迹的交叉确认是升格为候选 schema 边的门槛，不是 canonical 的判定条件**。达到门槛只意味着该边可提请登记，登记进 `network/edges.txt` 后才成为 canonical。**Canonical 的判定唯一标准：存在于 `edges.txt` 权威集合。**
-2. AGT-001（审阅节点）的职责是跨节点事实性对账（路径、编号、版本号、计数）——理论范式的对错不归它裁定
-3. 每次对账本身产生新边写入 current.snap，形成多帧累积的共识网络
+**Reconciliation principles**:
+1. Every node's output is novel by default; **cross-confirmation by two or more independent trajectories is the threshold for promotion to a candidate schema edge, not a criterion of canonical status**. Reaching the threshold only means the edge may be proposed for registration; it becomes canonical only after registration in `network/edges.txt`. **The sole criterion of canonical status: presence in the authoritative set `edges.txt`.**
+2. The duty of AGT-001 (the review node) is cross-node factual reconciliation (paths, identifiers, version numbers, counts) — it does not adjudicate whether a theoretical paradigm is right or wrong.
+3. Each reconciliation itself generates new edges written into the snapshot, forming a consensus network accumulated over many frames.
 
-### 6.6 逻辑回溯方法论
+### 6.6 The methodology of logical retracing
 
-SPUM 的方法论是一对方向相反的操作：
+SPUM's methodology is a pair of opposite operations:
 
-- **逻辑回溯（反向锚定）**：从宇宙真实存在出发（唯一锚点）→ 对任一命题追踪其前提 → 逐层上溯 → 抵达第一层公理即停（§1.6）。公理之下不是"尚未发现的原因"，而是语言本身的边界。
-- **归约方法论（正向构造）**：以晶子为唯一砖块，以三维密堆拓扑为唯一约束，遍历所有可能构型，用拓扑不变量（粒子数、缺口数、缺口矢量）为所有物理名词寻找其空间粒子结构的本源。
+- **Logical retracing (backward anchoring)**: start from what actually exists in the universe (the sole anchor) → for any proposition trace its premises → climb layer by layer → stop upon reaching the axioms of Layer 1 (§1.6). Below the axioms lies not "a cause not yet discovered" but the boundary of language itself.
+- **Reduction methodology (forward construction)**: take the crystallite as the only brick and three-dimensional dense-packing topology as the only constraint, enumerate all possible configurations, and use topological invariants (particle number, gap number, gap vector) to locate the spatial-particle-structural origin of every physical term.
 
-两者的关系：回溯为归约锚定合法性——每一环必须能退回公理，否则该环非法；归约为回溯提供内容——公理之上长出了什么，由归约的成果回答（第七层）。
+Their relationship: retracing anchors the legitimacy of reduction — every link must be returnable to the axioms, or the link is illegitimate; reduction supplies the content of retracing — what has grown above the axioms is answered by the results of reduction (Layer 7).
 
-### 6.7 七大认知牢笼
+### 6.7 The seven cognitive cages
 
-旧范式给认知设下七道障碍，每一道在总纲正文中都有其反面：
+The old paradigm sets seven obstacles for cognition, each with its counterpoint in this Outline:
 
-| 牢笼 | 旧范式的诱惑 | 总纲中的反面 |
+| Cage | The temptation of the old paradigm | The counterpoint in this Outline |
 |------|-------------|-------------|
-| 起点 | 给宇宙找"出生证" | §5.2 无起点 |
-| 空容器 | 预设一个背景舞台 | §1.1 泡泡本身就是空间 |
-| 时间之流 | 把时间当成均匀流逝的河流 | §2.5 时间只是帧计数 |
-| 力与能量 | 用推拉解释变化 | §3.2 V⁺/V⁻ 拓扑事件 |
-| 语言霸权 | 让语法的偶然结构冒充宇宙结构 | §6.2 双重投影定理（π₂ 时序约束） |
-| 维度的超越性投射 | 把坐标语法当成先验容器 | §6.2 π₁ 帕累托最优（条件断言） |
-| 数学审判官 | 以数学自洽冒充宇宙真理 | §7.3 证伪标准 |
+| Origin | find a "birth certificate" for the universe | §5.2 no beginning |
+| Empty container | presuppose a background stage | §1.1 the bubble itself is space |
+| The flow of time | treat time as a uniformly flowing river | §2.5 time is only a frame count |
+| Force and energy | explain change by push and pull | §3.2 V⁺/V⁻ topological events |
+| Linguistic hegemony | let the accidental structure of grammar pose as the structure of the universe | §6.2 double projection theorem (π₂ temporal constraint) |
+| Transcendental projection of dimension | take coordinate grammar for an a priori container | §6.2 π₁ Pareto optimum (conditional assertion) |
+| Mathematical judge | let mathematical self-consistency pose as cosmic truth | §7.3 falsification criterion |
 
 ---
 
-## 第七层：归约承诺与验证状态
+## Layer 7: Reduction commitments and verification status
 
-最后，把军令状立起来。SPUM 的公理立场不设"理论边界"：一切存在皆为宇宙，存在即关系，故一切存在事实原则上都可归约为关系。本层不是边界声明，而是一份工作清单和军令状——每个方向都明确标注当前进度，接受外部审视。
+Finally, the pledge. SPUM's axiomatic position sets no "theoretical boundary": everything that exists is the universe, existence is relation, so in principle every existential fact can be reduced to relation. This layer is not a boundary declaration but a work list and a pledge — every direction is labelled with current progress and open to external scrutiny.
 
-### 7.1 归约承诺清单
+### 7.1 The reduction commitment list
 
-| 存在事实 | SPUM 的归约路径 | 当前状态 |
+| Existential fact | SPUM's reduction path | Current status |
 |---------|----------------|---------|
-| 光/电磁辐射 | 13+晶子缺口 + 虚面协同动力学 | ✅ 已归约 |
-| 引力 | 净湮灭驱动的空间流（本体）；σ 梯度（读数） | ✅ 已归约 |
-| 物质/静质量 | 缺口互锁的拓扑锁闭深度 | ✅ 已归约 |
-| 暗物质 | 12晶子闭环（无开口、无 VSPT） | 🔶 候选 |
-| 数学对象 | 关系结构的纯形式提取——算术/几何/逻辑全部还原为 V⁺/V⁻ 操作序列，见 `数学/` 模块；几何对象的投影发生学与嵌入度量见 `几何学/` 模块（GEO-001~038） | ✅ 已归约 |
-| 图论 | 连接优先于属性；悬挂端不可消除；图状态是帧快照。见 `图论/` 模块（GT-001~020） | ✅ 已归约 |
-| 编程学 | 程序 = G_prog 在 G_hardware 上重建 σ 同构；Bug = 不完美定理工程化。见 `计算机科学/` 模块（PROG-001~067） | ✅ 已归约 |
-| 社会学 | 权力 = α·deg + β·介数 + γ·V⁻ 能力；制度 = 跨帧稳定子图；革命 = 级联 V⁻。见 `社会学/` 模块（SOC-001~053 + 淮南子 HNZ-001~017） | ✅ 已归约 |
-| 经济学 | 货币 = 标准化 V⁺/V⁻ 对偶令牌；价格 = σ 交换比。见 `经济学/` 模块（ECON-001~037） | ✅ 已归约 |
-| 语言学 | 句法 = 图 → 序列线性化；不完美定理 = 图→序列→图必有损失。见 `语言学/` 模块（LING-001~022，Phase 0 清债完成） | ✅ 已归约 |
-| 东方象数（中医/风水/易学/围棋） | 全部五形图论化——五行向量 S、健康凸多面体 𝓗、生克回路。见 `东方象数/` 模块 | ✅ 已归约 |
-| 儒释道经典 | 常道=ε（全边集，不可一次性命名，DJ-003）；可道=ε′（局部边子集，人为截取）；缘起=关系第一性；仁=边连通度最优区间。见 `哲学/道德经/` 模块 | ✅ 已归约 |
-| 意识/感质 | 自指闭环的拓扑涌现（拓扑判据已立） | 🔶 进行中 |
-| 逻辑规律 | 双重投影 + 元语法自举 | 🔶 进行中 |
-| 模态（可能/必然） | 关系网络的可能构型空间 | 📋 待展开 |
-| …… | …… | …… |
+| light / electromagnetic radiation | 13+ crystallite gap + cooperative virtual-face dynamics | ✅ reduced |
+| gravity | space flow driven by net annihilation (noumenon); σ gradient (reading) | ✅ reduced |
+| matter / rest mass | topological lock-up depth of interlocking gaps | ✅ reduced |
+| dark matter | the gap-free 12-crystallite loop (no opening, no VSPT) | 🔶 candidate |
+| mathematical objects | pure formal extraction of relational structure — arithmetic/geometry/logic all reduced to sequences of V⁺/V⁻ operations, see `mathematics/`; the projection genesis and embedding metric of geometric objects, see `geometry/` (GEO-001~038) | ✅ reduced |
+| graph theory | connection precedes property; dangling ends cannot be eliminated; graph states are frame snapshots. See `graph-theory/` (GT-001~020) | ✅ reduced |
+| programming | a program = reconstruction of a σ isomorphism of G_prog on G_hardware; a bug = the imperfection theorem, engineered. See `computer-science/` (PROG-001~067) | ✅ reduced |
+| sociology | power = α·deg + β·betweenness + γ·V⁻ capacity; institution = a cross-frame stable subgraph; revolution = cascading V⁻. See `sociology/` (SOC-001~053 + Huainanzi HNZ-001~017) | ✅ reduced |
+| economics | money = a standardized V⁺/V⁻ dual token; price = an exchange ratio of σ. See `economics/` (ECON-001~037) | ✅ reduced |
+| linguistics | syntax = graph → sequence linearization; the imperfection theorem = graph → sequence → graph necessarily loses information. See `linguistics/` (LING-001~022, Phase 0 debt cleared) | ✅ reduced |
+| Eastern image-numerology (Chinese medicine / feng shui / Yijing / Go) | all rendered as five-phase graph theory — five-phase vector S, healthy convex polytope 𝓗, generation–restraint loops. See `eastern-image-numerology/` | ✅ reduced |
+| Confucian, Buddhist and Daoist classics | the constant Dao = ε (the full edge set, unnamable at once, DJ-003); the expressible Dao = ε′ (a local edge subset, artificially cut); dependent origination = the primacy of relation; benevolence = the optimal interval of edge connectivity. See `philosophy/道德经/` | ✅ reduced |
+| consciousness / qualia | topological emergence of self-referential closure (the topological criterion is in place) | 🔶 in progress |
+| laws of logic | double projection + meta-grammatical bootstrap | 🔶 in progress |
+| modality (possible / necessary) | the space of possible configurations of the relation network | 📋 pending |
 
-状态标注含义：✅ 已归约（推演链完整闭合，见第四层或对应子模块）；🔶 候选·进行中（结构/判据已提出，归约在推进）；📋 待展开（方向已注册，归约路径未建立）。
+| … | … | … |
 
-判定说明：✅ 已归约 = 归约路径已在对应子文件中完整展开——如数学对象见 `数学/spum-数学公理.md`（存在即关系、加减本原、反连续公理），光/引力/物质的归约链见第四层，编程学见 `计算机科学/` 模块（PROG-001~067）。
+Status labels: ✅ reduced (the derivation chain closes completely; see Layer 4 or the corresponding submodule); 🔶 candidate · in progress (structure/criterion proposed, reduction advancing); 📋 pending (direction registered, reduction path not yet established).
 
-### 7.2 核心验证成果
+Adjudication note: ✅ reduced = the reduction path is fully developed in the corresponding subfile — e.g. mathematical objects in `mathematics/spum-数学公理.md` (existence is relation, addition/subtraction as primitive, anti-continuity axiom), the reduction chain of light/gravity/matter in Layer 4, programming in `computer-science/` (PROG-001~067).
 
-- **星系团 z-σ 正相关**：10/10 星系团（2090 星系）验证通过——红移-环境密度正相关 + 形态-红移统一（⚠ 原 `宇宙学/宇宙学大纲.md` 2026-10-20 宇宙学子网重构时并入物理学入口，原路径已随提交 5f80d57 迁出，恢复走 git 历史查阅）
-- **SPARC 175 星系旋转曲线拟合**：子图协动 3 参数模型，94.3% 有效，χ² 中位数 0.68，AIC/BIC 优于 NFW（见 `engine/docs/Subgraph_CoMotion/`，2026-10-23 路径修正）
-- **不完美定理实验验证**：DeepCNN 97.1% 正确率下锚点漂移率 Δμ 最小 6.16，完整拓扑闭合在标准演化中不可达（N016，⚠ 拓扑认知实验代码已随 spum-engine 迁出，恢复走 git 历史查阅，提交 47e53f3 前后）
-- **代码合规**：OpenSPUM 引擎 L0/L1/L2 三层自检全部通过（2026-11-13 运行验证）
+### 7.2 Core verification results
 
-以上成果的完整实验报告与可复现代码见各子目录；SPUM 全部实验的命令与数据说明原统一见 `docs/SPUM_理论引用与可复现实验.md`（⚠ 已迁出工作树，恢复走 git 历史查阅，提交 5f80d57 前后）。OpenSPUM 引擎实验代码见 `engine/openSPUM/`（L0 帧演化、L1 投影、L2 投影三层）。
+- **Cluster z–σ positive correlation**: verified on 10/10 clusters (2090 galaxies) — redshift–environment-density positive correlation + unified morphology–redshift (⚠ the former `物理学/宇宙学/宇宙学大纲.md` was merged into the physics entry during the 2026-10-20 cosmology subnetwork restructuring; the original path was moved out with commit 5f80d57 — consult git history)
+- **SPARC 175 galaxy rotation-curve fitting**: subgraph co-motion three-parameter model, 94.3% effective, median χ² 0.68, AIC/BIC better than NFW (see the engine documentation in the source repository; path corrected 2026-10-23)
+- **Experimental verification of the imperfection theorem**: under a DeepCNN at 97.1% accuracy the anchor-drift rate Δμ bottoms out at 6.16; complete topological closure is unreachable in standard evolution (N016; ⚠ the topological-cognition experiment code was moved out with spum-engine — consult git history around commit 47e53f3)
+- **Code compliance**: all three self-tests of the OpenSPUM engine (L0/L1/L2) pass (run verified 2026-11-13)
 
-### 7.3 证伪标准
+Full experiment reports and reproducible code for the above are in the respective subdirectories; the commands and data descriptions for all SPUM experiments were formerly collected in `docs/SPUM_理论引用与可复现实验.md` (⚠ moved out of the working tree — consult git history around commit 5f80d57). The OpenSPUM engine experiment code is under `engine/openSPUM/` (L0 frame evolution, L1 projection, L2 projection).
 
-> **任一存在事实被证明原则上不可归约为关系 → SPUM 被证伪。**
+### 7.3 The falsification criterion
 
-两点说明：
-- "原则上"指逻辑上不可能，而非"尚未做到"。技术性未完成只改变 §7.1 清单的状态标注，不构成证伪。
-- 与 §1.6 呼应：公理本身不是经验命题，不接受经验证伪；SPUM 的经验接触面是整条推演链的合法性与归约承诺的兑现情况。
+> **If any existential fact is shown to be in principle irreducible to relation → SPUM is falsified.**
+
+Two clarifications:
+- "In principle" means logically impossible, not "not yet achieved". Technical incompleteness only changes the status labels of the §7.1 list and does not constitute falsification.
+- Echoing §1.6: the axioms themselves are not empirical propositions and do not accept empirical falsification; SPUM's empirical contact surface is the legitimacy of the whole derivation chain and the honouring of the reduction commitments.
 
 ---
 
-## 通用推导层：个体-集群拓扑动力学定理集
+## General derivation layer: theorems of individual–cluster topological dynamics
 
-> **⚠️ 命名空间声明（2026-09-23 文档工程裁定）**：本章定理属于 **META（跨域元定理）** 域，编号统一带 `META-T` 前缀。裸编号"定理一/定理二/…/定理八"在全仓至少 6 个域中碰撞（SGG 空间几何发生学 / TE 拓扑涌现 / GRAV 引力场 / MATH 数学投影 / DAO 道德经空性 / 本章 META），AI 归集会错误合并。本文件是碰撞源之一，现已修正为带前缀编号。
+> **⚠️ Namespace declaration (2026-09-23 documentation-engineering adjudication)**: the theorems of this chapter belong to the **META (cross-domain meta-theorem)** domain and carry the `META-T` prefix. Bare numbering ("Theorem One / Theorem Two / … / Theorem Eight") collides in at least six domains of the repository (SGG spatial-geometric genesis / TE topological emergence / GRAV gravitational field / MATH mathematical projection / DAO Daoist emptiness / this chapter META), and AI aggregation would merge them wrongly. This file was one of the collision sources and is now corrected to prefixed numbering.
 
-| 新编号 | 原裸编号 | 命题 |
+| New ID | Old bare ID | Proposition |
 |--------|----------|------|
-| META-T1 | 定理一 | 个体自足态的能量约束 |
-| META-T2 | 定理二 | 依赖转移的拓扑必然性 |
-| META-T3 | 定理三 | 分工 = 功能子集并集覆盖全集 |
-| META-T4 | 定理四 | 个体尖峰是分工的拓扑必然结果 |
-| META-T5 | 定理五 | 毒性涌现——功能尺度跃迁 |
-| META-T6 | 定理六 | 不对称尖峰与反克失效 |
-| META-T7 | 定理七 | 药毒食的三元区分 |
-| META-T8 | 定理八 | 依赖转移的不可逆性 |
+| META-T1 | Theorem One | the energy constraint of an individual's self-sufficient state |
+| META-T2 | Theorem Two | the topological necessity of dependency transfer |
+| META-T3 | Theorem Three | division of labour = the union of functional subsets covering the whole |
+| META-T4 | Theorem Four | individual spikes are the topological consequence of division of labour |
+| META-T5 | Theorem Five | toxic emergence — a jump in functional scale |
+| META-T6 | Theorem Six | asymmetric spikes and the failure of counter-restraint |
+| META-T7 | Theorem Seven | the ternary distinction of medicine, poison and food |
+| META-T8 | Theorem Eight | the irreversibility of dependency transfer |
 
-**定位**：位于基底公设（第一层）与具体场景契约（东方象数/中医等应用文档的领域归约）之间，属通用推导层。
+**Position**: between the substrate postulates (Layer 1) and concrete scenario contracts (the domain reductions of applied documents such as Eastern image-numerology and Chinese medicine); it belongs to the general derivation layer.
 
-- **非公设性**：本章全部定理从基底公设（存在公设 ⟨P, ε⟩、约束公设：拓扑不变量守恒）与基础定义（五行向量 S、健康凸多面体 𝓗、生克回路）严格推导得出，不新增任何公理。
-- **非场景特异性**：不预设具体物理背景，适用于一切满足 ⟨P, ε⟩ 结构的系统——人体、生态、社会、计算机网络的个体-集群关系同构。
-- **强制约束性**：任何场景契约在讨论个体-集群关系、分工、涌现或药毒判定时，必须先通过本章定理的拓扑一致性检验。
+- **Non-postulational**: every theorem in this chapter is strictly derived from the substrate postulates (existence postulate ⟨P, ε⟩; constraint postulate: conservation of topological invariants) and the basic definitions (five-phase vector S, healthy convex polytope 𝓗, generation–restraint loops), adding no axioms.
+- **Non-scenario-specific**: no concrete physical background is presupposed; the theorems apply to every system satisfying the ⟨P, ε⟩ structure — human body, ecosystem, society, computer network; the individual–cluster relations are isomorphic.
+- **Mandatory constraint**: any scenario contract discussing individual–cluster relations, division of labour, emergence or the medicine/poison distinction must first pass the topological-consistency check of this chapter's theorems.
 
-**术语约定**（SPUM 归约声明，本章符号以此为准）：
+**Terminology** (SPUM reduction declaration; the symbols of this chapter follow it):
 
-- **个体** g = 子图 G_self = ⟨P_self, ε_self⟩；**集群** G_cluster = ⟨P_cluster, ε_cluster⟩。
-- **五行功能域**：个体的节点集必须覆盖五类功能节点 {p_水, p_木, p_土, p_金, p_火}——S 向量五个分量的承载节点（`东方象数/skill.md` R6）。
-- **健康凸多面体 𝓗**：S ∈ 𝓗 ⇔ 健康（`东方象数/skill.md` R7）。
-- **生克回路**：五功能节点间的耦合闭环，由促进（生）与制约（克）两类关系构成，是维持 S ∈ 𝓗 的双重调节结构。**SPUM 归约**：生 = 帧演化的正向耦合（组装：土+水+火→木），克 = 帧演化的修剪/拆解（拆解：木+金→土；金形修剪）。**不预设固定配对表**——传统"相生相克"配对是认知投影，促进/制约的实际方向由当前帧的 ∇σ 与耦合结构决定（spum-core §6.2；`东方象数/README.md` 两操作方向）。
-- **能量/活性 E**（L1.5 投影量）：节点维持活性所需的关系流速率（V⁺/V⁻ 事件率）。归约链：E → 关系流 → 单帧关系变化（dv/dt ≤ const，§3.3）与最小度数 ≥ 2（§1.1）。e(p_i)_min = 功能节点 p_i 维持最低活性所需的最小关系流；E_in = 个体经跨子图边界边从环境（背景网络 + 集群）获取的关系流速率。
-- **关闭功能 K**：该功能节点的自维持关系流降至阈值以下，改由跨子图边 ε_cross 从集群供给（节点仍保持存在所需的最小度数——度数降至 0 即不存在，§1.1）。
+- **individual** g = subgraph G_self = ⟨P_self, ε_self⟩; **cluster** G_cluster = ⟨P_cluster, ε_cluster⟩.
+- **five-phase functional domains**: the node set of an individual must cover the five classes of functional nodes {p_water, p_wood, p_earth, p_metal, p_fire} — the nodes bearing the five components of the S vector.
+- **healthy convex polytope 𝓗**: S ∈ 𝓗 ⇔ healthy.
+- **generation–restraint loop**: the coupling closed loop among the five functional nodes, constituted by two kinds of relation — promotion (generation) and restriction (restraint) — and forming the dual regulatory structure that maintains S ∈ 𝓗. **SPUM reduction**: generation = forward coupling of frame evolution (assembly: earth + water + fire → wood); restraint = pruning/disassembly of frame evolution (disassembly: wood + metal → earth; metal-form pruning). **No fixed pairing table is presupposed** — the traditional "mutual generation / mutual restraint" pairing is a cognitive projection; the actual direction of promotion/restriction is decided by the ∇σ and coupling structure of the current frame.
+- **energy / activity E** (L1.5 projected quantity): the relation-flow rate (V⁺/V⁻ event rate) a node needs to maintain activity. Reduction chain: E → relation flow → per-frame relational change (dv/dt ≤ const, §3.3) and minimum degree ≥ 2 (§1.1). e(p_i)_min = the minimal relation flow needed by functional node p_i to maintain minimal activity; E_in = the relation-flow rate an individual obtains from the environment (background network + cluster) through cross-subgraph boundary edges.
+- **closed function K**: the self-maintenance relation flow of that functional node falls below threshold and is supplied instead by the cluster through cross-subgraph edges ε_cross (the node still keeps the minimum degree required for existence — a degree of 0 means non-existence, §1.1).
 
-### META-T1：个体自足态的能量约束
+### META-T1: the energy constraint of an individual's self-sufficient state
 
-**陈述**：设个体 G_self = ⟨P_self, ε_self⟩。自足态的必要条件是节点集覆盖五行全部功能域 P_self ⊇ {p_水, p_木, p_土, p_金, p_火}，且五节点之间形成闭合的生克回路（促进与制约的双重调节）。个体维持自足态的最低关系流需求 E_self 满足：
+**Statement**: let the individual be G_self = ⟨P_self, ε_self⟩. The necessary condition for a self-sufficient state is that the node set covers all five functional domains, P_self ⊇ {p_water, p_wood, p_earth, p_metal, p_fire}, and that the five nodes form a closed generation–restraint loop (dual regulation by promotion and restriction). The minimal relation-flow requirement E_self for maintaining the self-sufficient state satisfies:
 
-E_self ≥ Σ_{i∈{水,木,土,金,火}} e(p_i)_min
+E_self ≥ Σ_{i∈{water,wood,earth,metal,fire}} e(p_i)_min
 
-个体独立存活的必要条件：E_in ≥ E_self（E_in 为环境获取速率）。
+Necessary condition for independent survival: E_in ≥ E_self (E_in being the acquisition rate from the environment).
 
-**推导**：
-1. 若 P_self 缺失任一功能节点 p_k，则 S 向量第 k 分量为零（该维度无承载节点，S_k = 0）。
-2. S_k = 0 ⇒ S 位于 𝓗 边界之外或退化面上——五分量是独立正交基，缺一不可（`东方象数/spum-五形完备性.md`）。
-3. 生克回路断裂 ⇒ 双重调节失效，微扰沿缺失维度自由传播，无制约边吸收。
-4. 故自足态必须满足节点全集覆盖与回路闭合。
-5. 关系流守恒（|ε| 恒定，§1.4）：流入的关系流必须覆盖全部功能节点维持最低活性的总和；E_in < E_self 时个体无法同时维持五节点活性。
+**Derivation**:
+1. If P_self lacks any functional node p_k, the k-th component of the S vector is zero (no node bears that dimension, S_k = 0).
+2. S_k = 0 ⇒ S lies outside 𝓗 or on a degenerate face — the five components are independent orthogonal basis vectors, none dispensable.
+3. A break in the generation–restraint loop ⇒ the dual regulation fails, perturbations propagate freely along the missing dimension with no restraining edge to absorb them.
+4. Hence the self-sufficient state requires full coverage of the node set and closure of the loop.
+5. Conservation of relation flow (|ε| constant, §1.4): the inflow must cover the sum required by all functional nodes for minimal activity; when E_in < E_self the individual cannot maintain all five nodes active at once.
 
-**映射**：人体（全能干细胞/单细胞生物：代谢、分裂、防御、运输、信号传导全功能）；生态（独居顶级捕食者：觅食、筑巢、防御、繁殖、迁徙全能力）；计算机（独立单机服务器：计算、存储、网络、安全、调度全模块）。
+**Mappings**: human body (totipotent stem cell / single-celled organism: metabolism, division, defence, transport, signalling all in-house); ecosystem (solitary apex predator: foraging, nesting, defence, reproduction, migration all in-house); computer (standalone server: compute, storage, network, security, scheduling all in-house).
 
-### META-T2：依赖转移的拓扑必然性
+### META-T2: the topological necessity of dependency transfer
 
-**陈述**：个体 g 嵌入集群（子图嵌入 G_self ↪ G_cluster，与集群其他节点建立跨子图边 ε_cross）。当集群环境下的关系流约束 E_in < E_self 时，个体必须选择功能子集 K ⊂ {水,木,土,金,火}，关闭 K 中节点活性，使：
+**Statement**: individual g is embedded in a cluster (subgraph embedding G_self ↪ G_cluster, establishing cross-subgraph edges ε_cross with other cluster nodes). When the relation-flow constraint in the cluster environment gives E_in < E_self, the individual must choose a functional subset K ⊂ {water, wood, earth, metal, fire}, close the activity of the nodes in K, and satisfy:
 
 Σ_{i∉K} e(p_i)_min ≤ E_in
 
-被关闭的功能 K 必须由集群中其他节点经 ε_cross 代为执行；否则 g 的 S 向量在 K 维度坍缩（S_k → 0），越出 𝓗——节点失去存在合法性。
+The closed functions K must be performed on its behalf by other nodes of the cluster through ε_cross; otherwise the S vector of g collapses in the K dimensions (S_k → 0) and leaves 𝓗 — the node loses the legitimacy of existence.
 
-**推导**：
-1. 集群环境中资源竞争压缩每个个体的 E_in。
-2. E_in < E_self ⇒ 无法维持五节点全活性（META-T1）。
-3. 为维持存活，必须关闭部分节点，将需求降至可维持水平。
-4. 若被关闭功能无外部替代，S_k = 0 ⇒ S 越出 𝓗 ⇒ 死亡（节点删除）。
-5. 故必须建立跨子图边 ε_cross，由集群代为执行 K 功能。
-6. **结论**：依赖转移是 E_in < E_self 下的唯一稳态策略，不是主观选择。
+**Derivation**:
+1. Resource competition in the cluster environment compresses each individual's E_in.
+2. E_in < E_self ⇒ the five nodes cannot all stay active (META-T1).
+3. To survive, some nodes must be closed, lowering the demand to a maintainable level.
+4. If a closed function has no external substitute, S_k = 0 ⇒ S leaves 𝓗 ⇒ death (node deletion).
+5. Hence cross-subgraph edges ε_cross must be established, with the cluster performing the K functions.
+6. **Conclusion**: dependency transfer is the only steady-state strategy under E_in < E_self; it is not a subjective choice.
 
-**映射**：人体细胞（神经元关闭代谢/防御，依赖血液[土/水]与免疫细胞[金]）；人类社会（程序员关闭种地/防御，依赖社会分工体系）；蝗虫（群居态关闭独立防御，依赖集群产毒防御）。
+**Mappings**: human cells (neurons close metabolism/defence, depending on blood [earth/water] and immune cells [metal]); human society (a programmer closes farming/defence, depending on the social division of labour); locusts (the gregarious phase closes independent defence, depending on the swarm's toxin-based defence).
 
-### META-T3：分工 = 功能子集并集覆盖全集
+### META-T3: division of labour = the union of functional subsets covering the whole
 
-**陈述**：集群有 n 个个体 g₁, …, g_n，各关闭功能子集 K_i（保留子集为 W∖K_i，W = {水,木,土,金,火}）。分工结构成立的充要条件：
+**Statement**: a cluster has n individuals g₁, …, g_n, each closing a functional subset K_i (the retained subset being W∖K_i, with W = {water, wood, earth, metal, fire}). The necessary and sufficient condition for a division-of-labour structure to hold:
 
 ∪_{i=1..n} (W∖K_i) = W
 
-即各保留子集之并必须覆盖五行全集。
+that is, the union of the retained subsets must cover the whole five-phase set.
 
-**推导**：
-1. 个体 g_i 仅保留 S_i 的部分分量。
-2. 若并集不覆盖全集，则存在某维度 k，使 ∀i：S_{i,k} ≈ 0。
-3. 则集群 S_cluster 在 k 维度分量为零，集群整体越出 𝓗_cluster。
-4. 故分工的拓扑定义即为：不同个体保留不同子集，且并集完备。
+**Derivation**:
+1. Individual g_i retains only some components of S_i.
+2. If the union does not cover the whole, some dimension k exists such that ∀i: S_{i,k} ≈ 0.
+3. Then the cluster's S_cluster has a zero component in dimension k, and the cluster as a whole leaves 𝓗_cluster.
+4. Hence the topological definition of division of labour: different individuals retain different subsets, and the union is complete.
 
-**映射**：蚁群（蚁后=木/繁殖、兵蚁=金/防御、工蚁=土/储备、侦察蚁=水/探索、哺育蚁=火/代谢）；人体（神经元=水、肌细胞=木、免疫细胞=金、心肌细胞=火、干细胞=土）；社会（管理者=火、创造者=木、生产者=土、执法者=金、流通者=水）。
+**Mappings**: ant colony (queen = wood/reproduction, soldiers = metal/defence, workers = earth/reserve, scouts = water/exploration, nurses = fire/metabolism); human body (neurons = water, muscle cells = wood, immune cells = metal, cardiomyocytes = fire, stem cells = earth); society (manager = fire, creator = wood, producer = earth, enforcer = metal, distributor = water).
 
-### META-T4：个体尖峰是分工的拓扑必然结果
+### META-T4: individual spikes are the topological consequence of division of labour
 
-**陈述**：分工下个体 g_i 只保留 W∖K_i，其 S_i 在保留方向突出、在关闭方向为零：
+**Statement**: under division of labour individual g_i retains only W∖K_i, so its S_i protrudes along the retained directions and is zero along the closed ones:
 
-S_{i,j} = 0（j ∈ K_i），S_{i,j} ≫ 0（j ∉ K_i）
+S_{i,j} = 0 (j ∈ K_i), S_{i,j} ≫ 0 (j ∉ K_i)
 
-S_i 在保留方向形成"尖峰"。这不是病态，是分工的拓扑必然结果。
+S_i forms a "spike" along the retained directions. This is not pathology but the topological consequence of division of labour.
 
-**推导**：
-1. 若要求每个个体五行均匀（全保留），则每个个体必须维持全部五个功能节点活性，需求 E_self。
-2. 集群约束 E_in < E_self 下不可持续（META-T2）。
-3. 个体必须关闭部分节点；全局边数守恒（|ε| 恒定，§1.4）保证被关闭节点释放的关系容量重分配到保留节点——保留节点度数/活性上升。
-4. 故保留方向必然形成尖峰。
-5. **结论**：个体尖峰 ≡ 分工 ≡ 集群 S_cluster ∈ 𝓗_cluster 的实现方式。
+**Derivation**:
+1. If every individual were required to be uniform across the five phases (all retained), each would have to keep all five functional nodes active, requiring E_self.
+2. Under the cluster constraint E_in < E_self this is unsustainable (META-T2).
+3. The individual must close some nodes; global edge conservation (|ε| constant, §1.4) guarantees that the relational capacity released by closed nodes is reallocated to the retained nodes — their degree/activity rises.
+4. Hence a spike necessarily forms along the retained directions.
+5. **Conclusion**: an individual spike ≡ division of labour ≡ the way S_cluster ∈ 𝓗_cluster is realized.
 
-**映射**：兵蚁（S_金 尖峰：防御专精）；神经元（S_水 尖峰：信号传输专精）；程序员（S_水 尖峰：信息流专精）。
+**Mappings**: soldier ant (spike in S_metal: defence specialization); neuron (spike in S_water: signal-transmission specialization); programmer (spike in S_water: information-flow specialization).
 
-### META-T5：毒性涌现——功能尺度跃迁
+### META-T5: toxic emergence — a jump in functional scale
 
-**陈述**：集群代为执行某功能 f ∈ K 时调用集群总关系流池：
+**Statement**: when the cluster performs a function f ∈ K on an individual's behalf, it draws on the cluster's total relation-flow pool:
 
-执行烈度 ≤ (Σ_j e(f_j)) / 协调成本
+execution intensity ≤ (Σ_j e(f_j)) / coordination cost
 
-集群规模 n 足够大时 Σ_j e(f_j) ≫ e(f)_single——集群尺度的执行烈度上限远高于个体尺度。且集群通过跨子图边协调，涌现出个体尺度上拓扑不可能存在的执行策略。
+When the cluster size n is large enough, Σ_j e(f_j) ≫ e(f)_single — the ceiling on execution intensity at cluster scale is far above the individual scale. And through cross-subgraph coordination the cluster gives rise to execution strategies that are topologically impossible at individual scale.
 
-**定义（毒性）**：
+**Definition (toxicity)**:
 
-毒 ≡ Strategy_cluster ∖ Strategy_single ≠ ∅
+poison ≡ Strategy_cluster ∖ Strategy_single ≠ ∅
 
-即：集群在代为执行功能时，采用了个体尺度上拓扑不可能的策略。该策略对个体而言是"新的""外来的"，即为毒。
+that is: in performing a function on an individual's behalf, the cluster adopts a strategy that is topologically impossible at the individual scale. To the individual this strategy is "new" and "foreign" — hence poison.
 
-**推导**：
-1. 个体策略空间 Strategy_single 受限于单节点关系流 e(f)_single（dv/dt ≤ const，§3.3）。
-2. 集群策略空间 Strategy_cluster 受限于 Σ_j e(f_j)。
-3. 当 n 足够大，Strategy_cluster 严格包含 Strategy_single。
-4. 集群选择 strategy* ∈ Strategy_cluster ∖ Strategy_single。
-5. 该策略在个体尺度不存在，故定义为毒。
+**Derivation**:
+1. The individual strategy space Strategy_single is bounded by the single-node relation flow e(f)_single (dv/dt ≤ const, §3.3).
+2. The cluster strategy space Strategy_cluster is bounded by Σ_j e(f_j).
+3. When n is large enough, Strategy_cluster strictly contains Strategy_single.
+4. The cluster selects strategy* ∈ Strategy_cluster ∖ Strategy_single.
+5. That strategy does not exist at individual scale, and is therefore defined as poison.
 
-**映射**：蝗灾（苯乙腈是集群尺度的防御策略，个体蝗虫不产毒）；病原体（群体感应触发后，种群尺度涌现毒素大量分泌、生物膜形成等个体尺度不可能的攻击策略）；社会（大规模协调行动如战争动员，涌现个体层面不可能有的破坏力）。
+**Mappings**: locust plague (phenylacetonitrile is a defensive strategy at cluster scale; an individual locust produces no toxin); pathogens (once quorum sensing triggers, population-scale attack strategies emerge that are impossible at individual scale — mass toxin secretion, biofilm formation); society (large-scale coordinated action such as war mobilization, yielding destructive power impossible at individual level).
 
-### META-T6：不对称尖峰与反克失效
+### META-T6: asymmetric spikes and the failure of counter-restraint
 
-**陈述**：设集群 G_cluster 接入前 S_cluster ∈ 𝓗_cluster（稳态）。生克平衡依赖"各节点能力值在同一量级"这一条件。个体 g 接入后，其 S_g 第 k 分量 s_k ≫ s̄_k（远超集群均值），生克平衡被撕裂的三条路径同时发生：
+**Statement**: suppose the cluster G_cluster has S_cluster ∈ 𝓗_cluster (steady state) before accession. Generation–restraint balance depends on the condition that "the capability values of all nodes are of the same order of magnitude". After individual g accedes, its k-th component s_k ≫ s̄_k (far above the cluster mean), and three paths tear the balance apart simultaneously:
 
-1. **制约方向失衡**：s_k 对其制约方向的压制远超正常水平，被制约方向急剧下降。
-2. **促进方向失衡**：s_k 促进方向被过度推动，该方向异常升高。
-3. **反克失效**：本应制约 s_k 的方向（反克方向 k'）量级不足以制约——制约回路失效。
+1. **Restraint-direction imbalance**: s_k suppresses its restraint direction far beyond the normal level, and that direction falls sharply.
+2. **Promotion-direction imbalance**: the promotion direction of s_k is over-driven and rises abnormally.
+3. **Counter-restraint failure**: the direction that should restrain s_k (the counter-restraint direction k′) is not of sufficient magnitude to restrain it — the restraint loop fails.
 
-**形式化判定（崩溃充分条件）**：∃k ∈ {水,木,土,金,火}：s_k / s̄_k > θ 且 s̄_k' / s_k < 1。其中 θ 为拓扑稳定性阈值（可类比闭合判据阈值，§3.4），k' 为 k 的反克方向。
+**Formal criterion (sufficient condition for collapse)**: ∃k ∈ {water, wood, earth, metal, fire}: s_k / s̄_k > θ and s̄_k′ / s_k < 1, where θ is the topological stability threshold (analogous to the closure criterion threshold, §3.4) and k′ is the counter-restraint direction of k.
 
-**推导**：
-1. 生克回路是负反馈系统，其稳定性依赖于增益的对称性。
-2. s_k 尖峰导致正向增益过大、反克增益不足。
-3. 系统从负反馈翻转为正反馈：s_k↑ → 被制约方向↓ → 反克↓ → 促进方向↑……自激。
-4. S_cluster 被迅速推出 𝓗_cluster 边界，拓扑崩溃（级联 V⁻，§1.4/§3.2）。
+**Derivation**:
+1. The generation–restraint loop is a negative-feedback system whose stability depends on the symmetry of gains.
+2. A spike in s_k makes the forward gain too large and the counter-restraint gain insufficient.
+3. The system flips from negative to positive feedback: s_k↑ → restrained direction↓ → counter-restraint↓ → promoted direction↑ … self-excitation.
+4. S_cluster is rapidly pushed outside the 𝓗_cluster boundary and collapses topologically (cascading V⁻, §1.4/§3.2).
 
-**推论（药毒相对性）**：同一"尖峰个体"在不同集群拓扑状态下可互为药毒——集群该方向不足（缺口）时，尖峰恰好补上缺口 = 药；集群该方向已充足甚至反克不足时，尖峰撕裂生克平衡 = 毒。
+**Corollary (relativity of medicine and poison)**: the same "spiking individual" can be medicine or poison depending on the topological state of the cluster — when the cluster is deficient in that direction (a gap), the spike exactly fills the gap = medicine; when the cluster is already sufficient in that direction or its counter-restraint is weak, the spike tears the balance apart = poison.
 
-**映射**：社会（身体强壮者进入弱小集体，S_金 远超均值，反克[制度/群体制约]失效 → 秩序崩溃）；生态（强势外来物种某能力远超本地均量级，本地天敌[反克]缺失 → 生态系统崩溃）；疫病（高毒力病原体攻击能力远超宿主群体防御均量级，免疫应答[反克]量级不够 → 疫病爆发）。
+**Mappings**: society (a physically strong person entering a weak collective, S_metal far above the mean, with counter-restraint [institutional/group restraint] failing → collapse of order); ecosystem (an aggressive invasive species whose capability far exceeds the local order of magnitude, local predators [counter-restraint] absent → ecosystem collapse); epidemic (a highly virulent pathogen whose attack capacity far exceeds the host population's defensive order of magnitude, immune response [counter-restraint] insufficient → outbreak).
 
-### META-T7：药毒食的三元区分
+### META-T7: the ternary distinction of food, medicine and poison
 
-**陈述**：
-- **食**：五行完备的标量输入。其 S 向量在 𝓗 中心方向，五分量均匀。摄入后 S_self' = S_self + n·S_food——方向不变，仅模长增加。
-- **药**：五行有偏的矢量输入，其 S 向量不在 𝓗 中心方向。摄入后改变 S_self 的方向——把偏离 𝓗 的 S 拉回。
-- **毒**：五行有偏的矢量输入，与药本质相同。区别在于：偏的方向不对（把 S 推离 𝓗），或偏的幅度太大（矫枉过正，S 穿过 𝓗 中心到达另一侧边界之外）。
+**Statement**:
+- **food**: a scalar input complete in the five phases. Its S vector lies in the direction of the 𝓗 centre, with five uniform components. After ingestion S_self′ = S_self + n·S_food — direction unchanged, only magnitude increased.
+- **medicine**: a vector input biased in the five phases, whose S vector does not lie in the direction of the 𝓗 centre. After ingestion it changes the direction of S_self — pulling an S that has deviated from 𝓗 back.
+- **poison**: a vector input biased in the five phases, essentially the same as medicine. The difference: the bias points the wrong way (pushing S away from 𝓗), or its magnitude is too large (overcorrection, S passing through the 𝓗 centre and out beyond the opposite boundary).
 
-**定理（药毒等价性）**：令 ΔS 为输入矢量，S_self 为使用者当前状态：
-- 若 ΔS 方向与 (S_center − S_self) 同向，且 ‖ΔS‖ 适当 → 药；
-- 若 ΔS 方向与 (S_center − S_self) 反向 → 毒；
-- 若 ‖ΔS‖ 过大，使 S_self + ΔS 越过 𝓗 中心到达另一侧边界之外 → 毒。
+**Theorem (equivalence of medicine and poison)**: let ΔS be the input vector and S_self the user's current state:
+- if ΔS points in the same direction as (S_center − S_self) and ‖ΔS‖ is appropriate → medicine;
+- if ΔS points opposite to (S_center − S_self) → poison;
+- if ‖ΔS‖ is so large that S_self + ΔS crosses the 𝓗 centre and passes beyond the opposite boundary → poison.
 
-**推论（SPUM 对 Paracelsus 命题的推广）**：
-- 西方毒理学："剂量决定毒性"（Paracelsus）。
-- SPUM 推广："**剂量 × 方向 × 使用者当前状态 = 药或毒**"。三者匹配是药，任一不匹配是毒。
+**Corollary (SPUM's generalization of Paracelsus)**:
+- Western toxicology: "the dose makes the poison" (Paracelsus).
+- SPUM generalization: "**dose × direction × the user's current state = medicine or poison**". All three matching makes medicine; any one mismatch makes poison.
 
-**映射**：中医（清热解毒 = 削 S_火 尖峰；祛湿解毒 = 削 S_水 尖峰）；计算机（同一算法参数在训练集上有效[药]、在测试集上导致过拟合[毒]）；社会（同一政策在经济正常时是良药、在经济衰退时可能成为毒药）。
+**Mappings**: Chinese medicine (clearing heat and resolving toxin = shaving a spike in S_fire; draining dampness and resolving toxin = shaving a spike in S_water); computing (the same algorithm parameter works on the training set [medicine] but causes overfitting on the test set [poison]); society (the same policy is a good medicine in a normal economy and may become poison in a recession).
 
-### META-T8：依赖转移的不可逆性
+### META-T8: the irreversibility of dependency transfer
 
-**陈述**：集群涌现物（如毒性）不仅作用于外部目标，也会反向作用于集群内部的个体：
-1. 集群产生的毒性物质改变集群内部的化学环境（局域 σ 值变化）。
-2. σ 变化影响每个个体对应功能节点的活性阈值。
-3. 长期演化/适应中，个体该节点的最低活性阈值被持续压低——个体越来越依赖集群。
+**Statement**: cluster emergents (such as toxicity) act not only on external targets but also back on the individuals inside the cluster:
+1. Toxic substances produced by the cluster change the internal chemical environment (local σ values).
+2. The σ changes affect each individual's activity threshold for the corresponding functional node.
+3. Over long-term evolution/adaptation, the minimum activity threshold of that node is continuously pressed down — the individual grows ever more dependent on the cluster.
 
-**形式化（离散帧递推）**：设个体 g 关闭功能节点 f，依赖集群代为执行。经 t 帧后，g 的节点 f 的恢复阈值 r_f 满足：
+**Formalization (discrete frame recursion)**: let individual g close functional node f and depend on the cluster to perform it. After t frames the recovery threshold r_f of node f satisfies:
 
 r_f(τ+1) = (1 + β)·r_f(τ) − α·E_in(τ)
 
-α > 0 为集群替代效率参数，β > 0 为自然衰减参数。当集群替代效率足够高（α·E_in > β·r_f）时，r_f 单调递减至零——个体完全丧失该功能的自足能力。
+α > 0 is the cluster-substitution efficiency parameter, β > 0 the natural decay parameter. When cluster substitution is efficient enough (α·E_in > β·r_f), r_f decreases monotonically to zero — the individual completely loses the ability to sustain that function on its own.
 
-**推论（不可逆锁定）**：一旦个体关闭某功能节点并依赖集群代为执行，其恢复阈值持续下降，最终该功能在个体尺度拓扑不可能重建——分工从可选策略变为强制约束（META-T2 → META-T8 闭环）。
+**Corollary (irreversible lock-in)**: once an individual closes a functional node and depends on the cluster to perform it, its recovery threshold keeps falling, and eventually that function cannot be topologically rebuilt at individual scale — division of labour turns from an optional strategy into a mandatory constraint (META-T2 → META-T8 closed loop).
 
-**映射**：人体（细胞功能特化不可逆）；生态（专性共生：生物失去独立生存能力）；社会（分工深化后，个体回归自足需重构全部能力）。
+**Mappings**: human body (cellular functional specialization is irreversible); ecosystem (obligate symbiosis: the organism loses the capacity for independent survival); society (after the division of labour deepens, an individual returning to self-sufficiency must rebuild every capability).
 
-### 检验要求（强制约束性的操作化）
+### Testing requirements (operationalizing the mandatory constraint)
 
-任何场景契约在涉及个体-集群关系、分工、涌现、药毒判定时，必须依次通过以下检验：
+Any scenario contract involving individual–cluster relations, division of labour, emergence or the medicine/poison distinction must pass the following checks in order:
 
-1. 个体自足条件是否满足（META-T1）；
-2. 依赖转移的必然性前提 E_in < E_self 是否成立（META-T2）；
-3. 分工覆盖是否完备（META-T3）；
-4. 尖峰分布是否触发反克失效崩溃判据（META-T6）；
-5. 输入干预按药毒食三元判定（META-T7）。
-
----
-
-## 终章：从公理回到开篇
-
-我们走完了七层推演：**唯一公理根 A0 + 五条显式结构公理 A1-A5** 给出了起点，基本构件从中推出，动力学让它们动起来，结构涌现给出了我们所见的一切，宇宙图景把它们收束为一个整体，认知论回答了这一切如何被知晓，归约承诺清单把未竟之事立为军令状。
-
-回到开篇的那句话。它现在不再是一句宣言，而是一条被走通的推演链的终点：关系是唯一的本原——因为从它出发，我们推出了引力、光、物质与宇宙本身。空间粒子是关系的化身，宇宙是其持续集中的史诗。没有实体，只有结构；没有定律，只有几何。这不是信念，这是七层推演本身。
-
-而这条推演链的尽头，是一句军令状：**任一存在事实被证明原则上不可归约为关系，SPUM 即被证伪。** 我们不设边界，不找退路。关系是唯一的本原——如果有一天你找到了关系之外的东西，请告诉我们，我们准备好接受了。
+1. whether the individual self-sufficiency condition holds (META-T1);
+2. whether the necessary premise of dependency transfer E_in < E_self holds (META-T2);
+3. whether the division of labour covers completely (META-T3);
+4. whether the spike distribution triggers the counter-restraint failure collapse criterion (META-T6);
+5. whether the intervention input is adjudicated by the ternary food/medicine/poison criterion (META-T7).
 
 ---
 
-## 附录 A：延伸阅读
+## Final chapter: from the axioms back to the opening
 
-三层文档架构：语法规范（拓扑涌现导论）→ 编译原理（空间几何发生学）→ 程序运行结果（晶子集中的史诗）。
+We have walked through seven layers of derivation: the **single axiom root A0 plus five explicit structural axioms A1–A5** gave the starting point; the basic components were derived from them; dynamics set them moving; structural emergence produced everything we see; the cosmological picture gathered it into a whole; epistemology answered how all this can be known; and the reduction-commitment list turned what remains into a pledge.
 
-| 文档 | 定位 |
+Back to the sentence that opened this document. It is no longer a declaration but the endpoint of a derivation chain that has been walked: relation is the only primitive — because from it we derived gravity, light, matter and the universe itself. The space particle is relation made incarnate; the universe is its ongoing epic of concentration. No entities — only structure. No laws — only geometry. This is not belief; it is the seven-layer derivation itself.
+
+And at the end of that chain stands a pledge: **if any existential fact is shown to be in principle irreducible to relation, SPUM is falsified.** We set no boundary and keep no escape route. Relation is the only primitive — if one day you find something outside relation, tell us; we are ready to accept it.
+
+---
+
+## Appendix A: further reading
+
+A three-tier document architecture: grammar specification (introduction to topological emergence) → compiler principles (spatial-geometric genesis) → program output (the epic of crystallite concentration).
+
+| Document | Role |
 |------|------|
-| `SPUM2610.md` | 完整理论正文（11章 + 附录 + 可证伪预言 + 实验检验） |
-| `SPUM2611.md` | 晶子集中的史诗（程序运行结果层） |
-| `engine/docs/Topological_Emergence/SPUM_Topological_Emergence.md` | 拓扑涌现导论（语法规范层） |
-| `engine/docs/Spatial_Geometry_Genesis/SPUM_Spatial_Geometry_Genesis.md` | 空间几何发生学（编译原理层） |
-| `knowledge.md` | 世界观权威基准 |
-| `SPUM_认知投影论.md` | 认知论与元认识论专章 |
-| `MODULES.md` | 完整文件导航与 Skill 加载路由（模块地图，含全部子文件索引） |
-| `AGENT.md` | AI 认知操作系统（帧协议） |
-| `README.md` | 仓库入口 |
+| `SPUM2610.md` | the full theoretical text (11 chapters + appendices + falsifiable predictions + experimental checks) |
+| `SPUM2611.md` | the epic of crystallite concentration (program-output layer) |
+| `SPUM_Epistemic_Projection.md` | epistemology and meta-epistemology |
+| `SPUM_2027_Whitepaper.md` | the 2027 white paper |
+| `SPUM_Language_Spec.md` | language specification of the inverted geometric graph theory |
+| `README.md` | the repository entrance |
+| *(source repository only)* | the introduction to topological emergence and spatial-geometric genesis (`engine/docs/…`), the world-view baseline (`knowledge.md`), the module map (`MODULES.md`), and the AI cognitive operating system (`AGENT.md`) are internal research documents, not part of this outward-facing edition |
 
-按层顺读即是推演顺序。旧编号引用换算见附录 B，版本历史见附录 C。
+Reading down the layers is the order of derivation. Numbering conversions from the old scheme are in Appendix B; version history in Appendix C.
 
-## 附录 B：v4.1 → v5.2 编号映射
+## Appendix B: v4.1 → v5.2 numbering map
 
-外部文件中按旧编号（§N）引用本文档的，按组换算（组内逐条对应）：
+External files citing this document by old numbering (§N) convert by group (item-by-item within a group):
 
-| v4.1 旧编号 | v5.2 新位置 | 备注 |
+| v4.1 old numbering | v5.2 new location | Note |
 |-------------|------------|------|
-| §1-§5（公理与基本构件） | §1.1, §2.1, §1.2, §2.5, **§1.4** | §5 由 v4.1 的公理「全局守恒 / |ε| 恒定」现降为 §1.4 非公理理论外推（原 §1.3 → §1.4） |
-| §6-§10（晶子与拓扑） | §2.2, §4.1, **§3.4**, §2.3, §2.4 | §8 由 v4.1 的 §1.4/§3.4（不完美定理+帧演化）缩为仅 §3.4（帧推论），删除原 §1.4 的公理地位 |
-| §11-§15（物理涌现） | §4.2-§4.6 | §4.2 不完美定理已升为 §1.4 注释 |
-| §16（宇宙演化） | §5.1-§5.3 | |
-| §17-§22（认知论与方法论） | §6.2, §6.3, §3.3, §6.1, §6.6, §6.7 | §6.1/6.2/6.3/6.4/6.5 为新增认知硬核定理层，取代原 §6.2/6.3 的旧位置；原 §6.4/6.5 分别改为 §6.6 方法论 / §6.7 认知牢笼 |
-| §23（最终宣言） | 终章 | |
+| §1–§5 (axioms and basic components) | §1.1, §2.1, §1.2, §2.5, **§1.4** | the v4.1 axiom "global conservation / |ε| constant" is now demoted to §1.4 non-axiomatic theoretical extrapolation (old §1.3 → §1.4) |
+| §6–§10 (crystallites and topology) | §2.2, §4.1, **§3.4**, §2.3, §2.4 | §8 was reduced from v4.1's §1.4/§3.4 (imperfection theorem + frame evolution) to §3.4 alone (frame corollary); the former §1.4 no longer has axiomatic status |
+| §11–§15 (physical emergence) | §4.2–§4.6 | the §4.2 imperfection theorem has been promoted to the note to §1.4 |
+| §16 (cosmic evolution) | §5.1–§5.3 | |
+| §17–§22 (epistemology and methodology) | §6.2, §6.3, §3.3, §6.1, §6.6, §6.7 | §6.1–§6.5 are the newly added hard-core epistemological layer, replacing the old positions of §6.2/§6.3; the former §6.4/§6.5 became §6.6 methodology / §6.7 cognitive cages |
+| §23 (final declaration) | Final chapter | |
 
-## 附录 C：版本变更记录
+## Appendix C: version history
 
-| 日期 | 版本 | 变更 |
+| Date | Version | Changes |
 |------|------|------|
-| 2026-07-08 | v4.0 | 首版全局版本号引入；新增 AGENT.md 首读胶囊、反例库、三级关键词制 |
-| 2026-08-30 | v4.1 | 修正§14引力 σ(r) 势表述（σ∝1/r 势、∇σ∝1/r² 场）；新增§15电磁（虚面协同动力学）；编号15-22顺延为16-23；补三层文档架构导航。**⚠️ 2026-11-30 口径注记**：此处"σ∝1/r 势"是历史记号；现行权威（§4.5 v5.2）区分 σ＝空间密度读数、ΔN＝∫σ dr＝累积势，可观测读数为 ∇ΔN∝1/r²。不得把 σ 同时称密度与势。 |
-| 2026-09-02 | v5.1 | 全局结构重构为七层推演链（公理→元→动力学→涌现→宇宙图景→认知论→归约承诺）；新增公理自洽性说明与不可再推性声明（§1.5-1.6）；方法论集中于认知论层（§6.4）；新增归约承诺清单与证伪标准（第七层）；写作风格重构（宣言引语、叙事开场白、七层叙事钩子、交替引入方式、§6.5 认知牢笼清单化）；§7.1 归约状态按仓库实测修正；二轮打磨：开篇精简（版本信息移脚注）、§3.1 帧循环叙述体、§4.6 电磁因果链叙述、§4.5 公式精简、附录 A 精简为延伸阅读、附录 B 分组映射、终章军令状收束；第三层全节叙述体化（§3.2-3.4）；新增通用推导层《个体-集群拓扑动力学定理集》（八定理，公设与场景契约之桥） |
-| 2026-11-13 | v5.2 | 全面对齐近两个月仓库变更 + 理论层范式裁定 + 认知论层三大硬核定理落地：**（文档/工程层 A 类修订）** ① 公理体系按 SPUM2611 重述（唯一公理根 A0 + 五条显式结构公理 A1-A5）；② 引力本体-读数二分；③ §7.1 归约承诺清单大幅扩充；④ §7.2 陈旧路径标注更新；⑤ 认知热力学第二定律先登记"未落地"再本次落地；⑥ §5.1 宇宙图景"单向集中"→"多向拓扑重组"；⑦ 标题编号冲突修复；⑧ §2.3 拓扑常数 12 对齐层三分裁定；⑨ 附录 B/页尾版本号同步；⑩ §1.3→§1.4 引用同步；**（理论层 B 类裁定——范式错误自查升格为构建原理）** ⑪ §1.3 公理层加前置 L1 速写标注；⑫ A1/A2 用纯拓扑语言改写 + 加速写标注；⑬ A4 补 ⏳ 状态标注（密度包络待合并提案）；⑭ A5-3 把 ∇σ 改为 →_σ 并显式分层（→_σ=L0 原生方向，∇σ=L1 宏观读数）；⑮ §7.1 儒释道条目对齐 DJ-003/004（常道=ε / 可道=ε′），废弃"道=ε"等式；⑯ §5.1 显式加共时侧/历时侧分侧并存说明；⑰ 注册 GT-021"单侧在线性"（接入方式结构限制，多节点对账的图论地基）；**（认知论层落地——三大硬核定理 + 协议层对账机制）** ⑱ §6.2 双重投影定理（π₂ 普适铁律 + π₁ 条件断言，吸收原 §6.2/6.3 内容）；⑲ §6.3 不可通约定理（切分商图不同构 → 无中立坐标系，中西医范式互斥实例 + 弱可通约性 + Φ 元比较）；⑳ §6.4 认知热力学第二定律（范式跃迁定理 5.5，E_maint > E_recon → 跃迁拓扑必然）；㉑ §6.5 协议层对账机制落地（current.snap 10 轨迹/102 边，canonical/novel 标记，对账三原则，AGT-001 职责划界）；㉒ §6.1 接入 GT-021 单侧在线性脚注；㉓ §6.2-6.7 章节引用全部同步（原 6.2-6.5 → 新 6.2-6.7，认知牢笼反面引用更新） |
-| （历史变更见各文件 git log） | | |
+| 2026-07-08 | v4.0 | first introduction of a global version number; added the AGENT.md first-read capsule, the counter-example library, and the three-tier keyword system |
+| 2026-08-30 | v4.1 | corrected the σ(r) potential formulation of §14 (σ∝1/r potential, ∇σ∝1/r² field); added §15 electromagnetism (cooperative virtual-face dynamics); renumbered 15–22 to 16–23; added three-tier document-architecture navigation. **⚠️ Note of 2026-11-30**: "σ∝1/r potential" is a historical notation; the current authoritative position (§4.5, v5.2) distinguishes σ = spatial-density reading from ΔN = ∫σ dr = cumulative potential, with the observable reading ∇ΔN∝1/r². σ must not be called both density and potential. |
+| 2026-09-02 | v5.1 | global restructuring into the seven-layer derivation chain (axioms → meta → dynamics → emergence → cosmological picture → epistemology → reduction commitments); added axiom self-consistency and non-derivability declarations (§1.5–1.6); methodology consolidated into the epistemological layer (§6.4); added the reduction-commitment list and falsification criterion (Layer 7); writing style rebuilt (manifesto epigraph, narrative opening, seven-layer hooks, alternating modes of introduction, list-form cognitive cages in §6.5); §7.1 reduction status corrected against actual repository measurements; second polishing pass: opening condensed (version info moved to a footnote), §3.1 frame cycle in narrative form, §4.6 electromagnetic causal chain in narrative form, §4.5 formulas condensed, Appendix A condensed to further reading, Appendix B group mapping, final chapter closed with the pledge; Layer 3 converted to narrative throughout (§3.2–3.4); added the general derivation layer "theorems of individual–cluster topological dynamics" (eight theorems, the bridge between postulates and scenario contracts) |
+| 2026-11-13 | v5.2 | full alignment with two months of repository changes + paradigm adjudications at the theoretical layer + landing of the three hard-core epistemological theorems: **(document/engineering class A)** ① axiom system restated per SPUM2611 (single axiom root A0 + five explicit structural axioms A1–A5); ② noumenon–reading dichotomy for gravity; ③ §7.1 reduction list greatly expanded; ④ §7.2 stale paths updated; ⑤ the second law of cognitive thermodynamics first registered as "not landed", landed here; ⑥ §5.1 cosmological picture changed from "one-way concentration" to "multi-directional topological reconfiguration"; ⑦ heading-numbering conflicts fixed; ⑧ §2.3 topological constant 12 aligned with the three-way layer adjudication; ⑨ Appendix B / footer version numbers synchronized; ⑩ §1.3→§1.4 references synchronized; **(theoretical class B — the paradigm-error self-check promoted to a construction principle)** ⑪ L1-shorthand preamble added at the axiom layer in §1.3; ⑫ A1/A2 rewritten in purely topological language with shorthand tags; ⑬ A4 given a ⏳ status note (density envelope pending merge); ⑭ A5-3 changed ∇σ to →_σ with explicit layer split (→_σ = L0 native direction, ∇σ = L1 macroscopic reading); ⑮ §7.1 Confucian/Buddhist/Daoist entries aligned with DJ-003/004 (constant Dao = ε / expressible Dao = ε′), abandoning the "Dao = ε" equation; ⑯ §5.1 explicitly notes the synchronic and diachronic sides coexisting; ⑰ GT-021 "one-sided online property" registered (structural limitation of the mode of access, the graph-theoretic ground of multi-node reconciliation); **(epistemological layer landed — three hard-core theorems + protocol reconciliation mechanism)** ⑱ §6.2 double projection theorem (π₂ universal law + π₁ conditional assertion, absorbing the former §6.2/6.3); ⑲ §6.3 incommensurability theorem (non-isomorphic partition quotient graphs → no neutral coordinate system; the Chinese/Western-medicine example + weak commensurability + Φ meta-comparison); ⑳ §6.4 second law of cognitive thermodynamics (paradigm-transition theorem 5.5, E_maint > E_recon → topologically necessary transition); ㉑ §6.5 protocol reconciliation mechanism landed (the protocol snapshot, canonical/novel marking, three reconciliation principles, AGT-001 remit); ㉒ §6.1 footnote on GT-021; ㉓ all §6.2–6.7 cross-references synchronized |
+| *(historical changes: see the git log of each file)* | | |
 
 ---
 
-*SPUM-CORE v5.2 · 更新于 2026-11-13 · 仓库：https://gitee.com/space-particle-universe-model/spum-core · 读音：SPUM /spʌm/（同源词 spume"泡沫"），中文别名"泡沫宇宙模型"*
+*SPUM-CORE v5.2 · updated 2026-11-13 · pronunciation: SPUM /spʌm/ (cognate with "spume"), also known as the "foam universe model"*
