@@ -1,77 +1,77 @@
-# 参与/ — 反馈与校验文稿归档
+# participate/ — archive of feedback and verification manuscripts
 
-> 本目录是《[SPUM 参与指南](../SPUM%20参与指南.md)》的配套建档区。
-> **信源**：参与者通过 Gitee Issue / PR 提交（提交入口与教程见参与指南 §四/§五）；
-> 管理者定期将合格内容转录归档至本目录，原 Issue/PR 线程永久保留作评审留痕。
+> This directory is the filing area that accompanies the [SPUM Participation Guide](../SPUM_Participation_Guide.md).
+> **Source of truth**: participants submit through Gitee Issues / PRs (entries and walkthroughs in §4/§5 of the participation guide);
+> maintainers periodically transcribe qualifying content into this directory, while the original Issue/PR thread is kept permanently as the review trace.
 
-## 目录结构
+## Directory layout
 
 ```
-参与/
-├── README.md              # 本文件 — 建档规则
-├── feedback/              # 第一层·阅读反馈归档
-│   └── FR-0001-<昵称>.md
-└── review/                # 第二层·校验文稿归档
-    └── RV-0001-<昵称>-<主题>.md
+participate/
+├── README.md              # this file — the filing rules
+├── feedback/              # tier one · reading feedback archive
+│   └── FR-0001-<nickname>.md
+└── review/                # tier two · verification manuscript archive
+    └── RV-0001-<nickname>-<topic>.md
 ```
 
-## 编号规则
+## Numbering rules
 
-| 前缀 | 用途 | 格式 | 示例 |
+| Prefix | Purpose | Format | Example |
 |------|------|------|------|
-| FR | 阅读反馈（Feedback Record） | `FR-<四位序号>-<昵称>` | FR-0001-星海 |
-| RV | 校验文稿（Review/Verification） | `RV-<四位序号>-<昵称>-<主题>` | RV-0001-星海-红移校验 |
+| FR | reading feedback (Feedback Record) | `FR-<four-digit number>-<nickname>` | FR-0001-Xinghai |
+| RV | verification manuscript (Review/Verification) | `RV-<four-digit number>-<nickname>-<topic>` | RV-0001-Xinghai-redshift-check |
 
-- 序号顺序递增，**永不复用**（与 ITER 编号同规）
-- 昵称用 Gitee 昵称或提交者自报昵称；主题 ≤ 8 字
-- 转正时由管理者从 Issue/PR 复制内容，**末尾追加归档元信息**（来源 Issue/PR 链接、转录日期、判定结果）
+- numbers increase sequentially and are **never reused** (the same rule as ITER numbers)
+- use the Gitee nickname or the nickname the submitter gives; topic ≤ 8 characters
+- on transcription, maintainers copy the content from the Issue/PR and **append archive metadata at the end** (source Issue/PR link, transcription date, verdict)
 
-## 转正流程
+## Transcription flow
 
 ```
-Issue/PR 提交 → 判定（评论区，✅/↩️+理由）
-  ├─ ✅ 合格 → 管理者转录归档至本目录（保留原线程链接）
-  └─ ↩️ 退回 → 原线程保留，给出具体修改理由；修改后可重新提交
+Issue/PR submitted → verdict (in the comment thread, ✅/↩️ + reason)
+  ├─ ✅ acceptable → maintainers transcribe into this directory (keeping the original thread link)
+  └─ ↩️ returned → the original thread is kept with a concrete reason for revision; resubmission allowed
 ```
 
-- 转正节奏：初期手动随到随转；Issue 积累 >20 份后改为每周批量
-- 归档文件**不再修改正文**——后续修正以新编号版本追加（RV-0002 可标注"修订自 RV-0001"），保持档案的历史完整性
+- transcription cadence: manual, on arrival, at first; batched weekly once Issues exceed 20
+- archived files **are never edited in the body** — later corrections are appended as a new numbered version (RV-0002 may be marked "revised from RV-0001"), preserving the historical integrity of the archive
 
-## 模板
+## Templates
 
-### FR（阅读反馈）
+### FR (reading feedback)
 
 ```markdown
-# FR-XXXX-<昵称>
+# FR-XXXX-<nickname>
 
-> 日期：YYYY-MM-DD ｜ 来源：Issue #N ｜ 判定：
+> Date: YYYY-MM-DD | Source: Issue #N | Verdict:
 
-## 一、我理解的一条核心公理
-## 二、我找到的一处疑点/矛盾/待验证之处
-## 三、对比我原本的理论，一处关键分歧点
+## 1. One core axiom as I understand it
+## 2. One point of doubt / contradiction / open question I found
+## 3. One key divergence from the theory I previously held
 
 ---
-归档元信息：转录 YYYY-MM-DD ｜ 判定 ✅合格 / ↩️退回（理由）
+Archive metadata: transcribed YYYY-MM-DD | verdict ✅ acceptable / ↩️ returned (reason)
 ```
 
-### RV（校验文稿）
+### RV (verification manuscript)
 
 ```markdown
-# RV-XXXX-<昵称>-<主题>
+# RV-XXXX-<nickname>-<topic>
 
-> 日期：YYYY-MM-DD ｜ 来源：Issue #N / PR #N ｜ 方向：物理天文 / 哲学 / 工程
-> 自检：score_calculator 判定 =（PASS/WARN/ROLLBACK，附分数）
+> Date: YYYY-MM-DD | Source: Issue #N / PR #N | Direction: physics and astronomy / philosophy / engineering
+> Self-check: score_calculator verdict = (PASS/WARN/ROLLBACK, with score)
 
-## 一、校验对象（公理链 / 观测事实 / 文档）
-## 二、推演过程
-## 三、结论：可收纳异常 / 不可弥合裂痕 / 模型边界
+## 1. Object of verification (axiom chain / observational fact / document)
+## 2. The derivation
+## 3. Conclusion: absorbable anomaly / unbridgeable rift / model boundary
 
 ---
-归档元信息：转录 YYYY-MM-DD ｜ 评审结论：（集体评审后填写）
+Archive metadata: transcribed YYYY-MM-DD | review conclusion: (filled in after collective review)
 ```
 
-## 隐私
+## Privacy
 
-- 归档内容默认公开（仓库开源），提交前请自查不含手机号等敏感信息
-- 联系方式仅登记昵称 + 渠道代号
-- 提交者要求撤档时：正文替换为"（应作者要求撤档，YYYY-MM-DD）"，元信息保留——撤正文不撤编号
+- archived content is public by default (the repository is open source); check before submitting that it contains no phone numbers or other sensitive information
+- contact details are registered as nickname + channel code only
+- if a submitter asks for withdrawal: the body is replaced with "(withdrawn at the author's request, YYYY-MM-DD)" while the metadata is kept — the body is withdrawn, the number is not

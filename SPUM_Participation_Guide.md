@@ -1,205 +1,208 @@
-# SPUM 参与指南
+# SPUM Participation Guide
 
-> 适用：所有希望加入、参与 SPUM 离散统理论研讨、校验与共建的同路人
-> 版本：V1.1（2026-11-19 定稿）｜ 定稿依据：原稿 V1.0 + 总控审阅修订（链路方案：Gitee 双通道分层提交制）
-> 存放位置：Gitee spum-core 仓库根目录
-> **入口声明**：当前参与入口 = 本仓库（Gitee）。官网 spum.cn 建设中，上线后此处更新入口——信源始终是本仓库，官网只做入口镜像。
+> Applies to: everyone who wishes to join, take part in, or co-build the discussion, verification and construction of the SPUM discrete unified theory
+> Version: V1.1 (finalised 2026-11-19) | Basis: original draft V1.0 + revision from central review (channel scheme: the Gitee two-channel layered submission system)
+> Location: root of the Gitee spum-core repository; this English edition is mirrored here as the public façade
+> **Entry declaration**: the current participation entry point = the source repository (Gitee). The spum.cn website is under construction; once online this section will be updated — the source of truth is always the source repository, and the website only mirrors the entry.
 
-## 前言
+## Preface
 
-SPUM 以「关系定义存在」为唯一公理根，不是单纯的哲学猜想，也不是简单把连续时空修改为离散时空的修正版物理。
-时空是关系网络的涌现结果，而非承载物质的背景容器；理论需要同时完成公理自洽、观测反例校验、工程落地（MCP、青囊体系）三条线。
+SPUM takes "relations define existence" as its single axiomatic root. It is neither a mere philosophical conjecture nor a corrected physics that simply swaps continuous spacetime for a discrete one.
+Spacetime is an emergent result of the relational network, not a background container that carries matter; the theory must simultaneously complete three lines: axiomatic self-consistency, verification against observational counterexamples, and engineering implementation (MCP, the Qingnang system).
 
-**单纯思想共鸣不等于可以共建。** 一句"我认同关系本体"是一个孤立节点——它不携带世界观。这套理论的可理解性不在定义句里，而在概念间的相互关联与相互确认里：读完文档不等于进入了网络，能指出网络上的断点（疑点）、说明自己所在网络与本网络的分歧（对齐校验），才算真正连了边。
+**Sympathy of ideas alone does not amount to co-building.** "I agree with relational ontology" is an isolated node — it carries no worldview. The comprehensibility of this theory lies not in a definitional sentence but in the mutual association and mutual confirmation between concepts: having read the documents does not mean having entered the network; only being able to point out a break in the network (a doubt) and state the divergence between your own network and this one (alignment verification) counts as having actually connected an edge.
 
-SPUM 没有上下级、门徒、弟子这类身份，只有三层参与身份：阅读者、校验者、共建者。所有参与自愿，随时可退出。框架本身也没有"定稿"——按不完美定理，锚点永不锁定，全局完美闭合不可达；开放共建不是姿态，是这套理论的结构必然后果。
+SPUM has no hierarchy, no disciples, no followers — only three participation tiers: reader, verifier, co-builder. All participation is voluntary and can be withdrawn at any time. The framework itself has no "final version" either — by the imperfection theorem, anchors never lock and global perfect closure is unreachable; open co-building is not a posture but a structural consequence of this theory.
 
-本体系不设门槛拦人，但是设置阶梯任务，过滤口号式认同，把精力留给愿意沉下心审视、找漏洞、做推演的协作者。
+This system sets no threshold to keep people out, but it does set laddered tasks that filter slogan-style agreement, reserving energy for collaborators willing to settle down, examine, find holes and do derivations.
 
-## 一、参与层级与准入规则
+## 1. Participation tiers and admission rules
 
-### 第一层：阅读者（免费开放，入门）
+### Tier one: reader (free and open, entry level)
 
-**目标**：读懂基础公理，分清 SPUM 和其他关系论、离散时空理论的核心差别，跳出浅层共鸣。
+**Goal**: understand the basic axioms, distinguish SPUM's core differences from other relational theories and discrete-spacetime theories, and move beyond shallow resonance.
 
-1. **获取资料**（均为仓库实存路径）：
-   - 稳定正本：[SPUM_系统总纲.md](SPUM_系统总纲.md)（唯一权威总纲 v5.2）
-   - 术语速查：[CHEATSHEET.md](CHEATSHEET.md)
-   - 常见理论疑难：[faq/](faq/README.md)（Q001-Q006）
-   - 大众入门：[物理学/教学/水与明星_一团水就是一切.md](物理学/教学/水与明星_一团水就是一切.md)（图文版，第一层投影）
-2. **交付任务**（必须完成，无吹捧要求）——读完文档后提交一份阅读反馈，包含三点：
-   - 你理解的一条核心公理（用自己的话，不抄原文）
-   - 你找到的一处文本/逻辑上的疑点、矛盾、待验证之处
-   - 对比你原本持有的理论，写出一处关键分歧点
+1. **Get the material** (all of it really exists in the repository):
+   - stable authoritative text: [SPUM_System_Outline.md](SPUM_System_Outline.md) (the sole authoritative outline, v5.2)
+   - terminology quick reference: Appendix A of [SPUM_2027_Whitepaper.md](SPUM_2027_Whitepaper.md) and the glossary chapter of [SPUM2611.md](SPUM2611.md)
+   - common theoretical difficulties: [faq/](faq/README.md)
+   - popular introduction: [physics/teaching/water-and-the-star.md](physics/teaching/water-and-the-star.md) (illustrated, the first-layer projection)
+2. **Deliverable** (mandatory, no flattery required) — after reading the documents, submit a reading feedback containing three points:
+   - one core axiom as you understand it (in your own words, not copied)
+   - one point of doubt, contradiction or open question you found in the text or the logic
+   - one key point of divergence between this and the theory you previously held
 
-   > 这三件事不是形式：**指出疑点 = 沿着概念边走到断链处；写分歧 = 把你的旧网络与本网络做边对齐校验**。能否完成，就是"是否真的进入了这张网"的判据。
+   > These three things are not formalities: **pointing out a doubt = walking along concept edges to a broken link; writing a divergence = running an edge-alignment check between your old network and this one**. Whether you can complete them is precisely the test of whether you have really entered this network.
 
-3. **结果判定**：
-   - ✅ 合格：进入轻量交流通道，可参与基础讨论
-   - ❌ 不合格：不否定、不拉黑，建议重新研读，后续可再次提交反馈（退回理由会具体写明，只对内容不对人）
+3. **Verdict**:
+   - ✅ acceptable: enters the lightweight communication channel and may join basic discussion
+   - ❌ not acceptable: no denial, no blacklisting; you are advised to study again and may resubmit later (the reason for return is written out concretely, aimed at the content and never at the person)
 
-> **重点误区提醒**：
-> SPUM ≠ 离散时空相对论；SPUM 不是"把连续时空切成离散小块"，时空本身是关系涌现。这是绝大多数初次接触者最容易踩的坑。
+> **The most common misconception**:
+> SPUM ≠ discrete-spacetime relativity; SPUM is not "cutting continuous spacetime into discrete chunks" — spacetime itself is an emergence of relations. This is the pitfall almost every newcomer falls into.
 
-### 第二层：校验者（进阶，深度研讨）
+### Tier two: verifier (advanced, in-depth discussion)
 
-**准入前提**：已经通过第一层阅读反馈。
+**Prerequisite**: having passed the tier-one reading feedback.
 
-任选一个方向完成一份可落地的校验任务：
+Choose one direction and complete one verifiable, landable task:
 
-- **物理天文方向**：选取一条天文观测事实，使用 SPUM 公理链推演，标注和主流物理结论的差异，区分：可收纳异常 / 不可弥合裂痕 / 模型边界
-- **哲学方向**：对比实体论、其他关系本体思想，写辨析短文，厘清 SPUM 关系本位的独特性
-- **工程方向**：阅读 spum-core、spum-node（MCP 推理节点分仓）相关文档，提出一条可落地的接口、推演需求或者优化方案
+- **physics and astronomy**: pick one observational astronomical fact, derive it with the SPUM axiom chain, mark the differences from mainstream physical conclusions, and distinguish: absorbable anomaly / unbridgeable rift / model boundary
+- **philosophy**: compare entity theory and other relational-ontology ideas, write a short analytical essay and clarify the uniqueness of SPUM's relational position
+- **engineering**: read the documents of spum-core and spum-node (the MCP inference node, a separate repository) and propose one landable interface, derivation requirement or optimisation scheme
 
-**提交前自检（工具链指引）**：推演文稿先过反模式自检——
-- 本地：`python engine/tools/score_calculator.py <你的文稿>.md theory`（评分判定 PASS/WARN/ROLLBACK）
-- 或公网 MCP：调用 `spum_validate` 工具扫描旧范式残留（容器思维/力驱动/连续统/概率本体化/起点终点/数学物理化/实体优先/模糊词）
-- 评分不要求满分，但 ROLLBACK（红线）级文稿建议先自修再提交——这是仓库现成的闸门，先用起来，评审负担小一半
+**Self-check before submitting (tool guidance)**: run the anti-pattern self-check over your derivation manuscript —
+- local: `python engine/tools/score_calculator.py <your manuscript>.md theory` (verdict PASS/WARN/ROLLBACK)
+- or the public MCP node: call the `spum_validate` tool to scan for residues of the old paradigm (container thinking / force-driven / continuum / probabilisation of the noumenon / start and end points / mathematisation of physics / entity priority / vague wording)
+- a full score is not required, but manuscripts at ROLLBACK (red-line) level are best self-repaired before submission — this gate already exists in the repository, so use it first and the review burden halves
 
-**权限**：
-- 可以阅读迭代草稿、参与反例评审、模型裂痕讨论
-- 可以提交自己的推演文稿，接受集体评审
+**Permissions**:
+- may read iteration drafts, take part in counterexample review and discussion of model rifts
+- may submit your own derivation manuscripts for collective review
 
-**淘汰规则**：连续 60 天只发表观点、无任何校验交付；或强行将其他理论不做校验地套入 SPUM 框架——退回阅读者层级。
+**Removal rule**: 60 consecutive days of opinions only with no verification deliverable; or forcing another theory into the SPUM framework without verification — returned to the reader tier.
 
-### 第三层：共建者（核心协作，一起推进 SPUM 闭环）
+### Tier three: co-builder (core collaboration, advancing SPUM's closure together)
 
-**准入前提**：稳定持续产出有效校验内容，经过一段时间的观察对齐。
+**Prerequisite**: sustained, stable output of valid verification content, after a period of observation and alignment.
 
-**对齐共识（必须全部认同）**：
-1. SPUM 框架仍在迭代，局部结论随时可能被推翻、重写，不存在绝对定型的"标准答案"
-2. 所有讨论优先以公理链、观测事实为依据，拒绝情绪辩论、立场站队
-3. 分工自愿认领，可选方向：天文校验、哲学科普、Gitee 开源维护、MCP 服务开发、青囊 APP 迭代、科普文案、玄幻叙事创作（注：叙事创作需锚根到五形节点，与东方象数模块同规——不锚根的纯幻想文不走校验通道）
-4. 所有版本改动、推演记录留痕，仓库版本统一归档
+**Alignment consensus (all must be accepted)**:
+1. the SPUM framework is still iterating; local conclusions may be overturned and rewritten at any time, and there is no absolutely fixed "standard answer"
+2. all discussion is based preferentially on the axiom chain and observational facts; emotional argument and side-taking are refused
+3. work is claimed voluntarily, with these directions available: astronomical verification, philosophy popularisation, Gitee open-source maintenance, MCP service development, Qingnang app iteration, popular-science writing, and narrative fantasy writing (note: narrative writing must anchor to five-form nodes, under the same rule as the eastern image-numerology module — pure fantasy that is not anchored does not go through the verification channel)
+4. every version change and derivation record is kept, and versions are archived uniformly in the repository
 
-**权限**：
-- 可读写未公开草稿、参与版本评审、提交代码/文稿入库
-- 参与商业闭环规划（知识星球、MCP 接单、青囊相关项目）
+**Permissions**:
+- may read and write unpublished drafts, take part in version review, submit code/manuscripts into the repository
+- takes part in planning the commercial loop (the knowledge community, MCP commissions, Qingnang-related projects)
 
-> 说明：共建者是对等协作者。理论主干版本的冲突裁定走仓库既有流程——分歧写入 `待裁定/` 目录上交，由奠基者按裁定机制定夺；裁定是协议节点，不是身份特权。
+> Note: co-builders are peer collaborators. Conflicts over the trunk version of the theory go through the repository's existing process — divergences are written into the hold-for-ruling register (source repository only) and decided by the founder according to the adjudication mechanism; adjudication is a protocol node, not a privilege of status.
 
-## 二、交流规则
+## 2. Communication rules
 
-1. 初期不建大群。优先一对一沟通；校验者积累到合适规模后，建立小型讨论组。大群容易滋生口号党、抬杠，消耗精力。
-2. **资料分级**：Gitee 公开仓库放稳定正本；草稿、未定型推演文稿，仅对校验者、共建者开放。
-3. **讨论底线**：可以质疑公理、质疑推演、寻找反例；不允许人身攻击、标签化扣帽子。判定与评审意见只对内容不对人，退回必须给具体理由。
-4. **产出归属**：在 spum-core 仓库内正式并入主干的内容，遵循仓库开源协议（理论文档 CC BY-SA 4.0 / 工具代码 MIT，见根 README 许可证节）；个人独立的衍生文章、二次创作，归属创作者本人。
-5. **隐私**：提交内容默认公开归档（本仓库开源）。请勿在反馈与文稿中附手机号、住址等敏感个人信息；联系方式仅留昵称 + 渠道代号。
+1. No large group at the start. One-to-one communication first; once verifiers accumulate to a suitable size, a small discussion group is set up. Large groups breed slogan-slingers and contrarians and consume energy.
+2. **Material grading**: the public Gitee repository holds the stable authoritative texts; drafts and unfinalised derivation manuscripts are open only to verifiers and co-builders.
+3. **Bottom line of discussion**: you may question axioms, question derivations and look for counterexamples; personal attacks and label-sticking are not allowed. Verdicts and review opinions address the content, never the person, and any return must give a concrete reason.
+4. **Ownership of output**: content formally merged into the trunk inside the spum-core repository follows the repository's open-source licence (theory documents CC BY-SA 4.0 / tool code MIT, see the licence section of the root README); independent derivative articles and secondary creations by individuals belong to their authors.
+5. **Privacy**: submitted content is public and archived by default (this repository is open source). Do not attach phone numbers, home addresses or other sensitive personal information to feedback and manuscripts; contact details are limited to a nickname plus a channel code.
 
-## 三、常见疑问
+## 3. Common questions
 
-**Q：我只是感兴趣，不想写反馈、不想做校验，可以看文档吗？**
-A：可以，仓库公开文档任何人都能自由阅读。但无法进入深度交流通道，不属于 SPUM 协作者。
+**Q: I am only interested; I do not want to write feedback or do verification. May I read the documents?**
+A: Yes — anyone may freely read the public documents. But you cannot enter the in-depth communication channel, and you are not an SPUM collaborator.
 
-**Q：我有自己的一套理论，能不能融合进来？**
-A：可以对照、对比、辨析。只有经过公理链校验、符合 SPUM 底层规则的内容，才有可能纳入主干；两套体系不能强行缝合。
+**Q: I have a theory of my own. Can it be merged in?**
+A: You may compare, contrast and analyse it. Only content that passes axiom-chain verification and conforms to SPUM's underlying rules can possibly enter the trunk; two systems cannot be sewn together by force.
 
-**Q：加入之后有报酬吗？**
-A：现阶段没有固定薪酬。后续 MCP 接单、知识星球等商业闭环产生收益，共建者按事先约定的规则分配。
+**Q: Is there remuneration after joining?**
+A: There is no fixed salary at this stage. If the commercial loop (MCP commissions, the knowledge community, etc.) later generates revenue, co-builders share it under rules agreed in advance.
 
-**Q：我不会用 Git，能参与吗？**
-A：第一层用 Gitee Issue，网页上点几下就能提交，无需学 Git。第二层选 Issue 通道也可以。只有第三层共建者必须掌握 fork/PR——届时教程见附录，或由共建者互带。
+**Q: I cannot use Git. Can I still take part?**
+A: Tier one uses a Gitee Issue — a few clicks on the web page, no Git needed. Tier two may also use the Issue channel. Only tier-three co-builders must master fork/PR — the tutorial is in the appendix, or an existing co-builder will walk you through it.
 
-**Q：反馈会被公开吗？**
-A：会（见隐私条款）。公开归档是留痕原则的一部分：退回有记录，复提有依据，所有人的成长都在网上可查。
+**Q: Will my feedback be made public?**
+A: Yes (see the privacy clause). Public archiving is part of the trace-keeping principle: returns are recorded, resubmissions have a basis, and everyone's growth is visible online.
 
-## 四、提交入口（Gitee 双通道）
+## 4. Submission entries (the Gitee two-channel system)
 
-> 信源在本仓库，全程留痕。按参与层级选通道：
+> The source of truth is in this repository, and everything leaves a trace. Choose the channel by tier:
 
-| 层级 | 通道 | 动作 |
+| Tier | Channel | Action |
 |------|------|------|
-| 第一层 阅读者 | **Gitee Issue** | 在 [spum-core 仓库 Issues](https://gitee.com/space-particle-universe-model/spum-core/issues) 新建 Issue，选"阅读反馈"模板填写提交 |
-| 第二层 校验者 | Issue 或 **fork + PR** | 短文稿用 Issue（"校验文稿"模板）；正式文稿走 PR 落入 `参与/review/`（流程见附录） |
-| 第三层 共建者 | **PR** | 一切改动走 PR；与管理者对齐认领方向后开工 |
+| tier one, reader | **Gitee Issue** | open an Issue in the [spum-core repository Issues](https://gitee.com/space-particle-universe-model/spum-core/issues), choose the "reading feedback" template and submit |
+| tier two, verifier | Issue or **fork + PR** | short manuscripts via Issue (the "verification manuscript" template); formal manuscripts via PR into `participate/review/` (procedure in the appendix) |
+| tier three, co-builder | **PR** | every change goes through a PR; start after aligning the claimed direction with the maintainers |
 
-**标题格式**：【SPUM参与申请-阅读者/校验者】+ 你的昵称
-**建档规则**：合格反馈与文稿由管理者定期转录归档至 [`参与/`](参与/README.md) 目录（编号规则见该目录 README）；你的 Issue/PR 线程永久保留，作为评审留痕。
+**Title format**: `[SPUM participation application - reader/verifier]` + your nickname
+**Filing rule**: qualifying feedback and manuscripts are periodically transcribed by maintainers into the [`participate/`](participate/README.md) directory (numbering rules in that directory's README); your Issue/PR thread is kept permanently as the review trace.
 
-## 五、附录：Gitee 反馈推送教程
+## 5. Appendix: a Gitee feedback walkthrough
 
-### 5.1 Issue 通道（第一层，5 分钟上手）
+### 5.1 The Issue channel (tier one, five minutes to start)
 
-1. 注册/登录 [Gitee](https://gitee.com)（手机号或邮箱即可）
-2. 打开仓库：`https://gitee.com/space-particle-universe-model/spum-core`
-3. 点顶部 **「+ 新建Issue」**（Issues 页签下）
-4. 标题填：`【SPUM参与申请-阅读者】+ 你的昵称`
-5. 正文复制以下模板填写：
+1. Register / sign in to [Gitee](https://gitee.com) (phone number or email is enough)
+2. Open the repository: `https://gitee.com/space-particle-universe-model/spum-core`
+3. Click **"+ New Issue"** at the top (under the Issues tab)
+4. Title: `[SPUM participation application - reader] + your nickname`
+5. Copy the template below into the body and fill it in:
 
 ```
-【第一层·阅读反馈】
-昵称：（Gitee 昵称即可）
-渠道代号：（可选，如"知乎看到"）
+[Tier one · reading feedback]
+Nickname: (your Gitee nickname is fine)
+Channel code: (optional, e.g. "saw it on Zhihu")
 
-一、我理解的一条核心公理（用自己的话）：
-（3-5 句）
+1. One core axiom as I understand it (in my own words):
+(3-5 sentences)
 
-二、我找到的一处疑点/矛盾/待验证之处：
-（指明出处章节 + 你的疑问）
+2. One point of doubt / contradiction / open question I found:
+(name the section + your question)
 
-三、对比我原本的理论，一处关键分歧点：
-（你之前怎么看，SPUM 怎么说，分歧在哪）
+3. One key divergence from the theory I previously held:
+(how you saw it before, what SPUM says, where the divergence lies)
 ```
 
-6. 提交后等待判定（Issue 评论区内回复，✅/↩️ + 具体理由）
+6. Submit and wait for the verdict (answered in the Issue comment thread, ✅/↩️ + concrete reason)
 
-### 5.2 PR 通道（第二/三层）
+### 5.2 The PR channel (tiers two and three)
 
-1. Fork 仓库到个人空间（仓库页右上角 Fork）
-2. 在 fork 仓库中进入 `参与/review/` 目录，按 `RV-编号-昵称-主题.md` 命名新建文稿（模板见 [参与/README.md](参与/README.md)）
-3. 提交到自己的 fork，然后发起 Pull Request（目标：spum-core master）
-4. PR 标题：`【校验文稿】RV-主题-昵称`
-5. 评审在 PR 线程进行；合入即归档
+1. Fork the repository to your own space (Fork at the top right of the repository page)
+2. In your fork, go into `participate/review/` and create a manuscript named `RV-<number>-<nickname>-<topic>.md` (template in [participate/README.md](participate/README.md))
+3. Commit to your own fork, then open a Pull Request (target: spum-core master)
+4. PR title: `[verification manuscript] RV-<topic>-<nickname>`
+5. Review happens in the PR thread; merging is archiving
 
-### 5.3 提交前自检（推荐）
+### 5.3 Self-check before submitting (recommended)
 
 ```bash
-# 本地（需 Python 3.8+）
-python engine/tools/score_calculator.py 你的文稿.md theory
+# local (needs Python 3.8+; the scorer lives in the OpenSPUM code repository)
+python engine/tools/score_calculator.py your-manuscript.md theory
 ```
-或通过公网 MCP 节点调用 `spum_validate`。判定为 ROLLBACK 时建议对照 `.trae/rules/spum-anti-pattern.md` 的八模式清单自修后再交。
 
-### 5.4 小白通道（AI IDE 一键上手，零编程基础）
+Or call `spum_validate` through the public MCP node. If the verdict is ROLLBACK, it is recommended to self-repair against the eight-pattern checklist (container thinking / force-driven / continuum / probabilisation of the noumenon / start and end points / mathematisation of physics / entity priority / vague wording) before submitting.
 
-适合：没用过命令行和 Git 的电脑小白。全程由 AI 编程工具（Trae）代你执行，你只做决策。
+### 5.4 The beginner channel (one-click with an AI IDE, zero programming background)
 
-**第 1 步：安装 AI 编程工具 Trae**
+Suitable for: computer novices who have never used a command line or Git. The AI coding tool (Trae) does the work for you; you only make decisions.
 
-下载：[Trae 邀请链接（注册双方得积分）](https://www.trae.cn/events/code-fission/QVU3Q4UJUYVG?utm_source=copy_link&utm_medium=code_fission)
-安装后注册登录，打开 Trae。
+**Step 1: install the AI coding tool Trae**
 
-**第 2 步：一段命令下载仓库**
+Download: [Trae invitation link (both sides get credits on sign-up)](https://www.trae.cn/events/code-fission/QVU3Q4UJUYVG?utm_source=copy_link&utm_medium=code_fission)
+Install, register, sign in and open Trae.
 
-Trae 内打开终端（顶部菜单 终端 → 新建终端），整段复制粘贴回车（Windows）：
+**Step 2: one command to download the repository**
+
+Open a terminal inside Trae (top menu: Terminal → New Terminal), copy the whole line, paste it and press Enter (Windows):
 
 ```powershell
-winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements; $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+";"+[Environment]::GetEnvironmentVariable("Path","User"); git clone https://gitee.com/space-particle-universe-model/spum-core.git; cd spum-core; echo 下载完成——回 Trae 对话框继续
+winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements; $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+";"+[Environment]::GetEnvironmentVariable("Path","User"); git clone https://gitee.com/space-particle-universe-model/spum-core.git; cd spum-core; echo download complete - return to the Trae dialogue
 ```
 
-这条命令做三件事：安装 Git → 刷新路径 → 克隆本仓库。看到"下载完成"即成功。
-（macOS 用户：`git clone https://gitee.com/space-particle-universe-model/spum-core.git && cd spum-core`，首次会弹窗装 Git，点安装。）
+This command does three things: install Git → refresh the path → clone this repository. Seeing "download complete" means success.
+(macOS users: `git clone https://gitee.com/space-particle-universe-model/spum-core.git && cd spum-core`; the first run prompts you to install Git — click install.)
 
-**第 3 步：粘贴"AI 导师提示词"开始学习**
+**Step 3: paste the "AI mentor prompt" and start learning**
 
-在 Trae 对话框粘贴（AI 带你读，反馈必须是你真实的想法）：
+Paste this into the Trae dialogue (the AI reads with you; the feedback must be your own real thoughts):
 
 ```
-请阅读《SPUM 参与指南.md》和《物理学/教学/水与明星_一团水就是一切.md》，
-做我的导读老师：逐章讲解，每次只讲一章，讲完问我一个检查问题。
-全部读完后，引导我完成《SPUM 参与指南》第一层的三件套反馈。
-注意：反馈里的疑点和分歧必须来自我真实的想法，你不能替我编造，
-你只负责帮我把话说清楚。
+Please read "SPUM_Participation_Guide.md" and "physics/teaching/water-and-the-star.md"
+and act as my reading guide: explain chapter by chapter, one chapter at a time,
+and ask me one checking question after each chapter.
+When everything is read, guide me through the three-part feedback required by tier one
+of the participation guide.
+Note: the doubts and divergences in the feedback must come from my own real thoughts;
+you may not invent them for me. You are only responsible for helping me say them clearly.
 ```
 
-**第 4 步：提交反馈（两种，选一）**
+**Step 4: submit feedback (choose one of two routes)**
 
-- **推荐（零推送权限要求）**：把 AI 帮你整理好的三件套，按 §5.1 提 Gitee Issue——外部参与者**没有本仓库写权限，不能直接 push 主仓库**，Issue 不需要任何 Git 推送操作
-- **进阶（想在自己 fork 留痕）**：Gitee 网页点 Fork → 你的 Gitee 头像 → 设置 → 私人令牌 → 生成（勾选 projects，复制保存，只显示一次）→ 让 Trae 的 AI 帮你执行 `git add/commit/push`，push 时用户名填 Gitee 用户名、密码粘贴令牌 → 网页发起 PR 到主仓库
+- **recommended (no push permission required)**: take the three-part feedback the AI helped you organise and file a Gitee Issue as in §5.1 — outside participants **have no write permission to this repository and cannot push to it directly**, and an Issue needs no Git push at all
+- **advanced (to leave a trace in your own fork)**: on the Gitee web page click Fork → your Gitee avatar → Settings → Private token → Generate (tick `projects`, copy and save it, it is shown once) → ask Trae's AI to run `git add/commit/push` for you, entering your Gitee username as the user and the token as the password → open a PR to the main repository from the web page
 
-> 学习阶段不需要推送。只有第三层共建者才真正用到 fork/PR 工作流，届时教程见 §5.2，或让 Trae AI 全程代执行——你只需要在它每次操作前点确认。
+> No pushing is needed while learning. Only tier-three co-builders really use the fork/PR workflow; the tutorial is in §5.2, or let Trae's AI do it all — you just click confirm before each operation.
 
-## 六、结语
+## 6. Closing
 
-认同关系本体只是第一道门槛，真正难的是持续寻找反例、直面模型裂痕、耐心打磨自洽链，同时把抽象的关系公理，落地成能被观测、能被代码调用的体系。
+Agreeing with relational ontology is only the first threshold; what is truly hard is continuing to look for counterexamples, facing model rifts directly, patiently polishing the chain of self-consistency, and at the same time landing abstract relational axioms in a system that can be observed and called by code.
 
-这条路不靠热情维持，靠交付维持。欢迎所有愿意沉下心审视的人。
+This path is not sustained by enthusiasm but by deliverables. All who are willing to settle down and examine are welcome.
