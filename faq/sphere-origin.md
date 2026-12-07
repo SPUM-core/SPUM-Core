@@ -1,123 +1,123 @@
-# Q003：球形几何的来源
+# Q003: where spherical geometry comes from
 
-> **核心问题**：为何撑出的是"球形"空间单元？球对称（SO(3)）是极强的几何预设。在关系网 ε 尚未撑出空间时，ε 中并不含"距离"或"方向"信息。"球形"这个形态，是 ε 的连接度数（degree）决定的，还是被一个隐藏的"最小作用量"拓扑势所规定？若是后者，这个势本身就是关系，需要被显化，会构成自举。
+> **The question**: why is the space unit that gets propped up *spherical*? Spherical symmetry (SO(3)) is an extremely strong geometric presupposition. Before the relation network ε has propped up space, ε contains no information about distance or direction. Is the spherical form determined by the connection degree of ε, or prescribed by a hidden "least-action" topological potential? If the latter, that potential is itself a relation, must be made explicit, and produces bootstrapping.
 >
-> **一句话结论**：球形不是额外几何预设，是**等度数节点在无方向约束下的唯一无偏拓扑投影形态**。先有饱和等高连接度数，后有球形观测形态。几何是拓扑连接的表象，而非前置前提。不存在隐藏的最小作用量拓扑势。
+> **One-line answer**: the sphere is not an extra geometric presupposition but **the only unbiased topological projection of equal-degree nodes under no directional constraint**. Saturated equal connection degrees come first; the spherical observational form comes after. Geometry is the appearance of topological connection, not a precondition for it. There is no hidden least-action topological potential.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2（空间粒子的内禀属性）。图谱对应节点：N019（几何结构是边连接关系的统计投影）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2 (intrinsic properties of space particles). Graph node: N019 (geometric structure is the statistical projection of edge connections).
 
 ---
 
-## 一、归谬起点：假设球对称是预设
+## 1. Starting point: assume spherical symmetry is presupposed
 
-假设 SO(3) 球对称是独立于连接关系之外、预先存在的几何属性。
+Assume SO(3) symmetry is a pre-existing geometric property independent of the connection relations.
 
-那么：
-1. 这个"预先存在的几何"独立于 ⟨P, ε⟩ —— 违背"关系是唯一本原"公理。
-2. 为了解释"为何是球形而非立方体/四面体"，必须引入一个额外的"最小作用量"或"熵最大"原则。
-3. 该原则本身不是关系，而是外加元规则 → 自举（它必须被显化，而显化又需要另一个原则 → 无限递归）。
+Then:
+1. This "pre-existing geometry" is independent of ⟨P, ε⟩ — violating the axiom that relation is the only primitive.
+2. To explain "why spherical rather than cubic or tetrahedral", an extra "least action" or "maximum entropy" principle must be introduced.
+3. That principle is not itself a relation but an imposed meta-rule → bootstrapping (it must be made explicit, and making it explicit needs another principle → infinite regress).
 
-**结论：球形不能是预设。它必须能从"仅存在连接度数"这一信息中必然推导出来。**
+**Conclusion: the sphere cannot be presupposed. It must follow necessarily from the single piece of information "connection degree exists".**
 
 ---
 
-## 二、推导：从等度数到球对称
+## 2. The derivation: from equal degree to spherical symmetry
 
-### 2.1 节点 P 的结构分析
+### 2.1 Analysing the structure of a node P
 
-一个节点 P 是一堆实边汇聚的结晶：
+A node P is the crystallization of a bundle of real edges converging:
 
-- 每一条连接到 P 的边拥有**完全等价拓扑权重**
-- 不存在边优先级（没有一条边比另一条"更重"）
-- 不存在方向区分（边与边之间没有角度关系，因为角度尚未涌现）
+- Every edge connecting to P carries **exactly equal topological weight**.
+- No edge has priority (none is "heavier" than another).
+- No directional distinction exists (no angular relations among edges, because angle has not yet emerged).
 
-当存在这样一个度数 d 的节点时，d 条边对外延伸。由于它们完全等价，**没有任何理由让其中一条边在延伸方向上区别于另一条**。
+When a node of degree d exists, d edges extend outward. Being fully equivalent, **there is no reason for one edge's extension direction to differ from another's.**
 
-### 2.2 无偏等向排布
+### 2.2 Unbiased isotropic arrangement
 
-在无外部参照、无方向信息、无边优先级的条件下，d 条边的向外延伸方式取"均匀等向排布"——因为：
+With no external reference, no directional information and no edge priority, the outward extension of d edges takes the "uniform isotropic arrangement", because:
 
-- 任何非均匀排布都隐含了一个区分：某方向与其他方向不同
-- 但没有任何关系信息支持这种区分
-- **系统的唯一无偏状态就是各向同性**
+- any non-uniform arrangement implies a distinction: some direction differs from others;
+- no relational information supports such a distinction;
+- **the system's only unbiased state is isotropy.**
 
-这就是拉普拉斯的"无差别原理"在拓扑关系场中的版本：在没有偏置信息时，等概率（等方向权重）是唯一无偏选择。
+This is Laplace's principle of indifference in a topological relation field: absent bias information, equal probability (equal directional weight) is the only unbiased choice.
 
-### 2.3 球体 = 等距面的认知投影
+### 2.3 The sphere = the cognitive projection of an equidistant surface
 
-当 d 趋向饱和值 κ 时，均匀等向排布的端点构成的轨迹面——在认知投影（L1）下——等价于球体 SO(3) 对称。
+As d approaches its saturated value κ, the locus surface traced by the endpoints of the uniform isotropic arrangement is — under the cognitive projection (L1) — equivalent to a sphere with SO(3) symmetry.
 
 ```
-[L0] 度数 d 的节点，d 条边无偏均匀延伸
-    → 端点构成的等距面在 [L1] 认知投影下呈球形
-    → SO(3) 对称是连接均匀性的表观结果
-    → 不是"空间中有个球"，而是"连接均匀投影为球"
+[L0] a node of degree d, its d edges extending uniformly and without bias
+    → the equidistant surface traced by the endpoints appears spherical under [L1] cognitive projection
+    → SO(3) symmetry is the apparent result of connection uniformity
+    → not "there is a ball in space" but "uniform connection projects as a ball"
 ```
 
 ---
 
-## 三、接吻数 12 的必然涌现
+## 3. The necessary emergence of the kissing number 12
 
-球对称的必然推论是三维空间中的**接吻数 12**：
+A necessary corollary of spherical symmetry is the **kissing number 12** in three-dimensional space:
 
-1. 均匀等向延伸 → 等距面为球体
-2. 球体的最优密堆排列：每个球体最多与 12 个同样大小的球体相切
-3. 相切 = 排他性确认事件的达成
-4. 因此 d_max ≥ 12（晶子度数下限必然 ≥ 12）
+1. Uniform isotropic extension → the equidistant surface is a sphere.
+2. Optimal close packing of spheres: each sphere touches at most 12 others of equal size.
+3. Touching = the achievement of an exclusory-confirmation event.
+4. Therefore d_max ≥ 12 (a crystallite's degree lower bound is necessarily ≥ 12).
 
-在代码实现中，`step3_volume` 的 degree→radius 映射正是这一逻辑的数学表达：
+In the code, the degree→radius mapping of `step3_volume` is the mathematical expression of exactly this logic:
 
 ```
 radius = κ / (κ + degree)
 ```
 
-度数越大，球体越大，接触邻居越多——反过来又限制了最大度数。这个互锁约束自然涌现出正二十面体拓扑（12顶点），而非某个外力"设置"了接吻数。
+The larger the degree, the larger the sphere, the more neighbours it touches — which in turn bounds the maximum degree. This interlocking constraint spontaneously yields the regular icosahedral topology (12 vertices); no external force "sets" the kissing number.
 
 ---
 
-## 四、不存在隐藏拓扑势
+## 4. There is no hidden topological potential
 
-| 概念 | 经典物理 | SPUM |
-|------|----------|------|
-| 球形 | 最小表面能 | 等度数无偏等向排布的投影 |
-| 最小作用量 | 外加变分原理 | 不需要——无偏排布等价于路径积分无偏方式 |
-| 势函数 | 由哈密顿量定义 | 不需要——拓扑压力直接驱动 |
-| 角度 | 预设的几何属性 | 在度数 + 均匀排布后派生 |
+| Concept | Classical physics | SPUM |
+|---------|-------------------|------|
+| spherical shape | minimum surface energy | the projection of unbiased isotropic arrangement at equal degree |
+| least action | an imposed variational principle | not needed — unbiased arrangement is already the unbiased path-integral form |
+| potential function | defined by a Hamiltonian | not needed — topological pressure drives it directly |
+| angle | a presupposed geometric property | derived after degree + uniform arrangement |
 
-**"均匀等向排布"不是最小作用量——它是"没有偏置信息时的唯一状态"。** 不需要额外原则来"选择"它。
+**"Uniform isotropic arrangement" is not least action — it is the only state available when there is no bias information.** No extra principle is needed to "choose" it.
 
 ---
 
-## 五、逻辑强制链
+## 5. The forced chain
 
 ```
-节点 P 由 d 条实边汇聚（N004 → N005）
-    → 所有边拓扑权重完全等价
-    → 无任何信息支持方向区分
-    → 唯一无偏状态：均匀等向排布
-    → 端点轨迹构成等距面
-    → [L1] 认知投影下等距面 = 球体 SO(3)
-    → 球体密堆约束 → 接吻数 12 → 正二十面体
-    → 度数越大 → 体积越大 → 拓扑常数 12 涌现
-    → 无预设几何、无隐藏势、无自举
+node P is the convergence of d real edges (N004 → N005)
+    → all edges have exactly equal topological weight
+    → no information supports any directional distinction
+    → the only unbiased state: uniform isotropic arrangement
+    → the endpoint locus forms an equidistant surface
+    → under [L1] cognitive projection the equidistant surface = a sphere, SO(3)
+    → spherical close-packing constraint → kissing number 12 → regular icosahedron
+    → larger degree → larger volume → the topological constant 12 emerges
+    → no presupposed geometry, no hidden potential, no bootstrapping
 ```
 
 ---
 
-## 六、关联挂载
+## 6. Attachments
 
-| 概念 | 图谱映射 | 路径 |
-|------|----------|------|
-| 几何 = 统计投影 | N019 | N005 → N019 |
-| 晶子 = 饱和球体 | N014 (refines N004) | 空间粒子的饱和形态 |
-| σ = 2/⟨deg⟩ | GT-008 | 球体被压缩程度的全局均值 |
-| 接吻数 12 | N016 | 拓扑常数 12 → 正二十面体 |
-| degree→radius | `_archive_v1/Phase_0/frame_kernels.py::step3_volume` | 代码实现（v1 归档） |
+| Concept | Graph node | Path |
+|---------|-----------|------|
+| geometry = statistical projection | N019 | N005 → N019 |
+| crystallite = saturated sphere | N014 (refines N004) | the saturated form of a space particle |
+| σ = 2/⟨deg⟩ | GT-008 | global mean of how compressed the spheres are |
+| kissing number 12 | N016 | topological constant 12 → regular icosahedron |
+| degree→radius | the archived v1 frame kernels | code implementation (v1 archive) |
 
 ---
 
-> **关联文件**：
-> - 总纲 §2：空间粒子的内禀属性
-> - 总纲 §6：晶子的定义
-> - `faq/README.md` — 答疑收录索引
-> - `faq/phase-transition-trigger.md` — 相变触发条件
+> **Related files**
+> - Outline §2: intrinsic properties of space particles
+> - Outline §6: definition of the crystallite
+> - `faq/README.md` — the FAQ index
+> - `faq/phase-transition-trigger.md` — phase-transition trigger conditions

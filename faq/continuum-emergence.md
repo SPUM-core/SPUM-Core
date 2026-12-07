@@ -1,63 +1,63 @@
-# Q004：离散→连续时空涌现机制
+# Q004: how continuous spacetime emerges from the discrete
 
-> **核心问题**：给定一个离散的 ⟨P, ε⟩ 网络，如何从纯拓扑连接（邻接/非邻接）中涌现出我们感知的平滑连续时空？若依赖"大量P的统计平均"，则必须定义一个粗粒化规则——而这个规则，要么是外加于 ε 之上的"元定律"（违背"唯一本体基底"），要么必须由 ε 内部的某个特定子结构自发生成。SPUM 中，这个粗粒化哈密顿量是什么？
+> **The question**: given a discrete ⟨P, ε⟩ network, how does the smooth continuous spacetime we perceive emerge from purely topological connection (adjacency / non-adjacency)? If it depends on a "statistical averaging over many P", a coarse-graining rule must be defined — and that rule is either a meta-law imposed on top of ε (violating "a single ontological basis") or it must arise spontaneously from some substructure inside ε. In SPUM, what is this coarse-graining Hamiltonian?
 >
-> **一句话结论**：粗粒化算子不是外加的——它内生于**VSPT虚面粒子树的跨节点交叠统计场**。每个饱和节点的未填满连接缺口（虚面）向外延伸虚关系分支，相邻节点的VSPT分支互相交叠穿插，其重叠度就是天然的粗粒化哈密顿量。人类感知的"连续时空"是海量交错虚关系场的叠加统计效应，无需外加合并规则。
+> **One-line answer**: the coarse-graining operator is not imposed. It is intrinsic to the **cross-node overlap statistical field of the VSPT virtual-face particle tree**. Every saturated node's unfilled connection gaps (virtual faces) extend virtual-relation branches outward; neighbouring nodes' VSPT branches overlap and interpenetrate, and the degree of overlap is itself the natural coarse-graining Hamiltonian. The "continuous spacetime" humans perceive is the superposition statistics of an enormous field of interlocking virtual relations — no merging rule needs to be bolted on.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2（空间粒子内禀属性—虚面）。图谱对应节点：VSPT-001（虚面/实面分布）、N014（晶子）、N015（层级）、N019（几何=统计投影）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2 (intrinsic properties of space particles — virtual faces). Graph nodes: VSPT-001 (virtual/real face distribution), N014 (crystallite), N015 (hierarchy), N019 (geometry = statistical projection).
 
 ---
 
-## 一、归谬起点：外加粗粒化规则导致无穷递归
+## 1. Starting point: an imposed coarse-graining rule leads to infinite regress
 
-假设为解释"离散→连续"而引入一个外加粗粒化规则（如实空间格点重整化、块自旋变换）。
+Suppose a coarse-graining rule is introduced to explain "discrete → continuous" (real-space lattice renormalization, block-spin transformation).
 
-那么：
-1. 这个规则定义了"如何将一组离散P合并为宏观格点"
-2. 规则本身必须来自某个更底层的理论
-3. 那个理论要么回到 ⟨P, ε⟩（自举），要么引入另一个元规则
-4. 元规则的解释又需要另一个元规则 → **无限递归**
+Then:
+1. The rule defines "how to merge a set of discrete P into macroscopic lattice sites".
+2. The rule itself must come from some deeper theory.
+3. That theory either returns to ⟨P, ε⟩ (bootstrapping) or introduces another meta-rule.
+4. Explaining the meta-rule needs yet another meta-rule → **infinite regress**.
 
-**结论：粗粒化规则必须由 ⟨P, ε⟩ 内部的某个子结构自发生成，不能是外加的。**
+**Conclusion: the coarse-graining rule must arise spontaneously from a substructure inside ⟨P, ε⟩; it cannot be imposed.**
 
-这是 SPUM 区别于其他离散量子引力框架（因果集、圈量子引力、ER=EPR）的核心差异所在。
+This is the core difference between SPUM and other discrete quantum-gravity frameworks (causal sets, loop quantum gravity, ER=EPR).
 
 ---
 
-## 二、VSPT 虚面：内置的粗粒化子结构
+## 2. VSPT virtual faces: the built-in coarse-graining substructure
 
-### 2.1 虚面的必然存在
+### 2.1 Virtual faces are inevitable
 
-根据不完美定理（N013），任意饱和节点（晶子）必然存在**虚面**——未填满的连接缺口：
-
-```
-晶子度数 = κ（饱和）
-理论最大度数 = D_max = 4κ（三维密堆硬上限）
-虚面数 = D_max − κ > 0（N013 强制 δ > 0）
-```
-
-这些虚面不是"空无"。它们是悬挂潜边的锚点——关系张力未配平的缺口。
-
-### 2.2 VSPT 虚关系树
-
-每个虚面向外延伸**虚关系分支**（VSPT 分支）：
-
-- 分支是**潜态关系**（尚未固化为实边 ε）
-- 分支遵循 VSPT 三律：最小连通度 k ≥ 3、分支角 ≈ 120°、密度幂律 ρ ∝ r⁻³
-- 分支的密度随距离 r 衰减，但衰减量由 ρ ∝ r⁻³ 精确控制
-- 每个饱和节点的虚面数量级为 O(κ) ≈ O(50)
-
-### 2.3 跨节点虚分支交叠
-
-相邻两个饱和节点的 VSPT 分支必然在中间区域交叠：
+By the imperfection theorem (N013), any saturated node (crystallite) necessarily has **virtual faces** — unfilled connection gaps:
 
 ```
-节点A的VSPT分支 ↘
-                    ↕ 交叠区（虚关系密度叠加）
-节点B的VSPT分支 ↗
+crystallite degree = κ (saturated)
+theoretical maximum degree = D_max = 4κ (the 3-D close-packing hard limit)
+virtual faces = D_max − κ > 0  (N013 forces δ > 0)
 ```
 
-交叠区的虚关系密度 = ρ_A(r_A) + ρ_B(r_B)。当 N 个节点的 VSPT 场同时叠加时，交叠区的总虚关系密度为：
+These virtual faces are not "nothing". They are the anchors of dangling potential edges — the gaps where relation tension is unbalanced.
+
+### 2.2 The VSPT virtual-relation tree
+
+Each virtual face extends a **virtual-relation branch** (VSPT branch) outward:
+
+- A branch is a **latent relation** (not yet solidified into a real edge ε).
+- Branches obey the three VSPT laws: minimum connectivity k ≥ 3, branch angle ≈ 120°, density power law ρ ∝ r⁻³.
+- Branch density decays with distance r, and the decay is exactly controlled by ρ ∝ r⁻³.
+- The number of virtual faces per saturated node is of order O(κ) ≈ O(50).
+
+### 2.3 Cross-node branch overlap
+
+Two neighbouring saturated nodes' VSPT branches necessarily overlap in the region between them:
+
+```
+node A's VSPT branch ↘
+                       ↕ overlap zone (superimposed virtual-relation density)
+node B's VSPT branch ↗
+```
+
+The virtual-relation density in the overlap zone = ρ_A(r_A) + ρ_B(r_B). When N nodes' VSPT fields are superimposed, the total virtual-relation density is:
 
 ```
 ρ_total(x) = Σ_i ρ_i(|x − x_i|)   where ρ_i(r) ∝ r⁻³
@@ -65,103 +65,103 @@
 
 ---
 
-## 三、粗粒化算子的内生定义
+## 3. The intrinsic definition of the coarse-graining operator
 
-### 3.1 虚面重叠度张量
+### 3.1 The virtual-face overlap tensor
 
-**虚面重叠度**（Virtual-Face Overlap Degree, VFOD）就是 SPUM 中内生的粗粒化算子：
+The **Virtual-Face Overlap Degree (VFOD)** is SPUM's intrinsic coarse-graining operator:
 
 ```
 VFOD(x) = Σ_{i,j} overlap(VF_i, VF_j) · kernel(|x − x_i|, |x − x_j|)
 ```
 
-它满足粗粒化算子的全部要求：
+It meets every requirement of a coarse-graining operator:
 
-| 要求 | VFOD 满足方式 |
-|------|--------------|
-| **局域性** | 虚关系密度随 r⁻³ 快速衰减，交叠仅限邻域 |
-| **连续性** | 大量离散虚关系的统计叠加产生平滑密度场 |
-| **无外加参数** | 分支密度 ρ ∝ r⁻³ 由 VSPT 生长规则派生，非预设 |
-| **分层嵌套** | N015 分形约束保证多尺度粗粒化一致性 |
+| Requirement | How VFOD meets it |
+|-------------|-------------------|
+| **locality** | virtual-relation density decays as r⁻³, so overlap is confined to neighbourhoods |
+| **continuity** | the statistical superposition of many discrete virtual relations yields a smooth density field |
+| **no external parameters** | branch density ρ ∝ r⁻³ is derived from the VSPT growth rule, not presupposed |
+| **hierarchical nesting** | the N015 fractal constraint keeps coarse-graining consistent across scales |
 
-### 3.2 等价哈密顿量的形式
+### 3.2 The form of the equivalent Hamiltonian
 
-无需人为定义的"合并规则"。系统的有效哈密顿量就是虚关系场的总重叠积分：
+No hand-written "merging rule" is needed. The system's effective Hamiltonian is just the total overlap integral of the virtual-relation field:
 
 ```
 H_eff = ∫ VFOD(x) d³x
 ```
 
-这不是外加的——它就是所有 VSPT 分支交叠的计数。微观上只有离散的"分支是否交叠"二元判断，宏观上呈现为平滑函数。
+This is not imposed — it is the counting of all VSPT branch overlaps. Microscopically there is only a discrete binary judgment ("do these branches overlap?"); macroscopically it appears as a smooth function.
 
 ---
 
-## 四、与现有离散量子引力框架的根本区分
+## 4. The fundamental difference from existing discrete quantum-gravity frameworks
 
-| 框架 | 粗粒化规则来源 | 是否外加？ |
-|------|--------------|-----------|
-| **因果集** | 人为定义因果序 + 嵌入 Lorentzian 流形 | 是（因果序是输入） |
-| **圈量子引力** | 自旋网络 → 自旋泡沫振幅 | 是（顶点振幅人为定义） |
-| **ER=EPR** | 虫洞几何对应纠缠熵 | 是（AdS/CFT 对偶是外加假说） |
-| **SPUM** | VSPT 虚面分支交叠形成统计连续场 | **否（内生于不完美定理）** |
+| Framework | Source of the coarse-graining rule | Imposed? |
+|-----------|-----------------------------------|----------|
+| **causal sets** | hand-defined causal order + embedding into a Lorentzian manifold | yes (causal order is input) |
+| **loop quantum gravity** | spin networks → spin-foam amplitudes | yes (vertex amplitudes are hand-defined) |
+| **ER=EPR** | wormhole geometry corresponds to entanglement entropy | yes (AdS/CFT duality is an imposed hypothesis) |
+| **SPUM** | VSPT virtual-face branch overlap forms the statistically continuous field | **no (intrinsic to the imperfection theorem)** |
 
-SPUM 的区别在于：**连续时空不是被"构造"出来的，而是观测者位于 VSPT 交叠场之内时，其认知系统执行统计平滑后的必然投影**。
+The difference is this: **continuous spacetime is not "constructed"; it is the necessary projection produced when the observer's cognitive system, situated inside the VSPT overlap field, performs statistical smoothing.**
 
-### 假想实验
+### A thought experiment
 
-假设你是一个位于 ⟨P, ε⟩ 中的认知系统：
+Suppose you are a cognitive system living inside ⟨P, ε⟩:
 
-1. 你无法直接看到每个离散节点和边的二元连接状态——你的感知分辨率有限
-2. 你只能感受到局部 VSPT 场的叠加密度——它呈现为平滑的密度梯度
-3. 你在这个梯度中规划路径、测量距离——距离 = 沿密度梯度克服 VSPT 交叠所需的"拓扑步数"
-4. **你感知到的"平滑空间"就是 VSPT 场的等密度面**——它在你的认知分辨率下不可分辨离散性
-
----
-
-## 五、与因果集的实验性预言差异
-
-| 预言 | 因果集 | SPUM |
-|------|--------|------|
-| Lorentz 对称性破坏 | 在 Planck 尺度可观测 | 无背景→Lorentz 对称性在 L0 不存在 |
-| 色散关系修正 | E² = p² + m² + ξp³/E_Pl | 连续涌现层无修正（粗粒化已平滑） |
-| 时空泡沫 | 量子涨落导致光程随机涨落 | VSPT 虚关系密度涨落→可观测各向异性 |
-| **可证伪点** | 伽马射线暴到达时间差 | **宇宙大尺度结构的 VSPT 分支印记** |
-
-SPUM 的关键可证伪预言不在于 Planck 尺度修正，而在于**虚关系密度场 ρ_total(x) 在大尺度结构上的统计不均匀性**——它应表现为一种非随机的、尺度依赖的各向异性模式。
+1. You cannot see each discrete node and edge's binary connection state directly — your perceptual resolution is finite.
+2. You can only feel the superimposed density of the local VSPT field — it presents as a smooth density gradient.
+3. Within that gradient you plan paths and measure distances — distance = the "topological step count" needed to overcome VSPT overlap along the density gradient.
+4. **The "smooth space" you perceive is the iso-density surface of the VSPT field** — at your resolution its discreteness is unresolvable.
 
 ---
 
-## 六、逻辑强制链
+## 5. Where the predictions diverge from causal sets
+
+| Prediction | Causal sets | SPUM |
+|------------|-------------|------|
+| Lorentz-symmetry violation | observable at the Planck scale | no background → Lorentz symmetry does not exist at L0 |
+| dispersion-relation correction | E² = p² + m² + ξp³/E_Pl | none at the emergent continuum layer (coarse-graining has smoothed it) |
+| spacetime foam | quantum fluctuations randomize optical path | VSPT virtual-relation density fluctuations → observable anisotropy |
+| **falsifiable point** | gamma-ray-burst arrival delays | **the VSPT branch imprint in large-scale cosmic structure** |
+
+SPUM's key falsifiable prediction is not a Planck-scale correction but the **statistical inhomogeneity of the virtual-relation density field ρ_total(x) at large scales** — it should show up as a non-random, scale-dependent anisotropy pattern.
+
+---
+
+## 6. The forced chain
 
 ```
-不完美定理（N013）→ 所有饱和节点必有虚面缺口
-    → 虚面向外生长 VSPT 分支（VSPT-001）
-    → 虚关系密度 ρ(r) ∝ r⁻³
-    → 相邻节点的 VSPT 分支必然交叠
-    → 交叠区产生虚关系叠加密度场 VFOD(x)
-    → 海量节点 VSPT 场的统计叠加 → 平滑连续场
-    → 认知系统在此场中进行空间感知
-    → 连续时空 = VSPT 虚关系叠加的 L1 认知投影
-    → 粗粒化算子由分支交叠内生定义
-    → 无外加规则，无无穷递归
+imperfection theorem (N013) → every saturated node must have virtual-face gaps
+    → virtual faces grow VSPT branches outward (VSPT-001)
+    → virtual-relation density ρ(r) ∝ r⁻³
+    → neighbouring nodes' VSPT branches must overlap
+    → the overlap zone yields the superimposed density field VFOD(x)
+    → statistical superposition of the VSPT fields of countless nodes → a smooth continuous field
+    → the cognitive system perceives space inside this field
+    → continuous spacetime = the L1 cognitive projection of superposed VSPT virtual relations
+    → the coarse-graining operator is intrinsically defined by branch overlap
+    → no imposed rule, no infinite regress
 ```
 
 ---
 
-## 七、关联挂载
+## 7. Attachments
 
-| 概念 | 图谱映射 | 路径 |
-|------|----------|------|
-| VSPT 虚面/实面 | VSPT-001 | N018 → VSPT-001 |
-| 分形约束生长 | N015 → N016 | 层级比例由拓扑常数12锁定 |
-| 几何 = 统计投影 | N019 | N005 → N019 |
-| 密度幂律 ρ ∝ r⁻³ | VSPT-001 | 分支生长拓扑约束 |
-| 空间晶子饱和 | N014 (refines N004) | 晶子定义 |
+| Concept | Graph node | Path |
+|---------|-----------|------|
+| VSPT virtual / real faces | VSPT-001 | N018 → VSPT-001 |
+| fractal-constrained growth | N015 → N016 | level ratios locked by the topological constant 12 |
+| geometry = statistical projection | N019 | N005 → N019 |
+| density power law ρ ∝ r⁻³ | VSPT-001 | topological constraint on branch growth |
+| space-crystallite saturation | N014 (refines N004) | crystallite definition |
 
 ---
 
-> **关联文件**：
-> - 总纲 §2：空间粒子的内禀属性（虚面定义）
-> - `faq/README.md` — 答疑收录索引
-> - `faq/phase-transition-trigger.md` — 相变触发条件
-> - `faq/sphere-origin.md` — 球形几何来源
+> **Related files**
+> - Outline §2: intrinsic properties of space particles (virtual-face definition)
+> - `faq/README.md` — the FAQ index
+> - `faq/phase-transition-trigger.md` — phase-transition trigger conditions
+> - `faq/sphere-origin.md` — the origin of spherical geometry

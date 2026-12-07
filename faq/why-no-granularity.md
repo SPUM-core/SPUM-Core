@@ -1,168 +1,168 @@
-# Q006：如果空间真是离散的，为什么感受不到"颗粒感"？
+# Q006: If space really is discrete, why is there no "graininess"?
 
-> **核心问题**：如果空间由离散的单元构成，为什么我们在日常生活中感受不到任何"颗粒感"或"像素感"？这是否意味着空间本质上是连续的？
+> **The question**: if space is built from discrete units, why do we never feel any "graininess" or "pixelation" in daily life? Does that not mean space is continuous after all?
 >
-> **一句话结论**：感受不到"颗粒感"，恰恰是因为离散的对象不是"颗粒"——而是**纯粹的关系拓扑网络**。节点无大小、无坐标、无质量、无空间延展性，仅有连接属性。所谓"颗粒感"是实体原子模型的产物，对关系论离散空间而言是范畴错误。宏观连续时空是海量离散关系统计叠加的认知投影——正如你感受不到水流中的单个水分子。
+> **One-line answer**: we feel no graininess precisely because the discrete objects are not grains — they are a **pure relational topological network**. Nodes have no size, no coordinates, no mass, no spatial extension, only connectivity. "Graininess" is a product of the entity-atom model and is a category error when applied to a relational discrete space. Macroscopic continuous spacetime is the cognitive projection of a statistical superposition of an enormous number of discrete relations — just as you cannot feel the individual water molecules in a stream.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2（空间粒子的内禀属性）、§3（差异第一性原则）。图谱对应节点：N019（几何是边连接关系的统计投影）、N005（关系定义存在）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2 (intrinsic properties of space particles), §3 (the difference-first principle). Graph nodes: N019 (geometry is the statistical projection of edge connections), N005 (relation defines existence).
 
 ---
 
-## 一、归谬起点：对"离散空间"的常见误解
+## 1. Starting point: the common misreading of "discrete space"
 
-大多数对离散空间的批评基于一个默认模型：
+Most criticism of discrete space rests on one default model:
 
-> 空间由不可再分的最小单元构成，这些单元像像素格子或台球一样紧密堆砌，有固定的体积和边界。如果空间是这种结构，光在穿过时应当产生散射、折射或速度各向异性，实验未观测到，因此空间是连续的。
+> Space consists of indivisible minimal units packed tightly like pixel cells or billiard balls, each with fixed volume and boundary. If space were built that way, light passing through would scatter, refract, or show velocity anisotropy. No such effect is observed, therefore space is continuous.
 
-这个论证有致命的预设问题：
+The argument has fatal presuppositions:
 
-1. **把"离散"偷换为"实体颗粒堆砌"**——预设了离散单元有空间延展性
-2. **把"离散"等于"晶格对称性破坏"**——预设了离散单元破坏了洛伦兹不变性
-3. **把"宏观连续性"等同于"底层连续性"**——混淆了有效理论与本体论
+1. **"Discrete" is quietly equated with "packed entity grains"** — it assumes discrete units have spatial extension.
+2. **"Discrete" is equated with "lattice symmetry breaking"** — it assumes discrete units violate Lorentz invariance.
+3. **"Macroscopic continuity" is equated with "underlying continuity"** — it confuses effective theory with ontology.
 
-**SPUM 不属于上述任何一种。** 它所定义的离散单元（空间粒子）不占据体积、不拥有坐标、不携带质量——它们仅仅是关系的交汇点。
-
----
-
-## 二、关系论离散 vs 实体离散：根本区别
-
-| 维度 | 实体颗粒离散模型 | SPUM 关系论离散 |
-|------|-----------------|-----------------|
-| 单元属性 | 有大小、位置、质量 | 无大小、无坐标、无质量，仅有度数 |
-| 空间是什么 | 颗粒占据的容器 | 边集重建的张力场 |
-| 颗粒感 | 理论上存在（颗粒有表面） | 范畴错误（无"颗粒"概念） |
-| 洛伦兹对称性 | 底层被破坏 | 宏观统计涌现 |
-| 可探测性 | 光速各向异性 | 无此效应（因为无晶格结构） |
-
-**SPUM 的节点没有"表面"**。节点是边的汇聚点——它是一堆关系的交汇，不是一个小球体占据空间。"球体"只在宏观认知投影（L1）中出现，是等度数的统计结果，而不是节点本身有体积。
+**SPUM is none of these.** Its discrete unit (the space particle) occupies no volume, holds no coordinates, carries no mass — it is nothing but a junction of relations.
 
 ---
 
-## 三、为什么"颗粒感"是范畴错误
+## 2. Relational discreteness vs entity discreteness
 
-考虑以下类比：
+| Dimension | Entity-grain model | SPUM relational discreteness |
+|-----------|--------------------|------------------------------|
+| Unit properties | size, position, mass | no size, no coordinate, no mass; degree only |
+| What space is | a container the grains occupy | a tension field reconstructed from the edge set |
+| Graininess | exists in principle (grains have surfaces) | category error (there is no "grain") |
+| Lorentz symmetry | broken at the bottom layer | emergent statistically at the macroscopic level |
+| Detectability | speed-of-light anisotropy | no such effect (there is no lattice) |
 
-- **像素格子模型**：每个格子有固定边长，格子之间有缝隙。观测者若足够精细，能看见格子边界。
-- **台球堆砌模型**：每个球体有固定半径，球体之间有接触面。若分辨率足够高，能分辨单个球体。
-- **SPUM 关系网络**：节点不是"东西"——它是一个度数计数。没有"表面"、"内部"、"边界"可供分辨。你无法"看见"一个度数，就像你无法"触摸"一个数字。
-
-**问"关系网络是否有颗粒感"等价于问"加法的结果是否有纹理"**——问题本身不成立。颗粒感预设了观察对象具有空间延展性，而关系网络中的节点没有。
-
----
-
-## 四、为什么我们感知到的是连续体
-
-### 4.1 统计涌现原理
-
-SPUM 中宏观连续性的来源（详见 [Q004](continuum-emergence.md)）：
-
-1. 微观层：只有二元邻接/非邻接关系（度数计数）
-2. VSPT 虚面分支：每个饱和节点的未填满缺口向外延伸虚关系
-3. 相邻节点的 VSPT 分支交叠：产生虚关系密度叠加场
-4. 海量叠加（~10¹⁸⁰ 量级节点）：密度场在任意认知分辨率下不可分辨离散性
-5. 认知系统感知的是这个密度场，而非底层二元连接
-
-### 4.2 直接的直觉类比
-
-**流水中的水分子**：
-
-- 你触摸流水，感到光滑连续
-- 但你知道水由 H₂O 分子构成，分子之间有间隙
-- 你的触觉分辨率远低于分子尺度 → 统计平滑
-- 你不会说"因为水摸起来光滑，所以水是连续介质"
-
-**SPUM 的连续时空完全同理**——只是这里的"分子"连体积都没有，只是度数。统计平滑的效应更强，而非更弱。
-
-### 4.3 关键差异
-
-与实体离散模型不同，SPUM 的**统计平滑没有截止尺度**：
-
-| 模型 | 平滑截止点 | 截止原因 |
-|------|-----------|---------|
-| 实体颗粒（沙堆） | 颗粒尺度 ~1mm | 颗粒有物理体积，低于此尺度可见纹理 |
-| 像素格子 | 格子边长 | 格子边界产生衍射/散射 |
-| 分子流体 | 分子尺寸 ~1Å | 分子有范德瓦尔斯半径 |
-| **SPUM 关系网络** | **无截止** | **节点无空间延展性，无"表面"可供分辨** |
-
-这意味着 SPUM 中"宏观连续"不是近似——在观测所能达到的任何分辨率下，VSPT 密度场都是平滑的，因为离散性从未以"颗粒"的形式存在过。
+**SPUM nodes have no surface.** A node is the meeting point of edges — a confluence of relations, not a small ball occupying space. A "ball" appears only in the macroscopic projection (L1), as the statistical result of equal degree, not because the node itself has volume.
 
 ---
 
-## 五、实验反驳的失效：为什么现有观测不打中 SPUM
+## 3. Why "graininess" is a category error
 
-当前反驳离散空间的主流实验策略是"寻找洛伦兹对称性破坏的证据"——如伽马射线暴到达时间差、真空双折射、光速各向异性。这些实验全部针对**晶格离散模型**：
+Consider the analogies:
 
-| 实验 | 检测目标 | 对 SPUM 是否有效 |
-|------|---------|-----------------|
-| Fermi-LAT 伽马暴时间延迟 | 离散导致光速能量依赖 | ❌ 无晶格→无速度色散 |
-| 真空双折射（偏振） | 离散导致偏振面旋转 | ❌ 各向同性涌现→无优选方向 |
-| 迈克尔逊-莫雷改进版 | 光速方向依赖 | ❌ 洛伦兹对称性统计涌现 |
-| 普朗克尺度量子泡沫 | 时空涨落导致光程随机 | ❌ VSPT 场平滑→无量子泡沫 |
+- **Pixel-cell model**: each cell has a fixed side length and there are seams between cells. A fine-enough observer sees the cell boundaries.
+- **Billiard-ball model**: each sphere has a fixed radius and there are contact surfaces between spheres. High enough resolution resolves individual spheres.
+- **The SPUM relational network**: a node is not a "thing" — it is a degree count. There is no surface, interior, or boundary to resolve. You cannot *see* a degree any more than you can *touch* a number.
 
-**SPUM 的可证伪实验不在 Planck 尺度修正中，而在大尺度 VSPT 密度场的统计不均匀性上**——详见 Q004 §五。
+**Asking whether a relational network has graininess is like asking whether the result of an addition has texture** — the question does not stand. Graininess presupposes that the object observed has spatial extension; nodes in a relational network do not.
 
 ---
 
-## 六、哲学脉络：关系先于实体的学术谱系
+## 4. Why what we perceive is a continuum
 
-SPUM 不是凭空脑洞，它在哲学和数学上有深厚的根基——列举如下并非"权威背书"，而是说明"离散关系优先于连续实体"这一取向在学术史上反复出现：
+### 4.1 The statistical-emergence principle
 
-| 学者 | 核心观点 | 与 SPUM 的映射 |
-|------|---------|---------------|
-| 莱布尼茨（1646-1716） | 单子无广延、无窗户；关系规定了单子的位置（"单子没有窗户" + 预定和谐） | 节点=单子（无体积），边=关系定义了节点的"位置" |
-| 庞加莱（1854-1912） | 空间不是先验容器，而是物体之间关系的集合；几何是约定而非先天真理 | N019：几何=边连接关系的统计投影 |
-| 维特根斯坦（1889-1951） | 《逻辑哲学论》1.1："世界是事实的总和，而非事物的总和" | 关系（事实）先于实体（事物） |
-| 罗素（1872-1970） | 关系有外在实在性，不能还原为实体的属性（《论关系的性质》） | N005：关系定义存在，不是实体的附属物 |
-| 哥德尔（1906-1978） | 不完备定理：形式系统无法自我完备 | N013：不完美定理——每帧必残留悬挂端 |
-| 图灵（1912-1954） | 停机问题：不存在通用算法判定所有程序是否停机 | δ > 0 对任意有限帧：全局配平不可判定 |
-| 惠勒（1911-2008） | "It from Bit"：万物源于比特（信息论本体论） | ⟨P, ε⟩ 中的二进制邻接关系 = 比特 |
+The source of macroscopic continuity in SPUM (details in [Q004](continuum-emergence.md)):
 
-这些学者并非 SPUM 的"支持者"（他们不可能知道 SPUM），而是他们的工作分别从不同路径指向了一个共同结论：**连续统作为宇宙基底是有问题的，离散关系网络更根本**。
+1. Microscopic layer: only binary adjacency / non-adjacency (degree counting).
+2. VSPT virtual-face branching: every saturated node's unfilled gaps extend virtual relations outward.
+3. Neighbouring nodes' VSPT branches overlap: producing a superimposed virtual-relation density field.
+4. Massive superposition (~10¹⁸⁰ nodes): the density field is unresolvably discrete at any cognitive resolution.
+5. The cognitive system perceives this density field, not the underlying binary connections.
+
+### 4.2 An intuitive parallel
+
+**Water molecules in a stream**
+
+- You touch flowing water and feel it smooth and continuous.
+- You know water is made of H₂O molecules with gaps between them.
+- Your sense of touch is far coarser than the molecular scale → statistically smoothed.
+- You would never say "water is a continuous medium because it feels smooth".
+
+**Continuous spacetime in SPUM works exactly the same way** — except here the "molecules" do not even have volume, only degree. The smoothing is stronger, not weaker.
+
+### 4.3 The decisive difference
+
+Unlike entity models, SPUM's statistical smoothing has **no cutoff scale**:
+
+| Model | Smoothing cutoff | Why it cuts off |
+|-------|------------------|-----------------|
+| Entity grains (a sand pile) | grain scale ~1 mm | grains have physical volume; texture is visible below it |
+| Pixel cells | cell side length | cell boundaries cause diffraction/scattering |
+| Molecular fluid | molecular size ~1 Å | molecules have van der Waals radii |
+| **SPUM relational network** | **none** | **nodes have no spatial extension, no surface to resolve** |
+
+So "macroscopically continuous" is not an approximation in SPUM: at any resolution observation can reach, the VSPT density field is smooth, because discreteness never existed in the form of grains.
 
 ---
 
-## 七、连续统作为基底的内在问题
+## 5. Why the experimental refutations miss
 
-为什么连续统不适合作为宇宙的底层本体？这不是偏好问题，而是数理逻辑层面的内在缺陷：
+The mainstream strategy against discrete space is to hunt for Lorentz-symmetry violation — gamma-ray-burst arrival delays, vacuum birefringence, speed-of-light anisotropy. All of these target **lattice models**:
 
-1. **不可计算性**：实数连续统包含不可数的、不可计算的实数。如果宇宙底层是连续统，它包含的信息量超出任何可计算系统的处理能力——这与宇宙存在可发现的规律这一事实矛盾。
-2. **无法区分个体**：连续流形中的点是稠密的——任意两点之间有无穷多点。在连续统中，无法精确定义"这两个点不同"的边界（因为任何区分都预设了另一个区分）。
-3. **无法定义位置**：在连续统中，位置是相对于坐标系的，而坐标系本身需要外部参照——无穷递归。
+| Experiment | What it detects | Does it bear on SPUM? |
+|------------|-----------------|-----------------------|
+| Fermi-LAT gamma-burst time delay | discreteness causing energy-dependent light speed | ❌ no lattice, no velocity dispersion |
+| Vacuum birefringence (polarization) | discreteness rotating the polarization plane | ❌ isotropy is emergent, no preferred direction |
+| Improved Michelson–Morley | direction dependence of light speed | ❌ Lorentz symmetry emerges statistically |
+| Planck-scale quantum foam | spacetime fluctuations randomizing optical path | ❌ the VSPT field is smooth, no quantum foam |
 
-SPUM 的离散 ⟨P, ε⟩ 没有这些问题：节点的身份由边集唯一确定，位置由路径距离定义，计算是离散图算法——全部是有限、可计算、自洽的。
+**SPUM's falsifiable experiment is not a Planck-scale correction but the statistical inhomogeneity of the large-scale VSPT density field** — see Q004 §5.
 
 ---
 
-## 八、逻辑强制链
+## 6. Philosophical lineage: relation before substance
+
+SPUM is not invented from nothing; it has deep roots in philosophy and mathematics. The list below is not an appeal to authority but a demonstration that "discrete relation precedes continuous substance" keeps recurring in intellectual history:
+
+| Thinker | Core claim | Mapping to SPUM |
+|---------|-----------|-----------------|
+| Leibniz (1646–1716) | monads have no extension and no windows; relations determine a monad's place (pre-established harmony) | node = monad (no volume); edge = relation defining the node's "position" |
+| Poincaré (1854–1912) | space is not an a priori container but a set of relations among bodies; geometry is convention, not innate truth | N019: geometry = statistical projection of edge connections |
+| Wittgenstein (1889–1951) | *Tractatus* 1.1: "The world is the totality of facts, not of things" | relation (fact) precedes substance (thing) |
+| Russell (1872–1970) | relations have external reality and cannot be reduced to properties of substances | N005: relation defines existence, not an attribute of substances |
+| Gödel (1906–1978) | incompleteness: a formal system cannot complete itself | N013: the imperfection theorem — every frame retains dangling ends |
+| Turing (1912–1954) | halting problem: no general algorithm decides termination of all programs | δ > 0 for any finite frame: global balancing is undecidable |
+| Wheeler (1911–2008) | "It from Bit": everything derives from bits | the binary adjacency of ⟨P, ε⟩ is the bit |
+
+None of these thinkers "supports" SPUM (they could not have known of it). Their work converges from different directions on one conclusion: **the continuum is a problematic basis for the universe, and a discrete relational network is more fundamental**.
+
+---
+
+## 7. The intrinsic problems of the continuum as a basis
+
+Why is the continuum unfit to be the bottom-layer ontology? This is not a matter of taste but an internal defect of mathematical logic:
+
+1. **Non-computability**: the real continuum contains uncountably many non-computable reals. If the bottom layer of the universe were a continuum, it would carry more information than any computable system can process — contradicting the fact that the universe has discoverable laws.
+2. **Individuation fails**: points in a continuous manifold are dense — infinitely many points lie between any two. In a continuum the boundary at which "these two points differ" cannot be precisely defined, since every distinction presupposes another.
+3. **Position cannot be defined**: in a continuum, position is relative to a coordinate system, and that system itself needs an external reference — infinite regress.
+
+The discrete ⟨P, ε⟩ has none of these problems: a node's identity is uniquely determined by its edge set, position is defined by path distance, and computation is a discrete graph algorithm — all finite, computable, and self-consistent.
+
+---
+
+## 8. The forced chain
 
 ```
-常见批评："离散空间应有颗粒感"
-    → 该批评预设离散单元有空间延展性（"颗粒"=有体积的实物）
-    → SPUM 节点无大小、无坐标、无质量、无表面
-    → "颗粒感"问法本身不适用于 ⟨P, ε⟩
-    → 宏观连续体来自海量 VSPT 虚关系场的统计叠加
-    → 洛伦兹对称性统计涌现，不被晶格破坏
-    → 现有实验（伽马暴、真空双折射）全部打空
-    → 真实可证伪预言在大尺度 VSPT 密度不均匀性中
-    → "感受不到颗粒感"不构成反驳——它是 ⟨P, ε⟩ 定义的必然推论
+Common criticism: a discrete space should feel grainy
+    → the criticism presupposes that discrete units have spatial extension ("grain" = a body with volume)
+    → SPUM nodes have no size, coordinate, mass or surface
+    → the question of graininess does not apply to ⟨P, ε⟩ at all
+    → the macroscopic continuum comes from the statistical superposition of the vast VSPT virtual-relation field
+    → Lorentz symmetry emerges statistically and is not broken by a lattice
+    → the existing experiments (gamma bursts, vacuum birefringence) all miss
+    → the real falsifiable prediction lies in large-scale VSPT density inhomogeneity
+    → "I feel no graininess" is not a refutation — it is a necessary consequence of the ⟨P, ε⟩ definition
 ```
 
 ---
 
-## 九、关联挂载
+## 9. Attachments
 
-| 概念 | 图谱映射 | 路径 |
-|------|----------|------|
-| 几何 = 统计投影 | N019 | N005 → N019 |
-| VSPT 虚面粗粒化 | VSPT-001 | N018 → VSPT-001 |
-| 不完美定理 | N013 | N012 → N013 |
-| SPUM-图论公理 | GT-003（帧快照） | 空间每帧从边集重建 |
-| 洛伦兹对称性涌现 | FI-004（引力=空间流，σ 梯度是读数） | N020 → FI-004 |
+| Concept | Graph node | Path |
+|---------|-----------|------|
+| geometry = statistical projection | N019 | N005 → N019 |
+| VSPT virtual-face coarse-graining | VSPT-001 | N018 → VSPT-001 |
+| the imperfection theorem | N013 | N012 → N013 |
+| SPUM graph axioms | GT-003 (frame snapshot) | space is rebuilt from the edge set each frame |
+| emergence of Lorentz symmetry | FI-004 (gravity = space flow; σ gradient is the reading) | N020 → FI-004 |
 
 ---
 
-> **关联文件**：
-> - 总纲 §2：空间粒子的内禀属性
-> - 总纲 §3：差异第一性原则
-> - `faq/Q004：离散→连续时空涌现机制` — VSPT 粗粒化详情
-> - `faq/README.md` — 答疑收录索引
+> **Related files**
+> - Outline §2: intrinsic properties of space particles
+> - Outline §3: the difference-first principle
+> - `faq/continuum-emergence.md` (Q004) — details of VSPT coarse-graining
+> - `faq/README.md` — the FAQ index

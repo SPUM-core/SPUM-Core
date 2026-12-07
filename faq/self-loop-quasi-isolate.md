@@ -1,159 +1,159 @@
-# Q005：自环准孤立物的合法性
+# Q005: is a self-loop quasi-isolate legitimate?
 
-> **核心问题**：若存在一个自环关系（ε 连接 P 到自身），它是否会撑出一个独立的球形粒子？若会，这个粒子与其他粒子完全无外连，但它又因自环而存在——这在 SPUM 中是否构成了合法的"准孤立物"？若合法，那么"关系从潜到显撑出空间"便承认了无需他者、仅凭自指即可存在的实体，这与"没有关系就没有空间"是否冲突？
+> **The question**: if a self-loop relation exists (ε connecting P to itself), does it prop up an independent spherical particle? If so, that particle has no external connections at all, yet it exists by virtue of the self-loop — is that a legitimate "quasi-isolate" in SPUM? If it is, then "relations propping up space from latent to manifest" admits entities that need no other and exist by self-reference alone, which seems to conflict with "no relation, no space".
 >
-> **一句话结论**：自环节点度数 deg ≥ 1，始终存在关系载体，完全符合"关系撑出存在"公理。SPUM 禁止的是度数为 0、无任何关系（无自环、无外联）的绝对虚无节点——自环节点不包括在此列。同时不完美定理保证：纯自环准孤立物无法永久隔绝全域网络，必然缓慢生成向外悬挂边，现实中不存在永恒封闭自环粒子。
+> **One-line answer**: a self-loop node has degree ≥ 1, so a relation carrier always exists, fully satisfying the axiom that relation props up existence. What SPUM forbids is the degree-zero node with no relations at all (no self-loop, no external link) — absolute nothingness. A self-loop node is not in that class. Meanwhile the imperfection theorem guarantees that a pure self-loop quasi-isolate cannot be permanently sealed off from the global network: it necessarily grows outward dangling edges over time, so no eternally closed self-loop particle exists in reality.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2（空间粒子的定义）、§3（差异第一性原则）。图谱对应节点：N005（边/连接定义存在）、N007（最小度数 ≥ 2）、N013（不完美定理）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2 (definition of the space particle), §3 (the difference-first principle). Graph nodes: N005 (edge/connection defines existence), N007 (minimum degree ≥ 2), N013 (the imperfection theorem).
 
 ---
 
-## 一、归谬起点：若自环不合法
+## 1. Starting point: suppose the self-loop is illegitimate
 
-假设自环 ε(P,P) 在 SPUM 中是不合法的。那么：
+Assume a self-loop ε(P,P) is not legitimate in SPUM. Then:
 
-1. 自环不合法意味着"节点不能与自己建立关系"
-2. 但"关系"的定义（N005）是排他性确认——A 连接 B 即排除 C
-3. 自环 ε(P,P) 同样构成排他性确认：P 确认自身存在，排除"P 不存在"
-4. 没有理由在拓扑上区分"P 连接 Q"和"P 连接 P"——二者都是排他性确认事件
-5. 禁止自环需要额外规则（"关系必须发生在不同节点之间"）——**这是外加约束，不是 ⟨P, ε⟩ 的必然**
+1. Illegitimacy would mean "a node cannot establish a relation with itself".
+2. But the definition of "relation" (N005) is exclusory confirmation — A connecting to B excludes C.
+3. A self-loop ε(P,P) is equally an exclusory confirmation: P confirms its own existence, excluding "P does not exist".
+4. There is no topological reason to distinguish "P connects to Q" from "P connects to P" — both are exclusory-confirmation events.
+5. Forbidding self-loops needs an extra rule ("relations must occur between distinct nodes") — **an imposed constraint, not a necessity of ⟨P, ε⟩**.
 
-**结论：自环 ε(P,P) 在 ⟨P, ε⟩ 中没有理由被禁止。它是一类合法的边。**
+**Conclusion: ε(P,P) has no reason to be forbidden in ⟨P, ε⟩. It is a legitimate class of edge.**
 
 ---
 
-## 二、自环节点的存在性分析
+## 2. Does a self-loop node exist?
 
 ### 2.1 deg(P) = 1 ≠ 0
 
-核心区分：
+The decisive distinction:
 
-| 节点类型 | 度数 | 是否有关系载体 | 是否合法 |
-|----------|------|--------------|---------|
-| 绝对孤立节点 | 0 | 否 | ❌（N007 禁止：无法被确认存在） |
-| 自环节点 | ≥ 1 | 是（自环 ε(P,P)） | ✅ |
+| Node type | Degree | Relation carrier? | Legitimate? |
+|-----------|--------|-------------------|-------------|
+| absolutely isolated node | 0 | no | ❌ (N007 forbids: its existence cannot be confirmed) |
+| self-loop node | ≥ 1 | yes (the self-loop ε(P,P)) | ✅ |
 
-SPUM 的"没有关系就没有存在"（N004 → N005）说的是 **d = 0 的节点不存在**。自环节点的 deg ≥ 1，始终有自指关系确认其存在。它与"关系定义存在"没有冲突。
+SPUM's "no relation, no existence" (N004 → N005) says that **a node with d = 0 does not exist**. A self-loop node has deg ≥ 1 and always has a self-referential relation confirming its existence. There is no conflict with "relation defines existence".
 
-### 2.2 自环节点同样撑出"空间"
+### 2.2 A self-loop node also props up "space"
 
-根据球体来源论证（Q003），只要节点有度数 d ≥ 1（有实边汇聚），就可以推导出均匀等向排布的倾向——从而在 L1 认知投影下呈现球形。
+By the sphere-origin argument (Q003), as long as a node has degree d ≥ 1 (converging real edges), a tendency toward uniform isotropic arrangement follows — and hence a spherical appearance under the L1 cognitive projection.
 
-自环节点的特殊之处：
+What is special about a self-loop node:
 
-- 它的唯一一条边弯曲回到自身
-- 这在拓扑上等价于一个微型闭合回路
-- 其等效体积接近于一个有边界的空间粒子
-- 但它与其他节点无外连——所以是一个"准孤立物"
+- its only edge curves back onto itself;
+- topologically this is equivalent to a tiny closed circuit;
+- its effective volume is close to that of a space particle with a boundary;
+- but it has no external links to other nodes — hence a "quasi-isolate".
 
 ---
 
-## 三、自环的演化命运：不完美定理保证开放
+## 3. The evolutionary fate of a self-loop: the imperfection theorem forces it open
 
-### 3.1 自环的拓扑缺陷
+### 3.1 The topological defect of a self-loop
 
-自环节点虽然合法，但它无法逃脱不完美定理（N013）的约束：
+Legitimate as it is, a self-loop node cannot escape the imperfection theorem (N013):
 
-1. 自环节点 deg = 1（只有自环）
-2. 根据 N007，稳定闭合网络要求每个节点度数至少为 2
-3. 自环节点不满足这一条件——它存在悬挂端（自环本身不能提供第二个独立方向）
-4. 根据 N011，悬挂端必须被删除——但自环删除意味着节点回归虚无
-5. 更精确的描述：自环作为一种**拓扑缺陷**，其单侧张力无法在自身内部配平
+1. A self-loop node has deg = 1 (the self-loop only).
+2. By N007, a stable closed network requires every node to have degree at least 2.
+3. A self-loop node fails this — it has a dangling end (the self-loop cannot supply a second independent direction).
+4. By N011, dangling ends must be deleted — but deleting the self-loop returns the node to nothing.
+5. More precisely: the self-loop is a **topological defect** whose one-sided tension cannot be balanced inside itself.
 
-### 3.2 必然的向外涨落
+### 3.2 The inevitable outward fluctuation
 
-不完美定理驱动的帧演化过程如下：
+The frame evolution driven by the imperfection theorem:
 
 ```
-帧 τ：自环节点 P，deg=1，仅自环 ε(P,P)
-    → 内部拓扑亏缺（单侧张力无法自洽配平）
-帧 τ+1：悬挂潜边从虚面缺口向外延伸
-    → P 的虚面产生潜态分支（VSPT 分支）
-帧 τ+2：潜边与相邻节点的 VSPT 分支相遇
-    → 新建实边 ε(P, Q) → deg(P) = 2
-    → 自环准孤立物被纳入全域网络
+frame τ: self-loop node P, deg = 1, only ε(P,P)
+    → internal topological deficit (one-sided tension cannot self-balance)
+frame τ+1: a dangling latent edge extends from the virtual-face gap
+    → P's virtual faces produce latent branches (VSPT branches)
+frame τ+2: the latent edge meets a neighbouring node's VSPT branch
+    → a new real edge ε(P, Q) → deg(P) = 2
+    → the self-loop quasi-isolate is absorbed into the global network
 ```
 
-**自环节点无法永久保持孤立。它必然在有限帧内与外部节点建立连接。**
+**A self-loop node cannot stay isolated forever. Within a finite number of frames it necessarily connects to an external node.**
 
 ---
 
-## 四、"准孤立物"的合法范围
+## 4. The legitimate range of a "quasi-isolate"
 
-自环节点作为准孤立物的合法性是有条件的、暂时的：
+A self-loop node's legitimacy as a quasi-isolate is conditional and temporary:
 
-| 条件 | 是否可维持 |
-|------|-----------|
-| 纯自环，无外部连接 | 短时稳态（~O(κ) 帧），不可永久 |
-| 自环 + 少量外部悬挂边 | 过渡态，跨帧演化中 |
-| 自环 + 外部实边 ≥ 1 | 不再是准孤立物，已融入全域网络 |
-| 绝对无任何关系（deg=0） | 不合法，不存在 |
+| Condition | Sustainable? |
+|-----------|--------------|
+| pure self-loop, no external connection | short-lived steady state (~O(κ) frames), never permanent |
+| self-loop + a few external dangling edges | transitional, mid-evolution across frames |
+| self-loop + at least one external real edge | no longer a quasi-isolate, already part of the global network |
+| absolutely no relation (deg = 0) | illegitimate, does not exist |
 
-这个结论与物理学的对应：
+The physics parallels:
 
-- **虚粒子对**：真空中瞬时创生又湮灭的粒子对——准孤立物的短时合法类似
-- **量子涨落**：局域违反能量守恒的瞬时事件——自环节点的"暂时合法"类似
-- **瞬子**：经典禁区的量子隧穿路径——自环节点跨越"deg=1 不稳定态"的路径类似
+- **virtual particle pairs**: pairs created and annihilated instantaneously in vacuum — analogous to the short-lived legitimacy of a quasi-isolate;
+- **quantum fluctuations**: transient events that locally violate energy conservation — analogous to the self-loop node's "temporary legitimacy";
+- **instantons**: quantum tunnelling paths through classically forbidden regions — analogous to the self-loop node crossing the "deg = 1 unstable state".
 
-但 SPUM 的版本不依赖海森堡不确定原理——它完全由不完美定理 + 悬挂端动态驱动。
+But SPUM's version does not rely on the Heisenberg uncertainty principle — it is driven entirely by the imperfection theorem plus dangling-end dynamics.
 
 ---
 
-## 五、消解"自指悖论"的最后一步
+## 5. The last step in dissolving the "self-reference paradox"
 
-有人可能认为自环构成"仅凭自指即可存在"的实体，这与"关系需要他者"冲突。但这里有一个精确定义：
+One might think a self-loop constitutes an entity that "exists by self-reference alone", conflicting with "relation needs an other". But there is a precise definition here:
 
-> **"关系"定义的是一对排他性确认事件。自环是 P 确认 P 自身——这是一个排他性确认事件，它排除的是"P 不存在"的可能性。**
+> **A "relation" is defined as a pair of exclusory confirmation events. A self-loop is P confirming P itself — an exclusory confirmation event that excludes the possibility "P does not exist".**
 >
-> 这不是"无需他者"——这个"他者"就是 P 自身的不同"态"：自环确认的是 P 的"当前态"不同于 P 的"虚无态"。
+> This is not "no other is needed" — the "other" is P's own different *state*: the self-loop confirms that P's "current state" differs from P's "null state".
 
-差异第一性原则（N001 → N002）说：存在的前提是差异。自环 ε(P,P) 提供的差异是：
+The difference-first principle (N001 → N002) says existence presupposes difference. The difference a self-loop ε(P,P) supplies is:
 
 ```
-P 有自环 ≠ P 无自环（P 不存在）
+P with a self-loop ≠ P without a self-loop (P does not exist)
 ```
 
-这本身就定义了差异。因此自环不违背差异第一性原则——它是差异在单一节点上的自指实现。
+That in itself defines a difference. So a self-loop does not violate the difference-first principle — it is the self-referential realization of difference on a single node.
 
 ---
 
-## 六、逻辑强制链
+## 6. The forced chain
 
 ```
-关系定义存在（N004 → N005）
-    → 自环 ε(P,P) 满足"关系"定义（排他性确认）
-    → 自环节点 deg ≥ 1，不是孤立节点
-    → 自环节点合法存在
-    → 但它不满足 N007（最小度数 ≥ 2）
-    → 自环 = 拓扑缺陷
-    → N013 不完美定理：缺陷必然产生悬挂潜边
-    → VSPT 虚面分支向外延伸
-    → 有限帧内与外部 VSPT 场交叠 → 建立实边
-    → 自环节点被纳入全域网络
-    → 纯自环准孤立物只在有限帧窗口内合法
-    → 不会形成"永恒自指封闭实体"
-    → 与"关系定义存在"公理无冲突
+relation defines existence (N004 → N005)
+    → a self-loop ε(P,P) satisfies the definition of "relation" (exclusory confirmation)
+    → a self-loop node has deg ≥ 1; it is not an isolated node
+    → the self-loop node legitimately exists
+    → but it fails N007 (minimum degree ≥ 2)
+    → the self-loop = a topological defect
+    → N013 imperfection theorem: the defect necessarily produces dangling latent edges
+    → VSPT virtual-face branches extend outward
+    → within finite frames they overlap the external VSPT field → a real edge forms
+    → the self-loop node is absorbed into the global network
+    → a pure self-loop quasi-isolate is legitimate only within a finite frame window
+    → no "eternally self-referential closed entity" can form
+    → no conflict with the axiom that relation defines existence
 ```
 
 ---
 
-## 七、关联挂载
+## 7. Attachments
 
-| 概念 | 图谱映射 | 路径 |
-|------|----------|------|
-| 边/连接定义存在 | N005 | N004 → N005 |
-| 最小度数 ≥ 2 | N007 | N006 → N007 |
-| 悬挂边删除 | N011 | N010 → N011 |
-| 不完美定理 | N013 | N012 → N013 |
-| VSPT 虚面分支 | VSPT-001 | N018 → VSPT-001 |
+| Concept | Graph node | Path |
+|---------|-----------|------|
+| edge/connection defines existence | N005 | N004 → N005 |
+| minimum degree ≥ 2 | N007 | N006 → N007 |
+| dangling-edge deletion | N011 | N010 → N011 |
+| the imperfection theorem | N013 | N012 → N013 |
+| VSPT virtual-face branches | VSPT-001 | N018 → VSPT-001 |
 
 ---
 
-> **关联文件**：
-> - 总纲 §2：空间粒子的内禀属性
-> - 总纲 §3：差异第一性原则
-> - 总纲 §6：不完美定理
-> - `faq/README.md` — 答疑收录索引
-> - `faq/phase-transition-trigger.md` — 相变触发条件
-> - `faq/sphere-origin.md` — 球形几何来源
-> - `faq/continuum-emergence.md` — 连续时空涌现
+> **Related files**
+> - Outline §2: intrinsic properties of space particles
+> - Outline §3: the difference-first principle
+> - Outline §6: the imperfection theorem
+> - `faq/README.md` — the FAQ index
+> - `faq/phase-transition-trigger.md` — phase-transition trigger conditions
+> - `faq/sphere-origin.md` — the origin of spherical geometry
+> - `faq/continuum-emergence.md` — how continuous spacetime emerges

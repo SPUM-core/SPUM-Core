@@ -1,101 +1,101 @@
-# Q002：潜态关系→显态节点P的相变触发条件
+# Q002: what triggers the phase transition from latent relation to manifest node P?
 
-> **核心问题**：关系从"潜态"到"显态"的相变条件是什么？若没有外部参照，何以某个关系会"自发显化"而撑出P？如果是因为"潜态密度涨落"，那涨落本身需要度量，而度量即关系——这会导致无穷递归。SPUM是否预设了一个"最小显化阈值"（类似量子场论的激发能隙）？
+> **The question**: what is the phase-transition condition by which a relation moves from "latent" to "manifest"? With no external reference, why would a given relation spontaneously manifest and prop up a P? If the answer is "latent-density fluctuation", that fluctuation itself needs a measure, and a measure is a relation — which leads to infinite regress. Does SPUM presuppose a "minimal manifestation threshold", analogous to an excitation gap in quantum field theory?
 >
-> **一句话结论**：相变触发条件是潜态ε₀自身局部的**边饱和亏缺**——不存在外部度量、外部能量、外部参照；"涨落"只是局部潜关系排布疏密差异本身，不需要额外标尺。κ（拓扑饱和阈值）是完全图几何边界的纯拓扑数，不是外加常数，无无穷递归。
+> **One-line answer**: the trigger is the **local edge-saturation deficit of the latent state ε₀ itself** — no external measure, external energy or external reference is involved. "Fluctuation" is nothing but the local density difference of latent relations, and needs no extra ruler. κ (the topological saturation threshold) is a pure topological number arising from the boundary of complete-graph geometry; it is not an imposed constant, and no infinite regress occurs.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §3（差异第一性原则）、§8（创生与湮灭的守恒）。图谱对应节点：N009 → N008（创生事件衍生于总边数守恒）、N016（拓扑常数12）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §3 (the difference-first principle), §8 (conservation in creation and annihilation). Graph nodes: N009 → N008 (creation events derive from total-edge conservation), N016 (the topological constant 12).
 
 ---
 
-## 一、归谬起点：外部参照会导致无穷递归
+## 1. Starting point: an external reference means infinite regress
 
-假设存在一个"外部激发能隙"或"外部度量尺"，用以判断潜态关系是否达到显化阈值。
+Suppose there is an "external excitation gap" or "external ruler" that decides whether latent relations have reached the manifestation threshold.
 
-那么：
-1. 这个外部参照本身必须被定义——它要么是 ⟨P, ε⟩ 中的关系，要么不是。
-2. 如果不是关系，它就违背"关系是唯一本原"公理（外加元规则）。
-3. 如果是关系，它本身也需要被激发才能作为参照——这又需要另一个参照——**无限递归**。
+Then:
+1. This external reference must itself be defined — it is either a relation in ⟨P, ε⟩ or it is not.
+2. If it is not a relation, it violates the axiom that relation is the only primitive (an imposed meta-rule).
+3. If it is a relation, it must itself be excited to serve as a reference — which needs another reference — **infinite regress**.
 
-**结论：阈值必须是内生的。不存在外部激发能隙。**
-
----
-
-## 二、κ：内生的拓扑饱和阈值
-
-κ 不是外加常数，不是经验参数。它是**完全图几何边界**的纯拓扑必然：
-
-1. **潜态 ε₀ 的定义**：无距离、无坐标、无度量，仅存在局部连接计数的拓扑关系。
-2. **局部潜关系簇**：一组两两可达的潜态关系。其内部所有可两两配对的潜关系在趋近填满时，剩余未匹配的悬挂潜边形成**拓扑压力**。
-3. **饱和临界值 r = 2κ**：当簇内潜在连接数抵达此临界值，所有可配对空间被占满。
-4. **κ 的必然性**：给定一组 n 个潜态元素，其完全连通所需的边数为 n(n-1)/2。当 n 增长至 n+1 时，所需新增边数线性增长——必然存在一个转折点（κ），超过此点后局部潜态无法自洽容纳多余连接。
-5. **相变触发**：过剩的悬挂潜边无法在潜态内部闭合，只能通过"生成节点P"分流——潜边转化为绑定节点的实边 ε，完成相变。
-
-κ 不是被"测量"出来的——它是`在给定局部连接密度下，完全连通构型的数学边界`。
+**Conclusion: the threshold must be intrinsic. There is no external excitation gap.**
 
 ---
 
-## 三、"涨落"的消解：关系排布差异本身就是涨落
+## 2. κ: the intrinsic topological saturation threshold
 
-"涨落"这个词危险地暗示存在一个平均态和偏离平均的标尺。但在 ⟨P, ε⟩ 中：
+κ is not an imposed constant or an empirical parameter. It is a pure topological necessity of **the geometric boundary of a complete graph**:
 
-- **不存在"平均密度"**——只有此处的连接计数 vs 彼处的连接计数
-- **疏密差异本身就是涨落**——不需要额外的"度量涨落"的尺
-- 疏 = 局部潜关系少，悬挂潜边多；密 = 局部潜关系趋近饱和
+1. **Definition of the latent state ε₀**: no distance, no coordinates, no metric — only the topological relations of local connection counts.
+2. **A local latent-relation cluster**: a set of mutually reachable latent relations. As all pairable latent relations inside it approach filling, the remaining unmatched dangling latent edges form **topological pressure**.
+3. **Saturation critical value r = 2κ**: when the number of potential connections in the cluster reaches this value, all pairable room is occupied.
+4. **The necessity of κ**: given n latent elements, complete connection requires n(n−1)/2 edges. When n grows to n+1, the required new edges grow linearly — so there must be a turning point (κ) beyond which the local latent state can no longer consistently accommodate the excess connections.
+5. **Phase transition**: the surplus dangling latent edges cannot close inside the latent state and can only be shunted by "generating a node P" — latent edges become node-binding real edges ε, completing the transition.
 
-两种状态之间的差异，就是排他性确认事件的密度差异。**差异是原始的，度量是派生的。**
-
-因此，所谓"涨落驱动相变"的正确表述是：
-
-> 局部潜关系排布密度达到饱和临界值 → 无法自洽容纳 → 相变发生
-
-这不是"涨落导致相变"，而是"拓扑约束强制相变"。不需要"度量涨落"这个中间概念。
+κ is not "measured"; it is *the mathematical boundary of the fully connected configuration at a given local connection density*.
 
 ---
 
-## 四、与量子场论激发能隙的根本区别
+## 3. Dissolving "fluctuation": density difference itself is the fluctuation
 
-| 维度 | QFT 激发能隙 | SPUM 内生阈值 |
-|------|--------------|---------------|
-| 来源 | 场哈密顿量的基态-激发态能量差 | 完全图连通构型的数学边界 |
-| 依赖性 | 依赖外部时空背景和度量 | 纯拓扑，无背景依赖 |
-| 可调性 | 耦合常数需实验测定 | κ 由组合数学必然推出 |
-| 递归风险 | 能隙来自哈密顿量→哈密顿量来自量子化→量子化依赖背景→... | 在一次图论推导中封闭，无递归 |
+The word "fluctuation" dangerously suggests an average state plus a ruler for deviation from it. But in ⟨P, ε⟩:
 
-**SPUM 没有"能隙"——只有"饱和"。**
+- **there is no "average density"** — only the connection count here versus the connection count there;
+- **the density difference itself is the fluctuation** — no separate ruler to "measure the fluctuation" is needed;
+- sparse = few local latent relations, many dangling latent edges; dense = local latent relations approaching saturation.
+
+The difference between the two states is simply the density difference of exclusory-confirmation events. **Difference is primitive; measure is derived.**
+
+So "fluctuation drives the phase transition" should properly be stated as:
+
+> the local density of latent relations reaches the saturation critical value → it can no longer accommodate itself → the phase transition occurs.
+
+This is not "fluctuation causes the transition" but "topological constraint forces the transition". The intermediate notion of a "fluctuation measure" is unnecessary.
 
 ---
 
-## 五、逻辑强制链
+## 4. The fundamental difference from a QFT excitation gap
+
+| Dimension | QFT excitation gap | SPUM intrinsic threshold |
+|-----------|--------------------|--------------------------|
+| Source | ground-state to excited-state energy difference of the field Hamiltonian | mathematical boundary of the complete-graph connection configuration |
+| Dependence | needs an external spacetime background and metric | purely topological, background-free |
+| Tunability | coupling constants must be measured experimentally | κ follows necessarily from combinatorics |
+| Regress risk | gap ← Hamiltonian ← quantization ← background ← … | closed within one graph-theoretic derivation, no regress |
+
+**SPUM has no "gap" — only "saturation".**
+
+---
+
+## 5. The forced chain
 
 ```
-唯一基础公理：关系是唯一的本原（⟨P, ε⟩）
-    → 不存在外部参照、外部度量、外部能量
-    → 潜态 ε₀ 中只存在局部连接计数
-    → 局部潜关系簇趋近完全连通时必达饱和边界 κ
-    → 2κ 是局部可容纳的最大潜边数
-    → 超过此值，潜边无容身之处
-    → 唯一出路：潜边绑定为实边，实边汇聚撑出节点P
-    → 相变完成
-    → κ 是图论的必然，无关外部预设
-    → 无穷递归被切断在 κ 的图论必然性中
+the single foundational axiom: relation is the only primitive (⟨P, ε⟩)
+    → no external reference, external measure, external energy
+    → the latent state ε₀ contains only local connection counts
+    → a cluster of latent relations approaching full connection must hit the saturation boundary κ
+    → 2κ is the maximum number of latent edges locally accommodable
+    → beyond that, the surplus latent edges have nowhere to sit
+    → the only way out: latent edges bind into real edges, and converging real edges prop up a node P
+    → the phase transition is complete
+    → κ is a necessity of graph theory, independent of any external presupposition
+    → infinite regress is cut inside κ's graph-theoretic necessity
 ```
 
 ---
 
-## 六、关联挂载
+## 6. Attachments
 
-| 概念 | 图谱映射 | 路径 |
-|------|----------|------|
-| κ 内生性 | N016 → VSPT-001 (requires) | 拓扑常数12 → 壳层容量 2n² |
-| 相变 = 创生事件 | N009 (derives_from N008) | 总边数守恒 → 合法扩展方式 |
-| 悬挂潜边 = 拓扑压力 | N013 + GT-002 | 不完美 → 悬挂端不可消除 |
-| 饱和边界 | N014 (refines N004) → N018 | 晶子 = 饱和空间粒子 |
+| Concept | Graph node | Path |
+|---------|-----------|------|
+| intrinsic nature of κ | N016 → VSPT-001 (requires) | topological constant 12 → shell capacity 2n² |
+| phase transition = creation event | N009 (derives_from N008) | total-edge conservation → admissible extension modes |
+| dangling latent edge = topological pressure | N013 + GT-002 | imperfection → dangling ends cannot be eliminated |
+| the saturation boundary | N014 (refines N004) → N018 | crystallite = saturated space particle |
 
 ---
 
-> **关联文件**：
-> - 总纲 §3：差异第一性原则
-> - 总纲 §8：创生与湮灭守恒
-> - `faq/README.md` — 答疑收录索引
-> - `faq/crystallite-interior-chaos.md` — 晶子混沌
+> **Related files**
+> - Outline §3: the difference-first principle
+> - Outline §8: conservation in creation and annihilation
+> - `faq/README.md` — the FAQ index
+> - `faq/crystallite-interior-chaos.md` — the chaos inside a crystallite

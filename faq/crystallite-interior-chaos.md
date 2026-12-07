@@ -1,106 +1,106 @@
-# Q001：晶子内部为什么是混沌？
+# Q001: why is the interior of a crystallite chaos?
 
-> **核心问题**：晶子内部是"混沌"——这究竟是理论的黑箱，还是逻辑的必然？
+> **The question**: the interior of a crystallite is "chaos" — is this a black box in the theory, or a logical necessity?
 >
-> **一句话结论**："晶子内部是混沌"不是理论的黑箱，而是 SPUM 逻辑强制推出的**必然停机点**。追问晶子内部 = 范畴错误——问题本身假定了不可连通之物仍属本宇宙，而 SPUM 的本体论已排除这一可能。
+> **One-line answer**: "the crystallite interior is chaos" is not a black box but the **necessary halting point** that SPUM's logic forces. Asking about the interior of a crystallite is a category error — the question assumes that something unconnectable is still part of this universe, and SPUM's ontology has already ruled that out.
 >
-> **权威总纲**：根目录 [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2（空间粒子的内禀属性）、§6（晶子的定义）、§3（差异第一性原则）。
+> **Authoritative outline**: root [`SPUM_System_Outline.md`](../SPUM_System_Outline.md) §2 (intrinsic properties of space particles), §6 (definition of the crystallite), §3 (the difference-first principle).
 
 ---
 
-## 一、归谬起点：假设晶子内部有结构
+## 1. Starting point: assume the crystallite interior has structure
 
-假设晶子内部存在差异、子结构、或任何形式的"有"。
+Assume there is difference, substructure, or any form of "something" inside a crystallite.
 
-根据**差异第一性原则**（总纲 §3）：
+By the **difference-first principle** (Outline §3):
 
-> 一切存在和认知的第一前提不是"存在"，而是**差异**。若万物无差异则一切同一，"存在"与"虚无"无法区分。
+> The first precondition of all existence and cognition is not "being" but **difference**. If nothing differed, all would be identical, and "existence" could not be distinguished from "nothing".
 
-"有结构"等价于"有差异"。有差异意味着晶子内部可以区分 A 与非 A——这正是 SPUM 中"关系"的唯一定义源头：关系 = 排他性确认（A 不是非 A，A 连接 B 即排除 C）。
+"Having structure" is equivalent to "having difference". Difference means the interior of the crystallite admits a distinction between A and non-A — and this is exactly the sole source of the definition of "relation" in SPUM: relation = exclusory confirmation (A is not non-A; A connecting to B excludes C).
 
-**因此：如果晶子内部有结构，则晶子内部必然存在关系。**
-
----
-
-## 二、但晶子的定义禁止了这一可能
-
-晶子是**饱和的空间粒子**（总纲 §6）。饱和意味着其度数已达到三维密堆拓扑硬上限（D_max = 4κ），无法再新增任何连接。
-
-更重要的是：晶子作为空间粒子，其"内部"是关系活动撑出的球形容积的**里面**（总纲 §2）。SPUM 的本体论只承认一种存在：**关系及其痕迹**。如果晶子内部有结构（关系），这些关系必须出现在网络 ⟨P, ε⟩ 中——它们必须有边。
-
-但晶子的定义是：它在网络中的连接已达容量上限，且其内部不可再被网络中的其他节点访问。如果其内部有边，这些边要么：
-
-- **(a) 连接到外部节点** → 外部节点的度数会改变 → 晶子本身未饱和（矛盾）
-- **(b) 仅内部节点互连** → 构成一个与 ⟨P, ε⟩ 主体网络**无任何边连接**的孤立子图
+**Therefore: if the crystallite interior has structure, relations must exist inside it.**
 
 ---
 
-## 三、孤立子图 = 不是这个宇宙的一部分
+## 2. But the definition of the crystallite forbids that
 
-SPUM 的宇宙定义就是动态关系网络 ⟨P, ε⟩。一个与主体网络无任何边连接的子图，对主体网络中的任何节点而言，**不产生任何差异**——无法被探测、无法施加影响、无法被任何帧中的 V⁺/V⁻ 操作涉及。
+A crystallite is a **saturated space particle** (Outline §6). Saturated means its degree has reached the three-dimensional close-packing topological hard limit (D_max = 4κ) and no further connection can be added.
 
-根据**差异第一性原则**，不产生任何差异 = 不存在（对宇宙而言）。它不是"存在但不可见"，而是"在本体论上不参与宇宙"。
+More importantly: as a space particle, a crystallite's "interior" is the **inside** of the spherical volume that relational activity props up (Outline §2). SPUM's ontology admits exactly one kind of existence: **relations and their traces**. If the crystallite interior had structure (relations), those relations would have to appear in the network ⟨P, ε⟩ — they would have to have edges.
 
-因此，晶子内部若"有结构"，该结构必然孤立于宇宙——它对宇宙来说，等价于没有。这是一个重言式：
+But the definition says its connections are already at capacity and its interior cannot be reached by any other node in the network. If there were edges inside, they would either:
 
-> **凡是能参与宇宙关系网络的，必然已被纳入网络；凡是未纳入网络的，对宇宙不存在。**
-
----
-
-## 四、晶子 = 宇宙的不可逾越边界
-
-现在回头看总纲 §2 的表述：
-
-> 体积之内是混沌（无差异、无结构、无关系），仅作为关系的边界存在。
-
-这不是"我们不知道里面有什么，所以叫它混沌"。**"混沌"的定义本身就是"无差异"**，而无差异 = 无法区分 = 不在关系网络中 = 对宇宙不存在。
-
-晶子是宇宙认知的绝对边界，不是因为有一堵墙挡住了我们，而是因为**晶子一旦饱和，追问其"内部"就成了范畴错误**——问题本身假定了"内部"是宇宙的一部分，但 SPUM 的本体论已经排除了这个可能。
+- **(a) connect to outside nodes** → the outside nodes' degrees would change → the crystallite is not saturated after all (contradiction); or
+- **(b) interconnect only among internal nodes** → forming an isolated subgraph with **no edge whatsoever** to the main ⟨P, ε⟩ network.
 
 ---
 
-## 五、无限递归归谬
+## 3. An isolated subgraph is not part of this universe
 
-假设我们坚持追问晶子内部，并假设它有结构。那么：
+SPUM defines the universe as the dynamical relation network ⟨P, ε⟩. A subgraph with no edges to the main network **makes no difference** to any node in that network — it cannot be detected, cannot exert influence, cannot be touched by any V⁺/V⁻ operation in any frame.
 
-1. 如果晶子内部由更小的空间粒子构成
-2. 这些粒子的关系网络必然封闭在晶子内部
-3. 它们构成另一个 ⟨P', ε'⟩，与我们的 ⟨P, ε⟩ 无连接
-4. **它是另一个宇宙，不是这个宇宙**
-5. 然后可以追问那个子宇宙的"晶子"内部 → **无限递归**
+By the **difference-first principle**, making no difference = not existing (as far as the universe is concerned). It is not "existing but invisible"; it is "ontologically not participating in the universe".
 
-但 SPUM 的第一公理并不禁止存在其他宇宙。它只说：**我们这个宇宙就是 ⟨P, ε⟩**。晶子内部如果有另一个网络，那是另一个宇宙，与我们的宇宙无关。追问它，就像追问"另一个宇宙的颜色"——不是不能回答，而是问题本身越过了"这个宇宙"的边界。
+So if the crystallite interior "had structure", that structure would necessarily be isolated from the universe — equivalent, for the universe, to nothing. This is a tautology:
+
+> **Whatever can participate in the cosmic relation network has already been admitted to it; whatever has not been admitted does not exist for the universe.**
 
 ---
 
-## 六、道家与佛家的精确对应
+## 4. The crystallite is the universe's impassable boundary
 
-**道家**：晶子内部 = 混沌。老子"有物混成，先天地生"——"混"即无差异，"成"即从混沌中诞生差异（关系）。晶子是"差异"的饱和终点，其内部回归了"混"——不是某种玄妙的东西，而是关系的零点、差异的零点。无差异，故"道可道，非常道"——不是因为神秘，而是因为语言（能指-所指区分）本身就是差异的产物，无法描述无差异。
+Now reread Outline §2:
 
-**佛家**：晶子内部 = 另一个世界。"一花一世界，一叶一菩提"——华严经因陀罗网隐喻：每一个节点（宝珠）映照全网，而节点内部可以另有全网。SPUM 的精确定义是：如果晶子内部有结构，那是另一个网络 ⟨P', ε'⟩，与我们的 ⟨P, ε⟩ 没有边连接——它就是佛家说的"另一个世界"。但对我们的宇宙而言，它是无差异的——因为它不参与我们的关系流。所以佛说"不可说"，不是因为神秘，而是因为说=建立关系=在 ⟨P, ε⟩ 中创建边，而它不与 ⟨P, ε⟩ 连通。
+> Inside the volume is chaos (no difference, no structure, no relation), existing only as the boundary of relations.
+
+This does not mean "we do not know what is in there, so we call it chaos". **"Chaos" simply means "no difference"**, and no difference = no distinguishability = not in the relation network = not existing for the universe.
+
+The crystallite is the absolute boundary of cosmic cognition — not because a wall blocks us, but because **once a crystallite is saturated, asking about its "interior" becomes a category error**: the question assumes the interior is part of the universe, and SPUM's ontology has excluded that.
 
 ---
 
-## 七、结论：逻辑强制链
+## 5. The infinite-regress reductio
+
+Suppose we insist on asking about the crystallite interior and assume it has structure. Then:
+
+1. The interior consists of smaller space particles.
+2. Their relation network is necessarily closed inside the crystallite.
+3. They form another ⟨P', ε'⟩ with no connection to our ⟨P, ε⟩.
+4. **That is another universe, not this one.**
+5. We may then ask about the "crystallite" interior of that sub-universe → **infinite regress**.
+
+SPUM's first axiom does not forbid other universes. It says only: **this universe of ours is ⟨P, ε⟩**. If there is another network inside a crystallite, it is another universe, irrelevant to ours. Asking about it is like asking "what colour is another universe" — not unanswerable, but the question has already stepped outside the boundary of *this* universe.
+
+---
+
+## 6. The exact correspondences in Daoism and Buddhism
+
+**Daoism**: the crystallite interior = chaos (混, *hun*). Laozi's "there is a thing confusedly formed, born before heaven and earth" — 混 is no-difference, 成 is difference born out of chaos (relation). The crystallite is the saturation endpoint of difference, and its interior returns to 混 — not something mystical, but the zero point of relation, the zero point of difference. No difference, hence "the Dao that can be spoken is not the constant Dao" — not because of mystery, but because language (the signifier–signified distinction) is itself a product of difference and cannot describe no-difference.
+
+**Buddhism**: the crystallite interior = another world. "One flower, one world; one leaf, one bodhi" — the Huayan sutra's Indra's-net metaphor: every node (jewel) reflects the whole net, and inside a node there may be another whole net. SPUM's precise statement: if a crystallite interior had structure, that would be another network ⟨P', ε'⟩ with no edge to our ⟨P, ε⟩ — precisely the Buddhist "other world". But for our universe it makes no difference, because it does not participate in our relational flow. Hence the Buddha's "cannot be spoken": not mysticism, but because speaking = establishing relation = creating an edge in ⟨P, ε⟩, and it is not connected to ⟨P, ε⟩.
+
+---
+
+## 7. Conclusion: the forced chain
 
 ```
-第一公理（关系是唯一本原）
-    → 存在 = 参与关系网络 ⟨P, ε⟩
-    → 不参与 = 无差异 = 不存在（对本宇宙）
-    → 晶子饱和 + 内部不可连通
-    → 晶子内部 = 无差异 = 混沌
-    → 追问晶子内部 = 范畴错误
-        （假定了不可连通之物仍属本宇宙）
+first axiom (relation is the only primitive)
+    → existence = participating in the relation network ⟨P, ε⟩
+    → not participating = no difference = non-existence (for this universe)
+    → crystallite saturated + interior unconnectable
+    → crystallite interior = no difference = chaos
+    → asking about the crystallite interior = category error
+        (it assumes something unconnectable still belongs to this universe)
 ```
 
-**如果晶子内部有结构，晶子就不是终极基元 → 结构本身需要由更基元的关系构成 → 无限递归 → 永远找不到基底。** SPUM 的"混沌"一刀切断递归——不是因为懒惰，而是因为**差异第一性原则要求有一个无差异的边界**。
+**If the crystallite interior had structure, the crystallite would not be the ultimate primitive → structure would itself need to be built from more primitive relations → infinite regress → no basis would ever be found.** SPUM's "chaos" severs the regress with one cut — not from laziness, but because **the difference-first principle requires a boundary of no-difference**.
 
-混沌不是晶子的缺陷，而是晶子作为宇宙终极砖块的逻辑证明。
+Chaos is not a defect of the crystallite; it is the logical proof that the crystallite is the universe's ultimate brick.
 
 ---
 
-> **关联文件**：
-> - 总纲 §2：空间粒子的内禀属性
-> - 总纲 §3：差异第一性原则
-> - 总纲 §6：晶子的定义
-> - `faq/README.md` — 答疑收录索引
+> **Related files**
+> - Outline §2: intrinsic properties of space particles
+> - Outline §3: the difference-first principle
+> - Outline §6: definition of the crystallite
+> - `faq/README.md` — the FAQ index
