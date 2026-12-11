@@ -1,0 +1,135 @@
+{
+  "trace": [
+    {
+      "step": 1000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 1
+    },
+    {
+      "step": 2000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 2
+    },
+    {
+      "step": 3000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 3
+    },
+    {
+      "step": 4000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 4
+    },
+    {
+      "step": 5000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 5
+    },
+    {
+      "step": 6000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 6
+    },
+    {
+      "step": 7000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 7
+    },
+    {
+      "step": 8000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 8
+    },
+    {
+      "step": 9000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 9
+    },
+    {
+      "step": 10000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 10
+    },
+    {
+      "step": 11000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 11
+    },
+    {
+      "step": 12000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 12
+    },
+    {
+      "step": 13000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 13
+    },
+    {
+      "step": 14000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 14
+    },
+    {
+      "step": 15000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 15
+    },
+    {
+      "step": 16000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 16
+    },
+    {
+      "step": 17000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 17
+    },
+    {
+      "step": 18000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 18
+    },
+    {
+      "step": 19000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 19
+    },
+    {
+      "step": 20000,
+      "E": 719,
+      "idle_pct": 0.0,
+      "states": 20
+    }
+  ],
+  "final": {
+    "E": 719,
+    "n": 400,
+    "states": 20
+  },
+  "idle_first": 0.0,
+  "idle_last": 0.0,
+  "trend": 0.0,
+  "states": 20,
+  "samples": 20,
+  "verdict": "established"
+}

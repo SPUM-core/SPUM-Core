@@ -1,0 +1,108 @@
+{
+  "domain": "chemistry",
+  "title": "元素化学：晶子结 → 永恒粒子 → VSPT → 周期表几何推导",
+  "generated_at": "2026-11-22T00:00:00+08:00",
+  "scripts": [
+    "experiments/chemistry/L1-闭锁账本/p0_gate/nuc_lock_ledger.py",
+    "experiments/chemistry/L1-闭锁账本/p0_gate/magic_shell_gate.py",
+    "experiments/chemistry/L1-闭锁账本/p0_gate/angular_increment.py",
+    "experiments/chemistry/L1-闭锁账本/p0_gate/nuclear_link_paths.py"
+  ],
+  "gates": [
+    {
+      "id": "T-N1",
+      "name": "核结合能半经验律（双参自由拟合）",
+      "three_state": "PASS",
+      "reading": {
+        "n_nuclides": 43,
+        "r2": 0.8978269250518947,
+        "peak_A": 64.0,
+        "measured_peak_A": 62.0,
+        "fixtures": {
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "evidence": [
+        "experiments/chemistry/L1-闭锁账本/p0_gate/outputs/tn1_tn2_report.json"
+      ],
+      "reproduce": [
+        "python experiments/chemistry/L1-闭锁账本/p0_gate/nuc_lock_ledger.py"
+      ]
+    },
+    {
+      "id": "magic-shell",
+      "name": "幻数覆盖（壳层序列 vs 核幻数）",
+      "three_state": "PENDING",
+      "reading": {
+        "verdict": "GAP",
+        "spum_coverage": 0.5714285714285714,
+        "missing": [
+          8,
+          20,
+          50,
+          82,
+          126
+        ]
+      },
+      "note": "记录产物自判 GAP：覆盖 0.571，未达判据；非证伪，登记为待补。",
+      "evidence": [
+        "experiments/chemistry/L1-闭锁账本/p0_gate/outputs/magic_shell_report.json"
+      ],
+      "reproduce": [
+        "python experiments/chemistry/L1-闭锁账本/p0_gate/magic_shell_gate.py"
+      ]
+    },
+    {
+      "id": "angular-increment",
+      "name": "角向增量是否有原生几何出处",
+      "three_state": "PASS",
+      "reading": {
+        "verdict": "有原生角向出处",
+        "matched_tags": [
+          "测地边格点数",
+          "面内行数",
+          "面内最长行格点数",
+          "径向层数"
+        ],
+        "rejected": [
+          "测地增量单列格点数",
+          "度亏损单位数"
+        ],
+        "p_value": 5.203783589203615e-05
+      },
+      "evidence": [
+        "experiments/chemistry/L1-闭锁账本/p0_gate/outputs/angular_increment_report.json"
+      ],
+      "reproduce": [
+        "python experiments/chemistry/L1-闭锁账本/p0_gate/angular_increment.py"
+      ]
+    },
+    {
+      "id": "nuclear-link-paths",
+      "name": "核链接路径枚举（侵入壳 2T_n+2(n+1)）",
+      "three_state": "PASS",
+      "reading": {
+        "top_path": "P15",
+        "top_path_name": "侵入壳 2T_n+2(n+1)",
+        "n_hit": 4,
+        "p_value": 5.203783589203615e-05,
+        "uncovered": [],
+        "pool_size": 20
+      },
+      "evidence": [
+        "experiments/chemistry/L1-闭锁账本/p0_gate/outputs/nuclear_link_paths_report.json"
+      ],
+      "reproduce": [
+        "python experiments/chemistry/L1-闭锁账本/p0_gate/nuclear_link_paths.py"
+      ]
+    }
+  ],
+  "three_state": "PENDING",
+  "reproduce": [
+    "python openSPUM/openspum.py experiments chemistry"
+  ],
+  "gate": "experiments.yml#structure-gate",
+  "ci_note": "结构门禁进 CI；三态读数信息性上报，红项不隐藏、不阻断。",
+  "criterion_gate": "已接记录判据（T-N1 / angular-increment / nuclear-link-paths 有判定；magic-shell 未达判据）"
+}

@@ -1,0 +1,257 @@
+{
+  "modes": [
+    {
+      "mode": "closure",
+      "k4": 66,
+      "big": [
+        5
+      ],
+      "face_by_bodies": {
+        "0": 277,
+        "1": 192,
+        "2": 33,
+        "3": 2
+      }
+    },
+    {
+      "mode": "cut",
+      "k4": 0,
+      "big": [],
+      "face_by_bodies": {
+        "0": 45
+      }
+    },
+    {
+      "mode": "quantum",
+      "k4": 78,
+      "big": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "face_by_bodies": {
+        "0": 12,
+        "1": 12,
+        "2": 20,
+        "3": 40,
+        "4": 35
+      }
+    }
+  ],
+  "growth": [
+    {
+      "step": 0,
+      "V": 4,
+      "E": 6,
+      "F_all": 4,
+      "bodies": 1,
+      "boundary_F": 4,
+      "interior_F": 0,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 6
+      }
+    },
+    {
+      "step": 1,
+      "V": 5,
+      "E": 9,
+      "F_all": 7,
+      "bodies": 2,
+      "boundary_F": 6,
+      "interior_F": 1,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 9
+      }
+    },
+    {
+      "step": 2,
+      "V": 6,
+      "E": 12,
+      "F_all": 10,
+      "bodies": 3,
+      "boundary_F": 8,
+      "interior_F": 2,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 12
+      }
+    },
+    {
+      "step": 3,
+      "V": 7,
+      "E": 15,
+      "F_all": 13,
+      "bodies": 4,
+      "boundary_F": 10,
+      "interior_F": 3,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 15
+      }
+    },
+    {
+      "step": 4,
+      "V": 8,
+      "E": 18,
+      "F_all": 16,
+      "bodies": 5,
+      "boundary_F": 12,
+      "interior_F": 4,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 18
+      }
+    },
+    {
+      "step": 5,
+      "V": 9,
+      "E": 21,
+      "F_all": 19,
+      "bodies": 6,
+      "boundary_F": 14,
+      "interior_F": 5,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 21
+      }
+    },
+    {
+      "step": 6,
+      "V": 10,
+      "E": 24,
+      "F_all": 22,
+      "bodies": 7,
+      "boundary_F": 16,
+      "interior_F": 6,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 24
+      }
+    },
+    {
+      "step": 7,
+      "V": 11,
+      "E": 27,
+      "F_all": 25,
+      "bodies": 8,
+      "boundary_F": 18,
+      "interior_F": 7,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 27
+      }
+    },
+    {
+      "step": 8,
+      "V": 12,
+      "E": 30,
+      "F_all": 28,
+      "bodies": 9,
+      "boundary_F": 20,
+      "interior_F": 8,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 30
+      }
+    },
+    {
+      "step": 9,
+      "V": 13,
+      "E": 33,
+      "F_all": 31,
+      "bodies": 10,
+      "boundary_F": 22,
+      "interior_F": 9,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 33
+      }
+    },
+    {
+      "step": 10,
+      "V": 14,
+      "E": 36,
+      "F_all": 34,
+      "bodies": 11,
+      "boundary_F": 24,
+      "interior_F": 10,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 36
+      }
+    },
+    {
+      "step": 11,
+      "V": 15,
+      "E": 39,
+      "F_all": 37,
+      "bodies": 12,
+      "boundary_F": 26,
+      "interior_F": 11,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 39
+      }
+    },
+    {
+      "step": 12,
+      "V": 16,
+      "E": 42,
+      "F_all": 40,
+      "bodies": 13,
+      "boundary_F": 28,
+      "interior_F": 12,
+      "chi_shell": 2,
+      "shell": "闭合球面",
+      "edge_hist": {
+        "2": 42
+      }
+    }
+  ]
+}

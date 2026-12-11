@@ -1,0 +1,49 @@
+{
+  "domain": "thermodynamics",
+  "title": "热力学：温差力矩（不对称空间抽运）",
+  "generated_at": "2026-11-22T00:00:00+08:00",
+  "scripts": [
+    "experiments/thermodynamics/invert_competition.py"
+  ],
+  "gates": [
+    {
+      "id": "P8",
+      "name": "温差力矩：f₀ 与 R_type 跨条件稳定",
+      "three_state": "PENDING",
+      "reading": {
+        "n_datasets": 3,
+        "dataset_keys": [
+          "根目录_质量A_seg0",
+          "4-26_质量_seg0",
+          "4-27_质量_seg0"
+        ],
+        "f0_hz": [
+          0.9965986166139389,
+          0.23622143636005263,
+          0.7613492763837327
+        ],
+        "ratio_drive_type": [
+          2.4556696877820343,
+          2.207500800325928,
+          2.3965243702550283
+        ],
+        "method": "damped_harmonic_oscillator_fit",
+        "f0_stable_within_10pct": false
+      },
+      "evidence": [
+        "experiments/thermodynamics/analysis_output/competition_summary.json"
+      ],
+      "reproduce": [
+        "python experiments/thermodynamics/invert_competition.py"
+      ],
+      "note": "判据为「f₀、R_type 跨条件稳定」。记录产物中 R_type = 2.21/2.40/2.46 一致；f₀ = 0.236/0.761/0.997 Hz 跨条件不一致（极差 > 10%），故本域判据未满足，记 PENDING 而非 PASS。"
+    }
+  ],
+  "three_state": "PENDING",
+  "reproduce": [
+    "python openSPUM/openspum.py experiments thermodynamics"
+  ],
+  "gate": "experiments.yml#structure-gate",
+  "ci_note": "结构门禁进 CI；三态读数信息性上报，红项不隐藏、不阻断。",
+  "criterion_gate": "已接记录判据（P8）"
+}

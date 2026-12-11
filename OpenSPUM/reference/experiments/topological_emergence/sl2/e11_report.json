@@ -1,0 +1,331 @@
+{
+  "seeds": [
+    20261209,
+    20261210,
+    7
+  ],
+  "runs": [
+    {
+      "seed": 20261209,
+      "n": 120,
+      "phi": 0.6570161970529206,
+      "ov_max": 0.0581578503491631,
+      "contacts": 410,
+      "Z": 6.833333333333333,
+      "deg_max": 10,
+      "deg_hist": {
+        "4": 5,
+        "5": 22,
+        "6": 20,
+        "7": 32,
+        "8": 26,
+        "9": 12,
+        "10": 3
+      },
+      "by_k": {
+        "4": {
+          "n": 5,
+          "rank_lt3": 0,
+          "rank3": 5,
+          "trapped": 5,
+          "escapable": 0
+        },
+        "5": {
+          "n": 22,
+          "rank_lt3": 0,
+          "rank3": 22,
+          "trapped": 22,
+          "escapable": 0
+        },
+        "6": {
+          "n": 20,
+          "rank_lt3": 0,
+          "rank3": 20,
+          "trapped": 20,
+          "escapable": 0
+        },
+        "7": {
+          "n": 32,
+          "rank_lt3": 0,
+          "rank3": 32,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "8": {
+          "n": 26,
+          "rank_lt3": 0,
+          "rank3": 26,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "9": {
+          "n": 12,
+          "rank_lt3": 0,
+          "rank3": 12,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "10": {
+          "n": 3,
+          "rank_lt3": 0,
+          "rank3": 3,
+          "trapped": 0,
+          "escapable": 0
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "n": 120,
+      "phi": 0.6570161970529209,
+      "ov_max": 0.05745326731889655,
+      "contacts": 406,
+      "Z": 6.766666666666667,
+      "deg_max": 11,
+      "deg_hist": {
+        "0": 1,
+        "4": 6,
+        "5": 13,
+        "6": 27,
+        "7": 46,
+        "8": 13,
+        "9": 8,
+        "10": 3,
+        "11": 3
+      },
+      "by_k": {
+        "0": {
+          "n": 1,
+          "rank_lt3": 1,
+          "rank3": 0,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "4": {
+          "n": 6,
+          "rank_lt3": 0,
+          "rank3": 6,
+          "trapped": 6,
+          "escapable": 0
+        },
+        "5": {
+          "n": 13,
+          "rank_lt3": 0,
+          "rank3": 13,
+          "trapped": 13,
+          "escapable": 0
+        },
+        "6": {
+          "n": 27,
+          "rank_lt3": 0,
+          "rank3": 27,
+          "trapped": 27,
+          "escapable": 0
+        },
+        "7": {
+          "n": 46,
+          "rank_lt3": 0,
+          "rank3": 46,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "8": {
+          "n": 13,
+          "rank_lt3": 0,
+          "rank3": 13,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "9": {
+          "n": 8,
+          "rank_lt3": 0,
+          "rank3": 8,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "10": {
+          "n": 3,
+          "rank_lt3": 0,
+          "rank3": 3,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "11": {
+          "n": 3,
+          "rank_lt3": 0,
+          "rank3": 3,
+          "trapped": 0,
+          "escapable": 0
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "n": 120,
+      "phi": 0.6570161970529214,
+      "ov_max": 0.051605776106932844,
+      "contacts": 390,
+      "Z": 6.5,
+      "deg_max": 11,
+      "deg_hist": {
+        "0": 1,
+        "3": 4,
+        "4": 7,
+        "5": 22,
+        "6": 24,
+        "7": 28,
+        "8": 22,
+        "9": 7,
+        "10": 4,
+        "11": 1
+      },
+      "by_k": {
+        "0": {
+          "n": 1,
+          "rank_lt3": 1,
+          "rank3": 0,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "3": {
+          "n": 4,
+          "rank_lt3": 0,
+          "rank3": 4,
+          "trapped": 2,
+          "escapable": 2
+        },
+        "4": {
+          "n": 7,
+          "rank_lt3": 0,
+          "rank3": 7,
+          "trapped": 7,
+          "escapable": 0
+        },
+        "5": {
+          "n": 22,
+          "rank_lt3": 0,
+          "rank3": 22,
+          "trapped": 22,
+          "escapable": 0
+        },
+        "6": {
+          "n": 24,
+          "rank_lt3": 0,
+          "rank3": 24,
+          "trapped": 24,
+          "escapable": 0
+        },
+        "7": {
+          "n": 28,
+          "rank_lt3": 0,
+          "rank3": 28,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "8": {
+          "n": 22,
+          "rank_lt3": 0,
+          "rank3": 22,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "9": {
+          "n": 7,
+          "rank_lt3": 0,
+          "rank3": 7,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "10": {
+          "n": 4,
+          "rank_lt3": 0,
+          "rank3": 4,
+          "trapped": 0,
+          "escapable": 0
+        },
+        "11": {
+          "n": 1,
+          "rank_lt3": 0,
+          "rank3": 1,
+          "trapped": 0,
+          "escapable": 0
+        }
+      }
+    }
+  ],
+  "deg_max_all": 11,
+  "balls_over_12": 0,
+  "balls_total": 360,
+  "agg_by_k": {
+    "4": {
+      "n": 18,
+      "rank_lt3": 0,
+      "rank3": 18,
+      "trapped": 18,
+      "escapable": 0
+    },
+    "5": {
+      "n": 57,
+      "rank_lt3": 0,
+      "rank3": 57,
+      "trapped": 57,
+      "escapable": 0
+    },
+    "6": {
+      "n": 71,
+      "rank_lt3": 0,
+      "rank3": 71,
+      "trapped": 71,
+      "escapable": 0
+    },
+    "7": {
+      "n": 106,
+      "rank_lt3": 0,
+      "rank3": 106,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "8": {
+      "n": 61,
+      "rank_lt3": 0,
+      "rank3": 61,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "9": {
+      "n": 27,
+      "rank_lt3": 0,
+      "rank3": 27,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "10": {
+      "n": 10,
+      "rank_lt3": 0,
+      "rank3": 10,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "0": {
+      "n": 2,
+      "rank_lt3": 2,
+      "rank3": 0,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "11": {
+      "n": 4,
+      "rank_lt3": 0,
+      "rank3": 4,
+      "trapped": 0,
+      "escapable": 0
+    },
+    "3": {
+      "n": 4,
+      "rank_lt3": 0,
+      "rank3": 4,
+      "trapped": 2,
+      "escapable": 2
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "model": "base",
+      "mean_deg": 3.595,
+      "var_deg": 3.256,
+      "triangles": 357,
+      "cc": 0.4255,
+      "blocks": 48,
+      "skel": 5,
+      "seams": 152
+    },
+    {
+      "model": "slide",
+      "mean_deg": 3.595,
+      "var_deg": 5.726,
+      "triangles": 386,
+      "cc": 0.3846,
+      "blocks": 48,
+      "skel": 0,
+      "seams": 163
+    },
+    {
+      "model": "ER",
+      "mean_deg": 3.595,
+      "var_deg": 4.056,
+      "triangles": 5,
+      "cc": 0.0056,
+      "blocks": 2,
+      "skel": 4,
+      "seams": 704
+    },
+    {
+      "model": "config",
+      "mean_deg": 3.595,
+      "var_deg": 5.726,
+      "triangles": 9,
+      "cc": 0.009,
+      "blocks": 1,
+      "skel": 5,
+      "seams": 692
+    }
+  ],
+  "cc_ratio": 42.733333333333334,
+  "verdict": "established",
+  "note": "聚类超出同度序列 42.7×（base 0.4255 → slide 0.3846）；高聚类由 base 自带，slide 净贡献见 note"
+}

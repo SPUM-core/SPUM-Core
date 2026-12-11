@@ -1,0 +1,58 @@
+name: experiments
+
+# 实验层门禁（D2 整改）：
+#   structure-gate —— 四域 report.json 齐备、可解析、bridge 边车 sha256 一致（阻断）
+#   three-state    —— 三态读数汇总（信息性，红项不隐藏、不阻断）
+#   fail-audit     —— 三态 FAIL 定性审计（F6-4 C 分级：FAIL 不阻断，但必须可解释 → 缺定性即阻断）
+#   predictions    —— P0–P8 预言入口（信息性）
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  structure-gate:
+    name: 实验域结构门禁
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 四域 report.json 齐备且可解析
+        run: python reference/openSPUM/openspum.py experiments --check
+      - name: bridge 边车 sha256 校验
+        run: python reference/openSPUM/openspum.py bridge --verify
+      - name: 三态读数汇总（信息性）
+        if: always()
+        run: python reference/openSPUM/openspum.py experiments --summary || true
+      - name: 三态 FAIL 定性审计（F6-4：FAIL 不阻断，但必须可解释）
+        if: always()
+        run: python reference/scripts/audit_three_state_fail.py
+
+  predictions:
+    name: P0-P8 预言入口（信息性）
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 列出预言标识
+        run: python reference/openSPUM/openspum.py list
+      - name: 三态结论
+        if: always()
+        run: python reference/openSPUM/openspum.py --json --output predictions-report.json predictions || true
+      - name: 上传预言报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: predictions-report
+          path: predictions-report.json
+          if-no-files-found: warn

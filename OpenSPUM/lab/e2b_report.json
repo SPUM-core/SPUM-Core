@@ -1,0 +1,153 @@
+{
+  "arms": {
+    "cross": {
+      "arm": "cross",
+      "trace": [
+        {
+          "step": 1000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 69.1
+        },
+        {
+          "step": 2000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 100.0
+        },
+        {
+          "step": 3000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 100.0
+        },
+        {
+          "step": 4000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 100.0
+        },
+        {
+          "step": 5000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 100.0
+        },
+        {
+          "step": 6000,
+          "E": 766,
+          "blocks": 1,
+          "alive": 400,
+          "n": 400,
+          "bridges": 86,
+          "skel": 50,
+          "idle_pct": 100.0
+        }
+      ],
+      "last": 313,
+      "final": {
+        "E": 766,
+        "blocks": 1,
+        "alive": 400,
+        "n": 400,
+        "bridges": 86,
+        "skel": 50
+      }
+    },
+    "new": {
+      "arm": "new",
+      "trace": [
+        {
+          "step": 1000,
+          "E": 2013,
+          "blocks": 48,
+          "alive": 1047,
+          "n": 1047,
+          "bridges": 23,
+          "skel": 3,
+          "idle_pct": 0.0
+        },
+        {
+          "step": 2000,
+          "E": 4013,
+          "blocks": 48,
+          "alive": 2047,
+          "n": 2047,
+          "bridges": 16,
+          "skel": 1,
+          "idle_pct": 0.0
+        },
+        {
+          "step": 3000,
+          "E": 6013,
+          "blocks": 48,
+          "alive": 3047,
+          "n": 3047,
+          "bridges": 12,
+          "skel": 1,
+          "idle_pct": 0.0
+        },
+        {
+          "step": 4000,
+          "E": 8013,
+          "blocks": 48,
+          "alive": 4047,
+          "n": 4047,
+          "bridges": 10,
+          "skel": 1,
+          "idle_pct": 0.0
+        },
+        {
+          "step": 5000,
+          "E": 10013,
+          "blocks": 48,
+          "alive": 5047,
+          "n": 5047,
+          "bridges": 6,
+          "skel": 1,
+          "idle_pct": 0.0
+        },
+        {
+          "step": 6000,
+          "E": 12013,
+          "blocks": 48,
+          "alive": 6047,
+          "n": 6047,
+          "bridges": 6,
+          "skel": 1,
+          "idle_pct": 0.0
+        }
+      ],
+      "last": 6000,
+      "final": {
+        "E": 12013,
+        "blocks": 48,
+        "alive": 6047,
+        "n": 6047,
+        "bridges": 6,
+        "skel": 1
+      }
+    }
+  },
+  "verdict": "established"
+}

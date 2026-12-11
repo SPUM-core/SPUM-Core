@@ -1,0 +1,19 @@
+# trajectory: T-20261118-003
+# created: 2026-11-18T02:45:07.724175+00:00
+# session: S-SPAC-20261118-001
+# model: Space Bunny
+# origin: Teaching-layer protocol: AGT-002 scenery-guidance artifact (evaluate by "reader sees it" not "argument correct") + 水与明星 teaching artifact + expansion mechanism conflict-report filed to 待裁定/
+# path: AGT-001 → AGT-002 → COG-001 → COG-002 → COG-003 → COSM-002 → N012
+# signature: 25eb4baac8c9
+# topic: teaching layer protocol
+# node: AGT-002
+# artifact: 物理学/教学/水与明星_一团水就是一切.md
+# conflict: conflict-report-20261118-001
+# fix: spum-node validate: negation-context exemption for 热寂不可达
+# === edge set ===
+AGT-001 | AGT-002 | refines | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | canonical
+AGT-002 | COG-001 | derives_from | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | canonical
+COG-001 | COG-002 | explains | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | novel
+COG-002 | COG-003 | explains | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | novel
+COG-003 | COSM-002 | explains | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | novel
+COSM-002 | N012 | explains | S-SPAC-20261118-001 | T-20261118-003 | 2026-11-18T02:45:07.719819+00:00 | 1.0 | novel

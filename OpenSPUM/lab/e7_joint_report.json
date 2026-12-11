@@ -1,0 +1,204 @@
+{
+  "J1": {
+    "test": "J1",
+    "question": "E11 对 E6-M3 的批评是否成立",
+    "e6_m3_keyword_scan": {
+      "keywords": [
+        "deg_sum",
+        "max_deg_topo",
+        "topo_cap",
+        "derived_cap"
+      ],
+      "found": []
+    },
+    "e6_m3_original_verdict": true,
+    "logical_gap": "存在性缺席被用作全称否定的证据",
+    "e11_counterexample": {
+      "script": "h3_compress.py",
+      "contains_cap_or_wallk": false,
+      "contains_degree_limit": false
+    },
+    "verdict": "e6_m3_withdrawn",
+    "note": "成立。E6-M3 的证据形式是『在这份实现里没搜到导出路径』（存在性缺席），结论形式是『不存在任何导出路径』（全称否定）—— 不等价。且 h3_compress.py 是反例：不要 cap/墙/度数上限，压实后最大接触数 仍停在 11。『度数上限只来自 cap』这句本身被反证。⇒ 撤回 E6-M3 的结论；注意撤回理由不是『A4-3 其实可导出』，而是『可导出性』这个问法本身不成立（E11 的第二、三层批评）。"
+  },
+  "J2": {
+    "test": "J2",
+    "question": "E11 的 T1（12 是开普勒吻数，不是旋钮）是否成立",
+    "runs": [
+      {
+        "seed": 20261209,
+        "n": 120,
+        "contacts": 410,
+        "Z": 6.8333,
+        "deg_max": 10,
+        "over_12": 0
+      },
+      {
+        "seed": 20261210,
+        "n": 120,
+        "contacts": 406,
+        "Z": 6.7667,
+        "deg_max": 11,
+        "over_12": 0
+      },
+      {
+        "seed": 7,
+        "n": 120,
+        "contacts": 390,
+        "Z": 6.5,
+        "deg_max": 11,
+        "over_12": 0
+      }
+    ],
+    "balls_total": 360,
+    "deg_max_all": 11,
+    "balls_over_12": 0,
+    "verdict": "confirmed",
+    "note": "360 个球、3 次压实，全程无 cap/墙/度数上限；见过的最大接触数 11，超过 12 的球 0 个。⇒ 12 不是旋钮，是密堆的吻数上限。⚠ 但要说『停在 12 以下是必然』还需另一支证据——本读数只说明『在该装置里没越过 12』，与 E11 自己的『未做』项一致（密度包络的全局形态未独立测）。"
+  },
+  "J3": {
+    "test": "J3",
+    "question": "E11 的 T2（k=3 决定可逃 / k=4 困住）是否成立；并补 E11 采样法的缺口",
+    "rows": [
+      {
+        "k": 3,
+        "n": 4,
+        "rank3": 4,
+        "rank_lt3": 0,
+        "trapped": 0,
+        "escapable": 4,
+        "e11_sampling_trapped": 2,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 4,
+        "n": 18,
+        "rank3": 18,
+        "rank_lt3": 0,
+        "trapped": 17,
+        "escapable": 1,
+        "e11_sampling_trapped": 18,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 5,
+        "n": 57,
+        "rank3": 57,
+        "rank_lt3": 0,
+        "trapped": 57,
+        "escapable": 0,
+        "e11_sampling_trapped": 57,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 6,
+        "n": 71,
+        "rank3": 71,
+        "rank_lt3": 0,
+        "trapped": 71,
+        "escapable": 0,
+        "e11_sampling_trapped": 71,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 7,
+        "n": 106,
+        "rank3": 106,
+        "rank_lt3": 0,
+        "trapped": 106,
+        "escapable": 0,
+        "e11_sampling_trapped": 0,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 8,
+        "n": 61,
+        "rank3": 61,
+        "rank_lt3": 0,
+        "trapped": 61,
+        "escapable": 0,
+        "e11_sampling_trapped": 0,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 9,
+        "n": 27,
+        "rank3": 27,
+        "rank_lt3": 0,
+        "trapped": 27,
+        "escapable": 0,
+        "e11_sampling_trapped": 0,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 10,
+        "n": 10,
+        "rank3": 10,
+        "rank_lt3": 0,
+        "trapped": 10,
+        "escapable": 0,
+        "e11_sampling_trapped": 0,
+        "e11_sampling_measured": true
+      },
+      {
+        "k": 11,
+        "n": 4,
+        "rank3": 4,
+        "rank_lt3": 0,
+        "trapped": 4,
+        "escapable": 0,
+        "e11_sampling_trapped": 0,
+        "e11_sampling_measured": true
+      }
+    ],
+    "sampling_vs_lp_differences": [
+      {
+        "k": 3,
+        "sampling": 2,
+        "lp": 0,
+        "n": 4
+      },
+      {
+        "k": 4,
+        "sampling": 18,
+        "lp": 17,
+        "n": 18
+      },
+      {
+        "k": 7,
+        "sampling": 0,
+        "lp": 106,
+        "n": 106
+      },
+      {
+        "k": 8,
+        "sampling": 0,
+        "lp": 61,
+        "n": 61
+      },
+      {
+        "k": 9,
+        "sampling": 0,
+        "lp": 27,
+        "n": 27
+      },
+      {
+        "k": 10,
+        "sampling": 0,
+        "lp": 10,
+        "n": 10
+      },
+      {
+        "k": 11,
+        "sampling": 0,
+        "lp": 4,
+        "n": 4
+      }
+    ],
+    "k3_all_escape": true,
+    "k4_trapped": true,
+    "k_ge_5_all_trapped": true,
+    "verdict": "confirmed",
+    "note": "凸包解析法（0 ∈ conv{法向}，LP）重算全部 k。k=3：4 球全部 rank=3 且**全部可逃** —— E11 的方向采样把其中 2 例判成困住，E11 自己登记了这个疑点，现由解析法确认。k=4：18 球中 17 被困、1 例外 —— E11 采样法判 18 全困。k≥5：全部被困，无例外 —— 补上 E11「k≥7 未逐球测」的缺口。"
+  }
+}

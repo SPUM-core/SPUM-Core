@@ -1,0 +1,35 @@
+{
+  "session_id": "S-GLM--20261025-003",
+  "model": "GLM-5.3-Flash",
+  "origin": "AGT-001 activation: user requested loading spum-core worldview (README/AGENT/MODULES/knowledge-core/总纲v5.1/L0 rules/nodes.txt/current.snap)",
+  "created_at": "2026-10-25T07:12:57.784241+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 18,
+  "trajectories_created": [
+    "T-20261025-003"
+  ],
+  "inference_path": [
+    "AGT-001",
+    "N001",
+    "N002",
+    "N003",
+    "N004",
+    "N005",
+    "N006",
+    "N007",
+    "N008",
+    "N009",
+    "N012",
+    "N013",
+    "N014",
+    "N015",
+    "N016",
+    "N017",
+    "N018",
+    "N020",
+    "N022"
+  ],
+  "path_depth": 19,
+  "hash": "a7fef2f1b29bc5f7"
+}

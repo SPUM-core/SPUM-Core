@@ -1,0 +1,130 @@
+{
+  "note": "L1 嵌入量；κ_g 为组合量，不可互判。全部 lat_min/lat_max 均为单次最优解的代表值，同一最优解族内存在多个局部极小，数值随起点漂移，不具复现性，不得当作数据引用。feasible 为每档 15 起点的单点判定；多起点频率见 h7b_report.json。",
+  "rows": [
+    {
+      "d0": 3,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -29.9,
+      "lat_max": 21.3,
+      "feasible": true
+    },
+    {
+      "d0": 4,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": 45.0,
+      "lat_max": 45.0,
+      "feasible": true
+    },
+    {
+      "d0": 5,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": 31.6,
+      "lat_max": 31.9,
+      "feasible": true
+    },
+    {
+      "d0": 6,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": 0.0,
+      "lat_max": 0.0,
+      "feasible": true
+    },
+    {
+      "d0": 7,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -4.8,
+      "lat_max": 38.5,
+      "feasible": true
+    },
+    {
+      "d0": 8,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -7.5,
+      "lat_max": 42.9,
+      "feasible": true
+    },
+    {
+      "d0": 9,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -28.0,
+      "lat_max": 25.7,
+      "feasible": true
+    },
+    {
+      "d0": 10,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -24.6,
+      "lat_max": 24.6,
+      "feasible": true
+    },
+    {
+      "d0": 11,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -44.1,
+      "lat_max": 57.7,
+      "feasible": true
+    },
+    {
+      "d0": 12,
+      "cycle_min": 2.0,
+      "cycle_max": 2.0,
+      "overlap": 0.0,
+      "lat_min": -45.9,
+      "lat_max": 54.6,
+      "feasible": true
+    },
+    {
+      "d0": 13,
+      "cycle_min": 1.6912,
+      "cycle_max": 2.0118,
+      "overlap": 0.0273,
+      "lat_min": -68.3,
+      "lat_max": 57.3,
+      "feasible": false
+    },
+    {
+      "d0": 14,
+      "cycle_min": 1.7214,
+      "cycle_max": 2.0277,
+      "overlap": 0.0163,
+      "lat_min": -55.3,
+      "lat_max": 55.3,
+      "feasible": false
+    }
+  ],
+  "feasible": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "infeasible": [
+    13,
+    14
+  ],
+  "lat_disclaimer": "lat_* 不具复现性，仅为构型示意"
+}

@@ -1,0 +1,231 @@
+[
+  {
+    "mode": "closure",
+    "seed": 20261208,
+    "nodes": 500,
+    "edges": 960,
+    "triangles": 504,
+    "Z": 3.84,
+    "deg_mean": 3.84,
+    "deg_max": 11,
+    "edge_face_incidence": {
+      "0": 135,
+      "1": 353,
+      "2": 297,
+      "3": 139,
+      "4": 32,
+      "5": 4
+    },
+    "K4": 66,
+    "max_clique": 5,
+    "closed_comps": 1,
+    "comps": 43,
+    "top_rows": [
+      {
+        "V": 28,
+        "E": 66,
+        "F": 36,
+        "chi": -2,
+        "gb": 6.0,
+        "two_face_edges": 19,
+        "closed": false
+      },
+      {
+        "V": 26,
+        "E": 51,
+        "F": 23,
+        "chi": -2,
+        "gb": 9.0,
+        "two_face_edges": 11,
+        "closed": false
+      },
+      {
+        "V": 23,
+        "E": 44,
+        "F": 18,
+        "chi": -3,
+        "gb": 8.33,
+        "two_face_edges": 11,
+        "closed": false
+      },
+      {
+        "V": 20,
+        "E": 48,
+        "F": 27,
+        "chi": -1,
+        "gb": 4.0,
+        "two_face_edges": 19,
+        "closed": false
+      },
+      {
+        "V": 18,
+        "E": 51,
+        "F": 37,
+        "chi": 4,
+        "gb": 1.0,
+        "two_face_edges": 20,
+        "closed": false
+      },
+      {
+        "V": 18,
+        "E": 35,
+        "F": 12,
+        "chi": -5,
+        "gb": 6.33,
+        "two_face_edges": 7,
+        "closed": false
+      }
+    ]
+  },
+  {
+    "mode": "cut",
+    "seed": 20261208,
+    "nodes": 500,
+    "edges": 122,
+    "triangles": 45,
+    "Z": 2.32,
+    "deg_mean": 2.32,
+    "deg_max": 5,
+    "edge_face_incidence": {
+      "1": 109,
+      "2": 13
+    },
+    "K4": 0,
+    "max_clique": 3,
+    "closed_comps": 0,
+    "comps": 28,
+    "top_rows": [
+      {
+        "V": 8,
+        "E": 11,
+        "F": 4,
+        "chi": 1,
+        "gb": 4.33,
+        "two_face_edges": 1,
+        "closed": false
+      },
+      {
+        "V": 6,
+        "E": 8,
+        "F": 3,
+        "chi": 1,
+        "gb": 3.33,
+        "two_face_edges": 1,
+        "closed": false
+      },
+      {
+        "V": 6,
+        "E": 8,
+        "F": 3,
+        "chi": 1,
+        "gb": 3.33,
+        "two_face_edges": 1,
+        "closed": false
+      },
+      {
+        "V": 5,
+        "E": 7,
+        "F": 3,
+        "chi": 1,
+        "gb": 2.67,
+        "two_face_edges": 2,
+        "closed": false
+      },
+      {
+        "V": 5,
+        "E": 7,
+        "F": 3,
+        "chi": 1,
+        "gb": 2.67,
+        "two_face_edges": 2,
+        "closed": false
+      },
+      {
+        "V": 5,
+        "E": 7,
+        "F": 3,
+        "chi": 1,
+        "gb": 2.67,
+        "two_face_edges": 2,
+        "closed": false
+      }
+    ]
+  },
+  {
+    "mode": "quantum",
+    "seed": 20261208,
+    "nodes": 500,
+    "edges": 125,
+    "triangles": 119,
+    "Z": 3.25,
+    "deg_mean": 3.25,
+    "deg_max": 6,
+    "edge_face_incidence": {
+      "1": 36,
+      "2": 18,
+      "3": 20,
+      "4": 30,
+      "5": 21
+    },
+    "K4": 78,
+    "max_clique": 5,
+    "closed_comps": 3,
+    "comps": 20,
+    "top_rows": [
+      {
+        "V": 7,
+        "E": 21,
+        "F": 35,
+        "chi": 21,
+        "gb": 0.0,
+        "two_face_edges": 0,
+        "closed": false
+      },
+      {
+        "V": 6,
+        "E": 15,
+        "F": 20,
+        "chi": 11,
+        "gb": 1.0,
+        "two_face_edges": 0,
+        "closed": false
+      },
+      {
+        "V": 6,
+        "E": 15,
+        "F": 20,
+        "chi": 11,
+        "gb": 1.0,
+        "two_face_edges": 0,
+        "closed": false
+      },
+      {
+        "V": 5,
+        "E": 10,
+        "F": 10,
+        "chi": 5,
+        "gb": 1.67,
+        "two_face_edges": 0,
+        "closed": false
+      },
+      {
+        "V": 5,
+        "E": 10,
+        "F": 10,
+        "chi": 5,
+        "gb": 1.67,
+        "two_face_edges": 0,
+        "closed": false
+      },
+      {
+        "V": 4,
+        "E": 6,
+        "F": 4,
+        "chi": 2,
+        "gb": 2.0,
+        "two_face_edges": 6,
+        "closed": true
+      }
+    ]
+  }
+]

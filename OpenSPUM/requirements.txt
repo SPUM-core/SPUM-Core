@@ -1,0 +1,14 @@
+# Cosmic Kernel V0.0.1 · 顶层依赖入口
+# 裁定：F6-5 采纳 A 引用式（单一来源 tools/requirements.txt + 必要补充）
+# 说明：tools/requirements.txt 原只列 networkx/matplotlib，
+#       但 openSPUM/src/l0/ 的 l0_core/l0_project/l0_tools/l0_topology/l0_gpu 硬 import numpy，
+#       numpy 是 all 26/26 的必需依赖，故在此补齐。
+#       2026-11-22 总控独立 K3 实测（全新 venv）：仅按上一版安装得到 24/26——
+#       unit:engine-tests 缺 pytest（2 errors）、l0_project.solve 缺 scipy（函数内 import minimize）；
+#       补两者后同一 venv 26/26。故按 F6-5「必要补充」条款补齐。
+# 红线：不修改 tools/requirements.txt 既有内容；不复制全量依赖到顶层。
+
+-r tools/requirements.txt
+numpy>=1.24
+pytest>=7
+scipy>=1.10

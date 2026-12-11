@@ -1,0 +1,623 @@
+{
+  "T1": {
+    "test": "T1",
+    "question": "换特征根会不会改变可区分性结论（规范是否进入判据）",
+    "components": 355,
+    "same": 292,
+    "same_pct": 82.25,
+    "differ": 63,
+    "differ_on_regular": 27,
+    "differ_on_nonregular": 36,
+    "flat_layer_changed": 27,
+    "rows_sample": [
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 20261208,
+        "n": 7,
+        "regular": false,
+        "main": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "next": [
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 7,
+        "n": 4,
+        "regular": true,
+        "main": [
+          4
+        ],
+        "next": [
+          3,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 7,
+        "n": 4,
+        "regular": false,
+        "main": [
+          2,
+          2
+        ],
+        "next": [
+          2,
+          1,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 999,
+        "n": 4,
+        "regular": false,
+        "main": [
+          2,
+          2
+        ],
+        "next": [
+          2,
+          1,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 999,
+        "n": 5,
+        "regular": false,
+        "main": [
+          3,
+          2
+        ],
+        "next": [
+          2,
+          2,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 999,
+        "n": 4,
+        "regular": false,
+        "main": [
+          2,
+          2
+        ],
+        "next": [
+          2,
+          1,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": "local",
+        "seed": 20261208,
+        "n": 7,
+        "regular": false,
+        "main": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "next": [
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "same": false
+      },
+      {
+        "mode": "closure",
+        "place": "local",
+        "seed": 7,
+        "n": 4,
+        "regular": true,
+        "main": [
+          4
+        ],
+        "next": [
+          3,
+          1
+        ],
+        "same": false
+      }
+    ],
+    "verdict": "规范进第一层，但第一层可由正则性（纯计数）替代",
+    "note": "355 个分量：主根与次根分组相同 292，不同 63（其中正则分量 27、非正则 36）。『是否完全可区分』这一层在换根下改变的有 27 例——**全部是正则分量**（主根说『全平』1 类，次根说『全不同』n 类）。⇒ 换根确实会动第一层，**规范进了第一层**。但 T2 给出逃逸口：第一层判定『Perron 平不平』用**正则性**（纯计数）即可，与用哪个特征根无关 ⇒ 第一层可以做到零规范。这就是分层的意义。⚠ E27 订正：本句原写『完全不可区分』，语义用错 —— 正则只保证 Perron 平，不保证顶点真的不可分辨。"
+  },
+  "T2": {
+    "test": "T2",
+    "question": "分量正则 ⟺ 主特征向量全平",
+    "components": 551,
+    "regular_and_flat": 211,
+    "regular_not_flat": 0,
+    "nonregular_and_flat": 0,
+    "nonregular_not_flat": 340,
+    "violations": [],
+    "verdict": "confirmed",
+    "premise": "连通分量（Perron-Frobenius 要求不可约）",
+    "note": "551 个**连通**分量：正则且全平 211，正则但不平 0，非正则且全平 0，非正则且不平 340。零例外 ⇒ 『Perron 平不平』由**正则性**判定，纯计数、无需 Perron、无需任何规范选择。⚠ E27 订正：『Perron 平』≠『顶点完全不可区分』（E27 反例：3-正则、连通、Perron 平、顶点分属多个轨道）。本定理只支撑第一层读数，不支撑关于可区分性的判决。"
+  },
+  "T3": {
+    "test": "T3",
+    "question": "1-WL 颜色细化（纯计数）能否替代 Perron",
+    "components": 551,
+    "same": 274,
+    "perron_finer": 277,
+    "wl_finer": 0,
+    "incomparable": 0,
+    "samples": [
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 6,
+        "perron": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "wl": [
+          5,
+          1
+        ]
+      },
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 22,
+        "perron": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wl": [
+          21,
+          1
+        ]
+      },
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 10,
+        "perron": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wl": [
+          9,
+          1
+        ]
+      },
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 4,
+        "perron": [
+          2,
+          1,
+          1
+        ],
+        "wl": [
+          3,
+          1
+        ]
+      },
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 19,
+        "perron": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wl": [
+          18,
+          1
+        ]
+      },
+      {
+        "mode": "closure",
+        "seed": 20261208,
+        "n": 20,
+        "perron": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wl": [
+          19,
+          1
+        ]
+      }
+    ],
+    "verdict": "withdrawn",
+    "superseded_by": "e28_order_vs_equivalence.py (T3-a / T2-b / T4)",
+    "note": "【已作废】原报『Perron 更细 277 例、1-WL 更细 0 例』不成立。根因是本文件 wl_clusters 的整数标签聚类缺陷（相对容差 0.5 把标签 1..k-1 并成一组），**不是**分辨率问题。修正后 0/190。⇒ 替代判据见 e28：第二层「可区分性」用 2-WL（纯计数，零规范），第三层「序」保留 Perron 并显式声明规范（规范必不可免）。"
+  },
+  "T4": {
+    "test": "T4",
+    "question": "分层判据的读数：第一层（正则性，纯计数）与第二层（序，显式规范）",
+    "rows": [
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 20261208,
+        "components": 21,
+        "flat_by_regularity": 2,
+        "partial": 19
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 7,
+        "components": 23,
+        "flat_by_regularity": 2,
+        "partial": 21
+      },
+      {
+        "mode": "closure",
+        "place": null,
+        "seed": 999,
+        "components": 25,
+        "flat_by_regularity": 1,
+        "partial": 24
+      },
+      {
+        "mode": "closure",
+        "place": "local",
+        "seed": 20261208,
+        "components": 21,
+        "flat_by_regularity": 2,
+        "partial": 19
+      },
+      {
+        "mode": "closure",
+        "place": "local",
+        "seed": 7,
+        "components": 23,
+        "flat_by_regularity": 2,
+        "partial": 21
+      },
+      {
+        "mode": "closure",
+        "place": "local",
+        "seed": 999,
+        "components": 25,
+        "flat_by_regularity": 1,
+        "partial": 24
+      },
+      {
+        "mode": "closure",
+        "place": "weakest",
+        "seed": 20261208,
+        "components": 21,
+        "flat_by_regularity": 2,
+        "partial": 19
+      },
+      {
+        "mode": "closure",
+        "place": "weakest",
+        "seed": 7,
+        "components": 23,
+        "flat_by_regularity": 2,
+        "partial": 21
+      },
+      {
+        "mode": "closure",
+        "place": "weakest",
+        "seed": 999,
+        "components": 25,
+        "flat_by_regularity": 1,
+        "partial": 24
+      },
+      {
+        "mode": "closure",
+        "place": "alt",
+        "seed": 20261208,
+        "components": 21,
+        "flat_by_regularity": 2,
+        "partial": 19
+      },
+      {
+        "mode": "closure",
+        "place": "alt",
+        "seed": 7,
+        "components": 23,
+        "flat_by_regularity": 2,
+        "partial": 21
+      },
+      {
+        "mode": "closure",
+        "place": "alt",
+        "seed": 999,
+        "components": 25,
+        "flat_by_regularity": 1,
+        "partial": 24
+      },
+      {
+        "mode": "cut",
+        "place": null,
+        "seed": 20261208,
+        "components": 15,
+        "flat_by_regularity": 10,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": null,
+        "seed": 7,
+        "components": 10,
+        "flat_by_regularity": 5,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": null,
+        "seed": 999,
+        "components": 13,
+        "flat_by_regularity": 8,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "local",
+        "seed": 20261208,
+        "components": 15,
+        "flat_by_regularity": 10,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "local",
+        "seed": 7,
+        "components": 10,
+        "flat_by_regularity": 5,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "local",
+        "seed": 999,
+        "components": 13,
+        "flat_by_regularity": 8,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "weakest",
+        "seed": 20261208,
+        "components": 15,
+        "flat_by_regularity": 10,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "weakest",
+        "seed": 7,
+        "components": 10,
+        "flat_by_regularity": 5,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "weakest",
+        "seed": 999,
+        "components": 13,
+        "flat_by_regularity": 8,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "alt",
+        "seed": 20261208,
+        "components": 15,
+        "flat_by_regularity": 10,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "alt",
+        "seed": 7,
+        "components": 10,
+        "flat_by_regularity": 5,
+        "partial": 5
+      },
+      {
+        "mode": "cut",
+        "place": "alt",
+        "seed": 999,
+        "components": 13,
+        "flat_by_regularity": 8,
+        "partial": 5
+      },
+      {
+        "mode": "quantum",
+        "place": null,
+        "seed": 20261208,
+        "components": 12,
+        "flat_by_regularity": 12,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": null,
+        "seed": 7,
+        "components": 11,
+        "flat_by_regularity": 11,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": null,
+        "seed": 999,
+        "components": 11,
+        "flat_by_regularity": 11,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "local",
+        "seed": 20261208,
+        "components": 12,
+        "flat_by_regularity": 12,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "local",
+        "seed": 7,
+        "components": 8,
+        "flat_by_regularity": 5,
+        "partial": 3
+      },
+      {
+        "mode": "quantum",
+        "place": "local",
+        "seed": 999,
+        "components": 9,
+        "flat_by_regularity": 9,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "weakest",
+        "seed": 20261208,
+        "components": 12,
+        "flat_by_regularity": 12,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "weakest",
+        "seed": 7,
+        "components": 11,
+        "flat_by_regularity": 11,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "weakest",
+        "seed": 999,
+        "components": 11,
+        "flat_by_regularity": 11,
+        "partial": 0
+      },
+      {
+        "mode": "quantum",
+        "place": "alt",
+        "seed": 20261208,
+        "components": 10,
+        "flat_by_regularity": 2,
+        "partial": 8
+      },
+      {
+        "mode": "quantum",
+        "place": "alt",
+        "seed": 7,
+        "components": 8,
+        "flat_by_regularity": 3,
+        "partial": 5
+      },
+      {
+        "mode": "quantum",
+        "place": "alt",
+        "seed": 999,
+        "components": 8,
+        "flat_by_regularity": 0,
+        "partial": 8
+      }
+    ],
+    "verdict": "established",
+    "note": "『Perron 平』的分量数由正则性**纯计数**给出；剩余分量才需要 Perron 的序。第一层零规范，第二层显式声明。"
+  }
+}

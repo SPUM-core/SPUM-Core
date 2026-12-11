@@ -1,0 +1,62 @@
+{
+  "trace": [
+    {
+      "step": 1000,
+      "E": 719,
+      "n": 650,
+      "blocks": 72,
+      "idle_pct": 0.0,
+      "pruned": 500
+    },
+    {
+      "step": 2000,
+      "E": 761,
+      "n": 779,
+      "blocks": 153,
+      "idle_pct": 0.0,
+      "pruned": 216
+    },
+    {
+      "step": 3000,
+      "E": 982,
+      "n": 990,
+      "blocks": 212,
+      "idle_pct": 0.0,
+      "pruned": 201
+    },
+    {
+      "step": 4000,
+      "E": 1202,
+      "n": 1207,
+      "blocks": 257,
+      "idle_pct": 0.0,
+      "pruned": 214
+    },
+    {
+      "step": 5000,
+      "E": 1436,
+      "n": 1428,
+      "blocks": 297,
+      "idle_pct": 0.0,
+      "pruned": 208
+    },
+    {
+      "step": 6000,
+      "E": 1675,
+      "n": 1647,
+      "blocks": 339,
+      "idle_pct": 0.0,
+      "pruned": 199
+    }
+  ],
+  "final": {
+    "E": 1675,
+    "n": 1647,
+    "blocks": 339
+  },
+  "mean_E": 1129.1666666666667,
+  "spread": 0.8466420664206642,
+  "idle_last": 0.0,
+  "pruned_total": 1538,
+  "verdict": "partial"
+}

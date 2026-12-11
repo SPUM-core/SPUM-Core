@@ -1,0 +1,43 @@
+{
+  "version": "a7f3e2d8.theory.99.69.95.75.0.b.086.09ee9a9823e1.1796520572",
+  "content_type": "theory",
+  "scores": {
+    "A": 100,
+    "B": 69,
+    "C": 95,
+    "D": 75,
+    "LE": 0
+  },
+  "paradigm": {
+    "cep": "b",
+    "rpp": 0.86,
+    "source": "declared",
+    "why": "帧协议五步可执行、终止性由悬挂边数单调保证",
+    "auto_cep": "u",
+    "auto_rpp": null,
+    "conflicts": [
+      "登记 RPP=0.86，但装置区找不到可执行的局部重写规则（CR4=0.0）"
+    ]
+  },
+  "verdict": "WARN",
+  "warnings": [
+    "双层闭合判据未验证（缺 δ/Δμ）→ B 封顶 69",
+    "未覆盖 N021 (拓扑认知)",
+    "未声明离散-连续过渡"
+  ],
+  "timestamp": 1796520572,
+  "repro": false,
+  "v6_features": {
+    "L05_detection": true,
+    "L2_graph_count": 0,
+    "double_layer": false,
+    "paradigm_engine": true,
+    "gates": {
+      "A": 70,
+      "B": 70,
+      "C": 70,
+      "D": 70,
+      "LE": 1
+    }
+  }
+}

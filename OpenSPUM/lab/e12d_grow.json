@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "closure",
+    "V": 4,
+    "add_vertex_ok": 1,
+    "outside_ok": 0,
+    "faces": 4
+  },
+  {
+    "mode": "quantum",
+    "V": 4,
+    "add_vertex_ok": 1,
+    "outside_ok": 0,
+    "faces": 4
+  },
+  {
+    "mode": "quantum",
+    "V": 4,
+    "add_vertex_ok": 1,
+    "outside_ok": 0,
+    "faces": 4
+  },
+  {
+    "mode": "quantum",
+    "V": 4,
+    "add_vertex_ok": 1,
+    "outside_ok": 0,
+    "faces": 4
+  }
+]

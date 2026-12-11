@@ -1,0 +1,1158 @@
+{
+  "closure": [
+    {
+      "step": 0,
+      "blocks": 54,
+      "bridges": 65,
+      "seams": 193,
+      "edges": 854
+    },
+    {
+      "step": 500,
+      "blocks": 51,
+      "bridges": 48,
+      "seams": 138,
+      "edges": 904
+    },
+    {
+      "step": 1000,
+      "blocks": 53,
+      "bridges": 69,
+      "seams": 163,
+      "edges": 860
+    },
+    {
+      "step": 1500,
+      "blocks": 56,
+      "bridges": 63,
+      "seams": 142,
+      "edges": 903
+    },
+    {
+      "step": 2000,
+      "blocks": 52,
+      "bridges": 70,
+      "seams": 199,
+      "edges": 862
+    },
+    {
+      "step": 2500,
+      "blocks": 58,
+      "bridges": 69,
+      "seams": 149,
+      "edges": 880
+    },
+    {
+      "step": 3000,
+      "blocks": 49,
+      "bridges": 68,
+      "seams": 200,
+      "edges": 881
+    },
+    {
+      "step": 3500,
+      "blocks": 51,
+      "bridges": 64,
+      "seams": 180,
+      "edges": 879
+    },
+    {
+      "step": 4000,
+      "blocks": 49,
+      "bridges": 50,
+      "seams": 135,
+      "edges": 960
+    },
+    {
+      "step": 4500,
+      "blocks": 45,
+      "bridges": 54,
+      "seams": 161,
+      "edges": 924
+    },
+    {
+      "step": 5000,
+      "blocks": 49,
+      "bridges": 69,
+      "seams": 164,
+      "edges": 888
+    },
+    {
+      "step": 5500,
+      "blocks": 56,
+      "bridges": 67,
+      "seams": 191,
+      "edges": 899
+    },
+    {
+      "step": 6000,
+      "blocks": 53,
+      "bridges": 58,
+      "seams": 161,
+      "edges": 880
+    },
+    {
+      "step": 6500,
+      "blocks": 59,
+      "bridges": 71,
+      "seams": 180,
+      "edges": 875
+    },
+    {
+      "step": 7000,
+      "blocks": 55,
+      "bridges": 68,
+      "seams": 185,
+      "edges": 841
+    },
+    {
+      "step": 7500,
+      "blocks": 62,
+      "bridges": 69,
+      "seams": 147,
+      "edges": 856
+    },
+    {
+      "step": 8000,
+      "blocks": 58,
+      "bridges": 59,
+      "seams": 133,
+      "edges": 869
+    },
+    {
+      "step": 8500,
+      "blocks": 59,
+      "bridges": 41,
+      "seams": 123,
+      "edges": 883
+    },
+    {
+      "step": 9000,
+      "blocks": 59,
+      "bridges": 52,
+      "seams": 164,
+      "edges": 906
+    },
+    {
+      "step": 9500,
+      "blocks": 60,
+      "bridges": 52,
+      "seams": 169,
+      "edges": 877
+    },
+    {
+      "step": 10000,
+      "blocks": 60,
+      "bridges": 66,
+      "seams": 176,
+      "edges": 861
+    },
+    {
+      "step": 10500,
+      "blocks": 54,
+      "bridges": 69,
+      "seams": 163,
+      "edges": 883
+    },
+    {
+      "step": 11000,
+      "blocks": 55,
+      "bridges": 62,
+      "seams": 174,
+      "edges": 933
+    },
+    {
+      "step": 11500,
+      "blocks": 59,
+      "bridges": 58,
+      "seams": 182,
+      "edges": 844
+    },
+    {
+      "step": 12000,
+      "blocks": 49,
+      "bridges": 65,
+      "seams": 152,
+      "edges": 885
+    },
+    {
+      "step": 12500,
+      "blocks": 55,
+      "bridges": 70,
+      "seams": 154,
+      "edges": 865
+    },
+    {
+      "step": 13000,
+      "blocks": 52,
+      "bridges": 62,
+      "seams": 160,
+      "edges": 903
+    },
+    {
+      "step": 13500,
+      "blocks": 56,
+      "bridges": 57,
+      "seams": 175,
+      "edges": 902
+    },
+    {
+      "step": 14000,
+      "blocks": 48,
+      "bridges": 55,
+      "seams": 185,
+      "edges": 887
+    },
+    {
+      "step": 14500,
+      "blocks": 47,
+      "bridges": 51,
+      "seams": 190,
+      "edges": 887
+    },
+    {
+      "step": 15000,
+      "blocks": 52,
+      "bridges": 66,
+      "seams": 170,
+      "edges": 896
+    },
+    {
+      "step": 15500,
+      "blocks": 51,
+      "bridges": 73,
+      "seams": 166,
+      "edges": 871
+    },
+    {
+      "step": 16000,
+      "blocks": 59,
+      "bridges": 80,
+      "seams": 162,
+      "edges": 853
+    },
+    {
+      "step": 16500,
+      "blocks": 57,
+      "bridges": 58,
+      "seams": 162,
+      "edges": 880
+    },
+    {
+      "step": 17000,
+      "blocks": 56,
+      "bridges": 59,
+      "seams": 175,
+      "edges": 870
+    },
+    {
+      "step": 17500,
+      "blocks": 59,
+      "bridges": 51,
+      "seams": 151,
+      "edges": 865
+    },
+    {
+      "step": 18000,
+      "blocks": 67,
+      "bridges": 68,
+      "seams": 145,
+      "edges": 821
+    },
+    {
+      "step": 18500,
+      "blocks": 63,
+      "bridges": 49,
+      "seams": 148,
+      "edges": 849
+    },
+    {
+      "step": 19000,
+      "blocks": 62,
+      "bridges": 51,
+      "seams": 143,
+      "edges": 892
+    },
+    {
+      "step": 19500,
+      "blocks": 59,
+      "bridges": 66,
+      "seams": 159,
+      "edges": 837
+    },
+    {
+      "step": 20000,
+      "blocks": 62,
+      "bridges": 73,
+      "seams": 145,
+      "edges": 851
+    }
+  ],
+  "conserved-random": [
+    {
+      "step": 0,
+      "blocks": 54,
+      "bridges": 65,
+      "seams": 193,
+      "edges": 854
+    },
+    {
+      "step": 500,
+      "blocks": 58,
+      "bridges": 59,
+      "seams": 124,
+      "edges": 854
+    },
+    {
+      "step": 1000,
+      "blocks": 55,
+      "bridges": 76,
+      "seams": 109,
+      "edges": 854
+    },
+    {
+      "step": 1500,
+      "blocks": 49,
+      "bridges": 52,
+      "seams": 66,
+      "edges": 854
+    },
+    {
+      "step": 2000,
+      "blocks": 49,
+      "bridges": 55,
+      "seams": 66,
+      "edges": 854
+    },
+    {
+      "step": 2500,
+      "blocks": 46,
+      "bridges": 38,
+      "seams": 42,
+      "edges": 854
+    },
+    {
+      "step": 3000,
+      "blocks": 45,
+      "bridges": 31,
+      "seams": 50,
+      "edges": 854
+    },
+    {
+      "step": 3500,
+      "blocks": 41,
+      "bridges": 25,
+      "seams": 35,
+      "edges": 854
+    },
+    {
+      "step": 4000,
+      "blocks": 34,
+      "bridges": 19,
+      "seams": 25,
+      "edges": 854
+    },
+    {
+      "step": 4500,
+      "blocks": 30,
+      "bridges": 8,
+      "seams": 14,
+      "edges": 854
+    },
+    {
+      "step": 5000,
+      "blocks": 30,
+      "bridges": 16,
+      "seams": 26,
+      "edges": 854
+    },
+    {
+      "step": 5500,
+      "blocks": 31,
+      "bridges": 20,
+      "seams": 25,
+      "edges": 854
+    },
+    {
+      "step": 6000,
+      "blocks": 29,
+      "bridges": 19,
+      "seams": 19,
+      "edges": 854
+    },
+    {
+      "step": 6500,
+      "blocks": 26,
+      "bridges": 13,
+      "seams": 13,
+      "edges": 854
+    },
+    {
+      "step": 7000,
+      "blocks": 26,
+      "bridges": 9,
+      "seams": 9,
+      "edges": 854
+    },
+    {
+      "step": 7500,
+      "blocks": 24,
+      "bridges": 8,
+      "seams": 8,
+      "edges": 854
+    },
+    {
+      "step": 8000,
+      "blocks": 20,
+      "bridges": 5,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 8500,
+      "blocks": 19,
+      "bridges": 2,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 9000,
+      "blocks": 19,
+      "bridges": 1,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 9500,
+      "blocks": 19,
+      "bridges": 0,
+      "seams": 6,
+      "edges": 854
+    },
+    {
+      "step": 10000,
+      "blocks": 19,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 10500,
+      "blocks": 18,
+      "bridges": 3,
+      "seams": 7,
+      "edges": 854
+    },
+    {
+      "step": 11000,
+      "blocks": 18,
+      "bridges": 3,
+      "seams": 3,
+      "edges": 854
+    },
+    {
+      "step": 11500,
+      "blocks": 18,
+      "bridges": 4,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 12000,
+      "blocks": 18,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 12500,
+      "blocks": 18,
+      "bridges": 4,
+      "seams": 7,
+      "edges": 854
+    },
+    {
+      "step": 13000,
+      "blocks": 18,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 13500,
+      "blocks": 18,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 14000,
+      "blocks": 18,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 14500,
+      "blocks": 18,
+      "bridges": 0,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 15000,
+      "blocks": 18,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 15500,
+      "blocks": 18,
+      "bridges": 2,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 16000,
+      "blocks": 18,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 16500,
+      "blocks": 18,
+      "bridges": 1,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 17000,
+      "blocks": 18,
+      "bridges": 3,
+      "seams": 7,
+      "edges": 854
+    },
+    {
+      "step": 17500,
+      "blocks": 18,
+      "bridges": 4,
+      "seams": 4,
+      "edges": 854
+    },
+    {
+      "step": 18000,
+      "blocks": 18,
+      "bridges": 4,
+      "seams": 5,
+      "edges": 854
+    },
+    {
+      "step": 18500,
+      "blocks": 18,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 19000,
+      "blocks": 17,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 19500,
+      "blocks": 17,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 20000,
+      "blocks": 17,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    }
+  ],
+  "conserved-weakest": [
+    {
+      "step": 0,
+      "blocks": 54,
+      "bridges": 65,
+      "seams": 193,
+      "edges": 854
+    },
+    {
+      "step": 500,
+      "blocks": 50,
+      "bridges": 7,
+      "seams": 8,
+      "edges": 854
+    },
+    {
+      "step": 1000,
+      "blocks": 49,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 1500,
+      "blocks": 48,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 2000,
+      "blocks": 48,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 2500,
+      "blocks": 48,
+      "bridges": 2,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 3000,
+      "blocks": 48,
+      "bridges": 2,
+      "seams": 3,
+      "edges": 854
+    },
+    {
+      "step": 3500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 4000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 4500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 5000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 5500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 6000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 6500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 7000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 7500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 8000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 8500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 9000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 9500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 10000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 10500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 2,
+      "edges": 854
+    },
+    {
+      "step": 11000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 11500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 12000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 12500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 13000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 13500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 14000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 14500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 15000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 15500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 16000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 16500,
+      "blocks": 47,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 17000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 17500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 18000,
+      "blocks": 47,
+      "bridges": 1,
+      "seams": 1,
+      "edges": 854
+    },
+    {
+      "step": 18500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 6,
+      "edges": 854
+    },
+    {
+      "step": 19000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 19500,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    },
+    {
+      "step": 20000,
+      "blocks": 47,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 854
+    }
+  ],
+  "conserved-tightest": [
+    {
+      "step": 0,
+      "blocks": 54,
+      "bridges": 65,
+      "seams": 193,
+      "edges": 854
+    },
+    {
+      "step": 500,
+      "blocks": 66,
+      "bridges": 179,
+      "seams": 314,
+      "edges": 854
+    },
+    {
+      "step": 1000,
+      "blocks": 82,
+      "bridges": 186,
+      "seams": 211,
+      "edges": 854
+    },
+    {
+      "step": 1500,
+      "blocks": 71,
+      "bridges": 121,
+      "seams": 121,
+      "edges": 854
+    },
+    {
+      "step": 2000,
+      "blocks": 59,
+      "bridges": 46,
+      "seams": 46,
+      "edges": 854
+    },
+    {
+      "step": 2500,
+      "blocks": 45,
+      "bridges": 24,
+      "seams": 24,
+      "edges": 844
+    },
+    {
+      "step": 3000,
+      "blocks": 33,
+      "bridges": 12,
+      "seams": 12,
+      "edges": 832
+    },
+    {
+      "step": 3500,
+      "blocks": 26,
+      "bridges": 5,
+      "seams": 5,
+      "edges": 825
+    },
+    {
+      "step": 4000,
+      "blocks": 24,
+      "bridges": 3,
+      "seams": 3,
+      "edges": 823
+    },
+    {
+      "step": 4500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 5000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 5500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 6000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 6500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 7000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 7500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 8000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 8500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 9000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 9500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 10000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 10500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 11000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 11500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 12000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 12500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 13000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 13500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 14000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 14500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 15000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 15500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 16000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 16500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 17000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 17500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 18000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 18500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 19000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 19500,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    },
+    {
+      "step": 20000,
+      "blocks": 21,
+      "bridges": 0,
+      "seams": 0,
+      "edges": 820
+    }
+  ]
+}

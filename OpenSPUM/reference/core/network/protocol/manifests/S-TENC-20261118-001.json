@@ -1,0 +1,20 @@
+{
+  "session_id": "S-TENC-20261118-001",
+  "model": "tencent-hunyuan-hy",
+  "origin": "AGT-001 裁定：SPUM 无阻尼，自持=离散帧二值判定",
+  "created_at": "2026-11-18T09:13:28.364966+00:00",
+  "parent_trajectories": [],
+  "loaded_edges": 0,
+  "edges_written": 3,
+  "trajectories_created": [
+    "T-20261118-005"
+  ],
+  "inference_path": [
+    "S-AGT-NO-DAMP",
+    "R03",
+    "MATH-008",
+    "L1-PHOTON"
+  ],
+  "path_depth": 4,
+  "hash": "c6d5bdc76e9a2c77"
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "V": 24,
+    "E": 66,
+    "F": 23,
+    "chi": -19,
+    "net": 0,
+    "face_hist": {
+      "0": 14,
+      "1": 26,
+      "2": 14,
+      "3": 11,
+      "4": 1
+    },
+    "over3": 9,
+    "bare": 14,
+    "boundary_edges": 19,
+    "boundary_bad_deg": 6,
+    "loops": [],
+    "bill": null
+  },
+  {
+    "V": 16,
+    "E": 42,
+    "F": 16,
+    "chi": -10,
+    "net": 0,
+    "face_hist": {
+      "0": 2,
+      "1": 17,
+      "2": 20,
+      "3": 3
+    },
+    "over3": 3,
+    "bare": 2,
+    "boundary_edges": 11,
+    "boundary_bad_deg": 6,
+    "loops": [],
+    "bill": null
+  },
+  {
+    "V": 9,
+    "E": 21,
+    "F": 5,
+    "chi": -7,
+    "net": 0,
+    "face_hist": {
+      "0": 3,
+      "1": 15,
+      "2": 2,
+      "3": 1
+    },
+    "over3": 1,
+    "bare": 3,
+    "boundary_edges": 10,
+    "boundary_bad_deg": 3,
+    "loops": [],
+    "bill": null
+  }
+]

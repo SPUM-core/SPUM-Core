@@ -1,0 +1,69 @@
+{
+  "trace": [
+    {
+      "step": 1000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 399,
+      "fuse": 601
+    },
+    {
+      "step": 2000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 438,
+      "fuse": 562
+    },
+    {
+      "step": 3000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 514,
+      "fuse": 486
+    },
+    {
+      "step": 4000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 528,
+      "fuse": 472
+    },
+    {
+      "step": 5000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 549,
+      "fuse": 451
+    },
+    {
+      "step": 6000,
+      "E": 719,
+      "n": 400,
+      "blocks": 48,
+      "idle_pct": 0.0,
+      "slides": 527,
+      "fuse": 473
+    }
+  ],
+  "final": {
+    "E": 719,
+    "n": 400,
+    "blocks": 48
+  },
+  "mean_E": 719.0,
+  "spread": 0.0,
+  "idle_last": 0.0,
+  "slide_total": 2955,
+  "fuse_total": 3045,
+  "verdict": "established"
+}

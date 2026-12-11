@@ -1,0 +1,81 @@
+{
+  "fitted_alpha_MeV": 1.5679,
+  "fitted_beta_MeV": 0.2209,
+  "spum_fit_R2": 0.5849,
+  "slope_left(4-56)": {
+    "measured": 1.2686,
+    "semf": 1.5354,
+    "spum_fit": 1.0061,
+    "topo2d": 0.1319,
+    "pack3d": 0.1291
+  },
+  "slope_right(56-238)": {
+    "measured": -0.8031,
+    "semf": -0.8825,
+    "spum_fit": -0.2807,
+    "topo2d": 0.0171,
+    "pack3d": 0.0673
+  },
+  "argmax_A": {
+    "measured": 62,
+    "semf": 58,
+    "spum_fit": 59,
+    "topo2d": 238,
+    "pack3d": 238
+  },
+  "verdict": {
+    "topo2d": {
+      "left_sign_match": true,
+      "right_sign_match": false,
+      "peak_near_iron(40-70)": false,
+      "T02_pass": false
+    },
+    "pack3d": {
+      "left_sign_match": true,
+      "right_sign_match": false,
+      "peak_near_iron(40-70)": false,
+      "T02_pass": false
+    },
+    "semf": {
+      "left_sign_match": true,
+      "right_sign_match": true,
+      "peak_near_iron(40-70)": true
+    },
+    "spum_fit": {
+      "left_sign_match": true,
+      "right_sign_match": true,
+      "peak_near_iron(40-70)": true
+    }
+  },
+  "shell_sequences": {
+    "nuclear_magic": [
+      2,
+      8,
+      20,
+      28,
+      50,
+      82,
+      126
+    ],
+    "mackay_icosahedral": [
+      1,
+      13,
+      55,
+      147,
+      309
+    ],
+    "cumulative_2n2": [
+      2,
+      10,
+      28,
+      60,
+      110,
+      182
+    ],
+    "mackay_intersection_magic": [],
+    "2n2_intersection_magic": [
+      2,
+      28
+    ]
+  }
+}

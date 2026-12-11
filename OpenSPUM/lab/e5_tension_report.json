@@ -1,0 +1,252 @@
+{
+  "q1_cross_block": [
+    {
+      "rule": "closure（三角闭合）",
+      "cross_edges": 0,
+      "steps": 1500
+    },
+    {
+      "rule": "cut（截断 + 同岛补位）",
+      "cross_edges": 0,
+      "steps": 1500
+    },
+    {
+      "rule": "quantum local（断口邻域补位）",
+      "cross_edges": 0,
+      "steps": 1500
+    },
+    {
+      "rule": "quantum weakest（全局最松处补位）",
+      "cross_edges": 0,
+      "steps": 1500
+    },
+    {
+      "rule": "quantum alt（全局抽点补位）",
+      "cross_edges": 53,
+      "steps": 1500
+    }
+  ],
+  "q1_zero": [
+    "closure（三角闭合）",
+    "cut（截断 + 同岛补位）",
+    "quantum local（断口邻域补位）",
+    "quantum weakest（全局最松处补位）"
+  ],
+  "q1_nonzero": [
+    "quantum alt（全局抽点补位）"
+  ],
+  "q2_q3": {
+    "local": {
+      "delta": 0.0,
+      "clustering": 0.8453,
+      "deg_entropy": 0.5427,
+      "deg_var": 0.2203,
+      "blocks": 72.6667,
+      "n_alive": 254.3333,
+      "E": 280.3333,
+      "cross_total": 0,
+      "cut": 7498,
+      "add": 7252,
+      "prune": 19,
+      "dangling_per_frame": 2.5385,
+      "frames_with_dangling": 4030,
+      "closed_E_last": 0,
+      "closed_E_first": 0,
+      "closed_E_drift": 0,
+      "n_chi2_last": 0
+    },
+    "nomerge": {
+      "delta": 0.0,
+      "clustering": 0.8453,
+      "deg_entropy": 0.5427,
+      "deg_var": 0.2203,
+      "blocks": 72.6667,
+      "n_alive": 254.3333,
+      "E": 280.3333,
+      "cross_total": 0,
+      "cut": 7498,
+      "add": 7252,
+      "prune": 19,
+      "dangling_per_frame": 2.5385,
+      "frames_with_dangling": 4030,
+      "closed_E_last": 0,
+      "closed_E_first": 0,
+      "closed_E_drift": 0,
+      "n_chi2_last": 0
+    },
+    "global": {
+      "delta": 0.0,
+      "clustering": 0.005,
+      "deg_entropy": 0.9388,
+      "deg_var": 0.6407,
+      "blocks": 1.0,
+      "n_alive": 285.3333,
+      "E": 356.0,
+      "cross_total": 49,
+      "cut": 8955,
+      "add": 8771,
+      "prune": 0,
+      "dangling_per_frame": 2.1219,
+      "frames_with_dangling": 4152,
+      "closed_E_last": 0,
+      "closed_E_first": 0,
+      "closed_E_drift": 0,
+      "n_chi2_last": 0
+    },
+    "none": {
+      "delta": 0.0,
+      "clustering": 0.0,
+      "deg_entropy": 0.0,
+      "deg_var": 0.0,
+      "blocks": 0.0,
+      "n_alive": 0.0,
+      "E": 0.0,
+      "cross_total": 0,
+      "cut": 272,
+      "add": 0,
+      "prune": 262,
+      "dangling_per_frame": 1.9741,
+      "frames_with_dangling": 116,
+      "closed_E_last": 0,
+      "closed_E_first": 0,
+      "closed_E_drift": 0,
+      "n_chi2_last": 0
+    }
+  },
+  "q2_verdict": false,
+  "q3_verdict": null,
+  "q2_local_wins": [
+    "clustering"
+  ],
+  "q2_global_wins": [
+    "deg_entropy",
+    "deg_var",
+    "blocks",
+    "n_alive",
+    "E"
+  ],
+  "q3_fixed_subgraph": {
+    "ledger": {
+      "S_size": 4,
+      "inner_E_t0": 6,
+      "trace": [
+        {
+          "step": 500,
+          "inner_E": 2,
+          "E": 454,
+          "chi2": 2
+        },
+        {
+          "step": 1000,
+          "inner_E": 1,
+          "E": 352,
+          "chi2": 1
+        },
+        {
+          "step": 1500,
+          "inner_E": 0,
+          "E": 197,
+          "chi2": 1
+        },
+        {
+          "step": 2000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 2500,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 3000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 3500,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 4000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        }
+      ],
+      "inner_E_end": 0,
+      "E_end": 0,
+      "net_annihilation": 6
+    },
+    "noledger": {
+      "S_size": 4,
+      "inner_E_t0": 6,
+      "trace": [
+        {
+          "step": 500,
+          "inner_E": 1,
+          "E": 34,
+          "chi2": 0
+        },
+        {
+          "step": 1000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 1500,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 2000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 2500,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 3000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 3500,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        },
+        {
+          "step": 4000,
+          "inner_E": 0,
+          "E": 0,
+          "chi2": 0
+        }
+      ],
+      "inner_E_end": 0,
+      "E_end": 0,
+      "net_annihilation": 6
+    }
+  },
+  "params": {
+    "N": 300,
+    "SEED": 20261208,
+    "BURN": 2000,
+    "STEPS": 6000,
+    "SAMPLE": 1000
+  },
+  "note": "位置搬运=全局按 id 抽点（CR3 不过）；局域恢复=2 跳邻域补边；nomerge=同 local 但禁跨分量（对照，与 local 等价，仅作 sanity）；none=只剪不补（崩溃下界，不可比）"
+}

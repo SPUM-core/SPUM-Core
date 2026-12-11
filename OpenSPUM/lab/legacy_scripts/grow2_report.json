@@ -1,0 +1,29 @@
+{
+  "0": {
+    "e0_median": 10,
+    "peak_median": 11,
+    "peak_p90": 14,
+    "grew": 91,
+    "n": 200,
+    "tpeak_median": 100,
+    "tpeak_p90": 360
+  },
+  "1": {
+    "e0_median": 10,
+    "peak_median": 11,
+    "peak_p90": 15,
+    "grew": 70,
+    "n": 200,
+    "tpeak_median": 80,
+    "tpeak_p90": 260
+  },
+  "2": {
+    "e0_median": 11,
+    "peak_median": 11,
+    "peak_p90": 15,
+    "grew": 80,
+    "n": 200,
+    "tpeak_median": 120,
+    "tpeak_p90": 1240
+  }
+}

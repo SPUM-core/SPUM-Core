@@ -1,0 +1,50 @@
+{
+  "starts": 30,
+  "iters": 5000,
+  "tol": 0.005,
+  "rows": [
+    {
+      "d0": 9,
+      "feasible": 30,
+      "starts": 30,
+      "best_overlap": 0.0,
+      "worst_overlap": 0.0
+    },
+    {
+      "d0": 10,
+      "feasible": 30,
+      "starts": 30,
+      "best_overlap": 0.0,
+      "worst_overlap": 0.0
+    },
+    {
+      "d0": 11,
+      "feasible": 5,
+      "starts": 30,
+      "best_overlap": 0.0,
+      "worst_overlap": 0.0238
+    },
+    {
+      "d0": 12,
+      "feasible": 10,
+      "starts": 30,
+      "best_overlap": 0.0,
+      "worst_overlap": 0.0338
+    },
+    {
+      "d0": 13,
+      "feasible": 0,
+      "starts": 30,
+      "best_overlap": 0.0187,
+      "worst_overlap": 0.057
+    },
+    {
+      "d0": 14,
+      "feasible": 0,
+      "starts": 30,
+      "best_overlap": 0.0163,
+      "worst_overlap": 0.0582
+    }
+  ],
+  "note": "feasible 频率为多起点统计；单点最优值不代表可复现读数"
+}

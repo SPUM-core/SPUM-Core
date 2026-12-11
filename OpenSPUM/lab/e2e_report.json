@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "arm": "slide",
+      "idle_pct": 0.0,
+      "E": 719,
+      "n": 400,
+      "blocks": 48
+    },
+    {
+      "arm": "fuse",
+      "idle_pct": 42.0,
+      "E": 719,
+      "n": 400,
+      "blocks": 48
+    },
+    {
+      "arm": "both",
+      "idle_pct": 0.0,
+      "E": 719,
+      "n": 400,
+      "blocks": 48
+    }
+  ],
+  "verdict": "fuse 冗余",
+  "note": "slide only 空步 0.0%，最小规则集 = {slide}"
+}

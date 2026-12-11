@@ -1,0 +1,14 @@
+{
+  "n": 60,
+  "triangles": 172,
+  "layers": {
+    "0": 0,
+    "1": 116,
+    "2": 56,
+    "3": 0
+  },
+  "max_common": 2,
+  "maximal3": 0,
+  "clique4": 57,
+  "clique5": 0
+}

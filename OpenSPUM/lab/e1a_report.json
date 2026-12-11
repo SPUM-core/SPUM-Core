@@ -1,0 +1,203 @@
+{
+  "A": {
+    "arm": "restore",
+    "start": {
+      "E": 854,
+      "blocks": 54,
+      "seams": 193
+    },
+    "stopped_at": null,
+    "trace": [
+      {
+        "step": 250,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 106
+      },
+      {
+        "step": 500,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 59
+      },
+      {
+        "step": 750,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 52
+      },
+      {
+        "step": 1000,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 12
+      },
+      {
+        "step": 1250,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 4
+      },
+      {
+        "step": 1500,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 26
+      },
+      {
+        "step": 1750,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 27
+      },
+      {
+        "step": 2000,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 16
+      },
+      {
+        "step": 2250,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 16
+      },
+      {
+        "step": 2500,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 28
+      },
+      {
+        "step": 2750,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 14
+      },
+      {
+        "step": 3000,
+        "E": 854,
+        "blocks": 54,
+        "seams": 193,
+        "ok": 3
+      }
+    ],
+    "final": {
+      "E": 854,
+      "blocks": 54,
+      "seams": 193
+    }
+  },
+  "B": {
+    "arm": "ablate",
+    "start": {
+      "E": 854,
+      "blocks": 54,
+      "seams": 193
+    },
+    "stopped_at": 52,
+    "trace": [
+      {
+        "step": 250,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 42
+      },
+      {
+        "step": 500,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 750,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 1000,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 1250,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 1500,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 1750,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 2000,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 2250,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 2500,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 2750,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      },
+      {
+        "step": 3000,
+        "E": 854,
+        "blocks": 12,
+        "seams": 281,
+        "ok": 0
+      }
+    ],
+    "final": {
+      "E": 854,
+      "blocks": 12,
+      "seams": 281
+    }
+  },
+  "verdict": "trivial"
+}

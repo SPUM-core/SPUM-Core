@@ -1,0 +1,190 @@
+{
+  "A 裸的（原规则，无 n）": {
+    "traj": [
+      {
+        "V": 27,
+        "E": 35,
+        "edges": 35,
+        "avg_deg": 2.5925925925925926,
+        "max_deg": 5,
+        "graveyard": 79,
+        "t": 3000
+      },
+      {
+        "V": 335,
+        "E": 340,
+        "edges": 340,
+        "avg_deg": 2.029850746268657,
+        "max_deg": 6,
+        "graveyard": 562,
+        "t": 6000
+      },
+      {
+        "V": 2475,
+        "E": 2726,
+        "edges": 2726,
+        "avg_deg": 2.202828282828283,
+        "max_deg": 9,
+        "graveyard": 4704,
+        "t": 9000
+      },
+      {
+        "V": 18059,
+        "E": 20181,
+        "edges": 20181,
+        "avg_deg": 2.235007475496982,
+        "max_deg": 12,
+        "graveyard": 35127,
+        "t": 12000
+      }
+    ],
+    "kw": {
+      "birth": "anchor"
+    },
+    "verdict": "爆（指数）"
+  },
+  "B + 见证约束": {
+    "traj": [
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 3000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 6000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 9000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 12000
+      }
+    ],
+    "kw": {
+      "birth": "anchor",
+      "witness": "True",
+      "init": "triangles",
+      "init_nodes": "60"
+    },
+    "verdict": "塌（归零）"
+  },
+  "C + 见证 + 面数上限5": {
+    "traj": [
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 3000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 6000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 9000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 67,
+        "t": 12000
+      }
+    ],
+    "kw": {
+      "birth": "anchor",
+      "witness": "True",
+      "cap_faces": "5",
+      "init": "triangles",
+      "init_nodes": "60"
+    },
+    "verdict": "塌（归零）"
+  },
+  "D 见证+上限5，断得快": {
+    "traj": [
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 61,
+        "t": 3000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 61,
+        "t": 6000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 61,
+        "t": 9000
+      },
+      {
+        "V": 0,
+        "E": 0,
+        "edges": 0,
+        "avg_deg": 0,
+        "max_deg": 0,
+        "graveyard": 61,
+        "t": 12000
+      }
+    ],
+    "kw": {
+      "birth": "anchor",
+      "witness": "True",
+      "cap_faces": "5",
+      "beta": "0.02",
+      "init": "triangles",
+      "init_nodes": "60"
+    },
+    "verdict": "塌（归零）"
+  }
+}

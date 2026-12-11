@@ -1,0 +1,263 @@
+{
+  "arms": {
+    "legacy": {
+      "arm": "legacy",
+      "trace": [
+        {
+          "step": 1000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 60.5,
+          "bridges": 65,
+          "skel": 10
+        },
+        {
+          "step": 2000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 94.6,
+          "bridges": 65,
+          "skel": 10
+        },
+        {
+          "step": 3000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 99.7,
+          "bridges": 65,
+          "skel": 9
+        },
+        {
+          "step": 4000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 100.0,
+          "bridges": 65,
+          "skel": 9
+        },
+        {
+          "step": 5000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 100.0,
+          "bridges": 65,
+          "skel": 9
+        },
+        {
+          "step": 6000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 100.0,
+          "bridges": 65,
+          "skel": 9
+        },
+        {
+          "step": 7000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 100.0,
+          "bridges": 65,
+          "skel": 9
+        },
+        {
+          "step": 8000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 100.0,
+          "bridges": 65,
+          "skel": 9
+        }
+      ],
+      "last_action": 2106,
+      "final": {
+        "E": 854,
+        "blocks": 54,
+        "alive": 500,
+        "bridges": 65,
+        "skel": 9,
+        "cut_v": 49
+      }
+    },
+    "skeleton": {
+      "arm": "skeleton",
+      "trace": [
+        {
+          "step": 1000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 18.1,
+          "bridges": 65,
+          "skel": 13
+        },
+        {
+          "step": 2000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 33.5,
+          "bridges": 65,
+          "skel": 14
+        },
+        {
+          "step": 3000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 33.3,
+          "bridges": 65,
+          "skel": 11
+        },
+        {
+          "step": 4000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 40.5,
+          "bridges": 65,
+          "skel": 11
+        },
+        {
+          "step": 5000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 34.4,
+          "bridges": 65,
+          "skel": 7
+        },
+        {
+          "step": 6000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 32.7,
+          "bridges": 65,
+          "skel": 8
+        },
+        {
+          "step": 7000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 33.3,
+          "bridges": 65,
+          "skel": 7
+        },
+        {
+          "step": 8000,
+          "E": 854,
+          "blocks": 54,
+          "alive": 500,
+          "idle_pct": 38.5,
+          "bridges": 65,
+          "skel": 6
+        }
+      ],
+      "last_action": 8000,
+      "final": {
+        "E": 854,
+        "blocks": 54,
+        "alive": 500,
+        "bridges": 65,
+        "skel": 6,
+        "cut_v": 26
+      }
+    },
+    "both": {
+      "arm": "both",
+      "trace": [
+        {
+          "step": 1000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 75.7,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 2000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 3000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 4000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 5000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 6000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 7000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        },
+        {
+          "step": 8000,
+          "E": 656,
+          "blocks": 46,
+          "alive": 357,
+          "idle_pct": 100.0,
+          "bridges": 0,
+          "skel": 0
+        }
+      ],
+      "last_action": 243,
+      "final": {
+        "E": 656,
+        "blocks": 46,
+        "alive": 357,
+        "bridges": 0,
+        "skel": 0,
+        "cut_v": 0
+      }
+    }
+  },
+  "verdict": "artifact"
+}

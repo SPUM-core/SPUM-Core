@@ -1,0 +1,111 @@
+{
+  "arms": [
+    {
+      "policy": "uniform",
+      "var": 6.311,
+      "mean_deg_a": 5.166,
+      "mean_deg_c": 4.227,
+      "delta": -0.939
+    },
+    {
+      "policy": "high",
+      "var": 8.671,
+      "mean_deg_a": 6.191,
+      "mean_deg_c": 5.299,
+      "delta": -0.892
+    },
+    {
+      "policy": "low",
+      "var": 2.286,
+      "mean_deg_a": 4.416,
+      "mean_deg_c": 3.396,
+      "delta": -1.019
+    }
+  ],
+  "traces": {
+    "uniform": [
+      {
+        "step": 2000,
+        "var": 5.086,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 4000,
+        "var": 6.001,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 6000,
+        "var": 5.211,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 8000,
+        "var": 5.906,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 10000,
+        "var": 6.311,
+        "idle_pct": 0.0
+      }
+    ],
+    "high": [
+      {
+        "step": 2000,
+        "var": 8.726,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 4000,
+        "var": 9.016,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 6000,
+        "var": 9.376,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 8000,
+        "var": 8.956,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 10000,
+        "var": 8.671,
+        "idle_pct": 0.0
+      }
+    ],
+    "low": [
+      {
+        "step": 2000,
+        "var": 2.701,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 4000,
+        "var": 2.426,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 6000,
+        "var": 2.526,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 8000,
+        "var": 2.501,
+        "idle_pct": 0.0
+      },
+      {
+        "step": 10000,
+        "var": 2.286,
+        "idle_pct": 0.0
+      }
+    ]
+  },
+  "position": 0.630383711824589,
+  "verdict": "partial",
+  "note": "uniform 居中（位置 63%）：中性漂变"
+}

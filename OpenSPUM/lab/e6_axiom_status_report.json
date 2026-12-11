@@ -1,0 +1,253 @@
+{
+  "M1": {
+    "test": "M1",
+    "claim": "A4-1 的 k≥3 是拓扑强制（k<3 退化）",
+    "results": [
+      {
+        "k_target": 1,
+        "virtual_edges_added": 1,
+        "out_deg_before": 1,
+        "out_deg_after_prune": 0,
+        "survived": false,
+        "prune_result": {
+          "nodes_pruned": 1,
+          "edges_removed": 1
+        }
+      },
+      {
+        "k_target": 2,
+        "virtual_edges_added": 2,
+        "out_deg_before": 2,
+        "out_deg_after_prune": 0,
+        "survived": false,
+        "prune_result": {
+          "nodes_pruned": 1,
+          "edges_removed": 2
+        }
+      },
+      {
+        "k_target": 3,
+        "virtual_edges_added": 3,
+        "out_deg_before": 3,
+        "out_deg_after_prune": 3,
+        "survived": true,
+        "prune_result": {
+          "nodes_pruned": 0,
+          "edges_removed": 0
+        }
+      },
+      {
+        "k_target": 4,
+        "virtual_edges_added": 4,
+        "out_deg_before": 4,
+        "out_deg_after_prune": 4,
+        "survived": true,
+        "prune_result": {
+          "nodes_pruned": 0,
+          "edges_removed": 0
+        }
+      }
+    ],
+    "degenerate_k": [
+      1,
+      2
+    ],
+    "persistent_k": [
+      3,
+      4
+    ],
+    "robustness": {
+      "rows": [
+        {
+          "seed": "icosa",
+          "root": 0,
+          "k": 1,
+          "before": 1,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "icosa",
+          "root": 0,
+          "k": 2,
+          "before": 2,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "icosa",
+          "root": 0,
+          "k": 3,
+          "before": 3,
+          "after": 3,
+          "survived": true
+        },
+        {
+          "seed": "icosa",
+          "root": 0,
+          "k": 4,
+          "before": 4,
+          "after": 4,
+          "survived": true
+        },
+        {
+          "seed": "icosa",
+          "root": 0,
+          "k": 5,
+          "before": 5,
+          "after": 5,
+          "survived": true
+        },
+        {
+          "seed": "icosa",
+          "root": 3,
+          "k": 1,
+          "before": 1,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "icosa",
+          "root": 3,
+          "k": 2,
+          "before": 2,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "icosa",
+          "root": 3,
+          "k": 3,
+          "before": 3,
+          "after": 3,
+          "survived": true
+        },
+        {
+          "seed": "icosa",
+          "root": 3,
+          "k": 4,
+          "before": 4,
+          "after": 4,
+          "survived": true
+        },
+        {
+          "seed": "icosa",
+          "root": 3,
+          "k": 5,
+          "before": 5,
+          "after": 5,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 0,
+          "k": 1,
+          "before": 1,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "patch",
+          "root": 0,
+          "k": 2,
+          "before": 2,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "patch",
+          "root": 0,
+          "k": 3,
+          "before": 3,
+          "after": 3,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 0,
+          "k": 4,
+          "before": 4,
+          "after": 4,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 0,
+          "k": 5,
+          "before": 5,
+          "after": 5,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 3,
+          "k": 1,
+          "before": 1,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "patch",
+          "root": 3,
+          "k": 2,
+          "before": 2,
+          "after": 0,
+          "survived": false
+        },
+        {
+          "seed": "patch",
+          "root": 3,
+          "k": 3,
+          "before": 3,
+          "after": 3,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 3,
+          "k": 4,
+          "before": 4,
+          "after": 4,
+          "survived": true
+        },
+        {
+          "seed": "patch",
+          "root": 3,
+          "k": 5,
+          "before": 5,
+          "after": 5,
+          "survived": true
+        }
+      ],
+      "n_groups": 20,
+      "degenerate_consistent": true,
+      "persistent_consistent": true,
+      "consistent": true
+    },
+    "verdict": "confirmed",
+    "note": "k=1 与主网络悬挂边同构、k=2 只能闭合成无向环，两者承载不了方向/极性 ⇒ 被帧末剪掉；k=3 起非退化。稳健性：20 组（2 基底 × 2 root × 5 个 k）全部一致 ⇒ 母体的 M4 论证在装置上成立。"
+  },
+  "M2": {
+    "test": "M2",
+    "claim": "A5-1 的 VCAP 是 A1+A3+五步帧的自然延伸，不需额外设定；且 VSPT 层只读主网络",
+    "virtual_edges_made": 9,
+    "vcap_events_total": 2,
+    "vcap_edges_removed": 4,
+    "real_edges_before": 30,
+    "real_edges_after": 30,
+    "real_edges_identical": true,
+    "verdict": "confirmed",
+    "note": "LAYERING DISCIPLINE：虚边操作前后主网络实边集逐位相同 ⇒ VSPT 层只读主网络。VCAP 触发数须 > 0 才算有效验证。"
+  },
+  "M3": {
+    "test": "M3",
+    "claim": "A4-3 密度包络依赖 L2 锚定参数，无法从 A0–A3 推出",
+    "cap_is_external_param": true,
+    "wallk_is_external_param": true,
+    "topo_derived_bound_exists": false,
+    "a2_saturation_reading": 42,
+    "verdict": "withdrawn",
+    "superseded_by": "e7_joint_arbitration.py (J1)",
+    "note": "【已撤回】原判据用『存在性缺席』支撑『全称否定』，形式不成立；且 h3_compress.py 构成反证（无 cap/墙/上限，最大接触数仍为 11）。⇒ 撤回本结论。撤回理由不是『A4-3 可从 A0–A3 推出』，而是『可导出性』这个问法本身不成立。替代判据见 spum-范式接线.md 追加四：实体数/参数数/实现状态三列。"
+  }
+}

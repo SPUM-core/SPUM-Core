@@ -1,0 +1,94 @@
+{
+  "domain": "wuxing_coupling",
+  "title": "五形桥 GT-026 耦合链",
+  "generated_at": "2026-11-22T00:00:00+08:00",
+  "scripts": [
+    "experiments/wuxing_coupling/run_coupling.py"
+  ],
+  "gates": [
+    {
+      "id": "GT-026",
+      "name": "五形耦合对相关（exp0 / v2_exp2）",
+      "three_state": "PENDING",
+      "reading": {
+        "exp0": {
+          "A1 火→水": {
+            "best_lag": 0,
+            "r": 0.7374353798202302
+          },
+          "A2 水→土": {
+            "best_lag": 0,
+            "r": 0.5575613611944982
+          },
+          "A3 水→木": {
+            "best_lag": 0,
+            "r": 0.13331066118035656
+          },
+          "A4 木→金": {
+            "best_lag": 1,
+            "r": 0.5110861209721508
+          },
+          "A5 金→土": {
+            "best_lag": 6,
+            "r": -0.05739940043681641
+          },
+          "A6 土→火": {
+            "best_lag": 0,
+            "r": 0.928561374486006
+          }
+        },
+        "v2_exp2": {
+          "A1 火→水": {
+            "best_lag": 1,
+            "r": 0.38632442542186735
+          },
+          "A2 水→土": {
+            "best_lag": 0,
+            "r": 0.23045160449172303
+          },
+          "A3 水→木": {
+            "best_lag": 0,
+            "r": -0.224213973041891
+          },
+          "A4 木→金": {
+            "best_lag": 1,
+            "r": 0.7108639853169976
+          },
+          "A5 金→土": {
+            "best_lag": 1,
+            "r": -0.6859000985614534
+          },
+          "A6-7 土→火": {
+            "best_lag": 0,
+            "r": 0.9927694038215295
+          },
+          "A2_cross_section": {
+            "best_lag": null,
+            "r": null
+          },
+          "A5_event_study": {
+            "best_lag": null,
+            "r": null
+          }
+        },
+        "v2_construct_corr_delta_phi": 0.9932301731246392,
+        "frames": 500
+      },
+      "evidence": [
+        "experiments/wuxing_coupling/results/wuxing_coupling_exp0_analysis.json",
+        "experiments/wuxing_coupling/results/wuxing_coupling_v2_exp2_analysis.json"
+      ],
+      "reproduce": [
+        "python experiments/wuxing_coupling/run_coupling.py"
+      ],
+      "note": "本域尚未登记可判定的通过判据（既无 PASS 门限也无证伪条件），按白皮书 §7.2「判据先于数据」纪律记 PENDING，不以后见读数补判据。"
+    }
+  ],
+  "three_state": "PENDING",
+  "reproduce": [
+    "python openSPUM/openspum.py experiments wuxing_coupling"
+  ],
+  "gate": "experiments.yml#structure-gate",
+  "ci_note": "结构门禁进 CI；三态读数信息性上报，红项不隐藏、不阻断。",
+  "criterion_gate": "未接门禁（该域无登记判据，仅结构门禁）"
+}

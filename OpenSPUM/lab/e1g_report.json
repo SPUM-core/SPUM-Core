@@ -1,0 +1,130 @@
+{
+  "tracks": 8184,
+  "long": 15,
+  "rigid": 15,
+  "baseline": {
+    "3-4": {
+      "rigid_rate": 1.0,
+      "n": 531
+    },
+    "5-9": {
+      "rigid_rate": 1.0,
+      "n": 442
+    },
+    "10+": {
+      "rigid_rate": 1.0,
+      "n": 164
+    },
+    "1-2": {
+      "rigid_rate": null,
+      "n": 0
+    }
+  },
+  "long_rows": [
+    {
+      "life": 2125,
+      "k": 7,
+      "rigid": true,
+      "cut": 0,
+      "ports": 1
+    },
+    {
+      "life": 4625,
+      "k": 12,
+      "rigid": true,
+      "cut": 0,
+      "ports": 10
+    },
+    {
+      "life": 2150,
+      "k": 3,
+      "rigid": true,
+      "cut": 0,
+      "ports": 3
+    },
+    {
+      "life": 3675,
+      "k": 4,
+      "rigid": true,
+      "cut": 0,
+      "ports": 4
+    },
+    {
+      "life": 2150,
+      "k": 3,
+      "rigid": true,
+      "cut": 0,
+      "ports": 5
+    },
+    {
+      "life": 3425,
+      "k": 7,
+      "rigid": true,
+      "cut": 0,
+      "ports": 2
+    },
+    {
+      "life": 3125,
+      "k": 4,
+      "rigid": true,
+      "cut": 0,
+      "ports": 8
+    },
+    {
+      "life": 2425,
+      "k": 3,
+      "rigid": true,
+      "cut": 0,
+      "ports": 5
+    },
+    {
+      "life": 2900,
+      "k": 11,
+      "rigid": true,
+      "cut": 0,
+      "ports": 8
+    },
+    {
+      "life": 2075,
+      "k": 13,
+      "rigid": true,
+      "cut": 0,
+      "ports": 5
+    },
+    {
+      "life": 2600,
+      "k": 10,
+      "rigid": true,
+      "cut": 0,
+      "ports": 3
+    },
+    {
+      "life": 2275,
+      "k": 4,
+      "rigid": true,
+      "cut": 0,
+      "ports": 4
+    },
+    {
+      "life": 2750,
+      "k": 4,
+      "rigid": true,
+      "cut": 0,
+      "ports": 4
+    },
+    {
+      "life": 2150,
+      "k": 6,
+      "rigid": true,
+      "cut": 0,
+      "ports": 4
+    },
+    {
+      "life": 2450,
+      "k": 5,
+      "rigid": true,
+      "cut": 0,
+      "ports": 6
+    }
+  ]
+}

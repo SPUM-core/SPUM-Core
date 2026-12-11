@@ -1,0 +1,136 @@
+{
+  "domain": "cosmology",
+  "title": "宇宙学：地基声明不继承 ΛCDM",
+  "generated_at": "2026-11-22T00:00:00+08:00",
+  "scripts": [
+    "experiments/cosmology/redshift_verification/run.py",
+    "experiments/cosmology/p0_gate/sigma_creation_transfer.py",
+    "experiments/cosmology/管道/p1_光谱指纹子网.py",
+    "experiments/cosmology/管道/p2_σ梯度与谱线偏移.py"
+  ],
+  "gates": [
+    {
+      "id": "P0-P1",
+      "name": "团内 z-σ 正相关 / 形态-红移关联（redshift_verification）",
+      "three_state": "PASS",
+      "reading": {
+        "n_clusters": 10,
+        "n_galaxies_total": 2090,
+        "spearman_rho_range": [
+          0.1699548400776271,
+          0.4553305237546188
+        ],
+        "all_positive": true
+      },
+      "evidence": [
+        "experiments/cosmology/redshift_verification/results/results.json"
+      ],
+      "reproduce": [
+        "python experiments/cosmology/redshift_verification/run.py"
+      ],
+      "note": "读数取自仓内记录产物；数据来源与样本口径以该产物自述为准，本报告不代其断言。"
+    },
+    {
+      "id": "T02",
+      "name": "结合能峰位对照（topo2d / pack3d / 半经验 / SPUM 拟合）",
+      "three_state": "FAIL",
+      "reading": {
+        "argmax_A": {
+          "measured": 62,
+          "semf": 58,
+          "spum_fit": 59,
+          "topo2d": 238,
+          "pack3d": 238
+        },
+        "spum_fit_R2": 0.5849,
+        "verdict": {
+          "topo2d": {
+            "left_sign_match": true,
+            "right_sign_match": false,
+            "peak_near_iron(40-70)": false,
+            "T02_pass": false
+          },
+          "pack3d": {
+            "left_sign_match": true,
+            "right_sign_match": false,
+            "peak_near_iron(40-70)": false,
+            "T02_pass": false
+          },
+          "semf": {
+            "left_sign_match": true,
+            "right_sign_match": true,
+            "peak_near_iron(40-70)": true
+          },
+          "spum_fit": {
+            "left_sign_match": true,
+            "right_sign_match": true,
+            "peak_near_iron(40-70)": true
+          }
+        }
+      },
+      "evidence": [
+        "experiments/cosmology/p0_gate/outputs/t02_report.json"
+      ],
+      "reproduce": [
+        "python experiments/cosmology/p0_gate/sigma_creation_transfer.py"
+      ],
+      "note": "记录产物自判 topo2d / pack3d 的 T02_pass = False（峰位未落在铁峰区间、右支斜率符号不符）；半经验与 SPUM 拟合两组通过。判据未满足即记 FAIL，不掩盖。",
+      "fail_qualification": "待裁定的真判负：T02 两模型（topo2d / pack3d）的峰位落在扫描域右端点 A=238（域 [4,238] 边缘），域内未出现峰位；两模型在仓内无定义脚本（全仓检索 topo2d / pack3d 仅命中本报告与 p0_gate/outputs/t02_report.json），其设计适用范围是否覆盖 A=238 不可判定 → 按 F6-6 保留 FAIL，登记为待母体裁定，不擅自转 N/A。",
+      "applicability_check": {
+        "scanned_domain_A": [
+          4,
+          238
+        ],
+        "peak_position": {
+          "topo2d": 238,
+          "pack3d": 238,
+          "measured": 62,
+          "semf": 58,
+          "spum_fit": 59
+        },
+        "peak_at_domain_edge": true,
+        "in_range_peak": false,
+        "iron_peak_window": [
+          40,
+          70
+        ],
+        "model_definitions_in_repo": "未找到（全仓检索 topo2d / pack3d 仅命中 experiments/cosmology/report.json 与 experiments/cosmology/p0_gate/outputs/t02_report.json）",
+        "verdict": "覆盖性不可判定 → 保留 FAIL，登记为待母体裁定",
+        "note": "本检查只做机检登记，不改读数、不隐藏 FAIL。"
+      },
+      "reproduce_status": "不成立：本 gate 的 reproduce 指向 sigma_creation_transfer.py，该脚本实现的是 σ 创生传递函数（T_A / T_B 符号检查与重合点），不产出本证据（topo2d / pack3d 峰位对照）；本证据在仓内无对应生成脚本。"
+    },
+    {
+      "id": "P2",
+      "name": "谱线波长依赖（σ 梯度 vs 谱线偏移）",
+      "three_state": "PENDING",
+      "reading": {
+        "p1_conclusion": "σ 呈空间结构",
+        "p1_sigma_spatial_rho": 0.36055512754639896,
+        "p2_conclusion": "σ-谱线偏移正相关支持 SPUM",
+        "p2_Halpha_rho": 0.3380617018914066,
+        "p2_Halpha_p": 0.25858115341098237
+      },
+      "evidence": [
+        "experiments/cosmology/验证/p1_结果.json",
+        "experiments/cosmology/验证/p2_结果.json"
+      ],
+      "reproduce": [
+        "python experiments/cosmology/管道/p1_光谱指纹子网.py",
+        "python experiments/cosmology/管道/p2_σ梯度与谱线偏移.py"
+      ],
+      "note": "白皮书 §7.1 同条登记两组读数：模拟显著、真实样本 n=13 未显著（p > 0.25）。未达判据亦未证伪，记 PENDING。"
+    }
+  ],
+  "three_state": "FAIL",
+  "reproduce": [
+    "python openSPUM/openspum.py experiments cosmology"
+  ],
+  "gate": "experiments.yml#structure-gate",
+  "ci_note": "结构门禁进 CI；三态读数信息性上报，红项不隐藏、不阻断。",
+  "criterion_gate": "已接记录判据（P0-P1 / T02 / P2 均有判定）",
+  "failed_gates": [
+    "T02"
+  ],
+  "fail_qualification": "域内 T02 判据未满足（记录产物自判 topo2d / pack3d 的 T02_pass = False）：两模型峰位落在扫描域右端点 A=238（域 [4,238] 边缘），域内无峰位、右支斜率符号不符；实测 62、半经验 58、SPUM 拟合 59 均落在铁峰区间 40–70。两模型在仓内无定义脚本，其设计适用范围是否覆盖 A=238 不可判定 → 按 F6-6 保留 FAIL、登记为待母体裁定，不擅自转 N/A。明细见本报告 gates[T02].applicability_check。"
+}

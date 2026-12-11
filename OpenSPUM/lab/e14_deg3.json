@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "closure",
+    "deg3": 103,
+    "hit": 21,
+    "ratio": 0.20388349514563106
+  },
+  {
+    "mode": "cut",
+    "deg3": 19,
+    "hit": 0,
+    "ratio": 0.0
+  },
+  {
+    "mode": "quantum",
+    "deg3": 12,
+    "hit": 12,
+    "ratio": 1.0
+  }
+]

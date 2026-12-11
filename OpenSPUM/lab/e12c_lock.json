@@ -1,0 +1,51 @@
+{
+  "ruler_ok": true,
+  "runs": [
+    {
+      "mode": "closure",
+      "cells": 1,
+      "sizes": [
+        4
+      ],
+      "lock": [
+        {
+          "V": 4,
+          "addable": 0,
+          "keeps_closed": 0
+        }
+      ]
+    },
+    {
+      "mode": "cut",
+      "cells": 0,
+      "sizes": [],
+      "lock": []
+    },
+    {
+      "mode": "quantum",
+      "cells": 3,
+      "sizes": [
+        4,
+        4,
+        4
+      ],
+      "lock": [
+        {
+          "V": 4,
+          "addable": 0,
+          "keeps_closed": 0
+        },
+        {
+          "V": 4,
+          "addable": 0,
+          "keeps_closed": 0
+        },
+        {
+          "V": 4,
+          "addable": 0,
+          "keeps_closed": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "phases": [
+    {
+      "beta": 0.02,
+      "E": 3,
+      "avg_deg": 0.012,
+      "ncomp": 3,
+      "smax": 2,
+      "smax_frac": 0.004,
+      "s2": 2
+    },
+    {
+      "beta": 0.01,
+      "E": 0,
+      "avg_deg": 0.0,
+      "ncomp": 0,
+      "smax": 0,
+      "smax_frac": 0,
+      "s2": 0
+    },
+    {
+      "beta": 0.005,
+      "E": 16,
+      "avg_deg": 0.064,
+      "ncomp": 14,
+      "smax": 3,
+      "smax_frac": 0.006,
+      "s2": 2
+    },
+    {
+      "beta": 0.0025,
+      "E": 758,
+      "avg_deg": 3.032,
+      "ncomp": 7,
+      "smax": 285,
+      "smax_frac": 0.57,
+      "s2": 40
+    }
+  ],
+  "analyse": {
+    "beta": 0.005,
+    "frames": 3000,
+    "lineages": 138,
+    "alive_at_end": 8,
+    "span_median": 695,
+    "span_max": 6375
+  },
+  "size_vs_life": [
+    {
+      "lo": 1,
+      "hi": 2,
+      "n": 131,
+      "median": 640,
+      "mean": 864.6564885496183,
+      "max": 5775
+    },
+    {
+      "lo": 3,
+      "hi": 4,
+      "n": 6,
+      "median": 4705,
+      "mean": 4421.666666666667,
+      "max": 6375
+    }
+  ],
+  "smax_tail": {
+    "mean": 2.0,
+    "min": 2,
+    "max": 2
+  },
+  "biggest": {
+    "peak": 3,
+    "span": 6375
+  }
+}

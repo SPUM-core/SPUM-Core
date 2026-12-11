@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.egg-info/
+dist/
+build/
+
+# Env
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OpenSPUM 生成产物（分离后新增）
+# ────────────────────────────────────
+# L1 frame_player 自动生成的帧序列图（100+ 张 SVG，运行时产物）
+openSPUM/docs/figures/phase1_icosa/frame_*.svg
+openSPUM/docs/figures/phase1_icosa/viewer.html
+openSPUM/docs/figures/phase1_icosa/manifest.json
+
+# L0 临时输出
+openSPUM/src/l0/_out.txt
+
+# 实验脚本运行时生成的 output 目录（JSON 报告/图表）
+experiments/*/p0_gate/outputs/
+experiments/*/results/
+
+# OpenSPUM selftest 评分器临时输出
+openspum-score-*.json
+
+# 备份 / 存档（保留本地，不纳入仓库）
+openSPUM/_archive_v1/
+*.bak
+*.bak-*
+
+# 工作性质文件（GitHub 公开仓排除）
+.trae/
+.workbuddy/
+bridge/
+.screenshots/
+
+# Gitee 跟踪文件（GitHub 不需要）
+# 注：.git 目录不含在 tracked 内，此条仅作语义标记

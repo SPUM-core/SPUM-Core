@@ -1,0 +1,70 @@
+{
+  "closure": {
+    "comps": 43,
+    "closed": 1,
+    "closed_rows": [
+      {
+        "V": 4,
+        "E": 6,
+        "F": 4,
+        "chi": 2,
+        "gb": 2.0,
+        "two": 6,
+        "nottwo": 0,
+        "over3": 0,
+        "closed": true,
+        "chi_eq_gb": true
+      }
+    ],
+    "max_two_face_ratio": 1.0
+  },
+  "cut": {
+    "comps": 28,
+    "closed": 0,
+    "closed_rows": [],
+    "max_two_face_ratio": 0.286
+  },
+  "quantum": {
+    "comps": 20,
+    "closed": 3,
+    "closed_rows": [
+      {
+        "V": 4,
+        "E": 6,
+        "F": 4,
+        "chi": 2,
+        "gb": 2.0,
+        "two": 6,
+        "nottwo": 0,
+        "over3": 0,
+        "closed": true,
+        "chi_eq_gb": true
+      },
+      {
+        "V": 4,
+        "E": 6,
+        "F": 4,
+        "chi": 2,
+        "gb": 2.0,
+        "two": 6,
+        "nottwo": 0,
+        "over3": 0,
+        "closed": true,
+        "chi_eq_gb": true
+      },
+      {
+        "V": 4,
+        "E": 6,
+        "F": 4,
+        "chi": 2,
+        "gb": 2.0,
+        "two": 6,
+        "nottwo": 0,
+        "over3": 0,
+        "closed": true,
+        "chi_eq_gb": true
+      }
+    ],
+    "max_two_face_ratio": 1.0
+  }
+}

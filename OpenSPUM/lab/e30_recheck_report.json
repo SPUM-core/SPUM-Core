@@ -1,0 +1,25 @@
+{
+  "R1_cluster_bug": "confirmed",
+  "R2_direction": {
+    "total": 21,
+    "perron_finer": 0,
+    "wl_finer": 0,
+    "same": 21
+  },
+  "R3_R4_regular": {
+    "total": 46,
+    "clique": 46,
+    "nonclique": 0,
+    "vertex_transitive": 46,
+    "not_vertex_transitive": 0,
+    "nonclique_examples": []
+  },
+  "R5_gauge": {
+    "scaling_invariant": true,
+    "tested_c": 32.39
+  },
+  "R6_cross_component": {
+    "global_solve_zero_components": true
+  },
+  "note": "R1/R3/R4/R5/R6 与 E29 一致；R2 的方向需精确化 —— 『83/190』是 E26 buggy 口径的假象来源，修正后两者逐例相等。"
+}
