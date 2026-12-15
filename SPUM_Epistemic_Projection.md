@@ -513,7 +513,7 @@ Every "entity / property / law" of a paradigm is a supernode in the quotient gra
 ## 6.3 Demonstration: an ontological proof of the mutual exclusion of Chinese and Western medical paradigms
 
 - **Western medicine**: a subnetwork of anatomical entities — the partition rule γ_W clusters by **spatial location and material structure**: molecular edges of the same organ aggregate into one supernode, and the world picture is a "entity–space–hierarchy tree";
-- **Chinese medicine**: a subnetwork of five-phase functions — the partition rule γ_T clusters by **dynamic relation and coupling flow**: edges of the same functional chain (five-phase topological phases: water = chain transport, wood = closed-loop skeleton, earth = loose reserve pool, metal = pruning and renewal, fire = density-gradient drive) aggregate into one supernode, and the world picture is a "function–coupling–cycle network".
+- **Chinese medicine**: a subnetwork of five-phase functions — the partition rule γ_T clusters by **dynamic relation and coupling flow**: edges of the same functional chain (five-phase topological phases: water = chain transport, wood = closed-loop skeleton, earth = loose reserve pool, metal = change (structural addition, deletion and reconnection), fire = density-gradient drive) aggregate into one supernode, and the world picture is a "function–coupling–cycle network".
 
 The quotient graphs Ĝ_W and Ĝ_T are non-isomorphic (a tree of entities versus a functional network: one clusters by "what it is", the other by "how it flows"). By Theorem 6.3:
 
