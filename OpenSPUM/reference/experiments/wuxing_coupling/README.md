@@ -2,7 +2,7 @@
 
 > 目的：在随机图上运行 SPUM 五步帧演化，逐帧验证五形桥 GT-026 耦合链 **A1-A7 是否涌现**。
 > 代码：[run_coupling.py](run_coupling.py) · 数据：`results/wuxing_coupling_v2_exp{0,2}.json`
-> 规格基准：[图论/spum-图论五形桥.md](../../../图论/spum-图论五形桥.md) §3.2（GT-026 A1-A7）与 §3.2-附（v2.0 条件化判定）
+> 规格基准：[图论/spum-图论五形桥.md](../../../../graph-theory/spum-graph-five-phases-bridge.md) §3.2（GT-026 A1-A7）与 §3.2-附（v2.0 条件化判定）
 > 日期：2026-08-10
 > v2.0 对齐：2026-10-24（见 §五-附）
 

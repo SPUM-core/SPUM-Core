@@ -286,7 +286,7 @@ children(l) = 3 / (1 + γ · N_free(l) · l / N_ref)
 
 **峰值层 = 4**, 对应半径 4.20 核半径单位。这与量子力学 1s 轨道径向概率密度 $P(r) \propto r^2 e^{-2r/a_0}$ 的形状完全一致——先增后减, 在中间半径达到峰值。
 
-![VSPT 径向概率分布](../../openSPUM/_archive_v1/Phase_4/vspt_radial.png)
+![VSPT 径向概率分布](../../openSPUM/_archive_v1/Phase_4/vspt_radial.png)（source repository only — archived path, no longer exists in source repository）
 
 #### 基态能量估算
 

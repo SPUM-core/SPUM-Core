@@ -21,7 +21,7 @@
 
 ### 1.1 核 = 晶子源
 
-原子核是晶子（饱和终极单元）的闭锁团簇：[原子结构.md](../../物理学/量子与原子/原子结构.md) 核 = 12 永恒粒子正二十面体微子团簇；永恒粒子 = 多晶子拓扑锁定。晶子占据空间、不参与空间变化（闭锁、零关系流交换——12 晶子闭环=暗物质的仓库先例），但对环境持续产生拓扑需求：**每晶子固定 12 单位**（[引力.md](../../物理学/基本相互作用/引力.md) ∮nc dA = 12M̃/μ，拓扑常数 12 是欧拉恒等式的强制解，非拟合常数）。
+原子核是晶子（饱和终极单元）的闭锁团簇：[原子结构.md](../../../../../physics/quantum-and-atomic/atomic-structure.md) 核 = 12 永恒粒子正二十面体微子团簇；永恒粒子 = 多晶子拓扑锁定。晶子占据空间、不参与空间变化（闭锁、零关系流交换——12 晶子闭环=暗物质的仓库先例），但对环境持续产生拓扑需求：**每晶子固定 12 单位**（[引力.md](../../../../../physics/fundamental-interactions/gravity.md) ∮nc dA = 12M̃/μ，拓扑常数 12 是欧拉恒等式的强制解，非拟合常数）。
 
 晶子源的净湮灭抽离关系 → 核周围 σ 盈余 → 核自跳数势（原子尺度）：
 
@@ -51,7 +51,7 @@ $$\Delta E_{n\to m} = h\nu \;\longleftrightarrow\; \Delta N_{\text{self}}(x_n) -
 
 ### 2.1 叠加是线性的
 
-跳数势差是 σ 沿路径的积分（[SPUM2611.md](../../SPUM2611.md) 第十节），积分线性 → 势线性叠加：
+跳数势差是 σ 沿路径的积分（[SPUM2611.md](../../../../../SPUM2611.md) 第十节），积分线性 → 势线性叠加：
 
 $$\Delta N_{\text{total}}(x) = \Delta N_{\text{env}} + \Delta N_{\text{self}}(x)$$
 
@@ -116,4 +116,4 @@ $$\delta \;\sim\; \frac{g''}{g'}\cdot\frac{\partial(\Delta E_n)}{\partial \Delta
 ---
 
 > **文件版本**：v2.0（收敛自 v1.0）
-> **关联文档**：[引力场温度与Tolman关系.md](../../物理学/相对论与宇宙学/引力场温度与Tolman关系.md)（v2.0 主文档：ΔN 势场三位一体推导）· [原子结构.md](../../物理学/量子与原子/原子结构.md) · [温度.md](../../物理学/热力学/温度.md) · [证明.md](../L0-关系本体/证明.md) · [SPUM2611.md](../../SPUM2611.md)
+> **关联文档**：[引力场温度与Tolman关系.md](../../../../../physics/relativity-and-cosmology/gravity-field-temperature-and-tolman-relation.md)（v2.0 主文档：ΔN 势场三位一体推导）· [原子结构.md](../../../../../physics/quantum-and-atomic/atomic-structure.md) · [温度.md](../../../../../physics/thermodynamics/temperature.md) · [证明.md](../L0-关系本体/证明.md) · [SPUM2611.md](../../../../../SPUM2611.md)
