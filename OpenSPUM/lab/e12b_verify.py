@@ -16,6 +16,7 @@ dict(sorted(hist.items()))              # 仍是 int 键
 """
 
 import json
+import os
 from collections import defaultdict
 
 from observe import components, triangles
@@ -90,7 +91,9 @@ def main():
                      "closed_rows": closed,
                      "max_two_face_ratio": round(
                          max([r["two"] / r["E"] for r in rows if r["E"]] or [0]), 3)}
-    json.dump(res, open("e12b_verify.json", "w", encoding="utf-8"),
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "e12b_verify.json")
+    json.dump(res, open(out, "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     print("\n  e12b_verify.json 已写")
 
